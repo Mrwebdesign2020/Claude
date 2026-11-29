@@ -1,0 +1,31 @@
+{
+  "brand": "Mr. Webdesign",
+  "tagline": "Websites die aanvragen opleveren",
+  "brief": "Logo-refresh na de nieuwe positionering: van 'digital growth consultancy' naar websites die aanvragen opleveren voor MKB-bedrijven met een hoge orderwaarde. Het beeldmerk blijft; de uitvoering wordt zuiver en de stip krijgt betekenis.",
+  "adjectives": ["resultaatgericht", "eerlijk", "vakkundig", "persoonlijk"],
+  "criteria": "Zelfde herkenbare M/W-ambigram, exacte geometrie, scherp op elk scherm, leesbaar op 16 px, werkt in één kleur.",
+  "industry": "agency",
+  "nav": ["Voor wie", "Hoe het werkt", "Werk"],
+  "brand_color": "#0D3B3B",
+  "greyscale": false,
+  "designer": "Mr. Webdesign",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Refresh + terracotta stip",
+      "symbol": "kit/svg/mark/mrwebdesign-mark-teal.svg",
+      "lockup": "kit/svg/horizontal/mrwebdesign-horizontal-teal.svg",
+      "symbol_on_tile": "kit/svg/mark/mrwebdesign-mark-cream.svg",
+      "lockup_on_dark": "kit/svg/horizontal/mrwebdesign-horizontal-cream.svg",
+      "tile_color": "#0D3B3B",
+      "idea": "Vier diagonalen komen samen in één punt: de aanvraag, in dezelfde kleur als elke CTA-knop.",
+      "rationale": [
+        "M gedraaid is W: Mr. en Webdesign in één vorm",
+        "Exacte 45°-geometrie, één lijndikte, 35 ankerpunten",
+        "Woordmerk in Neue Montreal, net als de site"
+      ]
+    }
+  ],
+  "recommendation": "Gekozen richting: de terracotta stip verbindt het logo direct met de positionering zonder rebrand.",
+  "next_steps": ["Logo live op de site (gedaan)", "Gebruiksrichtlijnen volgen", "Sociale profielen en offertes bijwerken"]
+}
