@@ -3,7 +3,7 @@
 ## 1. Het logo
 - **Idee:** de M gedraaid is de W, Mr. en Webdesign in één vorm. Vier diagonalen komen samen in één punt: de aanvraag. Daarom staat de stip in terracotta, dezelfde kleur als elke CTA-knop.
 - **Versies:** horizontaal (primair) · horizontaal zonder descriptor · gestapeld · beeldmerk · woordmerk.
-- **Descriptor:** "Websites die aanvragen opleveren". Gebruik de versie zonder descriptor als het logo kleiner is dan 240 px breed (bijvoorbeeld in de website-header); dan wordt de regel onleesbaar.
+- **Descriptor:** "Websites die aanvragen opleveren". Op schermen blijft de regel leesbaar vanaf 168 px breed (de website-header gebruikt 168–210 px, de footer 230 px). Kleiner dan dat, of in print onder 60 mm: gebruik de versie zonder descriptor.
 - **Bestanden:**
   - `svg/horizontal/` · `svg/stacked/` · `svg/mark/` · `svg/wordmark/`: vectormasters, elk in `teal` (op licht), `cream` (op donker), `black` en `white`.
   - `svg/mark/*-small-*`: aparte kleine versie (grotere openingen en stip) voor 16–32 px.
@@ -15,7 +15,7 @@ Houd rondom het logo minimaal **1 × de breedte van een poot van het beeldmerk**
 ## 3. Minimale grootte
 | Versie | Scherm | Print |
 |---|---|---|
-| Horizontaal met descriptor | 240 px breed | 60 mm breed |
+| Horizontaal met descriptor | 168 px breed | 60 mm breed |
 | Horizontaal zonder descriptor | 120 px breed | 30 mm breed |
 | Beeldmerk | 32 px hoog (standaard) · 16–24 px: gebruik de `small`-versie | 8 mm hoog |
 
