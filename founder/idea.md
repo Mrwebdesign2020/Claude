@@ -1,0 +1,7 @@
+# Werknaam: AI-automatisering voor vakbedrijven (onderdeel van / naast Mr. Webdesign)
+
+- **Wat het is:** Een dienst die bij vakbedrijven het hele klantproces automatiseert, van de eerste websitebezoeker tot de oplevering van het project. Website plus AI-automatiseringen en AI agents, zoals automatische offertes uit een binnenkomende e-mail of een websiteaanvraag, leadopvolging, planning en admin.
+- **Voor wie:** Vakbedrijven waar het handwerk niet door AI te vervangen is: kozijnbedrijven, installateurs, aannemers/bouwbedrijven, beveiligingsbedrijven. Het doel is bedrijven van minimaal 10 medewerkers. Ze zijn niet technisch en gaan het niet zelf uitzoeken.
+- **Wat het verkoopt, voor welke prijs:** Eerst een procesanalyse ("waar valt te automatiseren, van online tot offline oplevering"), daarna een website plus automatiseringen op maat. **Prijs en prijsmodel nog niet bepaald** (open vraag: eenmalig project, maandabonnement of een combinatie).
+- **Waar en hoe:** Nederland. Levering op afstand en op locatie. De eerste test is bij een zzp'er uit het eigen netwerk (Oasisbouw, een bouwbedrijf met diverse projecten), waarvoor de oprichter nu al de website bouwt.
+- **Budget en beperkingen:** De oprichter komt uit webdesign en heeft het bureau Mr. Webdesign. De dienst start naast of als onderdeel van Mr. Webdesign en breidt van daaruit uit. Het startbudget en de beschikbare uren zijn niet genoemd.
