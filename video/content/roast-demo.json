@@ -1,0 +1,54 @@
+{
+  "id": "roast-demo",
+  "template": "website-roast",
+  "voice": "nl_NL-ronnie-medium",
+  "voiceLengthScale": 0.88,
+
+  "site": {
+    "url": "demo-site/index.html",
+    "label": "Kozijnbedrijf · fictief voorbeeld",
+    "blur": []
+  },
+
+  "hook": {
+    "eyebrow": "Website roast",
+    "headline": "Deze site laat *aanvragen* liggen",
+    "voice": "Deze kozijnwebsite ziet er netjes uit. Maar hij laat elke maand aanvragen liggen. Ik zie drie fouten."
+  },
+
+  "mistakes": [
+    {
+      "title": "Geen knop voor een offerte",
+      "detail": "Bezoekers moeten zelf zoeken hoe ze contact opnemen.",
+      "selector": "#header",
+      "voice": "Fout één. Bovenaan staat geen knop voor een offerte. Een bezoeker op zijn telefoon moet zelf gaan zoeken. En wie moet zoeken, haakt af."
+    },
+    {
+      "title": "Over jezelf, niet over de klant",
+      "detail": "Een lap tekst over het bedrijf. Geen antwoord op: wat levert het mij op?",
+      "selector": "#welkom",
+      "voice": "Fout twee. De eerste tekst gaat over het bedrijf. Sinds wanneer, hoe lang, welke materialen. De klant wil weten: wat levert het mij op, en wat kost het?"
+    },
+    {
+      "title": "Contact verstopt onderaan",
+      "detail": "Geen formulier, geen telefoonnummer. Alleen een adres in kleine letters.",
+      "selector": "#contact",
+      "voice": "Fout drie. Contact staat helemaal onderaan. Geen formulier, geen telefoonnummer, alleen een adres in kleine letters. Zo verlies je klanten aan je concurrent."
+    }
+  ],
+
+  "verdict": {
+    "eyebrow": "De conclusie",
+    "headline": "Netjes is niet *genoeg*",
+    "voice": "Netjes is niet genoeg. Een website moet aanvragen opleveren. Elke pagina, elke knop, met één doel."
+  },
+
+  "cta": {
+    "headline": "Waar laat jouw site *aanvragen* liggen?",
+    "button": "Vraag een gratis scan aan",
+    "sub": "Link in bio",
+    "voice": "Wil je weten waar jouw website aanvragen laat liggen? Vraag een gratis scan aan. De link staat in mijn bio."
+  },
+
+  "caption": "Deze kozijnwebsite ziet er netjes uit. Maar hij laat elke maand aanvragen liggen.\n\nDe 3 fouten:\n1. Geen knop voor een offerte bovenaan\n2. De tekst gaat over het bedrijf, niet over de klant\n3. Contact verstopt onderaan, zonder formulier of telefoonnummer\n\nNetjes is niet genoeg. Een website moet aanvragen opleveren.\n\nWil je weten waar jouw website aanvragen laat liggen? Vraag een gratis scan aan via de link in bio.\n\n(Dit is een fictief voorbeeld.)\n\n#webdesign #mkb #ondernemen #kozijnen #websiteroast"
+}
