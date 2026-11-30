@@ -1,0 +1,113 @@
+{
+  "name": "Mr. Webdesign",
+  "tagline": "Websites die aanvragen opleveren",
+  "url": "https://mrwebdesign.nl",
+  "source": "Design tokens taken from the live theme at https://abc15574.sg-host.com (November 2026)",
+
+  "colors": {
+    "base": "#0D3B3B",
+    "base2": "#124343",
+    "base3": "#082525",
+    "contrast": "#F5F3EB",
+    "muted": "#B8B5AE",
+    "accent": "#E7EFB1",
+    "highlight": "#C94A28",
+    "white": "#FFFFFF",
+    "line": "rgba(245, 243, 235, 0.14)",
+    "lineStrong": "rgba(245, 243, 235, 0.28)",
+    "surface": "rgba(255, 255, 255, 0.04)",
+    "surface2": "rgba(231, 239, 177, 0.06)"
+  },
+
+  "colorRoles": {
+    "background": "base",
+    "backgroundDeep": "base3",
+    "card": "surface",
+    "text": "contrast",
+    "textSecondary": "muted",
+    "emphasisWord": "accent",
+    "cta": "highlight",
+    "ctaText": "white",
+    "stars": "highlight"
+  },
+
+  "gradients": {
+    "hero": "radial-gradient(ellipse at 70% 15%, rgba(231,239,177,0.18) 0%, rgba(13,59,59,0) 55%), linear-gradient(180deg, #0D3B3B 0%, #082525 100%)"
+  },
+
+  "fonts": {
+    "display": {
+      "family": "Neue Montreal",
+      "fallback": "\"Helvetica Neue\", Arial, sans-serif",
+      "file": "fonts/neuemontreal-regular-webfont.woff2",
+      "usage": "Headlines. UPPERCASE, weight 700, letter-spacing -0.035em, line-height ~0.95",
+      "license": "Commercial (Pangram Pangram). Check the licence before using it in video/social output."
+    },
+    "body": {
+      "family": "Manrope",
+      "fallback": "\"Helvetica Neue\", Arial, sans-serif",
+      "file": "fonts/manrope-latin.woff2",
+      "usage": "Body text, buttons, labels, subtitles",
+      "license": "SIL Open Font License"
+    },
+    "serif": {
+      "family": "Libre Baskerville",
+      "style": "italic",
+      "fallback": "Georgia, \"Times New Roman\", serif",
+      "file": "fonts/libre-baskerville-italic.woff2",
+      "usage": "ONE emphasised word per headline, lowercase, accent colour, with the squiggle underline",
+      "license": "SIL Open Font License"
+    }
+  },
+
+  "typeScale": {
+    "eyebrow": { "size": 14, "weight": 600, "transform": "uppercase", "letterSpacing": "0.08em", "color": "accent" },
+    "body": { "size": 18, "weight": 400, "lineHeight": 1.6 },
+    "h2": { "size": 52, "weight": 700, "transform": "uppercase", "letterSpacing": "-0.035em" },
+    "h1": { "size": 76, "weight": 700, "transform": "uppercase", "letterSpacing": "-0.035em" }
+  },
+
+  "videoTypeScale_1080x1920": {
+    "headline": 120,
+    "emphasisWord": 130,
+    "subtitle": 64,
+    "body": 44,
+    "eyebrow": 32,
+    "safeMarginX": 80,
+    "safeTop": 220,
+    "safeBottom": 380
+  },
+
+  "shape": {
+    "radius": 16,
+    "radiusLg": 22,
+    "radiusCard": 40,
+    "radiusPill": 999,
+    "dashedLine": "1px dashed rgba(245, 243, 235, 0.28)"
+  },
+
+  "motion": {
+    "ease": "cubic-bezier(.2, .7, .2, 1)",
+    "durationFast": 250,
+    "durationBase": 500,
+    "style": "Calm and confident: fade + 24px slide-up, staggered by 80 ms. No bounces, no spins, no glitch effects."
+  },
+
+  "decorations": {
+    "squiggleUnderline": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'><path d='M2 8 C 30 2, 60 11, 100 6 S 170 2, 198 7' fill='none' stroke='#E7EFB1' stroke-width='2.5' stroke-linecap='round'/></svg>",
+    "handDrawnArrow": "Thin accent-coloured (#E7EFB1) hand-drawn loop arrow pointing at the CTA",
+    "glassNav": "Rounded pill container, 1px line border, subtle surface fill"
+  },
+
+  "assets": {
+    "logo": "assets/logo.svg",
+    "mark": "assets/mark.svg",
+    "favicon": "assets/favicon.svg"
+  },
+
+  "cta": {
+    "primary": "Vraag een gratis scan aan",
+    "short": "Gratis scan aanvragen",
+    "video": "Wil je weten waar jouw website aanvragen laat liggen? Vraag een gratis scan aan — link in bio."
+  }
+}
