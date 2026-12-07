@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRO-rapport Tikaluma</title>
+<meta name="claude:search" content="Conversierapport (CRO-audit) van de Duitse webshop Tikaluma: de homepage en een productpagina doorgelicht op vertrouwen, prijzen, CTA's en frictie. Bevat een scorekaart, geannoteerde screenshots, prioriteiten, quick wins, testideeën en Duitse tekstalternatieven. Donkergroene huisstijl met crème tekst en oranje accenten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Libre+Baskerville:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a client-ready audit report, confident and calm
+   IDEA the Mr. Webdesign "gratis scan" turned into a printed verdict sheet
+   PICTURE a scorecard: 7 checks x 2 pages, coloured verdict pills, plus annotated screenshots
+   COLOUR deep teal ground, cream ink, lime accent for emphasis, burnt orange for actions and "kritiek"
+   TYPE Neue Montreal (Inter Tight fallback) display + Manrope text, Libre Baskerville italic once
+   LAYOUT laptop: title + verdict left, scorecard right; phone: stacked title, scorecard, text */
+:root{color-scheme:dark;--bg:#0d3b3b;--deep:#082525;--panel:#124343;--line:rgba(245,243,235,.14);--ink:#f5f3eb;--soft:#d9d7cf;--mute:#b8b5ae;--lime:#e7efb1;--org:#c94a28;--amb:#e3b55a;--ok:#9fd3a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 Manrope,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Neue Montreal","Inter Tight","Helvetica Neue",Arial,sans-serif;color:var(--ink);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px)}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px}
+h3{font-size:21px;letter-spacing:-.015em;margin-bottom:10px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--lime)}
+em.s{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;color:var(--lime);font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.deep{background:var(--deep)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top img{height:40px;width:auto;display:block}
+.meta{font-size:14px;color:var(--mute)}
+.btn{display:inline-block;background:var(--org);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 22px;font-size:16px}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--deep);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+.nav a:hover{border-color:var(--lime);color:var(--lime)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:19px;color:var(--ink);margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.fact{border-top:1px solid var(--line);padding-top:10px}
+.fact b{display:block;font-family:"Neue Montreal","Inter Tight",sans-serif;font-size:clamp(28px,3.4vw,40px);color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.fact span{font-size:14px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td:first-child{color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:14px;font-weight:600;border-radius:999px;padding:3px 11px 3px 9px}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.k{color:#ffb39e;background:rgba(201,74,40,.25)}
+.a{color:var(--amb);background:rgba(227,181,90,.14)}
+.g{color:var(--ok);background:rgba(159,211,168,.13)}
+.cap{font-size:13px;color:var(--mute);margin-top:12px}
+.prio{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prio li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.num{font-family:"Neue Montreal","Inter Tight",sans-serif;font-size:34px;font-weight:700;color:var(--lime);line-height:1}
+.prio h3{margin-bottom:4px}
+.prio p{margin:0;font-size:16px}
+.tags{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.tag{font-size:13px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);align-items:start;margin:22px 0 40px}
+.frame{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.frame img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.notes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.notes i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.notes b{color:var(--ink);display:block}
+.notes span{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.list{margin:0;padding-left:20px}
+.list li{margin-bottom:10px}
+.list li b{color:var(--ink)}
+.good{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.copy .card p{margin:0}
+.de{font-family:"Neue Montreal","Inter Tight",sans-serif;color:var(--ink);font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.25;display:block;margin-bottom:8px}
+.lbl{font-size:14px;color:var(--lime);font-weight:600;margin-bottom:8px}
+.sub{margin-top:44px}
+.scroll{overflow-x:auto}
+.warn{border-left:3px solid var(--amb);padding:4px 0 4px 18px;margin-top:18px}
+.end{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero,.shot,.end{grid-template-columns:minmax(0,1fr)}.copy{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.prio li{grid-template-columns:36px minmax(0,1fr)}.tags{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.mk{width:26px;height:26px;font-size:13px;border-width:2px}table{font-size:13px}th,td{padding:8px 4px}.pill{font-size:12px;padding:2px 8px 2px 7px}.pill::before{width:7px;height:7px}.top img{height:32px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="logo.svg" alt="Mr. Webdesign">
+  <span class="meta">CRO-rapport · tikaluma.com/de-de · 7 december 2026</span>
+</header>
+<nav class="nav" aria-label="Secties">
+  <a href="#overzicht">Overzicht</a>
+  <a href="#prioriteiten">Top 5</a>
+  <a href="#homepage">Homepage</a>
+  <a href="#productpagina">Productpagina</a>
+  <a href="#tests">Testplan</a>
+  <a href="#volgende-stap">Volgende stap</a>
+</nav>
+
+<main>
+<section class="band" id="overzicht">
+  <div class="wrap hero">
+    <div>
+      <h1>Tikaluma ziet er goed uit, maar verdient nog geen <em class="s">vertrouwen</em></h1>
+      <p class="lede">De shop heeft sterke beelden en een productpagina met een goede basis. Kopers haken af op wat ontbreekt of niet geloofwaardig is: er zijn geen reviews, er staat geen enkel product op de homepage, en kortingen en voorraadmeldingen lijken niet echt. Die punten zijn snel op te lossen en leveren het meest op.</p>
+      <div class="facts">
+        <div class="fact"><b>0</b><span>producten op de homepage</span></div>
+        <div class="fact"><b>10 / 14</b><span>varianten van de bestseller uitverkocht</span></div>
+        <div class="fact"><b>−50%</b><span>op elk getoond product</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Scorekaart</h3>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Onderdeel</th><th>Homepage</th><th>Productpagina</th></tr></thead>
+        <tbody id="score"></tbody>
+      </table>
+      </div>
+      <p class="cap">Gebaseerd op screenshots (desktop 1440 px, mobiel 390 px) en de Shopify-productdata van de Lomi-hanglamp. Winkelwagen en checkout zijn niet bekeken.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="prioriteiten">
+  <div class="wrap">
+    <h2>Begin met deze vijf</h2>
+    <p>Gerangschikt op verwachte impact ten opzichte van de moeite. De eerste vier kosten samen een paar dagen werk in Shopify.</p>
+    <ol class="prio" id="prio"></ol>
+  </div>
+</section>
+
+<section class="band" id="homepage">
+  <div class="wrap">
+    <h2>Homepage: veel sfeer, geen weg naar een product</h2>
+    <p>Onder de hero komen 4 collectietegels, een banner met nog een "ontdek"-knop, een tekstblok en daarna de footer. Een bezoeker moet minstens twee keer klikken voordat hij een prijs ziet. Bij een webshop die op impulsaankopen draait kost dat het meest.</p>
+    <div class="shot">
+      <div class="frame">
+        <img src="home-desk.jpg" alt="Eerste scherm van de Tikaluma-homepage op desktop" width="1200" height="750">
+        <span class="mk" style="left:65%;top:2.6%">1</span>
+        <span class="mk" style="left:59%;top:68.5%">2</span>
+        <span class="mk" style="left:12%;top:22%">3</span>
+      </div>
+      <ul class="notes">
+        <li><i>1</i><div><b>Een timer zonder aanbod</b><span>"Weihnachtsaktion endet in …" zegt niet wat de actie is. De eerste collectietegel heet nog "Black Friday Deals".</span></div></li>
+        <li><i>2</i><div><b>De CTA zegt niets</b><span>"Entdecke Tikaluma" belooft niets concreets. Link naar bestsellers of de kerstactie.</span></div></li>
+        <li><i>3</i><div><b>Geen USP's boven de vouw</b><span>Verzending, retour en Klarna staan pas onderaan als logo's. Zet ze in een balk onder de header.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h3>Quick wins</h3>
+        <ol class="list">
+          <li><b>USP-balk onder de header:</b> <span lang="de">„Kostenloser Versand · 30 Tage Rückgabe · Kauf auf Rechnung mit Klarna"</span>. Gebruik alleen wat je echt biedt.</li>
+          <li><b>Aanbod consistent maken:</b> hernoem "Black Friday Deals" naar <span lang="de">„Weihnachtsangebote"</span> en noem het aanbod in de topbalk.</li>
+          <li><b>Hero-CTA</b> naar bestsellers of de kerstactie laten verwijzen.</li>
+          <li><b>Eén aanspreekvorm:</b> de footer zegt <span lang="de">„wenden Sie sich"</span>, de rest van de site "du".</li>
+          <li><b>Knop onder het tekstblok</b> "Für ein Zuhause, das zu dir passt", dat nu nergens heen leidt.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Grote wijzigingen</h3>
+        <ol class="list">
+          <li><b>Productgrid met 8 bestsellers</b> direct onder de collecties: prijs, korting en sterren. De sectie "Featured collection" van het thema doet dit al.</li>
+          <li><b>Reviews</b> via Judge.me, Loox of Trusted Shops. Toon ze op de homepage en als sterren op de productkaarten.</li>
+          <li><b>Cadeausectie</b> met de bestaande collectie Geschenkideen, prijsfilters en een kerstdeadline: <span lang="de">„Bestellen bis 14.12."</span></li>
+          <li><b>De dubbele banner vervangen</b> door een sectie per ruimte (woonkamer, eettafel, buiten) met producten.</li>
+          <li><b>Een gezicht achter de shop</b> in het blok over jullie: een echte foto en wie jullie zijn.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="productpagina">
+  <div class="wrap">
+    <h2>Productpagina: een goede basis, maar de koper twijfelt aan de prijs</h2>
+    <p>Bekeken is de <a href="https://tikaluma.com/de-de/products/lomi-skandinavische-bluetenfoermige-pendelleuchte">Lomi-hanglamp</a>, het best verkochte product van de shop. Wat al goed werkt:</p>
+    <div class="good">
+      <span class="pill g">USP's naast de prijs</span><span class="pill g">Betaallogo's onder de knop</span><span class="pill g">Staffelkorting</span><span class="pill g">30 dagen retour als risico-omkeer</span><span class="pill g">FAQ</span><span class="pill g">Meeschuivende koopbalk op mobiel</span>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <img src="pdp-desk.jpg" alt="Eerste scherm van de productpagina van de Lomi-hanglamp op desktop" width="1200" height="750">
+        <span class="mk" style="left:72.5%;top:36.9%">1</span>
+        <span class="mk" style="left:53%;top:59.4%">2</span>
+        <span class="mk" style="left:75%;top:70.5%">3</span>
+        <span class="mk" style="left:89%;top:90.5%">4</span>
+      </div>
+      <ul class="notes">
+        <li><i>1</i><div><b>Overal precies −50%</b><span>Alle 14 varianten hebben een "normale prijs" van exact het dubbele. Dat oogt opgeblazen en is een juridisch risico (zie onder).</span></div></li>
+        <li><i>2</i><div><b>Schaarste die niet klopt</b><span>"Nur noch wenige verfügbar" staat ook op andere producten, zoals de Holma-wandklok.</span></div></li>
+        <li><i>3</i><div><b>Uitverkochte kleuren zichtbaar</b><span>Oranje, saliegroen en roze zijn niet te bestellen, maar staan in de swatches, de galerij en de tekst ("Vier Farben").</span></div></li>
+        <li><i>4</i><div><b>Geen levertijd bij de knop</b><span>De FAQ noemt ongeveer 8 dagen. In de kerstperiode is dat de belangrijkste vraag.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h3>Quick wins</h3>
+        <ol class="list">
+          <li><b>Leverdatum bij de koopknop:</b> <span lang="de">„Lieferung ca. 15.–17. Dezember · Für Weihnachten bestellen bis 14.12."</span></li>
+          <li><b>Uitverkochte kleuren verbergen,</b> of een melding bij weer op voorraad aanbieden. Pas de tekst aan zolang alleen wit leverbaar is.</li>
+          <li><b>Specs boven de vouw:</b> lampen niet inbegrepen (2× E27) en niet dimbaar. Dat staat nu achter "Mehr lesen" en leidt tot retouren.</li>
+          <li><b>Ontbrekende specs aanvullen:</b> kabellengte, hoogte bij Ø 70 cm, gewicht en montage. Voeg een maatadvies toe per tafelgrootte.</li>
+          <li><b>Betaalinformatie gelijktrekken:</b> Klarna staat onder de knop, maar niet in de USP of de FAQ. Kauf auf Rechnung is in Duitsland een sterke reden om te kopen.</li>
+          <li><b>De Lomi niet aanbevelen op de eigen pagina,</b> en "Ihnen" vervangen door "dir".</li>
+          <li><b>Gratis verzending één keer noemen</b> in plaats van drie keer, en die ruimte gebruiken voor de levertijd.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Grote wijzigingen</h3>
+        <ol class="list">
+          <li><b>Eerlijke prijzen:</b> alleen echte kortingen, met de laagste prijs van de afgelopen 30 dagen als referentie.</li>
+          <li><b>Reviews met klantfoto's.</b> Een lamp boven een echte eettafel overtuigt meer dan een render.</li>
+          <li><b>Een bundel die bij het product past:</b> <span lang="de">„2× Lomi über dem Esstisch – spare 10 %"</span> in plaats van een generieke staffel tot 5 artikelen.</li>
+          <li><b>Cross-sell voor lampen:</b> een vinkje voor passende E27-lampen in warm wit. Dat verhoogt de orderwaarde en voorkomt teleurstelling.</li>
+          <li><b>Meer foto's in echte ruimtes,</b> met maataanduiding, zodat de koper de schaal kan inschatten.</li>
+          <li><b>De timer alleen voor een echte actie</b>, gekoppeld aan een concreet voordeel. Anders weghalen.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="warn">
+      <p><b style="color:var(--ink)">Juridische noot.</b> Bij een prijsverlaging verplicht § 11 PAngV de laagste prijs van de afgelopen 30 dagen als referentie te tonen. Een doorgestreepte prijs die nooit echt gevraagd is, en schaarste die niet klopt, kunnen onder de UWG als misleidend gelden en een <span lang="de">Abmahnung</span> opleveren. Dit is een signaal en geen juridisch advies: laat het checken, bijvoorbeeld via Händlerbund of IT-Recht Kanzlei.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tests">
+  <div class="wrap">
+    <h2>Wat we zouden testen</h2>
+    <p>Voor deze ideeën is de uitkomst niet zeker. Test ze daarom met een A/B-test in plaats van ze direct door te voeren.</p>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Pagina</th><th>Hypothese</th><th>Variant</th><th>Meten</th></tr></thead>
+        <tbody id="tst"></tbody>
+      </table>
+    </div>
+
+    <h2 class="sub">Alternatieve teksten</h2>
+    <p>De teksten zijn in het Duits, voor gebruik op de site. Vul bij de instapprijs je echte prijs in.</p>
+    <div class="copy" id="copy"></div>
+  </div>
+</section>
+
+<section class="band deep" id="volgende-stap">
+  <div class="wrap end">
+    <div>
+      <h2>Volgende stap: de winkelwagen en checkout</h2>
+      <p>Dit rapport gaat over de homepage en de productpagina. Daarna valt in de checkout vaak de meeste uitval. Het product "Versandschutz" staat bovenaan de bestsellers. Als die verzendverzekering standaard wordt aangevinkt, is dat in de EU niet toegestaan en jaagt het kopers weg.</p>
+      <p>Om scherpere prioriteiten te geven, willen we graag weten: de huidige conversieratio en het aandeel toegevoegd aan winkelwagen, de belangrijkste verkeersbronnen, en vanuit welk land wordt verstuurd.</p>
+    </div>
+    <div class="card">
+      <h3>Vragen over dit rapport?</h3>
+      <p>Mr. Webdesign helpt bij het doorvoeren en meten van deze verbeteringen.</p>
+      <a class="btn" href="https://mrwebdesign.nl">Neem contact op</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Mr. Webdesign · CRO-rapport voor Tikaluma</span>
+  <span>Peildatum 7 december 2026</span>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={k:'Kritiek',a:'Aandacht',g:'Goed'};
+const pill=s=>`<span class="pill ${s}">${P[s]}</span>`;
+const score=[
+ ['Waardepropositie','a','g'],
+ ["CTA's",'a','g'],
+ ['Reviews en vertrouwen','k','k'],
+ ['Geloofwaardige prijzen','a','k'],
+ ['Bezwaren wegnemen','k','a'],
+ ['Aanbod en voorraad','k','k'],
+ ['Consistentie','a','a']
+];
+document.getElementById('score').innerHTML=score.map(r=>`<tr><td>${esc(r[0])}</td><td>${pill(r[1])}</td><td>${pill(r[2])}</td></tr>`).join('');
+
+const prio=[
+ ['Prijzen en schaarste eerlijk maken','Geen vaste −50% meer, de laagste prijs van 30 dagen als referentie, en "Nur noch wenige" alleen bij echte lage voorraad. Dit beperkt een juridisch risico en vergroot het vertrouwen.','Productpagina','Hoge impact','Weinig werk'],
+ ['Reviews toevoegen','Installeer een review-app en vraag bestaande klanten om reviews met foto. Toon sterren op productkaarten en onder de titel.','Beide','Hoge impact','Gemiddeld werk'],
+ ['Producten op de homepage','Een grid met 8 bestsellers direct onder de collecties, zodat een bezoeker in één klik bij een prijs is.','Homepage','Hoge impact','Weinig werk'],
+ ['Levertijd en kerstdeadline tonen','Een USP-balk op de homepage en een leverdatum bij de koopknop, met de uiterste besteldatum voor de kerst.','Beide','Hoge impact','Weinig werk'],
+ ['Uitverkochte varianten en specs opschonen','Verberg kleuren die niet leverbaar zijn en zet "lampen niet inbegrepen, niet dimbaar" en de kabellengte boven de vouw.','Productpagina','Gemiddelde impact','Weinig werk']
+];
+document.getElementById('prio').innerHTML=prio.map((r,i)=>`<li><span class="num">${i+1}</span><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div><div class="tags"><span class="tag">${esc(r[2])}</span><span class="tag">${esc(r[3])}</span><span class="tag">${esc(r[4])}</span></div></li>`).join('');
+
+const tst=[
+ ['Homepage','Producten direct na de hero verhogen de doorklik naar productpagina\'s','Productgrid boven de collectietegels vs. eronder','Klikken naar productpagina\'s, toevoegingen aan winkelwagen'],
+ ['Homepage','Een concreet aanbod in de topbalk werkt beter dan alleen een timer','„Bis zu 30 % + Gratisversand" vs. alleen de timer','Conversieratio'],
+ ['Homepage','Een CTA die naar een concrete plek leidt converteert beter','"Bestseller entdecken" vs. "Entdecke Tikaluma"','Klikratio van de hero'],
+ ['Productpagina','Een leverdatum bij de koopknop verhoogt conversie in de kerstperiode','Regel „Lieferung bis …" vs. geen regel','Toevoegingen aan winkelwagen, conversie per sessie'],
+ ['Productpagina','Een realistische korting wekt meer vertrouwen dan −50%','Bijvoorbeeld −20% met de laagste prijs van 30 dagen vs. huidig','Conversie, retourpercentage'],
+ ['Productpagina','Een lamp-upsell verhoogt de orderwaarde zonder conversie te kosten','Vinkje voor E27-lampen vs. geen','Gemiddelde orderwaarde, conversie'],
+ ['Productpagina','Een bundel van twee lampen werkt beter dan een generieke staffel','„2× Lomi"-bundel vs. tabel met 2–5 artikelen','Aantal artikelen per order']
+];
+document.getElementById('tst').innerHTML=tst.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const copy=[
+ ['Hero-kop homepage',[['Warmes Licht, das dein Zuhause verwandelt.','Benoemt het resultaat in plaats van de productcategorie.'],['Designleuchten mit Charakter – ab €39','Een concrete prijs neemt de angst weg dat het duur is.'],['Die schönsten Leuchten für gemütliche Abende','Sluit aan bij het seizoen en de emotie rond december.']]],
+ ['Hero-CTA homepage',[['Bestseller entdecken','De bezoeker weet dat hij populaire producten te zien krijgt.'],['Zur Weihnachtsaktion','Sluit aan op de timer in de topbalk.'],['Leuchten ansehen','Simpel en duidelijk over waar je terechtkomt.']]],
+ ['Productpagina',[['Weiches, blütenförmiges Licht für Esstisch & Wohnzimmer','Korte belofte onder de SEO-titel.'],['Bestellt bis 14.12. → pünktlich unterm Weihnachtsbaum','Regel bij de koopknop.'],['Hinweis: Leuchtmittel (2× E27) nicht enthalten – jetzt passend dazubestellen','Voorkomt teleurstelling en opent een upsell.']]]
+];
+document.getElementById('copy').innerHTML=copy.map(([t,items])=>`<div class="card"><div class="lbl">${esc(t)}</div>${items.map(([de,why])=>`<p style="margin-bottom:16px"><span class="de" lang="de">${esc(de)}</span>${esc(why)}</p>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
