@@ -1,0 +1,7 @@
+# WordPress AI-assistent (werknaam, nog geen merknaam)
+
+- What it is: een SaaS-product waarmee site-eigenaren hun WordPress-site in gewone taal laten beheren door een AI-assistent (gebouwd op Claude, met kant-en-klare WordPress-skills), via een plugin met een chatvenster in wp-admin.
+- Who it is for: (1) mkb'ers en zzp'ers met een WordPress-site of WooCommerce-shop zonder eigen webteam, die minstens maandelijks iets willen wijzigen of publiceren; (2) webbureaus die het white-label aan hun eigen klanten willen aanbieden. Start in Nederland en België.
+- What it sells, at what price: abonnement per site met AI-tegoed inbegrepen — Starter EUR 19/mnd (1 site: content, SEO, beheer), Pro EUR 49/mnd (plus bulkacties, WooCommerce, rapportages, vertalingen), Bureau EUR 199/mnd (10 sites, white-label, multi-site dashboard). 14 dagen gratis proberen; meerverbruik AI apart. Prijzen zijn een eerste voorstel, niet getoetst.
+- Where and how: online. Gratis plugin in de WordPress.org-bibliotheek, betaald platform erachter. Klanten vinden het via de pluginbibliotheek, content/marketing, en via webbureaus (partnerprogramma). Eerste gebruikers zijn de eigen klanten van het bureau van de oprichter.
+- Budget and constraints: de oprichter runt een webbureau (WordPress-sites, onderhoud). Het product wordt grotendeels met Claude "gevibecode". Geen budget vastgesteld; de eigen businesscase schat 150–200 uur bouw voor de eerste versie en circa EUR 100.000 cumulatief tot break-even (aannames, niet getoetst). Nog niet besloten of het binnen het bureau of in een aparte bv komt.
