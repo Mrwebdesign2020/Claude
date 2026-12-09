@@ -1,0 +1,7 @@
+{
+  "name": "craft-anything",
+  "version": "0.1.0",
+  "description": "Craft Anything: evidence-first investigation of websites, apps, games and binaries via the craft-anything-cli MCP server, plus its investigation skill.",
+  "homepage": "https://github.com/storytold/craft-anything",
+  "license": "MIT OR Apache-2.0"
+}

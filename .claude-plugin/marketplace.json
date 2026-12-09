@@ -1,0 +1,11 @@
+{
+  "name": "mrwebdesign-plugins",
+  "owner": { "name": "Mr. Webdesign" },
+  "plugins": [
+    {
+      "name": "craft-anything",
+      "source": "./plugins/craft-anything",
+      "description": "Craft Anything MCP server (craft-anything-cli mcp) + investigation skill."
+    }
+  ]
+}
