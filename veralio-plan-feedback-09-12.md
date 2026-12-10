@@ -1,0 +1,69 @@
+# Veralio – plan for the feedback of 9 December 2026
+
+Source: two emails from Mucahid (Codelogix), "Alle overige ontbrekende punten Veralio" and the follow-up "Re: …" (both 9 Dec). Attachments: the price-sheet screenshot and "Veralio Meetinstructie screens.pdf".
+
+Store: eqnqmw-rw.myshopify.com. All theme work goes into the live theme "Veralio – feedback 30-11". It is saved as a version but not published until we decide to.
+
+## 1. What the client asked for
+
+| # | Feedback | Status before | Action |
+|---|----------|---------------|--------|
+| 1 | Email address: info@veralio.nl | Already on the site (footer, contact card) | Check all pages and the PDF link. Nothing else to do. |
+| 2 | Somfy Jet LT prices: €57 and €239 | Jet LT costs €57 with no control or a surface switch, and €86 with a flush switch (57 + 29). €239 is the radio motor (Sunilus IO). | The screenshot from the client confirms the current prices row by row: switch rows have a €57 motor, and the wall-transmitter row has a €239 motor. **No price change.** The email says "inbouw 57 / opbouw 239", which contradicts the client's own screenshot, so we ask them to confirm (see 4). |
+| 3 | Measuring instructions as a full page, like zonwering-fabriek.nl/inmeten/rolluik, linking to the PDF | The button in the configurator is hidden because it has no content | New page **/pages/meetinstructies**: choose your placement (wall, frame, between the walls), 3 steps per placement with worked examples, a checklist, the measuring guarantee, an FAQ and a PDF download. Upload the PDF to Files. Turn the configurator accordion back on with a short version and a link to the page. |
+| 4 | Accessory photos | Placeholders | The client says this can stay for now. No action. |
+| 5 | Measuring guarantee terms ("zie bijlage") | The configurator has a short text only | Terms come from page 5 of the PDF. Put them on the measuring-instructions page with their own anchor (#inmeetgarantie), and link to them from the configurator and the warranty page. |
+| 6 | "A clear manual for business customers and business use" | B2B is set up (3 catalogs: group A/B/C, 2 test companies), with no manual | Write a Dutch manual for Veralio (internal: create a company, assign a price group, invite, order, VAT) plus a public **Zakelijk** page that explains business ordering to customers. |
+| 7 | **The site is bare / very simple apart from the configurator** (examples: zonwering-online accessories category and product page, zonwering-fabriek blog) | Accessories page: title and 4 cards. Accessory product page: buy box and contact card only. Blog "Nieuws": empty. | See section 2. |
+
+## 2. Fixing the "empty site" (main point)
+
+What the example pages do that ours don't (from analysing all three links):
+
+- Trust and USP strip on every page, with structured microcopy on product cards (compatibility, delivery time).
+- A product page with USPs in the buy box, a description, **specifications and downloads**, a help or advisor card, related products and an FAQ.
+- An editorial **blog/knowledge base** (buying guides, colour advice, installation, maintenance) that also cross-sells.
+- Help content: measuring guides, FAQs, PDFs.
+
+Plan (original Veralio layout in the existing house style; nothing copied):
+
+### 2a. Accessories category (/collections/accessoires)
+- Intro with a short explanation and a link to the configurator.
+- Product cards with an extra line for compatibility ("Geschikt voor Somfy io", "Voor solar-motoren", and so on), taken from a product metafield or tag.
+- USP and icon bar (5-year warranty, delivered for free, advice, showroom).
+- "Which accessory do I need?" block: 3 cards (control, smart home, installation).
+- FAQ about accessories (compatibility, ordering later, batteries and chargers).
+- Help block (showroom and customer service) and a CTA to the configurator.
+
+### 2b. Accessory product page (template product.accessoire)
+- USP lines under the price (5-year warranty, free delivery, delivery time).
+- Tabs or collapsibles: **Description**, **Specifications**, **Compatibility**, **Downloads**.
+- Write real product descriptions for TaHoma Switch, Montageset, Oplader Degalux and Oplader Somfy (no invented technical figures; specifications only where they are certain).
+- Related products ("Andere accessoires") and a CTA "Combine with your zip screen".
+- FAQ block.
+
+### 2c. Blog / knowledge base
+- Rename the blog "Nieuws" to **"Kennisbank"** (handle stays `news` so links keep working), and add it to the main menu and footer.
+- Write 6 original articles in Dutch with a featured image from the store:
+  1. Ritsscreen op netstroom of op zonne-energie: wat past bij jou?
+  2. Op de muur, op het kozijn of tussen de muren: zo kies je de juiste plaatsing
+  3. Welke doekkleur en openheid kies je voor je ritsscreen?
+  4. Somfy of Brel: welke motor en bediening kies je?
+  5. Je ritsscreen zelf inmeten in drie stappen
+  6. Ritsscreen onderhouden: zo blijft hij jaren mooi
+- Richer blog overview: intro, cards with an excerpt and reading time, and a CTA block underneath.
+- A richer article template: reading time, related articles and a CTA to the configurator.
+- Homepage: a "Uit de kennisbank" section with the latest 3 articles.
+
+## 3. Order of work
+1. Upload the PDF and create the measuring-instructions page, then re-enable the configurator accordion (items 3 and 5).
+2. Enrich the accessories collection and product template, and write the product descriptions (2a and 2b).
+3. Set up the knowledge base and articles, the menu, and the homepage section (2c).
+4. Build the Zakelijk page and the B2B manual (item 6).
+5. Screenshot check on desktop and mobile, commit the theme, update this plan.
+
+## 4. Open questions for the client (not blocking)
+- **Somfy Jet LT:** the email says "inbouw 57, opbouw 239", but the screenshot shows €57 for both the flush and the surface switch, and €239 only with a wall transmitter (a radio motor). We are keeping the screenshot prices. Should a wall transmitter also be offered with the Jet LT, or does that stay with the Sunilus IO, as it does now?
+- **Business price groups:** the discounts are now 10%, 20% and 30% as placeholders. Which percentages are final?
+- **Accessory specifications:** if there are product sheets or manuals (PDFs), we add them under "Downloads".
+- **Blog:** should Veralio write articles itself later? The manual will explain how to do that.
