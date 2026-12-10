@@ -99,3 +99,13 @@ When we tried to publish, Shopify refused: Mucahid (Codelogix) had changed the s
 - Templates about-us, contact, faq, visit-showroom, delivery-information, order-pickup, right-of-withdrawal and warranty-complaints.
 
 Our new pages (Meetinstructies, Zakelijk bestellen) now use his `vl-subhero` header instead of a photo banner, so all content pages look the same.
+
+### 6a. Homepage redesign (Mucahid, 9 Dec)
+
+Mucahid's new homepage was only in the test theme "Veralio - contact redesign (test)" and is now taken over 1:1 into the live theme:
+
+- New sections `vl-home-hero` (navy hero with price, USPs and photo), `vl-home-pricebar` (width/height/drive → configurator), `vl-home-tiles` (three mounting types), `vl-home-products` (product cards with "from" price) and `vl-home-content` (steps, benefits, FAQ, closing block).
+- Snippet `vl-config-preset` plus one line in `layout/theme.liquid`: on product pages it preselects the configurator from the homepage links (`?uitvoering=` and `?motor=`).
+- `templates/index.json` follows his order. The only addition: our "Uit de kennisbank" block (3 articles) between "Bij Veralio zit je goed" and the FAQ. The old homepage sections are still in the template but switched off.
+
+All files are checked against his version (md5) and published on 10 Dec.
