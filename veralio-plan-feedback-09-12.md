@@ -67,3 +67,25 @@ Plan (original Veralio layout in the existing house style; nothing copied):
 - **Business price groups:** the discounts are now 10%, 20% and 30% as placeholders. Which percentages are final?
 - **Accessory specifications:** if there are product sheets or manuals (PDFs), we add them under "Downloads".
 - **Blog:** should Veralio write articles itself later? The manual will explain how to do that.
+
+## 5. Result (10 December 2026)
+
+Theme work is saved as versions of "Veralio – feedback 30-11" and is **awaiting publish**. Store data (products, pages, blog, menus) is already live.
+
+| # | Done |
+|---|------|
+| 1 | Checked: info@veralio.nl is on every page, in the contact card and in the footer. |
+| 2 | No price change. The current prices match the client's screenshot. The question is listed in section 4. |
+| 3 | PDF uploaded to Files. Page **/pages/meetinstructies** created: placement tabs (wall, frame, between the walls), 3 steps each with diagrams from the PDF, a check step, a PDF download, an FAQ and a CTA. The configurator accordion "Meetinstructies" is back, with a short summary and links to the page and the PDF. |
+| 4 | No action (as agreed). |
+| 5 | Measuring guarantee terms from page 5 of the PDF are on the measuring page under #inmeetgarantie. The configurator block is now called "Inmeetgarantie" and links to the instructions and the terms. |
+| 6 | Internal manual: `veralio-handleiding-zakelijk.md`. Public page **/pages/zakelijk** ("Zakelijk bestellen"): created but **hidden**, because the B2B configurator prices are still only in the concept theme. |
+| 7a | Accessories collection: USP bar, a "Welk accessoire heb ik nodig?" block, an accessories FAQ, 3 knowledge-base articles and a CTA. |
+| 7b | Accessory product page: USP bar, description and specifications tabs (now filled), a "Bij Veralio zit je goed" block, an FAQ, a CTA and related products (shown when Shopify has recommendations). All 4 accessories have a description, specifications, card bullets and a short description. |
+| 7c | Blog renamed to "Kennisbank" with 6 articles. Blog page: benefits block and CTA. Article page: "Meer uit de kennisbank" and a CTA. Homepage: "Uit de kennisbank" section. |
+| Menus | Main menu: + Meetinstructies, + Kennisbank. Footer "Ritsscreen": + Accessoires, + Meetinstructies. Footer "Service": + Kennisbank. |
+
+Additional open points:
+- **Charger mapping:** we assumed Oplader Degalux = Brel Solaris and Oplader Somfy = Somfy RS100 IO Solar. Please confirm.
+- **Menus are live before the theme:** until the theme is published, the Meetinstructies menu link opens the page with the default template (an empty page). Publish the theme soon after review.
+- **Second theme:** "Veralio – contact redesign (test)" was changed on 9 Dec by someone else and was not touched.
