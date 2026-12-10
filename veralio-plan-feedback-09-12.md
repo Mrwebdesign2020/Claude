@@ -89,3 +89,13 @@ Additional open points:
 - **Charger mapping:** we assumed Oplader Degalux = Brel Solaris and Oplader Somfy = Somfy RS100 IO Solar. Please confirm.
 - **Menus are live before the theme:** until the theme is published, the Meetinstructies menu link opens the page with the default template (an empty page). Publish the theme soon after review.
 - **Second theme:** "Veralio – contact redesign (test)" was changed on 9 Dec by someone else and was not touched.
+
+## 6. Merge with Mucahid's redesign (10 December 2026)
+
+When we tried to publish, Shopify refused: Mucahid (Codelogix) had changed the same theme on 9 Dec, 17:59–18:03 (Amsterdam time). His design changes take priority, so they are taken over 1:1 into our version:
+
+- New sections `vl-subhero` (page header with breadcrumb and light-orange gradient), `vl-contact` (new contact page), `vl-faq` (FAQ with topic tiles) and snippet `vl-icon`.
+- `subhero-banner` (header on the policy pages) in the same style.
+- Templates about-us, contact, faq, visit-showroom, delivery-information, order-pickup, right-of-withdrawal and warranty-complaints.
+
+Our new pages (Meetinstructies, Zakelijk bestellen) now use his `vl-subhero` header instead of a photo banner, so all content pages look the same.
