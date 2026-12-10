@@ -109,3 +109,16 @@ Mucahid's new homepage was only in the test theme "Veralio - contact redesign (t
 - `templates/index.json` follows his order. The only addition: our "Uit de kennisbank" block (3 articles) between "Bij Veralio zit je goed" and the FAQ. The old homepage sections are still in the template but switched off.
 
 All files are checked against his version (md5) and published on 10 Dec.
+
+### 6b. Kennisbank styled in the redesign style (10 Dec)
+
+- **Overview page** (`/blogs/news`, section `vl-blog`):
+  - Mucahid's light-orange header with breadcrumb and an intro.
+  - Topic buttons (tags), a large featured article, and cards with a label, reading time and "Lees verder".
+  - Below that, "Bij Veralio zit je goed" and the closing block from the homepage.
+- **Article page** (section `vl-article`):
+  - Breadcrumb, label, date and reading time, title with intro, and a large rounded cover photo.
+  - Readable text column (max. 720px) with styled lists, steps and links.
+  - Sticky side column with "Configureer je ritsscreen" and "Persoonlijk advies".
+  - At the bottom, "Meer uit de kennisbank" (3 other articles) and the closing block.
+- Shared: card snippet `vl-article-card` and stylesheet `vl-kennisbank.css`.
