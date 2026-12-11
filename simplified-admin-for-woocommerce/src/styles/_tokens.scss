@@ -1,0 +1,51 @@
+// Design tokens from the Figma "WP Admin" variable collection, "WordPress default" mode.
+// Brand and menu colours are overridden at runtime by the --sawc-* custom properties
+// that the Branding module prints in wp-admin (see includes/Branding/Branding.php).
+
+:root {
+	// Brand (overridable).
+	--sawc-brand: #2271b1;
+	--sawc-brand-dark: #135e96;
+	--sawc-brand-50: #f0f6fc;
+	--sawc-brand-100: #c5d9ed;
+	--sawc-on-brand: #fff;
+
+	// Admin menu (overridable).
+	--sawc-sidebar: #1d2327;
+	--sawc-sidebar-sub: #2c3338;
+	--sawc-sidebar-text: #c3c4c7;
+
+	// Text.
+	--sawc-text-primary: #1d2327;
+	--sawc-text-secondary: #50575e;
+	--sawc-text-muted: #787c82;
+
+	// Surfaces and borders.
+	--sawc-surface-page: #f0f0f1;
+	--sawc-surface-card: #fff;
+	--sawc-surface-subtle: #f6f7f7;
+	--sawc-border: #dcdcde;
+	--sawc-border-strong: #8c8f94;
+
+	// Status colours never change with the branding, so "Paid" and "Out of stock" always look the same.
+	--sawc-success: #008a20;
+	--sawc-success-bg: #edfaef;
+	--sawc-warning: #996800;
+	--sawc-warning-bg: #fcf9e8;
+	--sawc-error: #d63638;
+	--sawc-error-bg: #fcf0f1;
+
+	// Shape and spacing.
+	--sawc-radius-sm: 4px;
+	--sawc-radius: 8px;
+	--sawc-radius-lg: 12px;
+	--sawc-space-1: 4px;
+	--sawc-space-2: 8px;
+	--sawc-space-3: 12px;
+	--sawc-space-4: 16px;
+	--sawc-space-5: 20px;
+	--sawc-space-6: 24px;
+	--sawc-space-8: 32px;
+	--sawc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+	--sawc-font: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen-sans, ubuntu, cantarell, "Helvetica Neue", sans-serif;
+}

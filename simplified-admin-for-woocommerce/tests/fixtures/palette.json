@@ -1,0 +1,144 @@
+{
+    "tokens": [
+        {
+            "primary": "#2271B1",
+            "sidebar": "#1D2327",
+            "expected": {
+                "brand": "#2271B1",
+                "brand-dark": "#135E96",
+                "brand-50": "#F0F6FC",
+                "brand-100": "#C5D9ED",
+                "on-brand": "#FFFFFF",
+                "sidebar": "#1D2327",
+                "sidebar-sub": "#2C3338",
+                "sidebar-text": "#C3C4C7"
+            }
+        },
+        {
+            "primary": "#2F5D50",
+            "sidebar": "#1E2522",
+            "expected": {
+                "brand": "#2F5D50",
+                "brand-dark": "#264A40",
+                "brand-50": "#EFF3F2",
+                "brand-100": "#D5DFDC",
+                "on-brand": "#FFFFFF",
+                "sidebar": "#1E2522",
+                "sidebar-sub": "#303634",
+                "sidebar-text": "#C3C4C7"
+            }
+        },
+        {
+            "primary": "#9EBAA0",
+            "sidebar": "#738E96",
+            "expected": {
+                "brand": "#9EBAA0",
+                "brand-dark": "#7E9580",
+                "brand-50": "#F8FAF8",
+                "brand-100": "#ECF1EC",
+                "on-brand": "#1D2327",
+                "sidebar": "#738E96",
+                "sidebar-sub": "#566B71",
+                "sidebar-text": "#1D2327"
+            }
+        },
+        {
+            "primary": "#E14D43",
+            "sidebar": "#F5F5F5",
+            "expected": {
+                "brand": "#E14D43",
+                "brand-dark": "#B43E36",
+                "brand-50": "#FDF2F1",
+                "brand-100": "#F9DBD9",
+                "on-brand": "#1D2327",
+                "sidebar": "#F5F5F5",
+                "sidebar-sub": "#B8B8B8",
+                "sidebar-text": "#1D2327"
+            }
+        },
+        {
+            "primary": "#3858E9",
+            "sidebar": "#000000",
+            "expected": {
+                "brand": "#3858E9",
+                "brand-dark": "#2D46BA",
+                "brand-50": "#F0F2FD",
+                "brand-100": "#D7DEFB",
+                "on-brand": "#FFFFFF",
+                "sidebar": "#000000",
+                "sidebar-sub": "#141414",
+                "sidebar-text": "#C3C4C7"
+            }
+        }
+    ],
+    "contrast": [
+        {
+            "a": "#FFFFFF",
+            "b": "#000000",
+            "expected": 21
+        },
+        {
+            "a": "#2271B1",
+            "b": "#FFFFFF",
+            "expected": 5.17
+        },
+        {
+            "a": "#2F5D50",
+            "b": "#FFFFFF",
+            "expected": 7.49
+        },
+        {
+            "a": "#C3C4C7",
+            "b": "#1D2327",
+            "expected": 9.11
+        }
+    ],
+    "accessible": [
+        {
+            "input": "#9EBAA0",
+            "expected": "#677968"
+        },
+        {
+            "input": "#C7A589",
+            "expected": "#89725F"
+        },
+        {
+            "input": "#2F5D50",
+            "expected": "#2F5D50"
+        },
+        {
+            "input": "#FFFF00",
+            "expected": "#797900"
+        }
+    ],
+    "normalize": [
+        {
+            "input": "#abc",
+            "expected": "#AABBCC"
+        },
+        {
+            "input": "2f5d50",
+            "expected": "#2F5D50"
+        },
+        {
+            "input": "#2F5D50",
+            "expected": "#2F5D50"
+        },
+        {
+            "input": " #2f5d50 ",
+            "expected": "#2F5D50"
+        },
+        {
+            "input": "#12345",
+            "expected": null
+        },
+        {
+            "input": "red",
+            "expected": null
+        },
+        {
+            "input": "",
+            "expected": null
+        }
+    ]
+}

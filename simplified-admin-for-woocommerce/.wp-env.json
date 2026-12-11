@@ -1,0 +1,11 @@
+{
+	"core": null,
+	"phpVersion": "8.2",
+	"testsEnvironment": false,
+	"plugins": [ ".", "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip" ],
+	"config": {
+		"WP_DEBUG": true,
+		"SCRIPT_DEBUG": true
+	},
+	"port": 8888
+}

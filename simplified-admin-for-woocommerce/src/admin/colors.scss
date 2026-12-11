@@ -1,0 +1,193 @@
+// "Your brand" admin colour scheme, registered with wp_admin_css_color().
+// Colours come from the --sawc-* custom properties printed by the Branding module,
+// so one static file serves every palette. Status colours are left alone.
+
+@use "../styles/tokens";
+
+:root {
+	// Themes @wordpress/components and the WooCommerce admin (wc-admin) screens too.
+	--wp-admin-theme-color: var(--sawc-brand);
+	--wp-admin-theme-color-darker-10: var(--sawc-brand-dark);
+	--wp-admin-theme-color-darker-20: var(--sawc-brand-dark);
+	--wp-components-color-accent: var(--sawc-brand);
+	--wp-components-color-accent-darker-10: var(--sawc-brand-dark);
+	--wp-components-color-accent-darker-20: var(--sawc-brand-dark);
+}
+
+// Links.
+a {
+	color: var(--sawc-brand);
+}
+
+a:hover,
+a:active,
+a:focus {
+	color: var(--sawc-brand-dark);
+}
+
+// Admin menu.
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+	background: var(--sawc-sidebar);
+}
+
+#adminmenu a,
+#adminmenu div.wp-menu-image::before,
+#collapse-button {
+	color: var(--sawc-sidebar-text);
+}
+
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+	background-color: var(--sawc-sidebar-sub);
+	color: #fff;
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image::before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+	color: #fff;
+}
+
+#adminmenu .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu,
+.folded #adminmenu .wp-has-current-submenu .wp-submenu {
+	background: var(--sawc-sidebar-sub);
+}
+
+#adminmenu .wp-submenu a {
+	color: color-mix(in srgb, var(--sawc-sidebar-text) 85%, transparent);
+}
+
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus,
+#adminmenu .wp-submenu li.current a,
+#adminmenu .wp-submenu li.current a:hover {
+	color: #fff;
+}
+
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head,
+.folded #adminmenu li.current.menu-top {
+	background: var(--sawc-brand);
+	color: var(--sawc-on-brand);
+}
+
+#adminmenu li.current a.menu-top div.wp-menu-image::before,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu div.wp-menu-image::before {
+	color: var(--sawc-on-brand);
+}
+
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within::after {
+	border-right-color: var(--sawc-sidebar-sub);
+}
+
+// Admin bar.
+#wpadminbar {
+	background: var(--sawc-sidebar);
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon,
+#wpadminbar .ab-icon::before,
+#wpadminbar .ab-item::before {
+	color: var(--sawc-sidebar-text);
+}
+
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.hover > .ab-item,
+#wpadminbar .menupop .ab-sub-wrapper {
+	background: var(--sawc-sidebar-sub);
+	color: #fff;
+}
+
+// Buttons.
+// Secondary first: .button-primary shares the .button class and must win.
+.wp-core-ui .button,
+.wp-core-ui .button-secondary,
+.wrap .page-title-action {
+	color: var(--sawc-brand);
+	border-color: var(--sawc-brand);
+}
+
+.wp-core-ui .button:hover,
+.wp-core-ui .button-secondary:hover,
+.wrap .page-title-action:hover {
+	background: var(--sawc-brand-50);
+	border-color: var(--sawc-brand-dark);
+	color: var(--sawc-brand-dark);
+}
+
+.wp-core-ui .button:focus,
+.wp-core-ui .button-secondary:focus,
+.wrap .page-title-action:focus {
+	border-color: var(--sawc-brand);
+	box-shadow: 0 0 0 1px var(--sawc-brand);
+	color: var(--sawc-brand-dark);
+}
+
+.wp-core-ui .button-primary {
+	background: var(--sawc-brand);
+	border-color: var(--sawc-brand);
+	color: var(--sawc-on-brand);
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus,
+.wp-core-ui .button-primary:active {
+	background: var(--sawc-brand-dark);
+	border-color: var(--sawc-brand-dark);
+	color: var(--sawc-on-brand);
+}
+
+.wp-core-ui .button-primary:focus {
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--sawc-brand);
+}
+
+
+// Form fields.
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="checkbox"]:focus,
+input[type="radio"]:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--sawc-brand);
+	box-shadow: 0 0 0 1px var(--sawc-brand);
+}
+
+input[type="radio"]:checked::before {
+	background-color: var(--sawc-brand);
+}
+
+input[type="checkbox"]:checked {
+	accent-color: var(--sawc-brand);
+}
+
+// Tabs, views and selected rows.
+.nav-tab-active,
+.nav-tab-active:hover,
+.nav-tab-active:focus {
+	border-bottom-color: var(--sawc-surface-page);
+}
+
+.wp-list-table tr.is-selected,
+.wp-list-table .check-column input:checked + * {
+	background-color: var(--sawc-brand-50);
+}
+
+.view-switch a.current::before,
+.subsubsub a.current {
+	color: var(--sawc-brand);
+}

@@ -1,0 +1,10 @@
+<?php
+/**
+ * PHPUnit bootstrap: pure classes only, no WordPress needed.
+ *
+ * @package SimplifiedAdmin
+ */
+
+require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
+require_once dirname( __DIR__, 2 ) . '/includes/Palette.php';
+require_once dirname( __DIR__, 2 ) . '/includes/Menu/MenuBuilder.php';

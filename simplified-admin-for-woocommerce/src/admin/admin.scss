@@ -1,0 +1,140 @@
+// Simplified admin menu (Figma screen 10). Layout only: colours come from the
+// active admin colour scheme, which is "Your brand" when branding is on.
+
+body.sawc-simplified {
+
+	#adminmenu li.sawc-hidden {
+		display: none !important;
+	}
+
+	// Store header at the top of the menu.
+	.sawc-store {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 12px 10px;
+		min-height: 32px;
+
+		a {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			min-width: 0;
+			color: #fff;
+			font-weight: 600;
+			font-size: 14px;
+			text-decoration: none;
+
+			&:focus {
+				box-shadow: 0 0 0 2px var(--sawc-brand, #2271b1);
+				border-radius: 4px;
+			}
+		}
+	}
+
+	.sawc-store__logo {
+		display: block;
+		max-width: 136px;
+		max-height: 32px;
+		width: auto;
+		height: auto;
+	}
+
+	.sawc-store__icon,
+	.sawc-store__mark {
+		flex: none;
+		width: 28px;
+		height: 28px;
+		border-radius: 6px;
+	}
+
+	.sawc-store__mark {
+		display: grid;
+		place-items: center;
+		background: var(--sawc-brand, #2271b1);
+		color: var(--sawc-on-brand, #fff);
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.sawc-store__name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&.folded .sawc-store {
+		justify-content: center;
+		padding: 12px 0 8px;
+	}
+
+	&.folded .sawc-store__name,
+	&.folded .sawc-store__logo {
+		display: none;
+	}
+
+	// "Site" section label.
+	#adminmenu li.sawc-section {
+		height: auto;
+		margin: 0;
+		padding: 0;
+		cursor: default;
+
+		div.separator {
+			display: none;
+		}
+	}
+
+	#adminmenu li.sawc-section-site {
+		padding: 18px 12px 6px;
+	}
+
+	.sawc-section-label {
+		display: block;
+		color: inherit;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		line-height: 1.4;
+		text-transform: uppercase;
+		opacity: 0.6;
+	}
+
+	#adminmenu li.sawc-section-site .sawc-section-label {
+		color: var(--sawc-sidebar-text, #c3c4c7);
+	}
+
+	&.folded #adminmenu li.sawc-section-site {
+		padding: 10px 0 0;
+
+		.sawc-section-label {
+			display: none;
+		}
+	}
+
+	// "Full WordPress menu" link at the bottom.
+	#adminmenu li.sawc-section-toggle {
+		margin: 12px 12px 4px;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+	}
+
+	#adminmenu li.sawc-menu-toggle a.menu-top {
+		font-size: 13px;
+		opacity: 0.8;
+
+		&:hover,
+		&:focus {
+			opacity: 1;
+		}
+	}
+}
+
+// With a logo, the folded menu shows the first letter instead.
+body.sawc-simplified .sawc-store__mark--folded {
+	display: none;
+}
+
+body.sawc-simplified.folded .sawc-store__mark--folded {
+	display: grid;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "simplified-admin-for-woocommerce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A cleaner, simpler WordPress admin for WooCommerce stores.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "typecheck": "tsc --noEmit",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "test:unit": "wp-scripts test-unit-js --run",
+    "env": "wp-env",
+    "env:start": "wp-env start && wp-env run cli wp eval-file wp-content/plugins/simplified-admin-for-woocommerce/bin/seed.php",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "plugin-zip": "wp-scripts plugin-zip"
+  },
+  "files": [
+    "build",
+    "includes",
+    "languages",
+    "readme.txt",
+    "simplified-admin-for-woocommerce.php",
+    "uninstall.php"
+  ],
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@wordpress/api-fetch": "^8.3.0",
+    "@wordpress/components": "^45.1.0",
+    "@wordpress/dom-ready": "^5.3.0",
+    "@wordpress/element": "^10.3.0",
+    "@wordpress/env": "^12.3.0",
+    "@wordpress/i18n": "^7.3.0",
+    "@wordpress/scripts": "^37.3.0",
+    "jsdom": "^31.2.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

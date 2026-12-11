@@ -1,0 +1,177 @@
+<?php
+/**
+ * Plugin options: registration, defaults and sanitising.
+ *
+ * Both options are registered with show_in_rest, so the settings screen saves
+ * them through the core /wp/v2/settings endpoint with its permission checks.
+ *
+ * @package SimplifiedAdmin
+ */
+
+namespace SimplifiedAdmin;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Option names, defaults and getters.
+ */
+final class Options {
+
+	public const BRANDING = 'sawc_branding';
+	public const MENU     = 'sawc_menu';
+
+	/**
+	 * Default branding settings: WordPress default colours, branding off.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function branding_defaults(): array {
+		return array(
+			'enabled'   => false,
+			'preset'    => 'wordpress',
+			'primary'   => Palette::DEFAULT_PRIMARY,
+			'sidebar'   => Palette::DEFAULT_SIDEBAR,
+			'scope'     => 'everyone',
+			'login'     => true,
+			'emails'    => false,
+			'menu_logo' => 0,
+		);
+	}
+
+	/**
+	 * Default menu settings.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function menu_defaults(): array {
+		return array(
+			'enabled' => true,
+			'roles'   => array( 'administrator', 'shop_manager' ),
+		);
+	}
+
+	/**
+	 * Registers both settings for the options API and the REST API.
+	 */
+	public static function register(): void {
+		add_action( 'init', array( self::class, 'register_settings' ) );
+	}
+
+	/**
+	 * Callback for init.
+	 */
+	public static function register_settings(): void {
+		register_setting(
+			'sawc',
+			self::BRANDING,
+			array(
+				'type'              => 'object',
+				'default'           => self::branding_defaults(),
+				'sanitize_callback' => array( self::class, 'sanitize_branding' ),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'                 => 'object',
+						'additionalProperties' => false,
+						'properties'           => array(
+							'enabled'   => array( 'type' => 'boolean' ),
+							'preset'    => array( 'type' => 'string' ),
+							'primary'   => array( 'type' => 'string' ),
+							'sidebar'   => array( 'type' => 'string' ),
+							'scope'     => array(
+								'type' => 'string',
+								'enum' => array( 'everyone', 'choice' ),
+							),
+							'login'     => array( 'type' => 'boolean' ),
+							'emails'    => array( 'type' => 'boolean' ),
+							'menu_logo' => array( 'type' => 'integer' ),
+						),
+					),
+				),
+			)
+		);
+
+		register_setting(
+			'sawc',
+			self::MENU,
+			array(
+				'type'              => 'object',
+				'default'           => self::menu_defaults(),
+				'sanitize_callback' => array( self::class, 'sanitize_menu' ),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'                 => 'object',
+						'additionalProperties' => false,
+						'properties'           => array(
+							'enabled' => array( 'type' => 'boolean' ),
+							'roles'   => array(
+								'type'  => 'array',
+								'items' => array( 'type' => 'string' ),
+							),
+						),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Current branding settings merged over the defaults.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function branding(): array {
+		$saved = get_option( self::BRANDING, array() );
+		return self::sanitize_branding( is_array( $saved ) ? $saved : array() );
+	}
+
+	/**
+	 * Current menu settings merged over the defaults.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function menu(): array {
+		$saved = get_option( self::MENU, array() );
+		return self::sanitize_menu( is_array( $saved ) ? $saved : array() );
+	}
+
+	/**
+	 * Sanitises the branding option.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize_branding( $value ): array {
+		$defaults = self::branding_defaults();
+		$value    = is_array( $value ) ? $value : array();
+
+		$presets = array( 'brand', 'wordpress', 'modern', 'midnight', 'ocean', 'coffee' );
+
+		return array(
+			'enabled'   => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
+			'preset'    => in_array( $value['preset'] ?? '', $presets, true ) ? $value['preset'] : $defaults['preset'],
+			'primary'   => Palette::normalize( (string) ( $value['primary'] ?? '' ) ) ?? $defaults['primary'],
+			'sidebar'   => Palette::normalize( (string) ( $value['sidebar'] ?? '' ) ) ?? $defaults['sidebar'],
+			'scope'     => in_array( $value['scope'] ?? '', array( 'everyone', 'choice' ), true ) ? $value['scope'] : $defaults['scope'],
+			'login'     => (bool) ( $value['login'] ?? $defaults['login'] ),
+			'emails'    => (bool) ( $value['emails'] ?? $defaults['emails'] ),
+			'menu_logo' => max( 0, (int) ( $value['menu_logo'] ?? 0 ) ),
+		);
+	}
+
+	/**
+	 * Sanitises the menu option.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize_menu( $value ): array {
+		$defaults = self::menu_defaults();
+		$value    = is_array( $value ) ? $value : array();
+		$roles    = isset( $value['roles'] ) && is_array( $value['roles'] ) ? $value['roles'] : $defaults['roles'];
+
+		return array(
+			'enabled' => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
+			'roles'   => array_values( array_unique( array_map( 'sanitize_key', $roles ) ) ),
+		);
+	}
+}
