@@ -1,17 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { stockState } from './status';
 import { countChanges } from './changes';
+import { blankVariation } from './combine';
 import type { VariantsData, Variation } from '../types';
 
 const base: Variation = {
+	...blankVariation( { size: 'S' } ),
 	id: 1,
-	attributes: { size: 'S' },
 	regular_price: '10',
-	sale_price: '',
-	sku: '',
 	stock: 6,
-	image_id: 0,
-	image_url: '',
 };
 
 describe( 'stockState', () => {

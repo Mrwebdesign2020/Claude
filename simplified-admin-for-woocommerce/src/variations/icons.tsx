@@ -56,3 +56,14 @@ export const Image = ( { size = 16 }: Props ) =>
 		</>,
 		size
 	);
+export const Grip = ( { size = 16 }: Props ) =>
+	svg(
+		<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" />,
+		size
+	);
+export const More = ( { size = 18 }: Props ) =>
+	svg( <path d="M5 12h.01M12 12h.01M19 12h.01" />, size );
+export const Upload = ( { size = 16 }: Props ) =>
+	svg( <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />, size );
+export const Download = ( { size = 16 }: Props ) =>
+	svg( <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />, size );

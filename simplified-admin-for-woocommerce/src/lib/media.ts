@@ -6,7 +6,10 @@ type WpMediaFrame = {
 	on: ( event: string, cb: () => void ) => void;
 	open: () => void;
 	state: () => {
-		get: ( key: string ) => { first: () => { toJSON: () => any } };
+		get: ( key: string ) => {
+			first: () => { toJSON: () => any };
+			toJSON: () => any[];
+		};
 	};
 };
 
@@ -40,12 +43,42 @@ export function openMediaPicker(
 		},
 	} );
 	frame.on( 'select', () => {
-		const attachment = frame.state().get( 'selection' ).first().toJSON();
-		onSelect( {
-			id: attachment.id,
-			url: attachment.sizes?.medium?.url ?? attachment.url,
-			filename: attachment.filename,
-		} );
+		onSelect(
+			toMedia( frame.state().get( 'selection' ).first().toJSON() )
+		);
 	} );
+	frame.open();
+}
+
+const toMedia = ( attachment: any ): Media => ( {
+	id: attachment.id,
+	url: attachment.sizes?.medium?.url ?? attachment.url,
+	filename: attachment.filename,
+} );
+
+/**
+ * Opens the WordPress media modal for several images at once.
+ * @param title
+ * @param onSelect
+ */
+export function openMediaPickerMultiple(
+	title: string,
+	onSelect: ( media: Media[] ) => void
+): void {
+	const media = window.wp?.media;
+	if ( ! media ) {
+		return;
+	}
+	const frame = media( {
+		title,
+		library: { type: 'image' },
+		multiple: 'add',
+		button: {
+			text: __( 'Add photos', 'simplified-admin-for-woocommerce' ),
+		},
+	} );
+	frame.on( 'select', () =>
+		onSelect( frame.state().get( 'selection' ).toJSON().map( toMedia ) )
+	);
 	frame.open();
 }

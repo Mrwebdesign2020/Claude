@@ -17,9 +17,18 @@ export function Popover( {
 	const ref = useRef< HTMLDivElement >( null );
 
 	useEffect( () => {
-		const onKey = ( e: KeyboardEvent ) => e.key === 'Escape' && onClose();
+		// The WordPress media modal opens from inside popovers; using it is not "outside".
+		const inMediaModal = ( target: EventTarget | null ) =>
+			target instanceof Element &&
+			!! target.closest( '.media-modal, .media-modal-backdrop' );
+		const onKey = ( e: KeyboardEvent ) =>
+			e.key === 'Escape' && ! inMediaModal( e.target ) && onClose();
 		const onDown = ( e: MouseEvent ) => {
-			if ( ref.current && ! ref.current.contains( e.target as Node ) ) {
+			if (
+				ref.current &&
+				! ref.current.contains( e.target as Node ) &&
+				! inMediaModal( e.target )
+			) {
 				onClose();
 			}
 		};

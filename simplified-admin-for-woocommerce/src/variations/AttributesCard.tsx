@@ -10,16 +10,21 @@ import {
 	renameAttribute,
 	TEMPLATES,
 } from './lib/attributes';
-import { ValuesInput } from './ValuesInput';
-import { Info, Plus, Trash } from './icons';
+import { ValuesInput, type ValueVariations } from './ValuesInput';
+import { Grip, Info, Plus, Trash } from './icons';
+import { move, useDragSort } from './useDragSort';
+import { useState } from 'react';
 
 type Props = {
 	attributes: Attribute[];
 	globals: GlobalAttribute[];
 	maxVariations: number;
 	keptCount: number;
+	/** Combinations deleted from the variations table, which stay deleted. */
+	removed: number;
+	onRestore: () => void;
 	onChange: ( attributes: Attribute[] ) => void;
-	countFor: ( uid: string, key: string ) => number;
+	valueVariations: ( uid: string ) => ValueVariations;
 };
 
 const DISPLAYS: { value: Display; label: string }[] = [
@@ -38,13 +43,13 @@ const DISPLAYS: { value: Display; label: string }[] = [
 ];
 
 /** "3 colors × 4 sizes = 12 variations" */
-function summary( attributes: Attribute[] ): string {
+function summary( attributes: Attribute[], removed: number ): string {
 	const active = activeAttributes( attributes );
 	const parts = active.map( ( a ) => {
 		const name = a.name.trim().toLowerCase();
 		return `${ a.values.length } ${ a.values.length === 1 ? name : `${ name }s` }`;
 	} );
-	const total = countCombinations( attributes );
+	const total = countCombinations( attributes ) - removed;
 	const variations = sprintf(
 		/* translators: %d: number of variations. */
 		_n(
@@ -55,9 +60,19 @@ function summary( attributes: Attribute[] ): string {
 		),
 		total
 	);
-	return parts.length > 1
-		? `${ parts.join( ' × ' ) } = ${ variations }`
-		: variations;
+	if ( removed > 0 ) {
+		parts.push(
+			sprintf(
+				/* translators: %d: number of deleted variations. */
+				__( '%d deleted', 'simplified-admin-for-woocommerce' ),
+				removed
+			)
+		);
+	}
+	const sum =
+		parts.slice( 0, active.length ).join( ' × ' ) +
+		( removed > 0 ? ` − ${ parts[ parts.length - 1 ] }` : '' );
+	return parts.length > 1 ? `${ sum } = ${ variations }` : variations;
 }
 
 export function AttributesCard( {
@@ -65,13 +80,20 @@ export function AttributesCard( {
 	globals,
 	maxVariations,
 	keptCount,
+	removed,
+	onRestore,
 	onChange,
-	countFor,
+	valueVariations,
 }: Props ) {
 	const update = ( uid: string, next: Attribute ) =>
 		onChange( attributes.map( ( a ) => ( a.uid === uid ? next : a ) ) );
 	const listId = 'sawc-global-attributes';
 	const total = countCombinations( attributes );
+	const drag = useDragSort( ( from, to ) =>
+		onChange( move( attributes, from, to ) )
+	);
+	// Only the grip starts a drag, so text in the inputs can still be selected.
+	const [ armed, setArmed ] = useState< string | null >( null );
 
 	if ( ! attributes.length ) {
 		return <EmptyState globals={ globals } onStart={ onChange } />;
@@ -96,12 +118,67 @@ export function AttributesCard( {
 					) ) }
 				</datalist>
 
-				{ attributes.map( ( attribute ) => {
+				{ attributes.map( ( attribute, index ) => {
 					const global = findGlobal( attribute.name, globals );
 					const nameId = `sawc-attr-name-${ attribute.uid }`;
 					const displayId = `sawc-attr-display-${ attribute.uid }`;
 					return (
-						<div key={ attribute.uid } className="sawc-attribute">
+						<div
+							key={ attribute.uid }
+							className={ [
+								'sawc-attribute',
+								drag.dragging === index && 'is-dragging',
+								drag.over === index &&
+									drag.dragging !== index &&
+									'is-over',
+							]
+								.filter( Boolean )
+								.join( ' ' ) }
+							draggable={ armed === attribute.uid }
+							{ ...drag.itemProps( index ) }
+							onDragEnd={ () => {
+								drag.itemProps( index ).onDragEnd();
+								setArmed( null );
+							} }
+						>
+							<button
+								type="button"
+								className="sawc-grip"
+								onMouseDown={ () => setArmed( attribute.uid ) }
+								onMouseUp={ () => setArmed( null ) }
+								onKeyDown={ ( e ) => {
+									if (
+										e.key === 'ArrowUp' ||
+										e.key === 'ArrowDown'
+									) {
+										e.preventDefault();
+										onChange(
+											move(
+												attributes,
+												index,
+												index +
+													( e.key === 'ArrowUp'
+														? -1
+														: 1 )
+											)
+										);
+									}
+								} }
+								aria-label={ sprintf(
+									/* translators: %s: attribute name. */
+									__(
+										'Move %s. Drag, or use the up and down arrow keys.',
+										'simplified-admin-for-woocommerce'
+									),
+									attribute.name ||
+										__(
+											'attribute',
+											'simplified-admin-for-woocommerce'
+										)
+								) }
+							>
+								<Grip />
+							</button>
 							<div className="sawc-attribute__field sawc-attribute__name">
 								<label htmlFor={ nameId }>
 									{ __(
@@ -182,9 +259,16 @@ export function AttributesCard( {
 											values,
 										} )
 									}
-									countFor={ ( key ) =>
-										countFor( attribute.uid, key )
+									onReorder={ ( values ) =>
+										update( attribute.uid, {
+											...attribute,
+											values,
+											reordered: true,
+										} )
 									}
+									variations={ valueVariations(
+										attribute.uid
+									) }
 								/>
 							</div>
 							<button
@@ -253,10 +337,25 @@ export function AttributesCard( {
 									total,
 									maxVariations
 								)
-							: summary( attributes ) +
+							: summary( attributes, removed ) +
 								( keptCount
 									? ` · ${ __( 'existing prices are kept', 'simplified-admin-for-woocommerce' ) }`
 									: '' ) }
+						{ removed > 0 && total <= maxVariations && (
+							<>
+								{ ' · ' }
+								<button
+									type="button"
+									className="sawc-link-button"
+									onClick={ onRestore }
+								>
+									{ __(
+										'Restore',
+										'simplified-admin-for-woocommerce'
+									) }
+								</button>
+							</>
+						) }
 					</span>
 				</div>
 			</div>

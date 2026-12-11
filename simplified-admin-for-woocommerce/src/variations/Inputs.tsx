@@ -96,3 +96,52 @@ export function StockInput( { value, label, onChange }: StockProps ) {
 		/>
 	);
 }
+
+type DecimalProps = {
+	value: string;
+	label: string;
+	placeholder?: string;
+	suffix?: string;
+	onChange: ( value: string ) => void;
+};
+
+/** A weight or size: accepts "0,25" and "0.25", reports "0.25"; empty is allowed. */
+export function DecimalInput( {
+	value,
+	label,
+	placeholder,
+	suffix,
+	onChange,
+}: DecimalProps ) {
+	const [ text, setText ] = useState( value );
+	useEffect( () => {
+		setText( ( current ) =>
+			current.replace( ',', '.' ) === value ? current : value
+		);
+	}, [ value ] );
+	const normalized = text.trim().replace( ',', '.' );
+	const invalid = normalized !== '' && ! /^\d+(\.\d+)?$/.test( normalized );
+
+	return (
+		<span className={ `sawc-unit-input${ invalid ? ' is-invalid' : '' }` }>
+			<input
+				className="sawc-input"
+				inputMode="decimal"
+				value={ text }
+				placeholder={ placeholder }
+				aria-label={ label }
+				aria-invalid={ invalid || undefined }
+				onChange={ ( e ) => {
+					setText( e.target.value );
+					const next = e.target.value.trim().replace( ',', '.' );
+					if ( next === '' || /^\d+(\.\d+)?$/.test( next ) ) {
+						onChange( next );
+					}
+				} }
+			/>
+			{ suffix && (
+				<span className="sawc-unit-input__suffix">{ suffix }</span>
+			) }
+		</span>
+	);
+}

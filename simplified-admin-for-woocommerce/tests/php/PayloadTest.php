@@ -70,6 +70,37 @@ final class PayloadTest extends TestCase {
 		$this->assertSame( 0, $result['variations'][1]['id'] );
 		$this->assertNull( $result['variations'][1]['stock'] );
 		$this->assertSame( '', $result['variations'][1]['sale_price'] );
+		$this->assertTrue( $result['variations'][1]['enabled'] );
+		$this->assertSame( '', $result['variations'][1]['weight'] );
+		$this->assertSame( 0, $result['variations'][1]['shipping_class'] );
+		$this->assertSame( array(), $result['attributes'][0]['values'][0]['gallery'] );
+	}
+
+	public function test_keeps_shipping_details_and_value_photos(): void {
+		$data                                     = $this->tshirt();
+		$data['variations'][0]                   += array(
+			'enabled'        => false,
+			'weight'         => '0,25',
+			'length'         => '30',
+			'shipping_class' => '7',
+			'description'    => ' Organic cotton. ',
+		);
+		$data['attributes'][0]['values'][0]      += array(
+			'image_id' => '41',
+			'gallery'  => array( 41, '42', 41, 0, array( 'id' => 43 ) ),
+		);
+				$data['attributes'][1]['reordered'] = true;
+		$result                            = Payload::normalize( $data );
+
+		$this->assertFalse( $result['attributes'][0]['reorder'] );
+		$this->assertTrue( $result['attributes'][1]['reorder'] );
+		$this->assertFalse( $result['variations'][0]['enabled'] );
+		$this->assertSame( '0.25', $result['variations'][0]['weight'] );
+		$this->assertSame( '30', $result['variations'][0]['length'] );
+		$this->assertSame( 7, $result['variations'][0]['shipping_class'] );
+		$this->assertSame( 'Organic cotton.', $result['variations'][0]['description'] );
+		$this->assertSame( 41, $result['attributes'][0]['values'][0]['image_id'] );
+		$this->assertSame( array( 41, 42, 43 ), $result['attributes'][0]['values'][0]['gallery'] );
 	}
 
 	/**
@@ -99,6 +130,7 @@ final class PayloadTest extends TestCase {
 				},
 				'listed twice',
 			),
+			'bad weight'               => array( fn( $d ) => array_replace_recursive( $d, array( 'variations' => array( 0 => array( 'weight' => 'heavy' ) ) ) ), 'not a valid weight' ),
 			'bad taxonomy'             => array( fn( $d ) => array_replace_recursive( $d, array( 'attributes' => array( 0 => array( 'taxonomy' => 'category' ) ) ) ), 'Unknown attribute taxonomy' ),
 		);
 	}

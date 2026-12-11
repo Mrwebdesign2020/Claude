@@ -27,6 +27,12 @@ final class Store {
 	public const META_DISPLAY = '_sawc_attribute_display';
 
 	/**
+	 * Product meta: photos per value, [ attribute key => [ stored value => [ image => id, gallery => ids ] ] ].
+	 * The image is a photo swatch; the gallery shows on the product page when the value is chosen.
+	 */
+	public const META_VALUE_MEDIA = '_sawc_value_media';
+
+	/**
 	 * The editor data for a product.
 	 *
 	 * @param \WC_Product $product Product.
@@ -35,6 +41,7 @@ final class Store {
 	public static function read( \WC_Product $product ): array {
 		$displays   = (array) $product->get_meta( self::META_DISPLAY );
 		$swatches   = (array) $product->get_meta( self::META_SWATCHES );
+		$media      = (array) $product->get_meta( self::META_VALUE_MEDIA );
 		$attributes = array();
 
 		foreach ( $product->get_attributes() as $attribute ) {
@@ -45,14 +52,14 @@ final class Store {
 			$uid    = self::storage_key( $attribute );
 			$values = array();
 			if ( $attribute->is_taxonomy() ) {
-				foreach ( $attribute->get_options() as $term_id ) {
+				foreach ( self::shop_order( $product, $attribute ) as $term_id ) {
 					$term = get_term( (int) $term_id, $attribute->get_name() );
 					if ( $term instanceof \WP_Term ) {
 						$values[] = array(
 							'key'   => $term->slug,
 							'label' => $term->name,
 							'color' => Payload::color( get_term_meta( $term->term_id, self::TERM_COLOR, true ) ),
-						);
+						) + self::value_media( $media[ $uid ][ $term->slug ] ?? array() );
 					}
 				}
 				$name = wc_attribute_label( $attribute->get_name() );
@@ -62,7 +69,7 @@ final class Store {
 						'key'   => (string) $option,
 						'label' => (string) $option,
 						'color' => Payload::color( $swatches[ $uid ][ $option ] ?? null ),
-					);
+					) + self::value_media( $media[ $uid ][ $option ] ?? array() );
 				}
 				$name = $attribute->get_name();
 			}
@@ -89,15 +96,22 @@ final class Store {
 			}
 			$image_id     = (int) $variation->get_image_id( 'edit' );
 			$variations[] = array(
-				'id'            => $variation->get_id(),
-				'attributes'    => $combo,
-				'regular_price' => (string) $variation->get_regular_price( 'edit' ),
-				'sale_price'    => (string) $variation->get_sale_price( 'edit' ),
-				'sku'           => (string) $variation->get_sku( 'edit' ),
-				'stock'         => true === $variation->get_manage_stock( 'edit' ) ? (int) $variation->get_stock_quantity( 'edit' ) : null,
-				'stock_status'  => (string) $variation->get_stock_status( 'edit' ),
-				'image_id'      => $image_id,
-				'image_url'     => $image_id ? (string) wp_get_attachment_image_url( $image_id, 'thumbnail' ) : '',
+				'id'             => $variation->get_id(),
+				'attributes'     => $combo,
+				'enabled'        => 'private' !== $variation->get_status( 'edit' ),
+				'regular_price'  => (string) $variation->get_regular_price( 'edit' ),
+				'sale_price'     => (string) $variation->get_sale_price( 'edit' ),
+				'sku'            => (string) $variation->get_sku( 'edit' ),
+				'stock'          => true === $variation->get_manage_stock( 'edit' ) ? (int) $variation->get_stock_quantity( 'edit' ) : null,
+				'stock_status'   => (string) $variation->get_stock_status( 'edit' ),
+				'image_id'       => $image_id,
+				'image_url'      => self::image_url( $image_id ),
+				'weight'         => (string) $variation->get_weight( 'edit' ),
+				'length'         => (string) $variation->get_length( 'edit' ),
+				'width'          => (string) $variation->get_width( 'edit' ),
+				'height'         => (string) $variation->get_height( 'edit' ),
+				'shipping_class' => (int) $variation->get_shipping_class_id( 'edit' ),
+				'description'    => (string) $variation->get_description( 'edit' ),
 			);
 		}
 
@@ -147,6 +161,7 @@ final class Store {
 		$storage_keys   = array(); // uid => attribute key on variations.
 		$displays       = array();
 		$swatches       = array();
+		$media          = array();
 		$position       = 0;
 
 		foreach ( $data['attributes'] as $attribute ) {
@@ -165,6 +180,12 @@ final class Store {
 					}
 					$term_ids[]                         = $term->term_id;
 					$value_map[ $uid ][ $value['key'] ] = $term->slug;
+					if ( $value['image_id'] || $value['gallery'] ) {
+						$media[ $taxonomy ][ $term->slug ] = self::media_entry( $value );
+					}
+				}
+				if ( $attribute['reorder'] ) {
+					self::sync_term_order( $taxonomy, array_values( array_unique( $term_ids ) ) );
 				}
 				$wc_attribute->set_id( wc_attribute_taxonomy_id_by_name( $taxonomy ) );
 				$wc_attribute->set_name( $taxonomy );
@@ -178,6 +199,9 @@ final class Store {
 					$value_map[ $uid ][ $value['key'] ] = $value['label'];
 					if ( $value['color'] ) {
 						$swatches[ $key ][ $value['label'] ] = $value['color'];
+					}
+					if ( $value['image_id'] || $value['gallery'] ) {
+						$media[ $key ][ $value['label'] ] = self::media_entry( $value );
 					}
 				}
 				$wc_attribute->set_id( 0 );
@@ -212,10 +236,15 @@ final class Store {
 		}
 		$product->set_default_attributes( $defaults );
 		$product->update_meta_data( self::META_DISPLAY, $displays );
-		if ( $swatches ) {
-			$product->update_meta_data( self::META_SWATCHES, $swatches );
-		} else {
-			$product->delete_meta_data( self::META_SWATCHES );
+		foreach ( array(
+			self::META_SWATCHES    => $swatches,
+			self::META_VALUE_MEDIA => $media,
+		) as $meta_key => $meta_value ) {
+			if ( $meta_value ) {
+				$product->update_meta_data( $meta_key, $meta_value );
+			} else {
+				$product->delete_meta_data( $meta_key );
+			}
 		}
 		$product->save();
 
@@ -251,6 +280,13 @@ final class Store {
 			$variation->set_sale_price( $row['sale_price'] );
 			$variation->set_sku( $row['sku'] );
 			$variation->set_image_id( $row['image_id'] );
+			$variation->set_weight( $row['weight'] );
+			$variation->set_length( $row['length'] );
+			$variation->set_width( $row['width'] );
+			$variation->set_height( $row['height'] );
+			$variation->set_shipping_class_id( $row['shipping_class'] );
+			$variation->set_description( wp_kses_post( $row['description'] ) );
+			$variation->set_status( $row['enabled'] ? 'publish' : 'private' );
 
 			if ( null === $row['stock'] ) {
 				if ( true === $variation->get_manage_stock( 'edit' ) ) {
@@ -262,9 +298,6 @@ final class Store {
 				$variation->set_stock_quantity( $row['stock'] );
 			}
 
-			if ( ! $row['id'] ) {
-				$variation->set_status( 'publish' );
-			}
 			$keep[] = $variation->save();
 		}
 
@@ -315,6 +348,117 @@ final class Store {
 			);
 		}
 		return $result;
+	}
+
+	/**
+	 * Shipping classes for the editor, [ { id, name } ].
+	 *
+	 * @return array<int, array{id: int, name: string}>
+	 */
+	public static function shipping_classes(): array {
+		$classes = array();
+		foreach ( WC()->shipping()->get_shipping_classes() as $class ) {
+			$classes[] = array(
+				'id'   => (int) $class->term_id,
+				'name' => (string) $class->name,
+			);
+		}
+		return $classes;
+	}
+
+	/**
+	 * URL of an attachment image, or "".
+	 *
+	 * @param int    $id   Attachment ID.
+	 * @param string $size Image size.
+	 */
+	private static function image_url( int $id, string $size = 'thumbnail' ): string {
+		return $id ? (string) wp_get_attachment_image_url( $id, $size ) : '';
+	}
+
+	/**
+	 * The photo fields of a value, from its stored media entry.
+	 *
+	 * @param mixed $entry Stored [ image => id, gallery => ids ].
+	 * @return array{image_id: int, image_url: string, gallery: array}
+	 */
+	private static function value_media( $entry ): array {
+		$entry    = is_array( $entry ) ? $entry : array();
+		$image_id = (int) ( $entry['image'] ?? 0 );
+		$gallery  = array();
+		foreach ( Payload::ids( $entry['gallery'] ?? array() ) as $id ) {
+			$url = self::image_url( $id, 'medium' );
+			if ( '' !== $url ) {
+				$gallery[] = array(
+					'id'  => $id,
+					'url' => $url,
+				);
+			}
+		}
+		return array(
+			'image_id'  => $image_id,
+			'image_url' => self::image_url( $image_id, 'medium' ),
+			'gallery'   => $gallery,
+		);
+	}
+
+	/**
+	 * What is stored for a value's photos.
+	 *
+	 * @param array $value Normalised value.
+	 * @return array{image: int, gallery: int[]}
+	 */
+	private static function media_entry( array $value ): array {
+		return array(
+			'image'   => (int) $value['image_id'],
+			'gallery' => $value['gallery'],
+		);
+	}
+
+		/**
+		 * Term IDs of a global attribute in the order the shop shows them.
+		 * WooCommerce loads the options sorted by name; the product page sorts
+		 * them by the attribute's own setting (menu order by default).
+		 *
+		 * @param \WC_Product           $product   Product.
+		 * @param \WC_Product_Attribute $attribute Global attribute.
+		 * @return int[]
+		 */
+	private static function shop_order( \WC_Product $product, \WC_Product_Attribute $attribute ): array {
+		$options = array_map( 'intval', $attribute->get_options() );
+		$sorted  = wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'ids' ) );
+		$sorted  = array_values( array_intersect( array_map( 'intval', (array) $sorted ), $options ) );
+		return array_merge( $sorted, array_diff( $options, $sorted ) );
+	}
+
+	/**
+	 * Puts global values in the order the editor shows them. The order is shared
+	 * by every product (WooCommerce sorts attribute terms globally), so it is only
+	 * written when it actually differs.
+	 *
+	 * @param string $taxonomy Attribute taxonomy.
+	 * @param int[]  $term_ids Terms in the wanted order.
+	 */
+	private static function sync_term_order( string $taxonomy, array $term_ids ): void {
+		if ( count( $term_ids ) < 2 ) {
+			return;
+		}
+				// The order the shop shows now (WooCommerce sorts attribute terms by menu order).
+		$current = get_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'include'    => $term_ids,
+				'hide_empty' => false,
+				'orderby'    => 'menu_order',
+				'fields'     => 'ids',
+			)
+		);
+		if ( is_array( $current ) && array_map( 'intval', $current ) === $term_ids ) {
+			return;
+		}
+		foreach ( $term_ids as $index => $term_id ) {
+			update_term_meta( $term_id, 'order', $index );
+		}
 	}
 
 	/**

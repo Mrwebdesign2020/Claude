@@ -7,6 +7,7 @@ import {
 	sortByCombination,
 	variationDetails,
 	variationTitle,
+	blankVariation,
 } from './combine';
 import type { Attribute, Variation } from '../types';
 
@@ -37,14 +38,11 @@ const row = (
 	price = '29.95',
 	extra: Partial< Variation > = {}
 ): Variation => ( {
+	...blankVariation( attributes ),
 	id,
-	attributes,
 	regular_price: price,
-	sale_price: '',
 	sku: `SKU-${ id }`,
 	stock: 5,
-	image_id: 0,
-	image_url: '',
 	...extra,
 } );
 

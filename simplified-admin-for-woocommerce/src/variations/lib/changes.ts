@@ -6,6 +6,13 @@ const FIELDS: ( keyof Variation )[] = [
 	'sku',
 	'stock',
 	'image_id',
+	'enabled',
+	'weight',
+	'length',
+	'width',
+	'height',
+	'shipping_class',
+	'description',
 ];
 
 /**

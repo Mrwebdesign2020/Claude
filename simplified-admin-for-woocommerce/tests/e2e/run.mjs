@@ -1,12 +1,12 @@
 /**
- * End-to-end checks for week 1: simplified menu, full-menu switch, branding,
- * login page. Runs against any WordPress + WooCommerce site with the plugin
+  * End-to-end checks: simplified menu, full-menu switch, branding, login
+ * page, and the variations editor. Runs against any WordPress + WooCommerce site with the plugin
  * active (wp-env by default) and the store from bin/seed.php.
  *
  *   BASE_URL=http://localhost:8888 WP_USER=admin WP_PASS=password npm run test:e2e
  */
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import fs, { mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8888';
@@ -381,6 +381,114 @@ await step( 'Removing the colour again deletes its variations', async () => {
 	await page.waitForSelector( '.sawc-row' );
 	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
 	assert.equal( await rowPrice( 'Black / M' ), '29.95' );
+} );
+
+const row = ( title ) => `.sawc-row:has(.sawc-row__title:text-is("${ title }"))`;
+const chips = ( attribute ) =>
+	page.locator( `.sawc-attribute:has(input[value="${ attribute }"]) .sawc-chip__label` ).allTextContents();
+
+async function discard() {
+	await page.click( '.sawc-savebar-dark .sawc-button--secondary' );
+	await page.waitForSelector( '.sawc-savebar-dark', { state: 'detached' } );
+}
+
+await step( 'Bulk edit adjusts the prices of a group with a preview', async () => {
+	await page.click( '.sawc-group__header:has-text("Black") .sawc-link-button:has-text("Edit group")' );
+	assert.match( await page.textContent( '.sawc-bulkbar__count' ), /4 variations selected/ );
+	await page.click( '.sawc-bulkbar__action:has-text("Adjust price")' );
+	await page.fill( '.sawc-amount input', '10' );
+	assert.match( await page.textContent( '.sawc-preview' ), /32\.95/ );
+	await page.screenshot( { path: `${ SHOTS }12-bulk-edit.png` } );
+	await page.click( '.sawc-popover button:has-text("Apply to 4 variations")' );
+	assert.equal( await rowPrice( 'Black / M' ), '32.95' );
+	assert.equal( await rowPrice( 'Sand / M' ), '29.95' );
+	await page.click( '.sawc-bulkbar__clear' );
+	await discard();
+	assert.equal( await rowPrice( 'Black / M' ), '29.95' );
+} );
+
+await step( 'A deleted variation stays deleted and can be restored', async () => {
+	await page.check( '[aria-label="Select White / XL"]' );
+	await page.click( '.sawc-bulkbar__delete' );
+	await page.click( '.sawc-popover button.is-danger' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 11 );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 11 );
+	assert.match( await page.textContent( '.sawc-attributes__summary' ), /1 deleted = 11 variations/ );
+	await page.click( '.sawc-attributes__summary button:has-text("Restore")' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
+	await page.fill( `${ row( 'White / XL' ) } [aria-label="SKU of White / XL"]`, 'ESSENT-W-XL' );
+	await page.fill( `${ row( 'White / XL' ) } [aria-label="Stock of White / XL"]`, '3' );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
+} );
+
+await step( 'The row menu sets a weight and turns a variation off', async () => {
+	await page.click( `${ row( 'Sand / S' ) } .sawc-row-menu button` );
+	await page.click( '.sawc-menu button:has-text("Weight & shipping")' );
+	await page.fill( '.sawc-row-menu .sawc-unit-input input >> nth=0', '0,3' );
+	await page.click( '.sawc-row-menu .sawc-button--primary' );
+	await page.click( `${ row( 'Sand / S' ) } .sawc-row-menu button` );
+	await page.click( '.sawc-menu button:has-text("Turn off")' );
+	assert.match( await page.textContent( row( 'Sand / S' ) ), /Not for sale/ );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.match( await page.textContent( row( 'Sand / S' ) ), /Not for sale/ );
+	await page.click( `${ row( 'Sand / S' ) } .sawc-row-menu button` );
+	await page.click( '.sawc-menu button:has-text("Weight & shipping")' );
+	assert.equal( await page.inputValue( '.sawc-row-menu .sawc-unit-input input >> nth=0' ), '0.3' );
+	// Back to how it was.
+	await page.fill( '.sawc-row-menu .sawc-unit-input input >> nth=0', '' );
+	await page.click( '.sawc-row-menu .sawc-button--primary' );
+	await page.click( `${ row( 'Sand / S' ) } .sawc-row-menu button` );
+	await page.click( '.sawc-menu button:has-text("Turn on")' );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.match( await page.textContent( row( 'Sand / S' ) ), /In stock/ );
+} );
+
+await step( 'CSV export and import update the table', async () => {
+	await page.click( '.sawc-csv > .sawc-link-button' );
+	const [ download ] = await Promise.all( [
+		page.waitForEvent( 'download' ),
+		page.click( '.sawc-csv button:has-text("Download CSV")' ),
+	] );
+	assert.match( download.suggestedFilename(), /essential-organic-t-shirt-variations\.csv/ );
+	const exported = fs.readFileSync( await download.path(), 'utf8' );
+	assert.match( exported, /^\uFEFFColor,Size,Enabled,Price/ );
+	assert.match( exported, /Black,L,yes,29\.95/ );
+	await page.setInputFiles( '.sawc-csv input[type=file]', {
+		name: 'prices.csv',
+		mimeType: 'text/csv',
+		buffer: Buffer.from( 'Color;Size;Price\nBlack;L;31,50\nPurple;S;1\n' ),
+	} );
+	assert.match( await page.textContent( '.sawc-csv__result' ), /Updated 1 variation/ );
+	assert.match( await page.textContent( '.sawc-csv__result' ), /: 3\./ );
+	await page.keyboard.press( 'Escape' );
+	assert.equal( await rowPrice( 'Black / L' ), '31.50' );
+	await discard();
+} );
+
+await step( 'Values and attributes reorder with the keyboard', async () => {
+		const before = await chips( 'Size' );
+	const swapped = [ before[ 1 ], before[ 0 ], ...before.slice( 2 ) ];
+	const chip = ( label ) => page.locator( `.sawc-attribute:has(input[value="Size"]) .sawc-chip__label:text-is("${ label }")` );
+	await chip( before[ 0 ] ).press( 'Alt+ArrowRight' );
+	assert.deepEqual( await chips( 'Size' ), swapped );
+	await page.locator( '.sawc-grip >> nth=0' ).press( 'ArrowDown' );
+	assert.equal( await page.inputValue( '.sawc-attribute__name input >> nth=0' ), 'Size' );
+	await page.locator( '.sawc-grip >> nth=1' ).press( 'ArrowUp' );
+	assert.equal( await page.inputValue( '.sawc-attribute__name input >> nth=0' ), 'Color' );
+		await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.deepEqual( await chips( 'Size' ), swapped );
+	// Back to how it was.
+	await chip( before[ 0 ] ).press( 'Alt+ArrowLeft' );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.deepEqual( await chips( 'Size' ), before );
 } );
 
 await step( 'A new product starts from the Clothing template', async () => {

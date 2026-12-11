@@ -203,6 +203,11 @@ final class Editor {
 			'lowStock'      => (int) get_option( 'woocommerce_notify_low_stock_amount', 2 ),
 			'maxVariations' => Payload::MAX_VARIATIONS,
 			'classicUrl'    => $this->toggle_url(),
+			'shipping'      => array(
+				'classes'       => Store::shipping_classes(),
+				'weightUnit'    => (string) get_option( 'woocommerce_weight_unit', 'kg' ),
+				'dimensionUnit' => (string) get_option( 'woocommerce_dimension_unit', 'cm' ),
+			),
 		);
 		wp_add_inline_script( 'sawc-variations', 'window.sawcVariations = ' . wp_json_encode( $boot ) . ';', 'before' );
 	}

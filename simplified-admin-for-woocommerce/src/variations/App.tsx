@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import apiFetch from '@wordpress/api-fetch';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import type { Attribute, BootData, VariantsData, Variation } from './types';
-import { countCombinations, rebuild } from './lib/combine';
+import type {
+	Attribute,
+	BootData,
+	Photo,
+	VariantsData,
+	Variation,
+} from './types';
+import {
+	activeAttributes,
+	combinations,
+	countCombinations,
+	rebuild,
+	type Combo,
+} from './lib/combine';
 import { countChanges } from './lib/changes';
 import { AttributesCard } from './AttributesCard';
 import { VariationsTable } from './VariationsTable';
@@ -13,12 +25,48 @@ type Props = { boot: BootData; root: HTMLElement };
 const forSave = ( v: Variation ) => ( {
 	id: v.id,
 	attributes: v.attributes,
+	enabled: v.enabled,
 	regular_price: v.regular_price,
 	sale_price: v.sale_price,
 	sku: v.sku,
 	stock: v.stock,
 	image_id: v.image_id,
+	weight: v.weight,
+	length: v.length,
+	width: v.width,
+	height: v.height,
+	shipping_class: v.shipping_class,
+	description: v.description,
 } );
+
+/** Whether a combination contains every value of a deleted one. */
+const covers = ( deleted: Combo, combo: Combo ) =>
+	Object.entries( deleted ).every( ( [ uid, key ] ) => combo[ uid ] === key );
+
+/**
+ * Combinations the saved product leaves out: they were deleted before, so
+ * changing attributes should not bring them back.
+ * @param data
+ */
+const missingCombos = ( data: VariantsData ): Combo[] => {
+	if ( ! data.variations.length ) {
+		return [];
+	}
+	const uids = activeAttributes( data.attributes ).map( ( a ) => a.uid );
+	const have = new Set(
+		data.variations.map( ( v ) =>
+			uids.map( ( uid ) => v.attributes[ uid ] ?? '' ).join( '\u0000' )
+		)
+	);
+	return combinations( data.attributes ).filter(
+		( combo ) =>
+			! have.has( uids.map( ( uid ) => combo[ uid ] ).join( '\u0000' ) )
+	);
+};
+
+const productName = () =>
+	( document.getElementById( 'title' ) as HTMLInputElement | null )?.value ??
+	'';
 
 const productType = () =>
 	( document.getElementById( 'product-type' ) as HTMLSelectElement | null )
@@ -29,6 +77,9 @@ export function App( { boot, root }: Props ) {
 	const [ data, setData ] = useState< VariantsData >( boot.data );
 	const [ error, setError ] = useState< string | null >( null );
 	const [ saving, setSaving ] = useState( false );
+	const [ deleted, setDeleted ] = useState< Combo[] >( () =>
+		missingCombos( boot.data )
+	);
 
 	const changes = useMemo(
 		() => countChanges( saved, data ),
@@ -36,7 +87,7 @@ export function App( { boot, root }: Props ) {
 	);
 	const dirty = changes > 0;
 
-	const setAttributes = ( attributes: Attribute[] ) =>
+	const rebuildWith = ( attributes: Attribute[], skip: Combo[] ) =>
 		setData( ( current ) => {
 			// Saved variations stay available, so removing and re-adding a value restores its prices.
 			const ids = new Set( current.variations.map( ( v ) => v.id ) );
@@ -44,8 +95,61 @@ export function App( { boot, root }: Props ) {
 				...current.variations,
 				...saved.variations.filter( ( v ) => ! ids.has( v.id ) ),
 			];
-			return { attributes, variations: rebuild( attributes, pool ) };
+			return {
+				attributes,
+				variations: rebuild( attributes, pool ).filter(
+					( v ) => ! skip.some( ( d ) => covers( d, v.attributes ) )
+				),
+			};
 		} );
+	const setAttributes = ( attributes: Attribute[] ) =>
+		rebuildWith( attributes, deleted );
+
+	const deleteVariations = ( rows: Variation[] ) => {
+		const gone = new Set(
+			rows.map( ( v ) => JSON.stringify( v.attributes ) )
+		);
+		setDeleted( [ ...deleted, ...rows.map( ( v ) => v.attributes ) ] );
+		setData( ( current ) => ( {
+			...current,
+			variations: current.variations.filter(
+				( v ) => ! gone.has( JSON.stringify( v.attributes ) )
+			),
+		} ) );
+	};
+	const removedCount = Math.max(
+		0,
+		countCombinations( data.attributes ) - data.variations.length
+	);
+
+	// What the value popovers need: counts, images and "use the first photo".
+	const valueVariations = ( uid: string ) => {
+		const rows = ( key: string ) =>
+			data.variations.filter( ( v ) => v.attributes[ uid ] === key );
+		return {
+			count: ( key: string ) => rows( key ).length,
+			photos: ( key: string ): Photo[] =>
+				rows( key )
+					.filter( ( v ) => v.image_id && v.image_url )
+					.map( ( v ) => ( { id: v.image_id, url: v.image_url } ) ),
+			allUse: ( key: string, imageId: number ) =>
+				rows( key ).length > 0 &&
+				rows( key ).every( ( v ) => v.image_id === imageId ),
+			setImage: ( key: string, photo: Photo | null ) =>
+				setData( ( current ) => ( {
+					...current,
+					variations: current.variations.map( ( v ) =>
+						v.attributes[ uid ] === key
+							? {
+									...v,
+									image_id: photo?.id ?? 0,
+									image_url: photo?.url ?? '',
+								}
+							: v
+					),
+				} ) ),
+		};
+	};
 
 	const validate = useCallback( (): string | null => {
 		for ( const a of data.attributes ) {
@@ -66,7 +170,7 @@ export function App( { boot, root }: Props ) {
 				);
 			}
 		}
-		if ( countCombinations( data.attributes ) > boot.maxVariations ) {
+		if ( data.variations.length > boot.maxVariations ) {
 			return sprintf(
 				/* translators: %d: maximum number of variations. */
 				__(
@@ -107,6 +211,7 @@ export function App( { boot, root }: Props ) {
 			} );
 			setSaved( response );
 			setData( response );
+			setDeleted( missingCombos( response ) );
 			return true;
 		} catch ( e ) {
 			setError(
@@ -233,12 +338,13 @@ export function App( { boot, root }: Props ) {
 				globals={ boot.globals }
 				maxVariations={ boot.maxVariations }
 				keptCount={ keptCount }
+				removed={ removedCount }
+				onRestore={ () => {
+					setDeleted( [] );
+					rebuildWith( data.attributes, [] );
+				} }
 				onChange={ setAttributes }
-				countFor={ ( uid, key ) =>
-					data.variations.filter(
-						( v ) => v.attributes[ uid ] === key
-					).length
-				}
+				valueVariations={ valueVariations }
 			/>
 
 			{ data.variations.length > 0 && (
@@ -247,9 +353,12 @@ export function App( { boot, root }: Props ) {
 					variations={ data.variations }
 					currency={ boot.currency }
 					lowStock={ boot.lowStock }
+					shipping={ boot.shipping }
+					productName={ productName() }
 					onChange={ ( variations ) =>
 						setData( ( current ) => ( { ...current, variations } ) )
 					}
+					onDelete={ deleteVariations }
 				/>
 			) }
 
@@ -296,6 +405,7 @@ export function App( { boot, root }: Props ) {
 							disabled={ saving }
 							onClick={ () => {
 								setData( saved );
+								setDeleted( missingCombos( saved ) );
 								setError( null );
 							} }
 						>

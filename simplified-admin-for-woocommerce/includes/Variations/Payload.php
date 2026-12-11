@@ -14,8 +14,9 @@ namespace SimplifiedAdmin\Variations;
  * Validates the editor payload, which is also the GET response shape.
  *
  * Shape:
- *     attributes: [ { uid, name, taxonomy, display, values: [ { key, label, color } ] } ]
- *     variations: [ { id, attributes: { uid: key }, regular_price, sale_price, sku, stock, image_id } ]
+ *     attributes: [ { uid, name, taxonomy, display, values: [ { key, label, color, image_id, gallery } ] } ]
+ *     variations: [ { id, attributes: { uid: key }, enabled, regular_price, sale_price, sku, stock,
+ *                     image_id, weight, length, width, height, shipping_class, description } ]
  *
  * The uid identifies an attribute inside one request; the key identifies a value
  * inside its attribute (a term slug, or the label for a new term or a
@@ -74,9 +75,11 @@ final class Payload {
 				}
 				$labels[ $folded ] = true;
 				$values[ $key ]    = array(
-					'key'   => $key,
-					'label' => $label,
-					'color' => self::color( $value['color'] ?? null ),
+					'key'      => $key,
+					'label'    => $label,
+					'color'    => self::color( $value['color'] ?? null ),
+					'image_id' => max( 0, (int) ( $value['image_id'] ?? 0 ) ),
+					'gallery'  => self::ids( $value['gallery'] ?? array() ),
 				);
 			}
 			if ( ! $values ) {
@@ -95,6 +98,8 @@ final class Payload {
 				'taxonomy' => $taxonomy,
 				'display'  => in_array( $display, self::DISPLAYS, true ) ? $display : 'dropdown',
 				'values'   => array_values( $values ),
+				// The values were moved by hand; for global attributes this changes the shared order.
+				'reorder'  => ! empty( $raw['reordered'] ),
 			);
 		}
 
@@ -116,13 +121,20 @@ final class Payload {
 			$seen[ $signature ] = true;
 
 			$variations[] = array(
-				'id'            => max( 0, (int) ( $raw['id'] ?? 0 ) ),
-				'attributes'    => $combo,
-				'regular_price' => self::price( $raw['regular_price'] ?? '' ),
-				'sale_price'    => self::price( $raw['sale_price'] ?? '' ),
-				'sku'           => trim( (string) ( $raw['sku'] ?? '' ) ),
-				'stock'         => self::stock( $raw['stock'] ?? null ),
-				'image_id'      => max( 0, (int) ( $raw['image_id'] ?? 0 ) ),
+				'id'             => max( 0, (int) ( $raw['id'] ?? 0 ) ),
+				'attributes'     => $combo,
+				'enabled'        => ! array_key_exists( 'enabled', $raw ) || (bool) $raw['enabled'],
+				'regular_price'  => self::price( $raw['regular_price'] ?? '' ),
+				'sale_price'     => self::price( $raw['sale_price'] ?? '' ),
+				'sku'            => trim( (string) ( $raw['sku'] ?? '' ) ),
+				'stock'          => self::stock( $raw['stock'] ?? null ),
+				'image_id'       => max( 0, (int) ( $raw['image_id'] ?? 0 ) ),
+				'weight'         => self::measure( $raw['weight'] ?? '', 'weight' ),
+				'length'         => self::measure( $raw['length'] ?? '', 'length' ),
+				'width'          => self::measure( $raw['width'] ?? '', 'width' ),
+				'height'         => self::measure( $raw['height'] ?? '', 'height' ),
+				'shipping_class' => max( 0, (int) ( $raw['shipping_class'] ?? 0 ) ),
+				'description'    => trim( (string) ( $raw['description'] ?? '' ) ),
 			);
 		}
 
@@ -162,6 +174,41 @@ final class Payload {
 			throw new \InvalidArgumentException( sprintf( '"%s" is not a valid price.', $value ) );
 		}
 		return $value;
+	}
+
+	/**
+	 * A weight or dimension: "" (same as the product) or a plain decimal string.
+	 *
+	 * @param mixed  $value Value from the request.
+	 * @param string $field Field name, for the error message.
+	 * @throws \InvalidArgumentException When it is not a number.
+	 */
+	public static function measure( $value, string $field ): string {
+		$value = str_replace( ',', '.', trim( (string) $value ) );
+		if ( '' === $value ) {
+			return '';
+		}
+		if ( ! preg_match( '/^\d+(\.\d+)?$/', $value ) ) {
+			throw new \InvalidArgumentException( sprintf( '"%s" is not a valid %s.', $value, $field ) );
+		}
+		return $value;
+	}
+
+	/**
+	 * A list of attachment IDs: positive, unique, in order.
+	 *
+	 * @param mixed $value IDs from the request.
+	 * @return int[]
+	 */
+	public static function ids( $value ): array {
+		$ids = array();
+		foreach ( (array) $value as $id ) {
+			$id = (int) ( is_array( $id ) ? ( $id['id'] ?? 0 ) : $id );
+			if ( $id > 0 && ! in_array( $id, $ids, true ) ) {
+				$ids[] = $id;
+			}
+		}
+		return $ids;
 	}
 
 	/**

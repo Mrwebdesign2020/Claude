@@ -140,16 +140,39 @@ export function rebuild(
 			relative ??
 			current.find( ( variation ) => variation.regular_price !== '' );
 		return {
-			id: 0,
-			attributes: combo,
+			...blankVariation( combo ),
 			regular_price: priced?.regular_price ?? '',
-			sale_price: '',
-			sku: '',
-			stock: null,
 			image_id: group?.image_id ?? 0,
 			image_url: group?.image_url ?? '',
+			// Usually the same garment, so the same parcel.
+			weight: priced?.weight ?? '',
+			length: priced?.length ?? '',
+			width: priced?.width ?? '',
+			height: priced?.height ?? '',
+			shipping_class: priced?.shipping_class ?? 0,
 		};
 	} );
+}
+
+/** A new, empty variation for a combination. */
+export function blankVariation( combo: Combo ): Variation {
+	return {
+		id: 0,
+		attributes: combo,
+		enabled: true,
+		regular_price: '',
+		sale_price: '',
+		sku: '',
+		stock: null,
+		image_id: 0,
+		image_url: '',
+		weight: '',
+		length: '',
+		width: '',
+		height: '',
+		shipping_class: 0,
+		description: '',
+	};
 }
 
 /** "Black / S" */
