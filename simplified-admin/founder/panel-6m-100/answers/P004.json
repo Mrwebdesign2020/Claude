@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I might put the free version on the one client store that keeps asking about Shopify and see if it calms them down, but nothing in Pro is something I can't live without. Paying €169 a year so I can round prices to ,95 and brand a login page isn't worth adding another plugin to every client site.",
+  "objection": "It's one more plugin hooking into the product editor on stores I'm responsible for. If a WooCommerce update or some other plugin clashes with it, I'm the one fixing it at 10pm, and 45 reviews isn't enough history for me to trust it on all my clients' stores.",
+  "would_change_my_mind": "If the free version runs on a client store for a few months through a couple of WooCommerce updates with zero conflicts, and the client actually stops asking about Shopify, I'd pay for the 10-site plan to get settings sync and white label.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 299
+}

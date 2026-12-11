@@ -2,12 +2,12 @@
   "id": "P019",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "need",
-  "reason": "My clients already know the normal WooCommerce admin, and the free version covers the variations editor that would actually stop the 'should we move to Shopify' questions. I'd try the free plugin on two or three client stores first, not drop €399 a year on a 25-site plan before I see anyone use it.",
-  "objection": "Retraining clients on a different admin means more Monday-morning support emails, not fewer, and the Pro extras like branded login and role menus are nice-to-haves my care plan clients won't pay me extra for.",
-  "would_change_my_mind": "If the free version on a few client stores clearly cut my support emails about products and variations, I'd buy the 25-site plan for white label and settings sync so I can roll it out across all my care plan stores in one go.",
-  "price_too_cheap": 60,
-  "price_cheap": 150,
-  "price_expensive": 300,
-  "price_too_expensive": 500
+  "reason": "My clients already know the normal WooCommerce admin, and changing what they see means retraining them and more Monday-morning support emails, not fewer. I'd put the free version on one or two of my own test stores, but I'm not paying for the Agency plan until I've seen a client actually find it easier.",
+  "reason_code": "habit",
+  "objection": "Adding another layer on 30-odd client stores is one more thing that can break after a WooCommerce update, and I'm the one who gets the call when it does, refund or not.",
+  "would_change_my_mind": "A client who keeps asking about moving to Shopify trying the handover mode on a staging copy and telling me they'd stay on WooCommerce because of it.",
+  "price_too_cheap": 39,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
 }

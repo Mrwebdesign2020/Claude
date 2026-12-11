@@ -3,11 +3,11 @@
   "buys": false,
   "purchases_first_month": 0,
   "reason_code": "need",
-  "reason": "The free version already does the swatches and the cleaner menu I'm paying for elsewhere, so my first move is to install free and see if I can drop those renewals. I'm not adding a €79 bill on top until I know free isn't enough.",
-  "objection": "If I buy Pro and still have to keep my swatches and menu plugins because something breaks or is missing, it's just one more yearly bill on a pile I already resent.",
-  "would_change_my_mind": "Hitting the limit of basic bulk edit during my next seasonal sale, when I need to cut every price by a percentage and round to ,95 across hundreds of variations, and seeing that Pro lets me cancel both plugins I pay for now.",
-  "price_too_cheap": 15,
-  "price_cheap": 39,
-  "price_expensive": 79,
-  "price_too_expensive": 129
+  "reason": "If the free version really gives me the swatches and a cleaner menu, I'd install that and cancel my swatches licence, which saves me money. I only run one store, so the white-label stuff is no use to me, and I'm not paying €59 a year just for nicer bulk edit before I've lived with the free version for a while.",
+  "objection": "Pro looks like one more bill. The things that would replace the plugins I already pay for are in the free version, and the paid Store plan only adds bulk-edit extras I can mostly do by hand now.",
+  "would_change_my_mind": "If after a month on the free version I see the scheduled sale prices and % price changes actually save me hours around a seasonal sale, I'd pay for Store, probably the lifetime one.",
+  "price_too_cheap": 10,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 99
 }

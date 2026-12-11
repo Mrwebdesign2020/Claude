@@ -1,13 +1,13 @@
 {
   "id": "P012",
-  "buys": false,
-  "purchases_first_month": 0,
+  "buys": true,
+  "purchases_first_month": 1,
   "reason_code": "need",
-  "reason": "I'd put the free version on a couple of client stores first. A simpler variations editor might cut my Monday support emails, but the Pro extras like role menus and a branded login are things I already handle with Admin Menu Editor and a white-label plugin. €249 a year for the 10-site plan is a new bill I can't pass on to clients on fixed care fees.",
-  "objection": "It's one more yearly bill. Most of what Pro adds overlaps with plugins I already pay for, and the bit that actually saves me support time is in the free version anyway.",
-  "would_change_my_mind": "If after a month on the free version my clients' 'how do I change a price' emails clearly dropped, and Pro let me cancel at least one plugin I pay for now, like my white-label or bulk edit plugin, so it costs me about nothing overall.",
-  "price_too_cheap": 30,
+  "reason": "My Monday mornings are clients asking how to add a size or change a price, and that comes out of my fixed fee. If handover mode and the printable sheet cut even a few of those emails, Studio at €129 a year for 10 sites pays for itself, but only after I've run the free version on one store and on staging first.",
+  "objection": "I'm not sure it actually lets me cancel the menu-editor and white-label licences I already pay for, or if it ends up as one more bill and one more plugin I have to babysit through every WooCommerce update on a dozen client sites.",
+  "would_change_my_mind": "If the import from my current white-label and menu plugins didn't work cleanly on a staging copy, I wouldn't buy.",
+  "price_too_cheap": 25,
   "price_cheap": 79,
-  "price_expensive": 169,
-  "price_too_expensive": 249
+  "price_expensive": 199,
+  "price_too_expensive": 299
 }

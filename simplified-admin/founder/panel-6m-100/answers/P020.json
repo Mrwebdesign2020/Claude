@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives my clients the cleaner menu and the variations editor, which is what they actually complain about on Monday mornings. I'd roll the free one out on a few care-plan stores first and see if the Shopify questions stop before I add another yearly bill.",
+  "objection": "It doesn't replace any plugin I already pay for, it's one more renewal on top of the stack, and €399 a year for 25 sites is real money for bulk-edit rounding and a branded login I can already do with other tools.",
+  "would_change_my_mind": "If clients on the free version keep asking for percentage price changes and white label, or if Pro clearly lets me drop a bulk-edit or white-label plugin I already pay for, so the bill nets out.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

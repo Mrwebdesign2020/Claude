@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd put the free version on one or two client stores first and watch it for a few months. Six months and 45 reviews isn't enough history for me to build a client's admin workflow on it, let alone pay €249 a year for ten sites.",
+  "objection": "Six months is not long. If the agency gets bored or the plugin gets abandoned, I'm the one who has to explain to ten clients why their admin changed back, and the lifetime licence is worthless if nobody maintains it.",
+  "would_change_my_mind": "A client who's seriously thinking about leaving for Shopify because the admin is too complicated, and the free version holding up on a real store for a few months without breaking on a WooCommerce update.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
+}

@@ -1,13 +1,13 @@
 {
   "id": "P005",
-  "buys": false,
-  "purchases_first_month": 0,
-  "reason_code": "need",
-  "reason": "The free version already gives me the menu, the variations editor and swatches, so I'd put it on the store whose owner keeps mentioning Shopify and probably drop my swatches plugin. Pro's extras are nice, but I'm not paying €249 a year on top of what I already renew until I know it really replaces my white-label plugin.",
-  "objection": "For my number of sites, white label only comes with the 10-site plan, so I'd need it to kill my menu editor or white-label renewal. If it doesn't, it's just one more bill from a plugin that's six months old with 45 reviews.",
-  "would_change_my_mind": "Seeing on a client store that the 10-site plan fully replaces my current white-label/menu editor plugin, so my total plugin bill stays the same or goes down.",
-  "price_too_cheap": 30,
-  "price_cheap": 99,
-  "price_expensive": 199,
-  "price_too_expensive": 300
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "price",
+  "reason": "If the import really pulls over my menu, white-label and swatch settings, Studio at founding price replaces two licences I already renew and gives me something to show the client who asked about Shopify. I'd test it on a staging copy first, then buy Studio yearly with the 30-day refund as my safety net.",
+  "objection": "It's a six-month-old plugin from one agency. I've been burned by plugins that get abandoned or break on a WooCommerce update, and moving a dozen client sites onto it then back off would cost me far more than the licence.",
+  "would_change_my_mind": "If the import misses settings or breaks something on a client staging copy, I'd stay with what I have and not buy.",
+  "price_too_cheap": 25,
+  "price_cheap": 79,
+  "price_expensive": 159,
+  "price_too_expensive": 229
 }

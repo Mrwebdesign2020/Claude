@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already does the swatches and the cleaner menu I'm paying for elsewhere, so my first move is to install free and see if I can drop those renewals. I'm not adding a €79 bill on top until I know free isn't enough.",
+  "objection": "If I buy Pro and still have to keep my swatches and menu plugins because something breaks or is missing, it's just one more yearly bill on a pile I already resent.",
+  "would_change_my_mind": "Hitting the limit of basic bulk edit during my next seasonal sale, when I need to cut every price by a percentage and round to ,95 across hundreds of variations, and seeing that Pro lets me cancel both plugins I pay for now.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 129
+}

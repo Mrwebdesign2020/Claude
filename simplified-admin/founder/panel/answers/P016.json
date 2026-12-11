@@ -2,12 +2,12 @@
   "id": "P016",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "need",
-  "reason": "I'd put the free version on two or three care-plan stores and see if clients stop asking about Shopify, but the free tier already covers the menu and variations editor that matter. I'm not adding another yearly licence to my January pile until I've seen clients actually use it.",
-  "objection": "Another plugin on already heavy sites, and the Pro extras like branded login and rounding to ,95 feel nice-to-have, not something my clients would pay me more for.",
-  "would_change_my_mind": "If after a couple of months on free my clients stop raising Shopify and the white label plus settings sync clearly saves me hours across 25 stores, I'd buy the 25-site plan at renewal time.",
-  "price_too_cheap": 60,
-  "price_cheap": 150,
-  "price_expensive": 399,
-  "price_too_expensive": 650
+  "reason_code": "trust",
+  "reason": "The free version covers what I'd test first, so I'd put it on a staging copy of two or three client stores and watch admin load times before paying anything. €249 a year only makes sense once I've actually cancelled the menu-editor and swatch licences it claims to replace, and that's a January decision, not this week.",
+  "objection": "It's another plugin on stores that are already heavy, from a six-month-old product with 45 reviews. If it slows the admin or breaks on a WooCommerce update across 30 client sites, that's my support time and my reputation, not theirs.",
+  "would_change_my_mind": "Seeing on my own staging sites that the import really lets me drop two or three paid licences with no admin slowdown, so the Agency plan costs less than what I'm paying now.",
+  "price_too_cheap": 49,
+  "price_cheap": 129,
+  "price_expensive": 299,
+  "price_too_expensive": 450
 }

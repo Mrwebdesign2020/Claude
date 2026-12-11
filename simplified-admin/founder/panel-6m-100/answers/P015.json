@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "I'd install the free version straight away, since the variations editor and swatches are most of what I actually need. €199 lifetime for one site isn't crazy, but I never pay full price in the middle of the year. I'd bookmark it and wait for a Black Friday or AppSumo-style deal.",
+  "objection": "Pro doesn't replace any plugin I already pay for, it's just one more bill, and the extras like branded login and per-role menus don't matter much when I'm the only one using the admin.",
+  "would_change_my_mind": "A Black Friday lifetime deal around €99 for one site, or Pro's bulk edit replacing a bulk-edit plugin I already pay for so it costs me nothing extra.",
+  "price_too_cheap": 15,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 89
+}

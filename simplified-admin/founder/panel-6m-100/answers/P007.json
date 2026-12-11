@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I already pay every year for a white-label menu plugin and a swatches plugin, and the free version here covers most of what I'd use. I'd try the free variations editor on one client store, but I can't justify another yearly renewal when my clients are already used to the normal WooCommerce admin.",
+  "objection": "It overlaps with tools I already pay for, and white label and settings sync only come with the €249 10-site plan. That's a lot to add on top of my existing renewals for features I'd only half switch to.",
+  "would_change_my_mind": "If the 10-site plan could replace both of my current plugins outright, and the free variations editor saved me real hours on client support, I'd move over and drop the other two.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
+}

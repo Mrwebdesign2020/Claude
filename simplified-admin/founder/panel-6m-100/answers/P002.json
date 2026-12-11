@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My clients already know the normal WooCommerce admin, and switching 20-odd stores to a different interface means a wave of 'where did my menu go' calls that I eat inside a fixed fee. At most I'd put the free version on one store with a lot of variations and see if anyone notices, but I'm not paying €399 a year for 25 sites on a hunch.",
+  "objection": "Adding another plugin across all my client stores is another thing to update, test and get blamed for when WooCommerce changes, and six months on the market from a small agency is not a long track record.",
+  "would_change_my_mind": "Seeing it actually cut support calls on a couple of my own client stores for a few months, with white label so clients think it's part of my care plan.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

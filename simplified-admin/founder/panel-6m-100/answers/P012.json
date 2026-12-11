@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I'd put the free version on a couple of client stores first. A simpler variations editor might cut my Monday support emails, but the Pro extras like role menus and a branded login are things I already handle with Admin Menu Editor and a white-label plugin. €249 a year for the 10-site plan is a new bill I can't pass on to clients on fixed care fees.",
+  "objection": "It's one more yearly bill. Most of what Pro adds overlaps with plugins I already pay for, and the bit that actually saves me support time is in the free version anyway.",
+  "would_change_my_mind": "If after a month on the free version my clients' 'how do I change a price' emails clearly dropped, and Pro let me cancel at least one plugin I pay for now, like my white-label or bulk edit plugin, so it costs me about nothing overall.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

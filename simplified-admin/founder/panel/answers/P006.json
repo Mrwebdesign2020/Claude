@@ -2,12 +2,12 @@
   "id": "P006",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "trust",
-  "reason": "I'd install the free version and use the variations editor, because that's the bit that actually saves me time. But I'm not paying yearly for a plugin that's six months old when the free part already covers most of what I'd use.",
-  "objection": "Six months is not long. If the agency gets bored or busy and stops updating it, I'm stuck with a store built around an abandoned plugin and I've paid for nothing.",
-  "would_change_my_mind": "Running the free version for a few months without it breaking on a WooCommerce update, then hitting a big sale where I need the percentage price changes and rounding across hundreds of variants.",
-  "price_too_cheap": 15,
-  "price_cheap": 39,
-  "price_expensive": 79,
-  "price_too_expensive": 120
+  "reason_code": "need",
+  "reason": "The free version already gives me the variations editor, basic bulk edit and swatches, which is the part that actually hurts with my clothing range. I'd install it free, run it for a season, and only pay if I find myself missing the percentage price changes and scheduled sales.",
+  "objection": "Six months old and 45 reviews. I've been burned by plugins that went quiet after a year, and the sunset promise helps, but a frozen plugin still breaks when WooCommerce updates.",
+  "would_change_my_mind": "Running a big seasonal sale on the free version and having to change hundreds of variation prices by hand: if scheduled sale prices with rounding to ,95 save me a whole evening, €59 pays for itself.",
+  "price_too_cheap": 9,
+  "price_cheap": 29,
+  "price_expensive": 69,
+  "price_too_expensive": 99
 }

@@ -3,11 +3,11 @@
   "buys": false,
   "purchases_first_month": 0,
   "reason_code": "habit",
-  "reason": "My clients already know the normal WooCommerce admin and rarely complain about it, so paying €399 a year to add another plugin to 25 sites doesn't solve a problem I actually have. At most I'd try the free variations editor on one new build and see.",
-  "objection": "It's one more plugin on every client site that I have to update, test and answer questions about, and if it changes the admin my clients call me asking where things went.",
-  "would_change_my_mind": "Seeing it replace two plugins I already pay for, like a swatches plugin and a bulk-edit plugin, on a real client store, with no measurable slowdown in the admin.",
+  "reason": "My clients already know the normal WooCommerce admin, and changing what they see means support calls and retraining on stores I maintain on fixed care plans. At most I'd put the free version on one staging copy and see; I'm not paying for 40 sites in the first month.",
+  "objection": "It's another plugin across every client site, built by a fairly small outfit. If it slows the admin or breaks after a WooCommerce update, I'm the one getting the calls from 30 clients, and ripping it out of all of them later is the real cost, not the €249.",
+  "would_change_my_mind": "Proof on my own staging copies that it actually replaces my menu-editor and white-label plugins one for one, with no measurable admin slowdown, so the net plugin count on client sites goes down.",
   "price_too_cheap": 50,
-  "price_cheap": 150,
+  "price_cheap": 120,
   "price_expensive": 300,
-  "price_too_expensive": 450
+  "price_too_expensive": 500
 }

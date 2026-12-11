@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd install the free version and use the variations editor, because that's the bit that actually saves me time. But I'm not paying yearly for a plugin that's six months old when the free part already covers most of what I'd use.",
+  "objection": "Six months is not long. If the agency gets bored or busy and stops updating it, I'm stuck with a store built around an abandoned plugin and I've paid for nothing.",
+  "would_change_my_mind": "Running the free version for a few months without it breaking on a WooCommerce update, then hitting a big sale where I need the percentage price changes and rounding across hundreds of variants.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 120
+}

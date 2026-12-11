@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd put the free version on my own test site and maybe two friendly client stores, but I'm not paying €399 a year for 25 sites on a plugin that's six months old. If I roll it out to client care plans and it gets abandoned, I'm the one ripping it out of 25 stores.",
+  "objection": "Six months, 45 reviews and 2,000 installs is a promising start, not a track record. I need to know it will still be maintained in three years before I build my care plans around it.",
+  "would_change_my_mind": "Another six to twelve months of the same update rhythm and support response on WordPress.org, plus a written commitment that sites keep working as plain WooCommerce if Pro lapses or the developer stops.",
+  "price_too_cheap": 79,
+  "price_cheap": 199,
+  "price_expensive": 449,
+  "price_too_expensive": 699
+}

@@ -3,11 +3,11 @@
   "buys": false,
   "purchases_first_month": 0,
   "reason_code": "trust",
-  "reason": "I'd put the free version on one or two client stores first and watch it for a few months. Six months and 45 reviews isn't enough history for me to build a client's admin workflow on it, let alone pay €249 a year for ten sites.",
-  "objection": "Six months is not long. If the agency gets bored or the plugin gets abandoned, I'm the one who has to explain to ten clients why their admin changed back, and the lifetime licence is worthless if nobody maintains it.",
-  "would_change_my_mind": "A client who's seriously thinking about leaving for Shopify because the admin is too complicated, and the free version holding up on a real store for a few months without breaking on a WooCommerce update.",
-  "price_too_cheap": 40,
-  "price_cheap": 99,
-  "price_expensive": 199,
-  "price_too_expensive": 299
+  "reason": "I'd put the free version on a staging copy of one client store and watch it for a few months, but I'm not paying €129 a year for a six-month-old plugin with 45 reviews. If the client who asked about Shopify likes the free version, maybe that keeps them, and that's all I need right now.",
+  "objection": "Six months and 2,000 installs is too new. I've had plugins I built client sites on go quiet after a year, and then I'm the one ripping them out. The sunset promise helps a bit, but I want to see it still updated and still answering support threads a year or two from now.",
+  "would_change_my_mind": "A clear track record: another year of regular updates through big WooCommerce releases, plus a lot more reviews and installs, or a client who is actually about to leave for Shopify and needs the simpler admin right away.",
+  "price_too_cheap": 25,
+  "price_cheap": 59,
+  "price_expensive": 129,
+  "price_too_expensive": 200
 }

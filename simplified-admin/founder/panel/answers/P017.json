@@ -3,11 +3,11 @@
   "buys": false,
   "purchases_first_month": 0,
   "reason_code": "habit",
-  "reason": "My clients already know the normal WooCommerce admin, and the free version gives me the variations editor, which is the part that actually solves the 'should we move to Shopify' question. I'd put the free one on two or three stores and see if anyone notices before paying for 25 sites.",
-  "objection": "Changing the admin on 20-odd client stores means retraining people and fielding support calls on my care plans, and the Pro extras (role menus, branded login, % bulk edit) are nice-to-haves, not something a client would pay me more for.",
-  "would_change_my_mind": "Clients on the free version telling me it saved them time, plus white label and settings sync on a cheaper tier so I could roll it out under my own agency name across all care-plan stores in one go.",
-  "price_too_cheap": 50,
-  "price_cheap": 150,
-  "price_expensive": 350,
-  "price_too_expensive": 600
+  "reason": "My clients already know the normal WooCommerce admin, and changing what 20-odd clients see means support calls and retraining I don't bill for. I'd put the free version on my own site and one Shopify-curious client first and see if anyone actually notices before I pay for 40 sites.",
+  "objection": "Adding another plugin layer to every client store is one more thing that can break after a WooCommerce update, and if the client hates it I'm the one taking the call.",
+  "would_change_my_mind": "A client who was about to leave for Shopify staying because of the free version on a test copy; then the Agency plan with handover mode pays for itself in one retained care plan.",
+  "price_too_cheap": 40,
+  "price_cheap": 120,
+  "price_expensive": 300,
+  "price_too_expensive": 500
 }

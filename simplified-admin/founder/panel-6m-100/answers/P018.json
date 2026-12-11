@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives me the variations editor and the cleaner menu, which is what would cut my clients' 'how do I' calls. I'd put free on one or two client stores first and live with it for a few months before I pay €249 a year out of a flat care-plan fee.",
+  "objection": "Another plugin on 10 client stores is another thing that can break on a WooCommerce update, and I'm the one who eats the fix. 45 reviews and six months is not much history yet.",
+  "would_change_my_mind": "If free runs on my stores through two or three WooCommerce updates without trouble and clients really call less, the 10-site plan with white label and settings sync would be worth it so I can bill it into my care plans.",
+  "price_too_cheap": 39,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 300
+}

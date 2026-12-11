@@ -1,13 +1,13 @@
 {
   "id": "P020",
-  "buys": false,
-  "purchases_first_month": 0,
-  "reason_code": "need",
-  "reason": "The free version already gives my clients the cleaner menu and the variations editor, which is what they actually complain about on Monday mornings. I'd roll the free one out on a few care-plan stores first and see if the Shopify questions stop before I add another yearly bill.",
-  "objection": "It doesn't replace any plugin I already pay for, it's one more renewal on top of the stack, and €399 a year for 25 sites is real money for bulk-edit rounding and a branded login I can already do with other tools.",
-  "would_change_my_mind": "If clients on the free version keep asking for percentage price changes and white label, or if Pro clearly lets me drop a bulk-edit or white-label plugin I already pay for, so the bill nets out.",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "Half my Monday is clients asking how to change a variation price or begging to move to Shopify; if handover mode and the variations editor kill those emails across 25 stores, €249 a year is about €10 a store and I can fold it into the care plan. I'd run the free version on a staging copy for a week first, then buy Agency if the import really lets me drop my white-label and swatches licences.",
+  "objection": "Is this actually replacing the plugins I pay for, or does the import only half work and I end up paying for both? And a six-month-old plugin from a small agency sitting on 25 client stores is a lot of trust.",
+  "would_change_my_mind": "If the import from my current menu-editor or swatches plugin breaks or leaves gaps on the staging test, so I still need the old licences, I'm out.",
   "price_too_cheap": 49,
-  "price_cheap": 149,
-  "price_expensive": 299,
-  "price_too_expensive": 450
+  "price_cheap": 129,
+  "price_expensive": 349,
+  "price_too_expensive": 599
 }

@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "I'd put the free version on a couple of client stores and see if it holds up, but I'm not paying €799 a year or €1,799 up front in a random week. If it's any good it'll show up on a Black Friday or AppSumo-style lifetime deal and I'll grab the unlimited licence then.",
+  "objection": "It's another plugin on stores that are already heavy, across 40-plus client sites, and if it slows the admin down or breaks on a WooCommerce update, it's my team fielding the tickets. A €799 yearly renewal on top of everything else we already renew is hard to justify.",
+  "would_change_my_mind": "A limited unlimited-sites lifetime deal around €600-800, ideally after the free version has run on a few of my client stores for a month without slowing them down.",
+  "price_too_cheap": 99,
+  "price_cheap": 249,
+  "price_expensive": 499,
+  "price_too_expensive": 799
+}
