@@ -1,5 +1,7 @@
 # The offer: Client-Proof Agency Kit
 
+**Status: agreed on 11 Dec 2026.** Next: `/founder-cfo` (run with the one-click import assumed built and working).
+
 *Built with the Offers lens (a summary of the framework in Alex Hormozi's* $100M Offers*). Sources: the launch panel (20 buyers), the six-month panel (100 buyers), the competitor reviews, the board's conditions and v2 pricing. No CFO numbers exist yet (`founder/numbers.json` is missing), so every cost below is an estimate. Treat it as a first pass until `/founder-cfo` has run.*
 
 ## In one paragraph
