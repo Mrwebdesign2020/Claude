@@ -10,12 +10,12 @@
 
 **What we're really selling:** fewer support calls, faster handovers and clients who stay on WooCommerce (and with the agency) instead of leaving for Shopify.
 
-**Pricing:** a fully useful free plugin on WordPress.org; Pro at €79 / €169 / €399 / €799 a year (1, 5, 25 and unlimited sites); agency plans include white label. A founding-member offer for beta stores and the first 100 agencies.
+**Pricing (v2, agreed 11 Dec):** a fully useful free plugin on WordPress.org, then Store €59 (1 site), Studio €129 (10 sites), Agency €249 (40 sites) and Unlimited €499 a year, each also as a lifetime licence. Paid plans sell the agency layer (white label, client handover mode, settings sync, a compatibility promise) as a replacement for plugins agencies already pay for. A founding-member offer for beta stores and the first 100 agencies.
 
 **Decisions:**
 
 1. ✓ Agreed 11 Dec: the positioning statement and the five core values (they become copy, readme and sales deck).
-2. ✓ Agreed 11 Dec: the Free/Pro split and Pro plans under *Pricing* (closes an open question in the build plan).
+2. ✓ Agreed 11 Dec: offer and pricing v2 under *Pricing*, replacing the first Free/Pro split, after the board review, competitor research and two buyer panels (closes an open question in the build plan).
 3. Pick the sales platform: recommendation is Freemius for launch (closes the other open question).
 4. Agree which numbers we measure in the beta, so the value story rests on our own data instead of estimates.
 
@@ -154,8 +154,8 @@ These figures are assumptions for the sales calculator, not results. The beta is
 | Faster handover training | 2 hours saved per new store, 8 new stores a year | **€1,200 saved** |
 | One client kept from migrating | €2,400 yearly retainer | **€2,400 kept** |
 | **Total value** | | **≈ €11,700** |
-| Agency licence (25 sites) | | €399 |
-| **Return** | | ≈ 29× |
+| Agency plan (40 sites) | | €249 |
+| **Return** | | ≈ 47× |
 
 **Store owner, clothing, adds 15 variable products a month**
 
@@ -164,9 +164,9 @@ These figures are assumptions for the sales calculator, not results. The beta is
 | Time per variable product today | 35 min | |
 | Time with variations editor | 10 min (25 min saved) | 75 hours |
 | Value of the owner's hour | €40 | **€3,000** |
-| Pro, 1 site | | €79 |
+| Store plan, 1 site | | €59 |
 
-**Migration avoided:** a Shopify migration for a mid-size catalogue typically costs an agency fee in the thousands, plus monthly plan and app fees, plus a transaction fee on third-party payment providers if Shopify Payments isn't used. Against that, €79–169 a year is an easy sell. *(Use the client's real quotes and Shopify's current price list in each conversation; plans and fees change.)*
+**Migration avoided:** a Shopify migration for a mid-size catalogue typically costs an agency fee in the thousands, plus monthly plan and app fees, plus a transaction fee on third-party payment providers if Shopify Payments isn't used. Against that, €59–129 a year is an easy sell. *(Use the client's real quotes and Shopify's current price list in each conversation; plans and fees change.)*
 
 Rule of thumb: our price should stay below **10% of the value** a customer can see on their own calculator. That leaves room for a clear "yes" without a discount.
 
@@ -196,7 +196,7 @@ Rule of thumb: our price should stay below **10% of the value** a customer can s
 | "Will it break my other plugins?" | Their fields and menus stay, under "More settings" and the full menu. We test the 15 most-used extensions every release. Try it free on staging first. |
 | "My client is already used to the WooCommerce admin." | Each user can switch the simplified view off. Nobody is forced to change. |
 | "Why not just move them to Shopify?" | Because migrating costs more than a decade of our licence, and the client gives up ownership and freedom. Make WooCommerce easy instead. |
-| "The free version is enough." | Great: use it, and leave a review. Pro is for agencies who want white label, advanced bulk edit and branded emails across many sites. |
+| "The free version is enough." | Great: use it, and leave a review. Paid plans are for stores that want advanced bulk edit, and for agencies that want white label, settings sync across client sites and a compatibility promise. |
 
 ### Proof to collect during the beta
 
@@ -209,72 +209,80 @@ Because we don't have customer results yet, we don't claim any. During the 2-wee
 
 Those numbers become the first case studies, the calculator defaults and the landing-page proof.
 
-## Pricing: generous free plugin, Pro priced per site with agency tiers
+## Pricing: free plugin, a €59 step, and paid plans built for agencies
+
+*Version 2, agreed 11 Dec 2026.* It replaces the first split, which gave the outcome away and charged for small extras. In two simulated buyer panels almost nobody paid: 0 of 20 at launch, and 1 of 100 even with a six-month track record. Most said "free is enough". Full reasoning and the price analysis are in `founder/offer-and-pricing-v2.md`.
 
 ### Pricing principles
 
-1. **Free must be genuinely good.** WordPress.org reviews and installs are our main acquisition channel; a crippled free plugin gets bad reviews. (It is also a WordPress.org rule: no locked features or licence checks in the free plugin.)
-2. **Charge for agency value, not for basic ease.** The person who pays is usually the agency, for scale, branding and time saved.
-3. **Value metric: number of sites.** Agencies understand it, it grows with their success, and it's how comparable WordPress plugins sell.
-4. **Annual licences with renewal.** Funds compatibility work as WooCommerce changes. No lifetime deals at launch, except the capped founding offer below.
+1. **Free must be genuinely good.** WordPress.org reviews and installs are our main acquisition channel and the trust buyers need before paying. Free rivals (BrikPanel, Dashify, ShopPanel) already exist. WordPress.org also requires it: no locked features or licence checks in the free plugin.
+2. **Free fixes the admin; paid plans fix the work around it.** We charge for what saves time across many stores, not for small extras.
+3. **Sell paid plans as a replacement.** Each plan page shows which plugins it replaces (swatches, bulk editors, menu and white-label plugins) and what the buyer pays for them today.
+4. **Value metric: number of sites.** The plans match the segments: freelancers manage 3–12 stores, small agencies 10–40.
+5. **Yearly or lifetime, sales by design.** Lifetime at about 2.5× the yearly price. One Black Friday week a year with up to 40% off lifetime licences, and no other discounts.
 
-### Free vs Pro (agreed)
+### Plans
 
-| Feature | Free | Pro |
-|---|---|---|
-| Simplified admin menu + full-menu switch | ✓ | ✓ |
-| Menu per user role (pin, hide, reorder) | Basic (hide/reorder) | Per role, presets, export/import between sites |
-| Variations editor: setup templates, attributes, table, inline edit | ✓ | ✓ |
-| Bulk edit: set price, sale price, stock | ✓ | ✓ |
-| Advanced bulk edit: % or € adjust, round to ,95, images per group, weight & shipping, scheduled sale prices | – | ✓ |
-| Storefront colour & image swatches | ✓ | ✓ + swatch styles, tooltips, "out of stock" display options |
-| Product editor and Products list | ✓ | ✓ + saved custom views |
-| Admin branding: logo and colours | ✓ | ✓ |
-| Branded login page and WooCommerce emails | – | ✓ |
-| White label (remove our name, own plugin name in menu) | – | Agency tiers |
-| Settings sync across client sites, multisite tools | – | Agency tiers |
-| Support | WordPress.org forum | Priority email; agency: priority + onboarding call |
+| Plan | Sites | Per year | Lifetime | For |
+|---|---|---|---|---|
+| **Free** | any | €0 | — | Everyone, via WordPress.org |
+| **Store** | 1 | €59 | €149 | A store owner |
+| **Studio** | 10 | €129 | €349 | Freelancers |
+| **Agency** | 40 | €249 | €649 | Small agencies; carries "Most popular" |
+| **Unlimited** | unlimited | €499 | €1,199 | Mid-sized agencies, hosts |
 
-Why this split: everything that fixes the core pain (variations, menu, swatches) stays free and earns reviews. Pro adds what saves time *at scale* (advanced bulk edit) and what agencies sell on to clients (branding, white label, multi-site tools). This refines the build plan's suggestion: basic bulk edit moves to free, because the variations story is weak without it and free users would otherwise hit a wall in the first five minutes.
+Prices exclude VAT; show USD at the same numbers. Renewals stay at the same price. 30-day money-back guarantee on every plan.
 
-### Pro plans
+### What each plan includes
 
-| Plan | Sites | Price / year | For |
-|---|---|---|---|
-| **Store** | 1 | €79 | A single store owner |
-| **Studio** | 5 | €169 | Freelancers, small portfolios |
-| **Agency** | 25 | €399 | Agencies — includes white label and settings sync |
-| **Agency Unlimited** | Unlimited | €799 | Larger agencies, hosting companies by agreement |
+| Feature | Free | Store | Studio | Agency | Unlimited |
+|---|---|---|---|---|---|
+| Simplified menu, switch back any time | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Variations editor: templates, table, inline edit | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Basic bulk edit (set price, sale price, stock) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Colour and image swatches; logo and colours in the admin | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Advanced bulk edit: % or € adjust, round to ,95, images per colour, scheduled sale prices | – | ✓ | ✓ | ✓ | ✓ |
+| Saved product views, advanced swatch styles | – | ✓ | ✓ | ✓ | ✓ |
+| White label: your agency's name, no trace of ours | – | – | ✓ | ✓ | ✓ |
+| Client handover mode: a role preset showing a client only what they need, plus a printable "how your store works" sheet | – | – | ✓ | ✓ | ✓ |
+| Branded login page and WooCommerce emails; menus per role | – | – | ✓ | ✓ | ✓ |
+| Settings sync: presets exported once, imported on every client site | – | – | ✓ | ✓ | ✓ |
+| Central sync from one site, branding profiles per client | – | – | – | ✓ | ✓ |
+| Compatibility promise: a fix within 5 working days of a WooCommerce release that breaks a paid feature, or a free month | – | – | ✓ | ✓ | ✓ |
+| Support | forum | email, 3 working days | email, 2 working days | priority, 1 working day | priority + onboarding call |
 
-Prices excluding VAT; show USD at the same numbers ($79 / $169 / $399 / $799) for the international WordPress.org audience. Renewals at the same price (no big renewal jump: it causes churn and bad reviews). 14-day money-back guarantee, no questions asked.
-
-Why these levels: €79 sits in the usual range for premium WooCommerce extensions, and our value story (thousands of euros a year for agencies) supports it easily. The jump from Studio to Agency is where white label lives, because that is what an agency resells. Anchor the page on Agency: it's the plan we most want sold, so it carries the "Most popular" label.
+Why these levels: each plan sits inside the acceptable price range the buyer panel gave for its segment. Store owners: €29–€99, with €59 at the balance point. Freelancers: €49–€249, with €129 at the balance point. Small agencies: €80–€400. Mid-sized agencies: €152–€798. The old €399 and €799 plans sat at or above the top. The agency plans are about 38% cheaper than before but cover more sites. That only pays off if the new agency features make more agencies buy, because price alone was the reason for just 1 of 99 passes.
 
 ### Launch and agency programme
 
-- **Founding members:** beta stores and the first 100 agencies get 40% off for as long as they renew. Creates urgency without a lifetime deal.
-- **Agency partners:** agencies on Agency or Unlimited can include Pro in their care plans and resell it to clients. Listed in a partner directory on our site once they have 3+ client stores live.
-- **Referrals:** 25% of the first-year payment for referred customers (affiliate link via the sales platform).
-- **Hosting partners (later):** a bundled offer for WooCommerce-focused hosts, priced per install. Not before v1.2.
+- **Founding members:** beta stores and the first 100 paying agencies get 40% off for as long as they renew, in exchange for a review and a short case study.
+- **Agency partners:** agencies on Agency or Unlimited can include it in their care plans and resell it, and are listed in a partner directory once they have 3+ client stores live.
+- **Referrals:** 25% of the first-year payment for referred customers.
+- **Hosting partners (later):** a bundled offer for WooCommerce-focused hosts. Not before v1.2.
 
-### How we sell Pro: Freemius for launch
+### New scope this creates
+
+Client handover mode, settings sync, central sync and branding profiles per client are not in the v1 build plan. They need a place on the roadmap before the paid plans can launch. Check the compatibility promise and 1-day priority support against our capacity before publishing them.
+
+### How we sell it: Freemius for launch
 
 | Option | Pros | Cons |
 |---|---|---|
-| **Freemius** (recommended for launch) | Built for WordPress plugins: licensing, automatic updates for Pro, free-to-Pro upgrade flow, opt-in usage analytics in the same SDK, affiliates; acts as merchant of record, so it handles EU VAT and sales tax | Revenue share (around 7% plus payment fees at the time of writing — check current rates); less control over checkout |
-| **Lemon Squeezy** | Merchant of record, simple checkout, licence keys | Not WordPress-specific: we'd build the Pro update server and licence checks ourselves |
+| **Freemius** (recommended for launch) | Built for WordPress plugins: licensing, automatic updates for paid plans, free-to-paid upgrade flow, opt-in usage analytics in the same SDK, affiliates; acts as merchant of record, so it handles EU VAT and sales tax | Revenue share (around 7% plus payment fees at the time of writing; check current rates); less control over checkout. Confirm it supports lifetime licences and a Black Friday window |
+| **Lemon Squeezy** | Merchant of record, simple checkout, licence keys | Not WordPress-specific: we'd build the update server and licence checks ourselves |
 | **Own WooCommerce store + licence plugin** | Full control, lowest fees, we use our own product | We handle VAT/OSS, invoicing, refunds and the update server ourselves: weeks of work before we've sold anything |
 
-Recommendation: start on Freemius to ship fast and get usage analytics with the required opt-in. Revisit our own store when Pro revenue makes the fee worth a few weeks of work (roughly at €100k/year).
+Recommendation: start on Freemius to ship fast and get usage analytics with the required opt-in. Revisit our own store when revenue makes the fee worth a few weeks of work (roughly at €100k/year).
 
 ## Next steps
 
 | Step | When |
 |---|---|
-| ✓ Positioning statement, values and Free/Pro split agreed | 11 Dec |
+| ✓ Positioning statement, values and offer and pricing v2 agreed | 11 Dec |
+| Add client handover mode and settings sync to the roadmap | Before week 2 |
 | Write WordPress.org readme and landing page from the messaging hierarchy | Week 2–3 |
 | Build the agency value calculator (inputs from this document) | Week 4 |
-| Set up Freemius account, plans and founding offer | Week 5 |
+| Set up Freemius account, the five plans, lifetime licences and founding offer | Week 5 |
 | Pick 3–5 beta stores and agree what we measure | Before week 6 |
 | Turn beta measurements into the first two case studies | Weeks 7–8 |
 | Launch: WordPress.org listing, Pro site, announcement to agency network | After 1.0 |
