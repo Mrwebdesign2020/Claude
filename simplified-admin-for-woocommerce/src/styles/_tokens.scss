@@ -1,6 +1,7 @@
-// Design tokens from the Figma "WP Admin" variable collection, "WordPress default" mode.
-// Brand and menu colours are overridden at runtime by the --sawc-* custom properties
-// that the Branding module prints in wp-admin (see includes/Branding/Branding.php).
+// Design tokens from the Figma "WP Admin" variable collection,
+// "WordPress default" mode. Brand and menu colours are overridden at runtime
+// by the --sawc-* custom properties that the Branding module prints in
+// wp-admin (see includes/Branding/Branding.php).
 
 :root {
 	// Brand (overridable).
@@ -27,7 +28,8 @@
 	--sawc-border: #dcdcde;
 	--sawc-border-strong: #8c8f94;
 
-	// Status colours never change with the branding, so "Paid" and "Out of stock" always look the same.
+	// Status colours never change with the branding, so "Paid" and
+	// "Out of stock" always look the same.
 	--sawc-success: #008a20;
 	--sawc-success-bg: #edfaef;
 	--sawc-warning: #996800;

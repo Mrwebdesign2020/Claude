@@ -1,11 +1,13 @@
 // "Your brand" admin colour scheme, registered with wp_admin_css_color().
-// Colours come from the --sawc-* custom properties printed by the Branding module,
-// so one static file serves every palette. Status colours are left alone.
+// Colours come from the --sawc-* custom properties printed by the Branding
+// module, so one static file serves every palette. Status colours are left
+// alone.
 
 @use "../styles/tokens";
 
 :root {
-	// Themes @wordpress/components and the WooCommerce admin (wc-admin) screens too.
+	// Themes @wordpress/components and the WooCommerce admin (wc-admin)
+	// screens too.
 	--wp-admin-theme-color: var(--sawc-brand);
 	--wp-admin-theme-color-darker-10: var(--sawc-brand-dark);
 	--wp-admin-theme-color-darker-20: var(--sawc-brand-dark);
