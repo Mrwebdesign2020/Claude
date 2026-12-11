@@ -12,10 +12,10 @@
 
 **Pricing:** a fully useful free plugin on WordPress.org; Pro at €79 / €169 / €399 / €799 a year (1, 5, 25 and unlimited sites); agency plans include white label. A founding-member offer for beta stores and the first 100 agencies.
 
-**Decisions this document needs from us:**
+**Decisions:**
 
-1. Agree the positioning statement and the five core values (they become copy, readme and sales deck).
-2. Agree the Free/Pro split proposed under *Pricing* (closes an open question in the build plan).
+1. ✓ Agreed 11 Dec: the positioning statement and the five core values (they become copy, readme and sales deck).
+2. ✓ Agreed 11 Dec: the Free/Pro split and Pro plans under *Pricing* (closes an open question in the build plan).
 3. Pick the sales platform: recommendation is Freemius for launch (closes the other open question).
 4. Agree which numbers we measure in the beta, so the value story rests on our own data instead of estimates.
 
@@ -218,7 +218,7 @@ Those numbers become the first case studies, the calculator defaults and the lan
 3. **Value metric: number of sites.** Agencies understand it, it grows with their success, and it's how comparable WordPress plugins sell.
 4. **Annual licences with renewal.** Funds compatibility work as WooCommerce changes. No lifetime deals at launch, except the capped founding offer below.
 
-### Free vs Pro (proposal)
+### Free vs Pro (agreed)
 
 | Feature | Free | Pro |
 |---|---|---|
@@ -271,7 +271,7 @@ Recommendation: start on Freemius to ship fast and get usage analytics with the 
 
 | Step | When |
 |---|---|
-| Agree positioning statement, values and Free/Pro split | This week |
+| ✓ Positioning statement, values and Free/Pro split agreed | 11 Dec |
 | Write WordPress.org readme and landing page from the messaging hierarchy | Week 2–3 |
 | Build the agency value calculator (inputs from this document) | Week 4 |
 | Set up Freemius account, plans and founding offer | Week 5 |
