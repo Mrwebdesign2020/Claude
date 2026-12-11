@@ -1,28 +1,75 @@
 {
-  "business": "Simplified Admin for WooCommerce: paid plans (Client-Proof Agency Kit + Store Pro), year 1 = Jan–Dec 2027. One-click import assumed built and working.",
+  "business": "Simplified Admin for WooCommerce: paid plans (Client-Proof Agency Kit + Store Pro), year 1 = Jan–Dec 2027. Import assumed built. Built with Claude (vibe coding), AI email support, founder time only: cash costs only.",
   "unit": "paying licence-month",
   "price": 8.72,
   "variable": [
-    {"label": "Freemius share + gateway fees (est. 10%; Freemius cites 7% for WP + gateway, newer 3.8% + 50c)", "cost": 0.87},
-    {"label": "Refunds under 30-day money-back (est. 5%)", "cost": 0.44},
-    {"label": "Compatibility promise free months (est. 1 miss every 3 years = 2.8%)", "cost": 0.24},
-    {"label": "Free staging-use leakage (est. 1%)", "cost": 0.09}
+    {
+      "label": "Freemius share + gateway fees (est. 10%; Freemius cites 7% for WP + gateway, newer 3.8% + 50c)",
+      "cost": 0.87
+    },
+    {
+      "label": "Refunds under 30-day money-back (est. 5%)",
+      "cost": 0.44
+    },
+    {
+      "label": "Compatibility promise free months (est. 1 miss every 3 years = 2.8%)",
+      "cost": 0.24
+    },
+    {
+      "label": "Free staging-use leakage (est. 1%)",
+      "cost": 0.09
+    },
+    {
+      "label": "AI support replies (API usage, est. €0.10 per licence-month)",
+      "cost": 0.1
+    }
   ],
   "fixed_monthly": [
-    {"label": "Development + WooCommerce compatibility + import upkeep (est. 30 h at €60 internal cost)", "cost": 1800},
-    {"label": "Support, free forum + paid email (est. 10 h at €45)", "cost": 450},
-    {"label": "Marketing: content, small ad tests (est.)", "cost": 300},
-    {"label": "Test sites, CI, sync server, domain, email (est.)", "cost": 100},
-    {"label": "Accounting share (est.)", "cost": 75}
+    {
+      "label": "Claude subscription for development (est., Max plan)",
+      "cost": 100
+    },
+    {
+      "label": "Automated email support: helpdesk + AI tooling (est.)",
+      "cost": 40
+    },
+    {
+      "label": "Test sites, CI, sync server, domain, email (est.)",
+      "cost": 40
+    },
+    {
+      "label": "Accounting share (est.)",
+      "cost": 25
+    }
   ],
   "startup": [
-    {"label": "v1 build (est. 400 h at €60)", "cost": 24000},
-    {"label": "One-click import for 3 plugin families (est. 80 h at €60)", "cost": 4800},
-    {"label": "Design, brand, WordPress.org assets (est.)", "cost": 1500},
-    {"label": "Terms, privacy, licence texts (est.)", "cost": 500},
-    {"label": "Launch marketing (est.)", "cost": 1000}
+    {
+      "label": "Claude subscription during the v1 + import build (est. 4 months)",
+      "cost": 400
+    },
+    {
+      "label": "Domain, brand and WordPress.org assets (est., self-made)",
+      "cost": 100
+    },
+    {
+      "label": "Terms, privacy, licence texts (est., template + check)",
+      "cost": 150
+    }
   ],
   "days_per_month": 1,
   "plan_per_day": 235,
-  "ramp_per_day": [3, 7, 12, 17, 23, 29, 35, 41, 47, 53, 68, 80]
+  "ramp_per_day": [
+    3,
+    7,
+    12,
+    17,
+    23,
+    29,
+    35,
+    41,
+    47,
+    53,
+    68,
+    80
+  ]
 }

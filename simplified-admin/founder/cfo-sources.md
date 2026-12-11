@@ -11,8 +11,11 @@
 | Refunds 5% | **estimate** | Typical for WP plugins with a 30-day refund; note that Stripe/PayPal fees are not refunded |
 | Compatibility promise 2.8% | **estimate** | One missed 5-day fix every 3 years × one free month for all paid users |
 | Staging leakage 1% | **estimate** | Some production use under staging licences |
-| Development 30 h/month at €60 | **estimate: replace with your own internal rate** | Monthly WooCommerce releases, import upkeep for 3 plugin families, small features |
-| Support 10 h/month at €45 | **estimate** | Free forum on WordPress.org plus paid email |
-| Marketing €300, tools €100, accounting €75 a month | **estimate** | |
-| v1 build 400 h, import 80 h at €60 | **estimate** | v1 build plan scope (menu, variations editor, product editor, list, branding, swatches) plus 3 importers |
 | Ramp 3 → 80 paying licences | **estimate** | ≈2% of active installs (2,000 at month 6, ≈4,000 at month 12); below the 15% panel buy rate, which is an upper bound |
+| Setup (revised 11 Dec) | founder only | Founder: development with Claude, automated email support, own time only, no other resources |
+| Claude subscription €100/month (also €400 during a 4-month build) | **estimate** | Max-plan level; check the current price. If already paid for agency work, the real extra cost is ≈ €0 |
+| Helpdesk + AI tooling €40/month, AI replies €0.10 per licence-month | **estimate** | Small helpdesk plan plus API usage; most tickets are how-to questions |
+| Test sites, CI, sync server, domain €40/month | **estimate** | |
+| Accounting share €25/month | **estimate** | Freemius as merchant of record handles VAT, so bookkeeping is light |
+| Brand assets €100, legal texts €150 | **estimate** | Self-made; template terms checked once |
+| Founder hours (20 h/month, for the € per hour figure only) | **estimate, not in the model** | Track real hours from the start |
