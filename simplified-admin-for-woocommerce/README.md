@@ -4,7 +4,7 @@ A WordPress plugin that gives wp-admin a simplified, store-first menu and lets s
 
 ## Development
 
-Requirements: PHP 8.1+, Composer, Node 20+, Docker (for wp-env).
+Requirements: PHP 8.1+, Composer, Node 22.12+, Docker (for wp-env).
 
 ```bash
 composer install
