@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not putting a brand-new plugin on 25-plus client stores in month one. I'd put the free version on my own site and maybe one client store, and the menu, variations editor and swatches in the free version might be all I need anyway.",
+  "objection": "It's brand new, and nobody can show me how it behaves after a WooCommerce update or how it gets along with the 30 other plugins on a client store. I already pay every year for a white-label plugin and a swatches plugin that work, so the €399 25-site plan has to replace those, not sit on top of them.",
+  "would_change_my_mind": "A few months of clean updates across real agency client stores, plus proof that white label and settings sync can actually replace my current white-label and swatches plugins so I can cancel those renewals.",
+  "price_too_cheap": 79,
+  "price_cheap": 199,
+  "price_expensive": 399,
+  "price_too_expensive": 650
+}

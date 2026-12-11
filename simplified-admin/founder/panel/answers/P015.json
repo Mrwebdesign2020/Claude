@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The variations editor speaks to my weekly pain, but this is a brand-new plugin from a company I've never heard of, and I'm not paying €79 a year to put it on my only store. At most I'd try the free version on a staging copy and watch it through a WooCommerce update or two first.",
+  "objection": "It hooks right into my product editor and variations, so if it breaks after a WooCommerce update or clashes with my other plugins I'm the one stuck fixing it in a busy week, and a launch-in-2027 plugin has no track record to tell me it won't.",
+  "would_change_my_mind": "Seeing the free version run on my own store for a couple of months, through at least one major WooCommerce update, without slowing the admin or breaking anything, plus proof that the Pro bulk price tools (% adjust, rounding to ,95) save me real hours every week.",
+  "price_too_cheap": 15,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 99
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "It's brand new and it hooks into the product editor and variations, which is exactly where a WooCommerce update or another plugin clash would hurt me most. I'd try the free version on a staging copy maybe, but I'm not paying €79 a year for something with no track record and that doesn't replace a plugin I already pay for.",
+  "objection": "Will it break my other plugins or stop working after the next WooCommerce update, and will this agency still be maintaining it in two years?",
+  "would_change_my_mind": "If the Pro bulk edit and swatches let me drop my current paid swatches or bulk-edit plugin, and it had a year of solid reviews showing it survives WooCommerce updates.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

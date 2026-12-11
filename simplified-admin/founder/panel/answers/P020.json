@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already does the variations editor, swatches and my logo in the admin, which is most of what I pay other plugins for. I'd put the free one on a couple of client stores first. Paying €399 a year for white label and settings sync from a plugin that isn't even out yet can wait.",
+  "objection": "It's brand new, and I'd be rolling it out across 25+ client stores on care plans. If it breaks after a WooCommerce update or the developer gives up after a year, I'm the one fixing it on every site, and I've lost what I paid.",
+  "would_change_my_mind": "Six months of the free version running cleanly on my own client stores through WooCommerce updates, plus a lifetime deal or founding price that lets me drop my current swatches and white-label plugins so the total cost goes down.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

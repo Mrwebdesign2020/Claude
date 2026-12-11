@@ -1,0 +1,103 @@
+{
+ "n": 20,
+ "seed": 681813,
+ "customer": {
+  "business": "Simplified Admin for WooCommerce (a WordPress plugin that makes the WooCommerce admin simpler, above all for products with variations; free plugin plus paid Pro)",
+  "target": "Web agencies, freelancers and store owners who build, maintain or run WooCommerce stores with products in sizes and colours, and who have never heard of BrikPanel or any free 'simple WooCommerce admin' plugin",
+  "where": "Online, mostly Europe and North America; found through WordPress.org, a Google search or an agency newsletter",
+  "age": [
+   26,
+   55
+  ],
+  "segments": [
+   {
+    "name": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+    "share": 0.28,
+    "income": [
+     35000,
+     85000
+    ]
+   },
+   {
+    "name": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+    "share": 0.34,
+    "income": [
+     55000,
+     130000
+    ]
+   },
+   {
+    "name": "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
+    "share": 0.14,
+    "income": [
+     80000,
+     180000
+    ]
+   },
+   {
+    "name": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+    "share": 0.24,
+    "income": [
+     30000,
+     120000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Care-plan maintainer",
+    "share": 0.2,
+    "how": "Charges clients a fixed monthly fee for maintenance and absorbs every 'how do I…' support call in that fee."
+   },
+   {
+    "name": "Plugin minimalist",
+    "share": 0.15,
+    "how": "Avoids adding plugins to client sites; every new one must replace something or prove it won't slow the admin."
+   },
+   {
+    "name": "Reads every review",
+    "share": 0.15,
+    "how": "Checks WordPress.org rating, active installs, last-updated date and support threads before installing anything."
+   },
+   {
+    "name": "Lifetime-deal hunter",
+    "share": 0.12,
+    "how": "Prefers lifetime licences, waits for Black Friday or AppSumo-style offers, dislikes yearly renewals."
+   },
+   {
+    "name": "Already stacks paid tools",
+    "share": 0.13,
+    "how": "Already pays for a menu editor or white-label plugin and a variation swatches plugin, and renews them every year."
+   },
+   {
+    "name": "Burned before",
+    "share": 0.13,
+    "how": "Once had an admin plugin break a client site after an update and had to clean up the mess."
+   },
+   {
+    "name": "Shopify-curious",
+    "share": 0.12,
+    "how": "Clients (or you yourself) keep asking whether moving to Shopify would make managing products easier."
+   }
+  ],
+  "objections": [
+   "Another plugin on an already heavy site",
+   "What happens to my store if they stop updating it?",
+   "Will it break my other plugins or after a WooCommerce update?",
+   "My clients are already used to the normal WooCommerce admin",
+   "Why pay every year when a free plugin might do this?",
+   "The free version is probably crippled to push me to Pro",
+   "€799 a year for unlimited sites is more than I pay for any other plugin",
+   "It's a new plugin with no reviews yet"
+  ],
+  "habits": [
+   "you spend Monday mornings answering client support emails",
+   "you renew plugin licences every January and question each one",
+   "you build two or three new WooCommerce stores a quarter",
+   "you add new products to your store every week, each with 10 to 40 variations",
+   "you read WordPress newsletters and agency Slack groups",
+   "a client asked about Shopify last month"
+  ]
+ },
+ "pitch": "Simplified Admin for WooCommerce: a WordPress plugin that makes the WooCommerce admin as simple as Shopify's, without moving your store. A cleaner menu, a product editor that is easy to read, and a variations editor where you set up a T-shirt in 6 colours and 5 sizes in minutes and change every price at once, like a spreadsheet.\nYour products, orders and other plugins stay normal WooCommerce. Switch back to the standard admin with one click, or deactivate it, and nothing is lost.\nFree on WordPress.org: menu, variations editor, basic bulk edit, colour and image swatches on the product page, your logo and colours in the admin.\nPro, per year: €79 for 1 site, €169 for 5 sites, €399 for 25 sites, €799 for unlimited sites. Pro adds advanced bulk edit (adjust by %, round prices to ,95, images per colour), menus per user role, a branded login page and emails; the 25-site and unlimited plans add white label and settings sync across client sites. 14-day money-back guarantee.\nBrand new: launching in early 2027, built by a web agency that uses it on its own client stores. Founding members get 40% off for as long as they renew.\nFor this question, \"buy\" means paying for the Pro plan that fits the number of sites you manage; give prices per year for that plan."
+}
