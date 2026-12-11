@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simplified Admin brand and pricing</title>
+<meta name="claude:search" content="A strategy document for a WooCommerce admin plugin: brand story, positioning, core values, value-based selling with ROI examples, and Free versus Pro pricing tiers. Newspaper-style layout on a pale pink ground with teal and claret accents and a bar chart comparing yearly value with licence price. Also called a go-to-market brief or positioning and pricing memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5b524e,#bcaea7);--teal:light-dark(#0d7680,#4fb7c0);--cla:light-dark(#990f3d,#f07ca0);--card:light-dark(#fff4f0,#2a201c);--rule:light-dark(#e8bfb4,#4a3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 18px;max-width:20ch}
+h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.12;margin:56px 0 14px;padding-top:18px;border-top:3px solid var(--ink);max-width:30ch}
+h3{font-size:19px;margin:30px 0 8px;color:var(--teal)}
+p,li{max-width:70ch}
+.meta{color:var(--mut);font-size:14px;margin:0 0 20px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:44ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--card);padding:22px;border-top:6px solid var(--teal)}
+.fig h4{margin:0 0 4px;font-size:18px} .fig small{color:var(--mut);font-size:13px}
+.row{margin:16px 0 0} .row b{display:block;font-size:14px}
+.bar{height:30px;background:var(--teal);display:flex;align-items:center;padding-inline:8px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.bar.p{background:var(--cla)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+@media(max-width:520px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiers div{border:1px solid var(--rule);padding:10px;background:var(--bg)}
+.tiers div.hi{border:2px solid var(--cla)}
+.tiers span{display:block;font-size:13px;color:var(--mut)} .tiers strong{font-size:22px}
+ol.dec{padding-left:22px} ol.dec li{margin:6px 0}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--ink);position:sticky;top:0;z-index:2}
+nav.scroll a{color:var(--bg);text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--cla);color:#fff;outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+.tw{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th{text-align:left;background:var(--ink);color:var(--bg);font-weight:600;padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+blockquote{margin:18px 0;padding:18px 22px;background:var(--teal);color:#fff;font-size:18px;max-width:72ch}
+blockquote strong{color:#fff}
+strong{font-weight:700} em{color:var(--mut)}
+a{color:var(--teal)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band"><div class="in hero"><div>
+<p class="meta">Simplified Admin for WooCommerce · 11 Dec 2026 · draft for discussion, companion to the v1 build plan</p>
+<h1>Sell the hours and clients it saves, not the screens</h1>
+<p class="lede">WooCommerce is powerful enough; it just doesn't feel that way. We give store owners an admin as calm as Shopify's, on a store they still fully own — and we sell it first to the agencies who answer their support calls.</p>
+<p><strong>Decisions needed from us:</strong></p>
+<ol class="dec">
+<li>Agree the positioning statement and the five core values.</li>
+<li>Agree the Free/Pro split (closes an open question in the build plan).</li>
+<li>Pick the sales platform: Freemius for launch is the recommendation.</li>
+<li>Agree what we measure in the beta, so the value story rests on our own data.</li>
+</ol></div>
+<div class="fig"><h4>Yearly value vs. licence price, agency with 30 stores</h4><small>Illustrative assumptions from the value model below, to be replaced with beta data</small>
+<div class="row"><b>Support hours saved · €8,100</b><div class="bar" style="width:69%">€8,100</div></div>
+<div class="row"><b>Client kept from migrating · €2,400</b><div class="bar" style="width:21%"></div></div>
+<div class="row"><b>Faster handovers · €1,200</b><div class="bar" style="width:10%"></div></div>
+<div class="row"><b>Agency licence, 25 sites · €399</b><div class="bar p" style="width:3.4%"></div></div>
+<p style="margin:14px 0 0;font-size:15px">Total ≈ <strong>€11,700</strong> a year: about <strong style="color:var(--cla)">29×</strong> the price.</p>
+<div class="tiers"><div><span>Store · 1 site</span><strong>€79</strong></div><div><span>Studio · 5 sites</span><strong>€169</strong></div><div class="hi"><span>Agency · 25 sites</span><strong>€399</strong></div><div><span>Unlimited</span><strong>€799</strong></div></div>
+<small>Pro, per year, excl. VAT. Free plugin on WordPress.org.</small>
+</div></div></header>
+<nav class="scroll" aria-label="Sections"><a href="#brand-story-we-kept-losing-good-clients-to-a-simpler-screen">Brand story</a><a href="#positioning-the-admin-layer-that-makes-woocommerce-feel-as-easy-as-shopify">Positioning</a><a href="#core-values-five-promises-we-can-keep-in-every-release">Core values</a><a href="#value-based-selling-price-against-the-hours-and-clients-it-saves">Value selling</a><a href="#pricing-generous-free-plugin-pro-priced-per-site-with-agency-tiers">Pricing</a><a href="#next-steps">Next steps</a></nav>
+<main class="band"><div class="in"><h2 id="brand-story-we-kept-losing-good-clients-to-a-simpler-screen">Brand story: we kept losing good clients to a simpler screen</h2>
+<h3 id="the-origin">The origin</h3>
+<p>We build WooCommerce stores for clients. The stores worked. The clients still called.</p>
+<p><em>"How do I add a size?" "Why are there 48 variations and which one is the black medium?" "My friend's on Shopify and it looks so easy."</em></p>
+<p>The calls were rarely about something WooCommerce couldn't do. They were about something it made hard to <em>see</em>: twelve menu items that mean nothing to a shop owner, a variations panel built for developers, settings spread across screens. Every handover ended with a training session, a PDF manual, and a quiet worry that next year the client would move to Shopify — giving up their data ownership, their freedom, their lower costs, and us.</p>
+<p>So we stopped trying to train people into WooCommerce and started reshaping WooCommerce around people. Not a new platform, not a fork, not a page builder: a calmer admin on top of the one they already have. Same data, same plugins, same URLs. Switch it off and everything is exactly where it was.</p>
+<h3 id="the-story-structure-we-tell-everywhere">The story structure we tell everywhere</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>In our story</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hero</strong></td>
+<td>The store owner who wants to run a shop, not learn software — and the agency that wants happy clients without endless support</td>
+</tr>
+<tr class="even">
+<td><strong>Problem (external)</strong></td>
+<td>Products with variations take too long and go wrong; the admin is crowded and inconsistent</td>
+</tr>
+<tr class="odd">
+<td><strong>Problem (internal)</strong></td>
+<td>"I feel stupid in my own store." / "We're paid to build, not to answer the same question every week."</td>
+</tr>
+<tr class="even">
+<td><strong>Problem (philosophical)</strong></td>
+<td>Owning your store shouldn't mean putting up with a harder tool</td>
+</tr>
+<tr class="odd">
+<td><strong>Guide</strong></td>
+<td>Us: an agency that had the same problem and solved it for our own clients first</td>
+</tr>
+<tr class="even">
+<td><strong>Plan</strong></td>
+<td>Install free → set up a variable product in minutes → brand it as your own</td>
+</tr>
+<tr class="odd">
+<td><strong>Success</strong></td>
+<td>Clients manage their own catalogue confidently; agencies hand over in an hour; nobody migrates</td>
+</tr>
+<tr class="even">
+<td><strong>Failure avoided</strong></td>
+<td>A costly migration to a rented platform, lost data control, lost clients</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Our antagonist is complexity, never WooCommerce.</strong> We love WooCommerce and say so; the WooCommerce community is where our users and partners are. We compare with Shopify only on ease of use, never by attacking it.</p>
+<h2 id="positioning-the-admin-layer-that-makes-woocommerce-feel-as-easy-as-shopify">Positioning: the admin layer that makes WooCommerce feel as easy as Shopify</h2>
+<h3 id="best-fit-customers">Best-fit customers</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Segment</th>
+<th>Who</th>
+<th>Why they care most</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Agencies &amp; freelancers</strong></td>
+<td>2–25 people, maintaining 10–150 WooCommerce stores, often on care plans</td>
+<td>Support hours on care plans are fixed-price: every "how do I…" call eats margin. Losing a client to Shopify loses the build <em>and</em> the retainer</td>
+<td>First</td>
+</tr>
+<tr class="even">
+<td><strong>Store owners with variable products</strong></td>
+<td>Fashion, shoes, jewellery, print-on-demand, food &amp; drink with sizes; 20–2,000 products</td>
+<td>Variations are their daily work and their biggest pain</td>
+<td>Second (mostly via WordPress.org and agencies)</td>
+</tr>
+<tr class="odd">
+<td><strong>Developers / implementers</strong></td>
+<td>Freelance WP devs who build for others</td>
+<td>Want a client-proof admin without writing custom code per project</td>
+<td>Third (often become agency buyers)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not for: stores with heavily customised admin workflows built in-house, or enterprise teams with their own back-office.</p>
+<h3 id="competitive-alternatives-what-customers-do-today">Competitive alternatives (what customers do today)</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Alternative</th>
+<th>What they get</th>
+<th>Where it falls short</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Move to Shopify</strong></td>
+<td>Simple admin</td>
+<td>Migration cost, monthly subscription and app fees, transaction fees without Shopify Payments, loss of WordPress freedom and content, the agency often loses the client</td>
+</tr>
+<tr class="even">
+<td><strong>Do nothing + train clients</strong></td>
+<td>No cost upfront</td>
+<td>Repeated training, manuals, unbilled support hours, unhappy clients</td>
+</tr>
+<tr class="odd">
+<td><strong>Admin customisers</strong> (menu editors, white-label plugins)</td>
+<td>Hidden menu items, a logo</td>
+<td>Cosmetic only; the product and variations screens stay just as hard</td>
+</tr>
+<tr class="even">
+<td><strong>Variation plugins</strong> (bulk editors, swatches, variation tables)</td>
+<td>One part fixed</td>
+<td>Yet another screen in another style; no coherent admin; often 2–3 plugins stacked</td>
+</tr>
+<tr class="odd">
+<td><strong>WooCommerce's new product editor</strong></td>
+<td>Modern product form</td>
+<td>Still experimental, limited extension support, no menu or branding</td>
+</tr>
+<tr class="even">
+<td><strong>Custom admin built by the agency</strong></td>
+<td>Exactly right</td>
+<td>Expensive per client, breaks on updates, hard to maintain</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-only-we-combine">What only we combine</h3>
+<ol type="1">
+<li><strong>A whole simplified admin, not one fixed screen:</strong> menu, product editor, variations, products list and branding designed as one product.</li>
+<li><strong>The best variations editor in WooCommerce:</strong> set up a 40-variation product in minutes, edit like a spreadsheet, bulk-adjust prices with rounding.</li>
+<li><strong>Nothing locked in:</strong> native WooCommerce data, no own tables, a "full WordPress menu" switch on every screen, off is off.</li>
+<li><strong>Plays well with the 20–40 plugins a real store runs:</strong> their fields and menus stay, grouped under "More settings".</li>
+<li><strong>Built by an agency, for agencies:</strong> white label, per-role menus, branding per client.</li>
+</ol>
+<h3 id="category">Category</h3>
+<p>We name the category plainly so WordPress.org search and buyers understand it at once: <strong>"a simplified admin for WooCommerce"</strong>. We avoid inventing a category ("commerce experience layer") that we'd have to explain.</p>
+<h3 id="positioning-statement">Positioning statement</h3>
+<blockquote>
+<p>For <strong>agencies and store owners</strong> who find the WooCommerce admin harder than it should be, <strong>Simplified Admin for WooCommerce</strong> is the <strong>simplified admin</strong> that makes managing products — above all products with variations — as easy as on Shopify. Unlike admin menu editors or single-purpose variation plugins, it redesigns the whole admin as one product, while every product, order and plugin stays native WooCommerce, so it can be switched off at any time without losing anything.</p>
+</blockquote>
+<h3 id="messaging-hierarchy">Messaging hierarchy</h3>
+<p><strong>One-liner:</strong> The WooCommerce admin, made simple.</p>
+<p><strong>Value proposition:</strong> Manage your WooCommerce store as easily as on Shopify — without leaving WooCommerce.</p>
+<p><strong>Three pillars (the order of every landing page, readme and deck):</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Pillar</th>
+<th>Headline</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Simple</strong></td>
+<td>Variations in minutes, not an afternoon</td>
+<td>First-time templates, spreadsheet-style table, bulk edit, colour and image swatches</td>
+</tr>
+<tr class="even">
+<td><strong>Safe</strong></td>
+<td>Your data never moves</td>
+<td>Native WooCommerce data, works with your plugins, one click back to the standard admin</td>
+</tr>
+<tr class="odd">
+<td><strong>Yours</strong></td>
+<td>Your brand, your client's store</td>
+<td>Logo, colours, login page and emails; white label for agencies</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>By audience:</strong></p>
+<ul>
+<li><strong>Agency:</strong> "Hand over WooCommerce stores your clients can actually run. Fewer support calls, a branded admin, and no more losing clients to Shopify."</li>
+<li><strong>Store owner:</strong> "Add a T-shirt in 6 colours and 5 sizes in minutes. Change every price at once. See your store the way you think about it."</li>
+<li><strong>Developer:</strong> "Hooks, not hacks. Native CRUD and REST, no custom tables, no core edits, WordPress naming everywhere. Deactivate and it's gone."</li>
+</ul>
+<p><strong>Tagline candidates</strong> (to test, pick one): <em>"WooCommerce, without the learning curve."</em> · <em>"All of WooCommerce. None of the clutter."</em> · <em>"Own your store. Enjoy running it."</em></p>
+<p><strong>Words we use / avoid:</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Use</th>
+<th>Avoid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>simple, clear, calm, your store, switch back any time, works with your plugins</td>
+<td>revolutionary, AI-powered, Shopify-killer, "Woo" as a name, jargon like CRUD in customer copy</td>
+</tr>
+<tr class="even">
+<td>WordPress terms: Publish, Update, Regular price, Attributes &amp; Variations</td>
+<td>renamed concepts ("Items", "Listings") that agencies wouldn't recognise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Naming note: WordPress.org doesn't allow a plugin name or slug to <em>start</em> with a trademark, so "Simplified Admin for WooCommerce" (trademark last) is the right pattern. If we later want a short brand name for the Pro site and agency programme, keep "for WooCommerce" as the descriptor.</p>
+<h2 id="core-values-five-promises-we-can-keep-in-every-release">Core values: five promises we can keep in every release</h2>
+<p>Each value comes from the build plan's principles and is phrased as a promise to customers. A feature or a piece of copy that breaks one is changed.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Promise to customers</th>
+<th>What it means for us</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Clarity over cleverness</strong></td>
+<td>"You'll understand every screen the first time."</td>
+<td>Fewer options, WordPress naming, no hidden gestures; we cut features before we add settings</td>
+</tr>
+<tr class="even">
+<td><strong>Your store stays yours</strong></td>
+<td>"Your data never leaves WooCommerce."</td>
+<td>No own tables, no lock-in, no data sent anywhere without opt-in; Pro never holds features hostage in the free plugin</td>
+</tr>
+<tr class="odd">
+<td><strong>Always a way back</strong></td>
+<td>"Switch back any time. Nothing breaks, nothing is lost."</td>
+<td>Full-menu and classic-editor links on every screen; deactivation is tested every release</td>
+</tr>
+<tr class="even">
+<td><strong>A good neighbour</strong></td>
+<td>"Your other plugins keep working."</td>
+<td>Test the top extensions, fix conflicts fast, credit and support the WooCommerce ecosystem</td>
+</tr>
+<tr class="odd">
+<td><strong>Built by makers, for makers</strong></td>
+<td>"Made by an agency that uses it on real client stores."</td>
+<td>We dogfood on our own client stores, answer support ourselves, and publish a public changelog and roadmap</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="value-based-selling-price-against-the-hours-and-clients-it-saves">Value-based selling: price against the hours and clients it saves</h2>
+<p>Sell outcomes, not features. Every conversation lands on one of four value drivers, with numbers the buyer fills in themselves.</p>
+<h3 id="the-four-value-drivers">The four value drivers</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Driver</th>
+<th>For whom</th>
+<th>How to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Support hours saved</strong></td>
+<td>Agencies on care plans</td>
+<td>Admin "how do I…" tickets per store per month × time per ticket × hourly rate</td>
+</tr>
+<tr class="even">
+<td><strong>Clients retained</strong></td>
+<td>Agencies</td>
+<td>Clients lost to Shopify (or at risk) per year × yearly value (retainer + hosting + small projects)</td>
+</tr>
+<tr class="odd">
+<td><strong>Product setup time saved</strong></td>
+<td>Store owners</td>
+<td>Variable products added per month × minutes saved × value of their hour</td>
+</tr>
+<tr class="even">
+<td><strong>Migration avoided</strong></td>
+<td>Store owners considering Shopify</td>
+<td>One-off migration cost + subscription and app fees + possible transaction fees, over 3 years</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-examples-illustrative-to-replace-with-beta-data">Worked examples (illustrative, to replace with beta data)</h3>
+<p>These figures are assumptions for the sales calculator, not results. The beta is there to replace them.</p>
+<p><strong>Agency with 30 client stores on care plans, €75/hour</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Assumption</th>
+<th>Per year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Admin support time today</td>
+<td>45 min per store per month</td>
+<td>270 hours = €20,250</td>
+</tr>
+<tr class="even">
+<td>Reduction with a simpler admin</td>
+<td>40%</td>
+<td><strong>€8,100 saved</strong></td>
+</tr>
+<tr class="odd">
+<td>Faster handover training</td>
+<td>2 hours saved per new store, 8 new stores a year</td>
+<td><strong>€1,200 saved</strong></td>
+</tr>
+<tr class="even">
+<td>One client kept from migrating</td>
+<td>€2,400 yearly retainer</td>
+<td><strong>€2,400 kept</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Total value</strong></td>
+<td></td>
+<td><strong>≈ €11,700</strong></td>
+</tr>
+<tr class="even">
+<td>Agency licence (25 sites)</td>
+<td></td>
+<td>€399</td>
+</tr>
+<tr class="odd">
+<td><strong>Return</strong></td>
+<td></td>
+<td>≈ 29×</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Store owner, clothing, adds 15 variable products a month</strong></p>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Assumption</th>
+<th>Per year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Time per variable product today</td>
+<td>35 min</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Time with variations editor</td>
+<td>10 min (25 min saved)</td>
+<td>75 hours</td>
+</tr>
+<tr class="odd">
+<td>Value of the owner's hour</td>
+<td>€40</td>
+<td><strong>€3,000</strong></td>
+</tr>
+<tr class="even">
+<td>Pro, 1 site</td>
+<td></td>
+<td>€79</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Migration avoided:</strong> a Shopify migration for a mid-size catalogue typically costs an agency fee in the thousands, plus monthly plan and app fees, plus a transaction fee on third-party payment providers if Shopify Payments isn't used. Against that, €79–169 a year is an easy sell. <em>(Use the client's real quotes and Shopify's current price list in each conversation; plans and fees change.)</em></p>
+<p>Rule of thumb: our price should stay below <strong>10% of the value</strong> a customer can see on their own calculator. That leaves room for a clear "yes" without a discount.</p>
+<h3 id="discovery-questions">Discovery questions</h3>
+<p><strong>Agencies</strong></p>
+<ol type="1">
+<li>How many WooCommerce stores do you maintain, and how many are on fixed-price care plans?</li>
+<li>Roughly how many support questions a month are "how do I do X in the admin"?</li>
+<li>How long does a handover or training session take for a new store?</li>
+<li>Have you lost a client to Shopify (or had one ask about it) in the last two years? What was that client worth per year?</li>
+<li>What do you install today to make the admin client-friendly? What does that stack cost and break?</li>
+</ol>
+<p><strong>Store owners</strong></p>
+<ol type="1">
+<li>How many products have sizes, colours or other options? How many variations does your largest one have?</li>
+<li>How long does it take to add a new variable product? To change prices across a range?</li>
+<li>Who updates the store: you, staff, or your agency (and do they bill for it)?</li>
+<li>Have you considered moving to Shopify? What held you back?</li>
+</ol>
+<h3 id="objection-handling">Objection handling</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Objection</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"Another plugin on an already heavy site."</td>
+<td>It replaces several (menu editor, white label, variation bulk editor, swatches). It loads only in the admin, plus swatches on product pages.</td>
+</tr>
+<tr class="even">
+<td>"What if you stop maintaining it?"</td>
+<td>Your data is plain WooCommerce. Deactivate and the standard admin is back, untouched. That's a design rule, not a promise in small print.</td>
+</tr>
+<tr class="odd">
+<td>"Will it break my other plugins?"</td>
+<td>Their fields and menus stay, under "More settings" and the full menu. We test the 15 most-used extensions every release. Try it free on staging first.</td>
+</tr>
+<tr class="even">
+<td>"My client is already used to the WooCommerce admin."</td>
+<td>Each user can switch the simplified view off. Nobody is forced to change.</td>
+</tr>
+<tr class="odd">
+<td>"Why not just move them to Shopify?"</td>
+<td>Because migrating costs more than a decade of our licence, and the client gives up ownership and freedom. Make WooCommerce easy instead.</td>
+</tr>
+<tr class="even">
+<td>"The free version is enough."</td>
+<td>Great: use it, and leave a review. Pro is for agencies who want white label, advanced bulk edit and branded emails across many sites.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="proof-to-collect-during-the-beta">Proof to collect during the beta</h3>
+<p>Because we don't have customer results yet, we don't claim any. During the 2-week beta (and with opt-in usage data), measure:</p>
+<ul>
+<li>Time to set up a variable product, before and after (the plan already logs this).</li>
+<li>Number of admin support tickets per beta store, the month before vs. the beta month.</li>
+<li>Save errors and conflicts, per store and per plugin.</li>
+<li>A short interview per beta store at the end; quotes only with written permission.</li>
+</ul>
+<p>Those numbers become the first case studies, the calculator defaults and the landing-page proof.</p>
+<h2 id="pricing-generous-free-plugin-pro-priced-per-site-with-agency-tiers">Pricing: generous free plugin, Pro priced per site with agency tiers</h2>
+<h3 id="pricing-principles">Pricing principles</h3>
+<ol type="1">
+<li><strong>Free must be genuinely good.</strong> WordPress.org reviews and installs are our main acquisition channel; a crippled free plugin gets bad reviews. (It is also a WordPress.org rule: no locked features or licence checks in the free plugin.)</li>
+<li><strong>Charge for agency value, not for basic ease.</strong> The person who pays is usually the agency, for scale, branding and time saved.</li>
+<li><strong>Value metric: number of sites.</strong> Agencies understand it, it grows with their success, and it's how comparable WordPress plugins sell.</li>
+<li><strong>Annual licences with renewal.</strong> Funds compatibility work as WooCommerce changes. No lifetime deals at launch, except the capped founding offer below.</li>
+</ol>
+<h3 id="free-vs-pro-proposal">Free vs Pro (proposal)</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Free</th>
+<th>Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simplified admin menu + full-menu switch</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>Menu per user role (pin, hide, reorder)</td>
+<td>Basic (hide/reorder)</td>
+<td>Per role, presets, export/import between sites</td>
+</tr>
+<tr class="odd">
+<td>Variations editor: setup templates, attributes, table, inline edit</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>Bulk edit: set price, sale price, stock</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>Advanced bulk edit: % or € adjust, round to ,95, images per group, weight &amp; shipping, scheduled sale prices</td>
+<td>–</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>Storefront colour &amp; image swatches</td>
+<td>✓</td>
+<td>✓ + swatch styles, tooltips, "out of stock" display options</td>
+</tr>
+<tr class="odd">
+<td>Product editor and Products list</td>
+<td>✓</td>
+<td>✓ + saved custom views</td>
+</tr>
+<tr class="even">
+<td>Admin branding: logo and colours</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>Branded login page and WooCommerce emails</td>
+<td>–</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>White label (remove our name, own plugin name in menu)</td>
+<td>–</td>
+<td>Agency tiers</td>
+</tr>
+<tr class="odd">
+<td>Settings sync across client sites, multisite tools</td>
+<td>–</td>
+<td>Agency tiers</td>
+</tr>
+<tr class="even">
+<td>Support</td>
+<td>WordPress.org forum</td>
+<td>Priority email; agency: priority + onboarding call</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why this split: everything that fixes the core pain (variations, menu, swatches) stays free and earns reviews. Pro adds what saves time <em>at scale</em> (advanced bulk edit) and what agencies sell on to clients (branding, white label, multi-site tools). This refines the build plan's suggestion: basic bulk edit moves to free, because the variations story is weak without it and free users would otherwise hit a wall in the first five minutes.</p>
+<h3 id="pro-plans">Pro plans</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Plan</th>
+<th>Sites</th>
+<th>Price / year</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Store</strong></td>
+<td>1</td>
+<td>€79</td>
+<td>A single store owner</td>
+</tr>
+<tr class="even">
+<td><strong>Studio</strong></td>
+<td>5</td>
+<td>€169</td>
+<td>Freelancers, small portfolios</td>
+</tr>
+<tr class="odd">
+<td><strong>Agency</strong></td>
+<td>25</td>
+<td>€399</td>
+<td>Agencies — includes white label and settings sync</td>
+</tr>
+<tr class="even">
+<td><strong>Agency Unlimited</strong></td>
+<td>Unlimited</td>
+<td>€799</td>
+<td>Larger agencies, hosting companies by agreement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prices excluding VAT; show USD at the same numbers ($79 / $169 / $399 / $799) for the international WordPress.org audience. Renewals at the same price (no big renewal jump: it causes churn and bad reviews). 14-day money-back guarantee, no questions asked.</p>
+<p>Why these levels: €79 sits in the usual range for premium WooCommerce extensions, and our value story (thousands of euros a year for agencies) supports it easily. The jump from Studio to Agency is where white label lives, because that is what an agency resells. Anchor the page on Agency: it's the plan we most want sold, so it carries the "Most popular" label.</p>
+<h3 id="launch-and-agency-programme">Launch and agency programme</h3>
+<ul>
+<li><strong>Founding members:</strong> beta stores and the first 100 agencies get 40% off for as long as they renew. Creates urgency without a lifetime deal.</li>
+<li><strong>Agency partners:</strong> agencies on Agency or Unlimited can include Pro in their care plans and resell it to clients. Listed in a partner directory on our site once they have 3+ client stores live.</li>
+<li><strong>Referrals:</strong> 25% of the first-year payment for referred customers (affiliate link via the sales platform).</li>
+<li><strong>Hosting partners (later):</strong> a bundled offer for WooCommerce-focused hosts, priced per install. Not before v1.2.</li>
+</ul>
+<h3 id="how-we-sell-pro-freemius-for-launch">How we sell Pro: Freemius for launch</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Freemius</strong> (recommended for launch)</td>
+<td>Built for WordPress plugins: licensing, automatic updates for Pro, free-to-Pro upgrade flow, opt-in usage analytics in the same SDK, affiliates; acts as merchant of record, so it handles EU VAT and sales tax</td>
+<td>Revenue share (around 7% plus payment fees at the time of writing — check current rates); less control over checkout</td>
+</tr>
+<tr class="even">
+<td><strong>Lemon Squeezy</strong></td>
+<td>Merchant of record, simple checkout, licence keys</td>
+<td>Not WordPress-specific: we'd build the Pro update server and licence checks ourselves</td>
+</tr>
+<tr class="odd">
+<td><strong>Own WooCommerce store + licence plugin</strong></td>
+<td>Full control, lowest fees, we use our own product</td>
+<td>We handle VAT/OSS, invoicing, refunds and the update server ourselves: weeks of work before we've sold anything</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recommendation: start on Freemius to ship fast and get usage analytics with the required opt-in. Revisit our own store when Pro revenue makes the fee worth a few weeks of work (roughly at €100k/year).</p>
+<h2 id="next-steps">Next steps</h2>
+<div class="tw"><table class="stack">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Agree positioning statement, values and Free/Pro split</td>
+<td>This week</td>
+</tr>
+<tr class="even">
+<td>Write WordPress.org readme and landing page from the messaging hierarchy</td>
+<td>Week 2–3</td>
+</tr>
+<tr class="odd">
+<td>Build the agency value calculator (inputs from this document)</td>
+<td>Week 4</td>
+</tr>
+<tr class="even">
+<td>Set up Freemius account, plans and founding offer</td>
+<td>Week 5</td>
+</tr>
+<tr class="odd">
+<td>Pick 3–5 beta stores and agree what we measure</td>
+<td>Before week 6</td>
+</tr>
+<tr class="even">
+<td>Turn beta measurements into the first two case studies</td>
+<td>Weeks 7–8</td>
+</tr>
+<tr class="odd">
+<td>Launch: WordPress.org listing, Pro site, announcement to agency network</td>
+<td>After 1.0</td>
+</tr>
+</tbody>
+</table></div>
+</div></main>
+<footer class="band"><div class="in">Source: brand-positioning-pricing.md in the project repository. All value figures are assumptions until the beta measures them; no customer results are claimed.</div></footer>
+</body></html>
