@@ -37,3 +37,4 @@ npm run test:e2e           # Playwright against BASE_URL (default http://localho
 
 - `sawc_menu_items` – filter the simplified menu items.
 - `sawc_menu_user_eligible` – filter whether the current user gets the simplified menu.
+- `sawc_variations_editor_active` – filter whether the simplified variations editor replaces WooCommerce's Attributes and Variations tabs.

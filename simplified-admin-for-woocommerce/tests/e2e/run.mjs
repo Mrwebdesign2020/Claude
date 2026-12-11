@@ -325,6 +325,85 @@ await step( 'Saving applies the brand to the whole admin', async () => {
 	await page.screenshot( { path: `${ SHOTS }07-dashboard-branded.png` } );
 } );
 
+// Variations editor (Products › edit a variable product › Attributes & variations).
+
+const rowPrice = ( title ) =>
+	page.inputValue( `.sawc-row:has(.sawc-row__title:text-is("${ title }")) .sawc-money input >> nth=0` );
+
+async function openTshirt() {
+	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product&s=Essential`, { waitUntil: 'domcontentloaded' } );
+	await page.click( '.row-title:has-text("Essential Organic T-Shirt")' );
+	await page.waitForLoadState( 'load' );
+	await page.click( '.sawc_variants_options a' );
+	await page.waitForSelector( '.sawc-row' );
+}
+
+async function updateProduct() {
+	await Promise.all( [
+		page.waitForURL( /message=\d+/, { waitUntil: 'load' } ),
+		page.click( '.sawc-savebar-dark .sawc-button--primary' ),
+	] );
+	await page.click( '.sawc_variants_options a' );
+}
+
+await step( 'Variations editor lists the variations grouped by colour', async () => {
+	await openTshirt();
+	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
+	assert.equal( ( await page.textContent( '.sawc_variants_options .sawc-tab-count' ) )?.trim(), '12' );
+	assert.equal( await page.locator( '.sawc-group__header' ).count(), 3 );
+	// WooCommerce's own Attributes and Variations tabs are hidden for variable products.
+	assert.equal( await page.isVisible( '.attribute_options' ), false );
+	assert.equal( await page.isVisible( '.variations_options' ), false );
+	await page.screenshot( { path: `${ SHOTS }10-variations-editor.png`, fullPage: true } );
+} );
+
+await step( 'Changing a price and adding a colour saves with Update', async () => {
+	await page.fill( '.sawc-row:has(.sawc-row__title:text-is("Black / M")) .sawc-money input >> nth=0', '27.95' );
+	const colorInput = page.locator( '.sawc-attribute:has(input[value="Color"]) .sawc-values__input' );
+	await colorInput.fill( 'Olive' );
+	await colorInput.press( 'Enter' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 16 );
+	assert.equal( await page.locator( '.sawc-row .sawc-new' ).count(), 4 );
+	assert.match( await page.textContent( '.sawc-savebar-dark__count' ), /\d+ unsaved change/ );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 16 );
+	assert.equal( await page.locator( '.sawc-row .sawc-new' ).count(), 0 );
+	assert.equal( await rowPrice( 'Black / M' ), '27.95' );
+	assert.equal( await page.isVisible( '.sawc-savebar-dark' ), false );
+} );
+
+await step( 'Removing the colour again deletes its variations', async () => {
+	await page.click( '.sawc-chip:has-text("Olive") .sawc-chip__remove' );
+	await page.fill( '.sawc-row:has(.sawc-row__title:text-is("Black / M")) .sawc-money input >> nth=0', '29.95' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 12 );
+	assert.equal( await rowPrice( 'Black / M' ), '29.95' );
+} );
+
+await step( 'A new product starts from the Clothing template', async () => {
+	await page.goto( `${ BASE }/wp-admin/post-new.php?post_type=product`, { waitUntil: 'load' } );
+	await page.fill( '#title', 'E2E Variable Tee' );
+	await page.selectOption( '#product-type', 'variable' );
+	await page.click( '.sawc_variants_options a' );
+	await page.waitForSelector( '.sawc-empty' );
+	await page.screenshot( { path: `${ SHOTS }11-variations-empty.png` } );
+	await page.click( '.sawc-empty button:has-text("Clothing (Size + Color)")' );
+	const rows = page.locator( '.sawc-row' );
+	assert.equal( await rows.count(), 8 );
+	for ( let i = 0; i < 8; i++ ) {
+		await rows.nth( i ).locator( '.sawc-money input' ).first().fill( '20' );
+	}
+	await updateProduct();
+	await page.waitForSelector( '.sawc-row' );
+	assert.equal( await page.locator( '.sawc-row' ).count(), 8 );
+	assert.equal( await page.inputValue( '#original_post_status' ), 'publish' );
+	// Clean up.
+	await Promise.all( [ page.waitForURL( /trashed=1/ ), page.click( '#delete-action a' ) ] );
+} );
+
 await step( 'Branded login page', async () => {
 	await context.clearCookies();
 	await page.goto( `${ BASE }/wp-login.php`, {

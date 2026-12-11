@@ -4,3 +4,4 @@ build/
 *.zip
 .phpunit.result.cache
 tests/e2e/screenshots/
+.phpunit.cache/

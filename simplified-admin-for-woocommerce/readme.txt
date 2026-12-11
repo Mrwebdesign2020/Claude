@@ -54,4 +54,4 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 == Changelog ==
 
 = 0.1.0 =
-* First development version: simplified menu and branding.
+* First development version: simplified menu, branding, and the "Attributes & variations" editor for variable products.

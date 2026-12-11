@@ -10,5 +10,6 @@ module.exports = {
 		admin: path.resolve( __dirname, 'src/admin/index.ts' ),
 		colors: path.resolve( __dirname, 'src/admin/colors.scss' ),
 		settings: path.resolve( __dirname, 'src/settings/index.tsx' ),
+		variations: path.resolve( __dirname, 'src/variations/index.tsx' ),
 	},
 };

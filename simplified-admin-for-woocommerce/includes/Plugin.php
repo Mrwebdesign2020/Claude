@@ -10,6 +10,7 @@ namespace SimplifiedAdmin;
 use SimplifiedAdmin\Branding\Branding;
 use SimplifiedAdmin\Menu\Menu;
 use SimplifiedAdmin\Settings\SettingsPage;
+use SimplifiedAdmin\Variations\Editor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,6 +39,7 @@ final class Plugin {
 		( new Menu() )->register();
 		( new Branding() )->register();
 		( new SettingsPage() )->register();
+		( new Editor() )->register();
 	}
 
 	/**
