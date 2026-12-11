@@ -4,19 +4,19 @@
 
 ## The decision in one paragraph
 
-Keep the free plugin on WordPress.org. Without it we lose our main way to be found and to earn the reviews that buyers need before they pay. **But add the low step you suggested: a €29/year Store plan for one shop.** Rebuild everything above it around what agencies said they would pay for: white label, settings sync across client sites, a client handover mode and a compatibility promise. Sell those plans as *replacing* the plugins agencies already pay for. Five plans become: Free, Store €29, Studio €129 (10 sites), Agency €249 (40 sites), Unlimited €499. Each paid plan also comes as a lifetime licence. Black Friday is planned in as a yearly window.
+Keep the free plugin on WordPress.org. Without it we lose our main way to be found and to earn the reviews that buyers need before they pay. **But add a low step above it: a €59/year Store plan for one shop** (first proposed at €29, raised to €59 on 11 Dec). Rebuild everything above it around what agencies said they would pay for: white label, settings sync across client sites, a client handover mode and a compatibility promise. Sell those plans as *replacing* the plugins agencies already pay for. Five plans become: Free, Store €59, Studio €129 (10 sites), Agency €249 (40 sites), Unlimited €499. Each paid plan also comes as a lifetime licence. Black Friday is planned in as a yearly window.
 
-## Why not drop the free version and start at €29?
+## Why not drop the free version and start with a low paid plan?
 
-| | Paid-only from €29 | Free + €29 step (recommended) |
+| | Paid-only from €29 | Free + a low paid step (recommended) |
 |---|---|---|
 | WordPress.org listing | **Not possible.** WordPress.org only hosts plugins that are fully usable for free; no trialware or locked features | Listed: search, installs, reviews |
 | Trust (the #1 barrier at launch: 14 of 20 buyers) | Must be earned without reviews, installs or a free try | Free installs and reviews build it; 6-month panel showed trust falling from 70% to 33% of passes |
 | Against free rivals (BrikPanel, Dashify, ShopPanel) | A paid newcomer against three free products that already promise a "Shopify-like admin" | Free entry, paid where rivals have nothing (agency layer) |
-| Forces a decision on "free is enough" buyers (47%) | Yes, but most would just install a free rival | Partly: the €29 step gives single stores a cheap reason to pay |
-| Revenue per €29 customer | ≈ €25 after Freemius' share and payment fees (check current rates); one 20-minute support ticket wipes out a year's margin | Same, so the €29 plan must be self-service (docs and forum, no email support) |
+| Forces a decision on "free is enough" buyers (47%) | Yes, but most would just install a free rival | Partly: the Store step gives single stores a cheap reason to pay |
+| Revenue per low-plan customer | At €29: ≈ €25 after Freemius' share and payment fees (check current rates); one 20-minute support ticket wipes out a year's margin | At €59: ≈ €53, enough for light email support |
 
-**Verdict:** €29 works as a *step* above free, not as a *replacement* for free. The panel numbers support it. For store owners, €29 is the lowest price before "too cheap to be any good" sets in (acceptable range €29–€99), and their median "bargain" answer was €37. It sits at the bottom edge of what they accept, so don't go lower.
+**Verdict:** a low paid plan works as a *step* above free, not as a *replacement* for free. **€59 is the better step than €29.** For store owners, €59 is the point where as many call it a bargain as call it expensive, inside their acceptable range of €29–€99. €29 sat at the "too cheap to be any good" edge and left no margin for support. The trade-off is that €59 is above their median "bargain" answer (€37), so fewer store owners will convert than at €29. Each one is worth twice as much and costs less to serve per euro.
 
 ## The rebuilt plans
 
@@ -25,8 +25,8 @@ The value metric is still the number of sites. What changes is the reason to pay
 | | **Free** | **Store** | **Studio** | **Agency** | **Unlimited** |
 |---|---|---|---|---|---|
 | Sites | any | 1 | 10 | 40 | unlimited |
-| Per year | €0 | **€29** | **€129** | **€249** | **€499** |
-| Lifetime | — | €79 | €349 | €649 | €1,199 |
+| Per year | €0 | **€59** | **€129** | **€249** | **€499** |
+| Lifetime | — | €149 | €349 | €649 | €1,199 |
 | For | everyone, via WordPress.org | a store owner | freelancers | small agencies | mid-sized agencies, hosts |
 | Simplified menu, switch back any time | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Variations editor: templates, table, inline edit | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -42,7 +42,7 @@ The value metric is still the number of sites. What changes is the reason to pay
 | Central sync: push preset changes from one site to all client sites | – | – | – | ✓ | ✓ |
 | Per-client branding profiles | – | – | – | ✓ | ✓ |
 | **Compatibility promise** (below) | – | – | ✓ | ✓ | ✓ |
-| Support | forum | forum + docs | email, 2 working days | priority, 1 working day | priority + onboarding call |
+| Support | forum | email, 3 working days | email, 2 working days | priority, 1 working day | priority + onboarding call |
 
 What moved compared with the agreed split:
 - **Per-role menus and the branded login and emails moved up to Studio.** They are agency features; store owners didn't value them.
@@ -77,7 +77,7 @@ Price sensitivity from the 6-month panel (Van Westendorp), per segment. The scri
 
 | Segment | Acceptable range | Least resistance | Bargain = expensive | Old plan | New plan |
 |---|---|---:|---:|---|---|
-| Store owners (24) | €29–€99 | €50 | €59 | €79: inside | **€29**: bottom edge |
+| Store owners (24) | €29–€99 | €50 | €59 | €79: inside | **€59**: on the balance point |
 | Freelancers (28) | €49–€249 | €50 | €129 | €169 (5 sites): inside | **€129** (10 sites): on the balance point |
 | Small agencies (34) | €80–€400 | €80 | €199 | €399 (25 sites): at the ceiling | **€249** (40 sites): just above balance, well inside |
 | Mid-sized agencies (14) | €152–€798 | €153 | €350 | €799: **above** range | **€499**: inside |
@@ -87,7 +87,7 @@ The old plans sat at or past the top of every range. The new ones sit in the mid
 ## What we give up, and the revenue picture
 
 - **Lower list prices.** The agency plans drop by 38% at both levels (€399 → €249, €799 → €499). That is fine only if more agencies buy. In the panel, price was the reason for just 1 of 99 passes, so the lower prices alone won't sell Pro. The new agency features have to do that.
-- **The €29 plan is mainly a ladder,** not revenue. It turns some "free is enough" store owners into paying customers and reviewers. It must cost us almost no support.
+- **The €59 Store plan is mainly a ladder,** not revenue. It turns some "free is enough" store owners into paying customers and reviewers. Keep its support light (email, 3 working days, docs first).
 - Revenue still has to come from the agency plans. Rough shape, to be modelled in `/founder-cfo`: 100 Studio, 60 Agency and 15 Unlimited customers is about €35k a year before fees. Each 10 extra Agency customers adds about €2.5k.
 
 ## Still to prove
