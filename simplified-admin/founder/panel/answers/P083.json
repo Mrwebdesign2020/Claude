@@ -1,0 +1,13 @@
+{
+  "id": "P083",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "I'd put the free version on two or three client stores and see how it behaves, but I'm not paying mid-year when my menu editor and swatches licences are already paid until January. If it holds up, it goes on the list when I question renewals.",
+  "objection": "It's six months old. I'd be moving 25-odd client stores off plugins I know onto one I don't, and €899 lifetime on something that young is a bet that the developer is still around in three years.",
+  "would_change_my_mind": "Proof it fully replaces both my white-label menu plugin and my swatches plugin on a real client store, with settings sync working, so the 25-site plan costs less than the two renewals combined.",
+  "price_too_cheap": 79,
+  "price_cheap": 199,
+  "price_expensive": 449,
+  "price_too_expensive": 650
+}

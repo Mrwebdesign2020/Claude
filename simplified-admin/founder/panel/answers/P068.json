@@ -1,0 +1,13 @@
+{
+  "id": "P068",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six months and 45 reviews is too young for me to build it into stores I'll be maintaining for years. If anything I'd try the free version on one store first, and the free version already covers the variations editor, which is the part I'd actually want.",
+  "objection": "If this agency loses interest or WooCommerce changes something big, I'm stuck with an admin layer on every store I built and I have to strip it out. Rounding prices and branded login pages don't justify yet another plugin.",
+  "would_change_my_mind": "Another year or two of steady updates, plus running the free version on my own store for a few months without it slowing the admin or clashing with anything.",
+  "price_too_cheap": 25,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

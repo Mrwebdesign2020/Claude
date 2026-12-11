@@ -1,0 +1,13 @@
+{
+  "id": "P050",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I already pay every year for a menu/white-label plugin and a swatches plugin, so most of Pro just duplicates what my clients' sites already have. I might put the free variations editor on one store to see if it cuts down my Monday support emails, but I'm not paying €249 a year to replace tools that already work.",
+  "objection": "Another plugin on sites that are already heavy, overlapping with two plugins I already renew, and if it breaks something after a WooCommerce update it's my phone that rings, not theirs.",
+  "would_change_my_mind": "If it could fully replace both my menu/white-label plugin and my swatches plugin across all client sites for less than I pay for those two combined, and it proved light on a real store, I'd switch.",
+  "price_too_cheap": 29,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

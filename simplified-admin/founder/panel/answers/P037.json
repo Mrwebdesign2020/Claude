@@ -1,0 +1,13 @@
+{
+  "id": "P037",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives my clients the cleaner menu and the variations editor, and that's what would cut my Monday 'how do I...' emails. Round-to-,95 and branded logins are nice, but they don't justify €249 a year coming out of a fixed care-plan fee I can't easily raise.",
+  "objection": "I'd be paying for the 10-site plan out of my own margin, and I don't see which Pro feature saves me enough support time to cover it. Lifetime at €599 is a big chunk of my month for a plugin that's only been around six months.",
+  "would_change_my_mind": "If a couple of my clients kept asking me to bulk-change prices by percentage, or wanted the admin white-labelled as my own care plan, and I could pass the cost on to them.",
+  "price_too_cheap": 30,
+  "price_cheap": 99,
+  "price_expensive": 179,
+  "price_too_expensive": 279
+}

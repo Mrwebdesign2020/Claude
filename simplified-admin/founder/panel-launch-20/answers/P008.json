@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "I'd need the 5-site plan at least, and €169 every year is exactly the kind of renewal I cut in January. I'd install the free version on one client store to see if it holds up, but I'm not paying yearly for a brand-new plugin with no track record.",
+  "objection": "Another yearly licence on top of the pile, from a plugin nobody's heard of. If it breaks after a WooCommerce update or clashes with my other plugins, I'm the one fixing it at night for my clients, and the 40% founding discount only lasts as long as I keep renewing.",
+  "would_change_my_mind": "A lifetime deal for 5 to 10 sites around €150 to €200 one-off, plus a few months of seeing it survive WooCommerce updates without breaking anything.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 90,
+  "price_too_expensive": 130
+}

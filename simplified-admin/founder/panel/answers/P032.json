@@ -1,0 +1,13 @@
+{
+  "id": "P032",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "I'd install the free version on a couple of client stores and see if clients actually stop calling me about variations, but I'm not paying €899 lifetime for 25 sites in the middle of the year. A six-month-old plugin with 2,000 installs is exactly the kind of thing I wait on until Black Friday or a launch deal.",
+  "objection": "Lifetime at €899 is four and a half years of the yearly price, from a product that's only been out six months; if the agency behind it loses interest, my lifetime licence is worth nothing.",
+  "would_change_my_mind": "A Black Friday or AppSumo-style lifetime deal around €300 to €400 for 25 sites with white label and settings sync included.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P030",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I keep client sites lean, and this is one more plugin that touches the whole admin on every store I look after. At most I'd try the free version on the one client who keeps emailing me about variations, and I doubt the Pro extras would earn €249 a year from me.",
+  "objection": "It's an extra layer over the whole admin on stores I'm responsible for. If it slows the backend or breaks after a WooCommerce update, those support emails land on my Monday, not theirs, and €599 lifetime is a big bet on a plugin that's only six months old.",
+  "would_change_my_mind": "Proof it replaces something I already pay for, like my current bulk-edit or swatches plugin, with measured admin load times, plus a client who would pay for the simpler admin themselves.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 180,
+  "price_too_expensive": 260
+}

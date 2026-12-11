@@ -1,0 +1,13 @@
+{
+  "id": "P055",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The variations editor would genuinely save me hours every week, but I'd install the free version on a staging copy first and live with it for a few months before paying. After the last admin plugin wrecked a site on an update, I don't hand over money to something that's only six months old.",
+  "objection": "Six months and 45 reviews is not a track record. If the agency loses interest or gets busy with clients, I'm stuck with a plugin wired into how I edit every product, and the next WooCommerce update could break it.",
+  "would_change_my_mind": "Seeing it survive a major WooCommerce update cleanly while I'm on the free version, plus a clear public promise about what happens to my lifetime or yearly licence if they stop development.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 129
+}

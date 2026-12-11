@@ -1,0 +1,13 @@
+{
+  "id": "P075",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I'd put the free version on one or two client stores first, because the free menu and swatches already cover a lot of what I pay for now. I'm not paying €249 a year or €599 lifetime until I've seen it survive a couple of WooCommerce updates on real client sites, and my current licences are already paid up for the year.",
+  "objection": "I already pay renewals for a menu editor and a swatches plugin. If I switch, I have to migrate every client store and trust a plugin that's six months old with 45 reviews. If the agency behind it loses interest, that lifetime licence is worth nothing.",
+  "would_change_my_mind": "If the free version runs cleanly on my client stores for a couple of months and I can drop both of my current paid plugins, I'd buy the 10-site plan, probably lifetime, because it would replace two yearly renewals.",
+  "price_too_cheap": 39,
+  "price_cheap": 129,
+  "price_expensive": 249,
+  "price_too_expensive": 349
+}

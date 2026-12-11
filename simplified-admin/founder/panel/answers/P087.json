@@ -1,0 +1,13 @@
+{
+  "id": "P087",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not rolling a six-month-old admin plugin out across 40-plus client stores. I'd put the free version on one or two of our own test stores and watch it through a couple of WooCommerce updates before I paid for anything.",
+  "objection": "An admin plugin broke a client site on me once and I spent days cleaning up. 45 reviews and 2,000 installs is a small sample, and the unlimited plan only pays off if I put it everywhere. That's exactly where one bad update hurts most. It also doesn't say whether it replaces any plugins we already pay for, so right now it looks like one more bill.",
+  "would_change_my_mind": "Three months of it running clean on our own test stores through WooCommerce updates, plus a clear statement of which paid plugins it replaces so the cost nets out.",
+  "price_too_cheap": 99,
+  "price_cheap": 299,
+  "price_expensive": 599,
+  "price_too_expensive": 999
+}

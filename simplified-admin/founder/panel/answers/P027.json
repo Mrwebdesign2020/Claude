@@ -1,0 +1,13 @@
+{
+  "id": "P027",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six months old, 45 reviews and 2,000 installs isn't enough for me to roll something that rewires the admin across 40-plus client stores. I'd put the free version on two or three of our own test and friendly-client sites first and watch it through a WooCommerce update or two before paying for anything.",
+  "objection": "If it breaks on the next WooCommerce release or clashes with some client's checkout or SEO plugin, my team takes the support calls on dozens of stores at once, and a small agency's plugin can be abandoned the moment they lose interest.",
+  "would_change_my_mind": "Seeing it survive a couple of major WooCommerce updates on our own pilot stores without a single conflict, plus a client actually telling us the simpler admin stopped them asking about Shopify.",
+  "price_too_cheap": 100,
+  "price_cheap": 300,
+  "price_expensive": 600,
+  "price_too_expensive": 1000
+}

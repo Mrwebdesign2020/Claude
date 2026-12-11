@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives me the variations editor and basic bulk edit, which is the part I'd actually use. Branded login pages, role menus and white label are agency stuff; I run one store myself, so I don't see what €79 a year gets me.",
+  "objection": "It's another plugin hooking into the product editor on a store with hundreds of variable products. If it slows the admin or breaks after a WooCommerce update, I'm the one fixing it on a Monday morning, and paying for Pro doesn't change that risk.",
+  "would_change_my_mind": "If I'd run the free version for a couple of months with no conflicts, and the percentage price changes and ,95 rounding saved me real hours during a sale, I'd consider the single-site plan.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

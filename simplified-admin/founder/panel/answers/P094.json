@@ -1,0 +1,13 @@
+{
+  "id": "P094",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason": "The free version already gives me the variations editor and swatches, which is what I actually need for my one store. €199 lifetime for one site is not a deal in my book, so I'd install the free one and wait for a Black Friday price.",
+  "reason_code": "price",
+  "objection": "I've been burned by yearly renewals before, and a 'lifetime' licence at €199 for a single shop is more than I pay for most lifetime deals, for features like rounding prices to ,95 that are nice but not essential.",
+  "would_change_my_mind": "A Black Friday or AppSumo-style lifetime deal around €79 for one site.",
+  "price_too_cheap": 15,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 89
+}

@@ -2,12 +2,12 @@
   "id": "P008",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "price",
-  "reason": "I'd need the 5-site plan at least, and €169 every year is exactly the kind of renewal I cut in January. I'd install the free version on one client store to see if it holds up, but I'm not paying yearly for a brand-new plugin with no track record.",
-  "objection": "Another yearly licence on top of the pile, from a plugin nobody's heard of. If it breaks after a WooCommerce update or clashes with my other plugins, I'm the one fixing it at night for my clients, and the 40% founding discount only lasts as long as I keep renewing.",
-  "would_change_my_mind": "A lifetime deal for 5 to 10 sites around €150 to €200 one-off, plus a few months of seeing it survive WooCommerce updates without breaking anything.",
-  "price_too_cheap": 20,
-  "price_cheap": 50,
-  "price_expensive": 90,
-  "price_too_expensive": 130
+  "reason_code": "need",
+  "reason": "The variations editor is the part I'd actually use every week, and that's in the free version. I'd install free, see if it holds up on my catalogue, and I don't need branded logins or role menus for a store I run myself.",
+  "objection": "I already know the normal WooCommerce admin, and the Pro extras like branded emails and per-role menus are for agencies, not someone running one store alone. Percentage price changes are nice but I do a sale maybe a few times a year.",
+  "would_change_my_mind": "If the free version saved me real hours on weekly product uploads and Pro added something for that same job, like copying a full variation setup from one product to the next or bulk image-per-colour that works reliably, I'd pay the €79.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 129
 }

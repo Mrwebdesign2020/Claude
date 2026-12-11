@@ -1,0 +1,13 @@
+{
+  "id": "P086",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Fewer 'how do I add a size' calls would really help my care plans, but I'd put the free version on two or three client stores first and see if the calls actually drop. I'm not paying €399 a year for 25 sites, or locking client admins into it, on a plugin that's six months old.",
+  "objection": "Six months and 2,000 installs isn't a track record. If I roll this out to 25 client stores and train them on it, and it's abandoned in two years or breaks after a WooCommerce update, I'm the one ripping it out and retraining everyone for free.",
+  "would_change_my_mind": "Another year of steady updates, plus the free version cutting support calls on my test stores. And a clear promise on what happens to the stores if development stops, like it falling back cleanly to the standard admin.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 350,
+  "price_too_expensive": 600
+}

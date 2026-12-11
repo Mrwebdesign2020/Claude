@@ -1,0 +1,13 @@
+{
+  "id": "P071",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I'd install the free version on the client who keeps mentioning Shopify, because the menu and variations editor are the part that would keep them on WooCommerce. Pro's extras like role menus and branded login are nice, but they don't solve a problem my clients are paying me to fix right now.",
+  "objection": "2,000 installs and six months old is still young for something I'd put on every client store, and yearly renewals across 5 or 10 sites add up for features the free version mostly covers already. Lifetime at €399 or €599 is a big bet on a plugin that might not be around in three years.",
+  "would_change_my_mind": "A client actually needing percentage price changes across hundreds of variations, or another year of steady updates so I'd trust the 10-site lifetime with white label enough to bill it into my maintenance plans.",
+  "price_too_cheap": 39,
+  "price_cheap": 89,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P093",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives me the variations editor and basic bulk edit, which is the part that actually saves me time. I'd put free on one or two client stores first and see if it slows things down before I pay €249 a year for the 10-site plan.",
+  "objection": "It's another plugin on stores that are already heavy, and I'm the one who gets the call when an update breaks checkout. Pro's extras like branded login and role menus are nice, but I can live without them.",
+  "would_change_my_mind": "If the free version proves light and stable on my client stores for a couple of months and clients notice the cleaner admin, then the white label and settings sync on the 10-site plan would be worth paying for, probably as a lifetime licence.",
+  "price_too_cheap": 39,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
+}

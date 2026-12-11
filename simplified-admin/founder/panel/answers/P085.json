@@ -1,0 +1,13 @@
+{
+  "id": "P085",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I'd install the free version on a couple of client stores. The variations editor and swatches would probably let me drop the swatches plugin I already pay for. But rounding prices to ,95 and branded login pages aren't things my clients ask for, and I already pay for white label elsewhere.",
+  "objection": "The free version already does what I need. Pro is another yearly renewal on a pile I'm already paying for, and €249 a year for the 10-site plan is a lot on my income just to get white label I already have.",
+  "would_change_my_mind": "If Pro could fully replace both my white-label/menu plugin and my swatches plugin at the 10-site tier, so my yearly costs went down overall, I'd switch.",
+  "price_too_cheap": 30,
+  "price_cheap": 80,
+  "price_expensive": 150,
+  "price_too_expensive": 220
+}

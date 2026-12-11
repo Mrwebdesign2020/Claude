@@ -1,0 +1,13 @@
+{
+  "id": "P077",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already does the menu and the swatches I'm paying for now, so the smart move is to try free and cancel one of my renewals in January, not add another €79 licence. Round-to-,95 and % price changes are nice for sales, but I do those a few times a year and can live with the basic bulk edit.",
+  "objection": "45 reviews in six months could easily be the agency's own clients and friends, and I've been burned before by a plugin that touches my product editor and then breaks on a WooCommerce update. I'm not stacking another yearly fee on a six-month-old plugin.",
+  "would_change_my_mind": "If after a couple of months on the free version it fully replaces both my menu plugin and my swatches plugin without breaking anything, and Pro costs less than what I'd save by cancelling those two.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 69,
+  "price_too_expensive": 99
+}

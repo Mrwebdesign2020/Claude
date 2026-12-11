@@ -1,0 +1,13 @@
+{
+  "id": "P028",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The how-do-I calls eat my care-plan margin and that Shopify question worried me, so I get the appeal. But I'm not putting a paid plugin on 25 client stores before I've run the free version on two or three of them for a couple of months and watched what happens to load times and update conflicts.",
+  "objection": "These sites are already heavy. One more plugin hooking into the admin on every client store means one more thing that can break on a WooCommerce update, and I'm the one who gets the call when it does.",
+  "would_change_my_mind": "If the free version ran on a few of my heaviest client stores for a month with no slowdown and no breakage, and support calls actually went down, I'd buy the 25-site plan.",
+  "price_too_cheap": 60,
+  "price_cheap": 199,
+  "price_expensive": 399,
+  "price_too_expensive": 600
+}

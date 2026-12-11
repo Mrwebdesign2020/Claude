@@ -1,0 +1,13 @@
+{
+  "id": "P061",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd put the free version on one or two of my own test stores and watch it through a couple of WooCommerce updates before I let it near client sites. Paying €399 a year for 25 sites in the first month, for a plugin that hooks into the admin of every store I look after, is not how I work after the last time.",
+  "objection": "If it breaks after a WooCommerce update, it breaks on twenty-odd client stores at once and I'm the one cleaning up and apologising. Six months and 45 reviews isn't long enough for me to know how it behaves.",
+  "would_change_my_mind": "Three or four months of the free version running on my own test stores through WooCommerce updates without a single issue, and then it's January when I review licences anyway.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

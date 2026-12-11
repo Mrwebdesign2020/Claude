@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd put the free version on one or two of my own test stores and see how it holds up, but I'm not putting a brand-new plugin with no reviews across 25 client stores on care plans and paying €399 for the privilege. Every January I cut licences, I don't add untested ones.",
+  "objection": "It's a new plugin with no reviews and no track record. If it breaks after a WooCommerce update, or the developer gives up in a year, I'm the one explaining to 25 clients why their admin looks different, and I've trained them on something that's gone.",
+  "would_change_my_mind": "Six months of the free version running cleanly through WooCommerce updates on a few of my client stores, plus real reviews from other agencies, and then the founding 40% off the 25-site plan would get me to buy.",
+  "price_too_cheap": 49,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

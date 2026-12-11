@@ -1,0 +1,13 @@
+{
+  "id": "P045",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives me the menu, the variations grid and swatches, so I'd install that on a couple of client stores and drop my swatches plugin. Pro at €249 a year for my site count is one more renewal, and I'm not convinced it fully replaces the white-label tool I already pay for.",
+  "objection": "It's one more yearly bill on top of plugins I already renew, and I'd only save money if it really replaces my white-label and swatches plugins on every client site, which I can't know until I've lived with it for a while.",
+  "would_change_my_mind": "Proof, after a few months on the free version, that Pro's white label and settings sync can fully replace my current white-label plugin, so the net cost is roughly zero.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 300
+}

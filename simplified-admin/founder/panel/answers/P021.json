@@ -1,0 +1,13 @@
+{
+  "id": "P021",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My clients already know the normal WooCommerce admin and rarely complain about it, so paying €399 a year for the 25-site plan to change what they see is hard to justify when I'm already cutting licences every January. The free variations editor might be worth testing on my own site, but that's as far as I'd go for now.",
+  "objection": "I've had an admin plugin break a client site after an update and I spent days cleaning it up. Putting another layer over the admin on 25 client stores means 25 places it can break, and I'm the one who gets the angry call.",
+  "would_change_my_mind": "Several clients asking me outright for an easier way to manage their size and colour variations, after I'd run the free version on a couple of stores for a few months with no update problems.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

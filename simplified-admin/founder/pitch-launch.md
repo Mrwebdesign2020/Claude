@@ -1,0 +1,6 @@
+Simplified Admin for WooCommerce: a WordPress plugin that makes the WooCommerce admin as simple as Shopify's, without moving your store. A cleaner menu, a product editor that is easy to read, and a variations editor where you set up a T-shirt in 6 colours and 5 sizes in minutes and change every price at once, like a spreadsheet.
+Your products, orders and other plugins stay normal WooCommerce. Switch back to the standard admin with one click, or deactivate it, and nothing is lost.
+Free on WordPress.org: menu, variations editor, basic bulk edit, colour and image swatches on the product page, your logo and colours in the admin.
+Pro, per year: €79 for 1 site, €169 for 5 sites, €399 for 25 sites, €799 for unlimited sites. Pro adds advanced bulk edit (adjust by %, round prices to ,95, images per colour), menus per user role, a branded login page and emails; the 25-site and unlimited plans add white label and settings sync across client sites. 14-day money-back guarantee.
+Brand new: launching in early 2027, built by a web agency that uses it on its own client stores. Founding members get 40% off for as long as they renew.
+For this question, "buy" means paying for the Pro plan that fits the number of sites you manage; give prices per year for that plan.

@@ -1,0 +1,13 @@
+{
+  "id": "P097",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not rolling a six-month-old admin plugin out across 80-odd client stores and paying €799 a year for it. I'd put the free version on our own site and one friendly client for a few months first, and if it breaks something I'm the one cleaning it up at midnight.",
+  "objection": "Six months and 2,000 installs is nothing. If the agency behind it loses interest or gets busy, I've trained my clients on an admin that's dead and I'm stuck ripping it out of every store.",
+  "would_change_my_mind": "A year or more of clean updates with no breakage on our test stores, plus something in writing about long-term maintenance, like a source-code escrow or a promise that the lifetime licence stays supported.",
+  "price_too_cheap": 150,
+  "price_cheap": 350,
+  "price_expensive": 700,
+  "price_too_expensive": 1100
+}

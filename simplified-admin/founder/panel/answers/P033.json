@@ -1,0 +1,13 @@
+{
+  "id": "P033",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already does the menu and swatches, so I'd install it on a couple of client stores and maybe drop my swatches plugin. White label is what would replace my other paid plugin, but that only comes with the 10-site plan at €249 a year, which is a lot more than I pay now.",
+  "objection": "Pro doesn't replace my bills, it just adds a bigger one. The free version covers what my clients actually notice, and paying €249 a year just to get white label is too much for my size of business.",
+  "would_change_my_mind": "White label and settings sync on the 5-site plan at around €169, so I could cancel both my current plugins and come out even or ahead.",
+  "price_too_cheap": 29,
+  "price_cheap": 89,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

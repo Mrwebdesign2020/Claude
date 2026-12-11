@@ -2,12 +2,12 @@
   "id": "P001",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "trust",
-  "reason": "I don't pay for a plugin that launched last week with zero reviews, zero active installs and no support history, least of all one that hooks into the admin on every store I build. I might try the free version on a staging site, but Pro waits until the WordPress.org page shows me it's still maintained and actually answers support threads.",
-  "objection": "It's a new plugin with no reviews yet. If the agency behind it loses interest in a year, I'm left with clients trained on an admin that no longer gets updates.",
-  "would_change_my_mind": "Six months of a solid WordPress.org track record: a 4.5+ rating from a few dozen real reviews, a few thousand active installs, regular updates and support threads that get answered quickly.",
-  "price_too_cheap": 40,
-  "price_cheap": 99,
-  "price_expensive": 199,
-  "price_too_expensive": 300
+  "reason_code": "timing",
+  "reason": "I'd put the free version on a couple of client stores and see if it holds up, but I'm not paying €799 a year or €1,799 up front in a random week. If it's any good it'll show up on a Black Friday or AppSumo-style lifetime deal and I'll grab the unlimited licence then.",
+  "objection": "It's another plugin on stores that are already heavy, across 40-plus client sites, and if it slows the admin down or breaks on a WooCommerce update, it's my team fielding the tickets. A €799 yearly renewal on top of everything else we already renew is hard to justify.",
+  "would_change_my_mind": "A limited unlimited-sites lifetime deal around €600-800, ideally after the free version has run on a few of my client stores for a month without slowing them down.",
+  "price_too_cheap": 99,
+  "price_cheap": 249,
+  "price_expensive": 499,
+  "price_too_expensive": 799
 }

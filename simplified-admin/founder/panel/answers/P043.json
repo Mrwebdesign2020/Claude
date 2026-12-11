@@ -1,0 +1,13 @@
+{
+  "id": "P043",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not putting an admin-layer plugin on 25 client stores off the back of 45 reviews and six months of history. At most I'd run the free version on one or two of my own sites for a few months and see if it survives some WooCommerce updates without breaking anything.",
+  "objection": "If an update breaks the admin on 25 client stores at once, I'm the one cleaning up and explaining it on care-plan clients' time. 45 reviews could easily be friends and early fans, and an agency side project can get dropped once it stops paying.",
+  "would_change_my_mind": "A year or more of clean updates that I've watched myself on the free version, plus agency peers I trust saying they run Pro across their client stores without problems.",
+  "price_too_cheap": 79,
+  "price_cheap": 199,
+  "price_expensive": 399,
+  "price_too_expensive": 600
+}

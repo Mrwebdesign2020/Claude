@@ -1,0 +1,13 @@
+{
+  "id": "P099",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd put the free version on my own test site and maybe one low-risk client store first and watch it through a couple of WooCommerce updates. I'm not paying €249 a year until I've seen it not break anything on my watch.",
+  "objection": "Last time an admin plugin broke a client site after an update, I was the one cleaning it up for free. 45 reviews and six months of history is too thin for me to bet a dozen client stores on, and yearly renewals across all of them add up fast.",
+  "would_change_my_mind": "A few months of the free version surviving updates cleanly on my client stores, plus a lifetime 10-site deal closer to €399 so I'm not paying renewals forever.",
+  "price_too_cheap": 39,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 300
+}

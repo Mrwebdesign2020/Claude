@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The thing that would actually save me support calls is the variations editor and the cleaner menu, and those are free, so I'd install the free version on a couple of client stores and see. With the number of stores I build I'd be on the 25-site plan at €399 a year, and on my income I'm not paying that for % price rounding and a branded login for a plugin that doesn't exist yet.",
+  "objection": "It's brand new and from an agency I've never heard of. If I put it on every client store under my care plan and it breaks on a WooCommerce update or they stop maintaining it, I'm the one fielding the calls and ripping it out.",
+  "would_change_my_mind": "A few months of the free version running on my client stores without breaking on WooCommerce updates, plus clear proof the Pro bulk edit and role menus cut my 'how do I' calls, at a founding price near €150 a year for the plan that covers my stores.",
+  "price_too_cheap": 15,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 300
+}

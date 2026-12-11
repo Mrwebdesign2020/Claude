@@ -1,0 +1,13 @@
+{
+  "id": "P072",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not paying €399 a year to roll this out across 25 client stores on the strength of 45 reviews. I'd put the free version on one or two of my own care-plan sites first and see if the support emails on Monday get fewer or more.",
+  "objection": "It's another plugin on stores that are already heavy, and it overlaps with the menu editor and swatches plugins I already renew. If it breaks after a WooCommerce update, I'm the one fixing it on 25 sites at once.",
+  "would_change_my_mind": "Three months running the free version on a few client stores without a conflict, plus proof I can drop my current white-label and swatches plugins so the cost is a swap rather than an extra.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 350,
+  "price_too_expensive": 550
+}

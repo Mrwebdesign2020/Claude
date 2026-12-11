@@ -1,0 +1,13 @@
+{
+  "id": "P088",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The free version already gives me the variations editor, which is the part my clients would actually notice, so I'd run that on one or two client stores first. I'm not putting a paid licence across 10 client sites on a plugin that's six months old, however good 45 reviews look.",
+  "objection": "Six months and 2,000 installs is not long. If the agency gets bored or gets acquired, I'm the one who has to rip it out of a dozen client stores and explain why the admin changed again.",
+  "would_change_my_mind": "A year or more of steady updates plus a clear statement of what happens to Pro features and my sites if development stops, and a client leaning toward Shopify that I need to keep happy right now.",
+  "price_too_cheap": 49,
+  "price_cheap": 129,
+  "price_expensive": 249,
+  "price_too_expensive": 349
+}

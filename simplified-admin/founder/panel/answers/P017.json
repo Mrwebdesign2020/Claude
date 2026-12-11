@@ -2,12 +2,12 @@
   "id": "P017",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "trust",
-  "reason": "I'm not putting a brand-new plugin from an unknown agency on 40-plus client stores. I've already cleaned up after an admin plugin that broke a site on an update, and €799 a year for unlimited doesn't buy me back that weekend.",
-  "objection": "What happens to my clients' stores if they stop updating it, or a WooCommerce update breaks it? 'Switch back with one click' is fine on paper, but I have no track record to judge it by and I'm the one who takes the client's angry call.",
-  "would_change_my_mind": "Six to twelve months of a stable free version on WordPress.org with good reviews and quick fixes after WooCommerce updates. Then I'd test it on a couple of our own stores before I paid for unlimited.",
-  "price_too_cheap": 150,
-  "price_cheap": 350,
-  "price_expensive": 700,
-  "price_too_expensive": 1200
+  "reason_code": "habit",
+  "reason": "My clients already know the normal WooCommerce admin, and the free version gives me the variations editor, which is the part that actually solves the 'should we move to Shopify' question. I'd put the free one on two or three stores and see if anyone notices before paying for 25 sites.",
+  "objection": "Changing the admin on 20-odd client stores means retraining people and fielding support calls on my care plans, and the Pro extras (role menus, branded login, % bulk edit) are nice-to-haves, not something a client would pay me more for.",
+  "would_change_my_mind": "Clients on the free version telling me it saved them time, plus white label and settings sync on a cheaper tier so I could roll it out under my own agency name across all care-plan stores in one go.",
+  "price_too_cheap": 50,
+  "price_cheap": 150,
+  "price_expensive": 350,
+  "price_too_expensive": 600
 }

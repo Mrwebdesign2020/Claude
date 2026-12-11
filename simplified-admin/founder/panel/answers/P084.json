@@ -1,0 +1,13 @@
+{
+  "id": "P084",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already covers the part I care about, the variations grid and basic bulk edit. Rounding to ,95 and branded logins are nice, but they don't justify €799 a year across our client stores. I'd run the free one on a few test sites first anyway.",
+  "objection": "I've had an admin plugin break a client site after an update before. Putting a six-month-old plugin from a small agency on 100+ client stores is a lot of exposure, and paying for Pro doesn't make that risk any smaller.",
+  "would_change_my_mind": "Running the free version without problems on a handful of our stores through a couple of WooCommerce updates, and then needing white label plus settings sync to manage them all from one place.",
+  "price_too_cheap": 99,
+  "price_cheap": 249,
+  "price_expensive": 499,
+  "price_too_expensive": 799
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P059",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd install the free version on a couple of client stores and see how it holds up, but I'm not dropping €899 or more on a lifetime licence for a plugin that's six months old, and I don't do yearly renewals across 25 sites. If it's still updated next November I'll grab the lifetime deal on Black Friday.",
+  "objection": "Six months isn't a track record. If the agency behind it loses interest in two years, my lifetime licence is worth nothing and I'm stuck ripping it out of 25 client stores.",
+  "would_change_my_mind": "A Black Friday or AppSumo-style lifetime deal on the 25-site or unlimited plan at roughly half price, ideally with a public roadmap or a pledge about what happens to licences if development stops.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

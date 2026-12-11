@@ -1,0 +1,13 @@
+{
+  "id": "P025",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The track record looks solid enough that I'd install the free version on a staging copy, but the free variations editor and basic bulk edit cover most of what I actually struggle with. I wouldn't pay for Pro until I've lived with free through a WooCommerce update or two and hit a wall.",
+  "objection": "I only run one store myself, so role menus, branded logins and white label do nothing for me. The only Pro feature I'd really use is the % price adjust with ,95 rounding, and I'm not sure that's worth €79 every year on its own.",
+  "would_change_my_mind": "Running a big sale across a few hundred variable products and finding the free bulk edit can't do a percentage change with rounding, so I'm stuck editing by hand again.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 79,
+  "price_too_expensive": 120
+}

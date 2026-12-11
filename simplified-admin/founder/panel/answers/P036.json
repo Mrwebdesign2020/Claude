@@ -1,0 +1,13 @@
+{
+  "id": "P036",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "It's a whole admin layer on top of WooCommerce, and my rule is that a plugin only goes on a client site if it replaces something. The variations grid sounds nice, but I set those up myself in an afternoon, and my clients rarely touch them. Maybe I'd test the free version on my own staging site, but I'm not paying €249 a year to put an extra dependency on ten client stores.",
+  "objection": "45 reviews and six months on the market is nothing. Half of those could be the agency's friends and early fans. If this plugin gets abandoned or breaks after a WooCommerce update, I'm the one clients call, and I'd be cleaning it off a dozen sites.",
+  "would_change_my_mind": "A client asking for it by name because they're stuck on variations, plus proof it adds no admin load time and leaves nothing behind when deactivated, from someone in my agency Slack who's run it for a year.",
+  "price_too_cheap": 40,
+  "price_cheap": 90,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

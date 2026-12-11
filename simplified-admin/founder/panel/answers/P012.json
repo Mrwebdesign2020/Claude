@@ -2,12 +2,12 @@
   "id": "P012",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "trust",
-  "reason": "The variations editor hits my weekly pain, but I'm not putting a brand-new plugin with zero reviews on paying clients' stores and paying €169 for it in month one. I'd install the free version on one store, and the free tier already covers most of what I'd use.",
-  "objection": "No reviews, no track record. If it breaks a client's checkout or gets abandoned after a year, I'm the one cleaning it up and taking the phone call.",
-  "would_change_my_mind": "A few months of solid WordPress.org reviews and update history, plus the free version surviving a couple of WooCommerce updates on my own test store without trouble.",
-  "price_too_cheap": 29,
-  "price_cheap": 89,
-  "price_expensive": 199,
-  "price_too_expensive": 299
+  "reason_code": "need",
+  "reason": "I'd put the free version on a couple of client stores first. A simpler variations editor might cut my Monday support emails, but the Pro extras like role menus and a branded login are things I already handle with Admin Menu Editor and a white-label plugin. €249 a year for the 10-site plan is a new bill I can't pass on to clients on fixed care fees.",
+  "objection": "It's one more yearly bill. Most of what Pro adds overlaps with plugins I already pay for, and the bit that actually saves me support time is in the free version anyway.",
+  "would_change_my_mind": "If after a month on the free version my clients' 'how do I change a price' emails clearly dropped, and Pro let me cancel at least one plugin I pay for now, like my white-label or bulk edit plugin, so it costs me about nothing overall.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 249
 }

@@ -1,0 +1,13 @@
+{
+  "id": "P042",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "If anything I'd install the free version first, since the variations editor is the part I actually struggle with. Rounding prices to ,95 and a branded login page are nice, but they don't give me a reason to pay €79 a year when I'm already wondering whether to just move to Shopify.",
+  "objection": "My site is already heavy with plugins, and I don't know if this will slow things down or clash with what I have. The free part probably covers what I need anyway.",
+  "would_change_my_mind": "If after a few weeks on the free version I found myself doing seasonal price changes across hundreds of variations by hand, and the Pro percentage bulk edit clearly saved me hours, I'd pay for the single-site plan.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 129
+}

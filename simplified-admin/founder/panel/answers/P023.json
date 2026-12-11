@@ -1,0 +1,13 @@
+{
+  "id": "P023",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "Every 'how do I add a size' call eats into my fixed care-plan fee, and white label plus settings sync across client sites is exactly what I'd otherwise script myself. I'd run the free version on two or three client stores for a couple of weeks, and if the calls drop I take the 25-site plan, probably yearly first rather than locking in €899.",
+  "objection": "Yearly renewals stack up with every other plugin I already resell, and I'm not handing a lifetime fee to a six-month-old plugin that could be abandoned or break on the next WooCommerce update across 25 client stores.",
+  "would_change_my_mind": "If the free version doesn't actually cut client support calls in the first couple of weeks, or an update breaks a client store, I'm out.",
+  "price_too_cheap": 79,
+  "price_cheap": 199,
+  "price_expensive": 449,
+  "price_too_expensive": 650
+}

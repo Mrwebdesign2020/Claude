@@ -1,0 +1,13 @@
+{
+  "id": "P052",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "My clients already know the normal WooCommerce admin, and I'm not going to retrain them or add another layer to every build. At most I'd put the free version on my own test store and watch it for a few more months before paying for anything.",
+  "objection": "45 reviews and 2,000 installs is still small, and if I roll it out across a dozen client stores and the developer slows down or a WooCommerce update breaks it, I'm the one fielding the support calls.",
+  "would_change_my_mind": "A client actually asking me for an easier variations editor, plus another year of clean updates and a few hundred more reviews from agencies running it on many stores.",
+  "price_too_cheap": 49,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
+}

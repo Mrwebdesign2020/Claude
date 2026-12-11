@@ -1,0 +1,13 @@
+{
+  "id": "P098",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six months old, 45 reviews and 2,000 installs is too thin for me to put it on client stores yet; half those reviews could be the agency's own clients and friends. I'd install the free version on my own staging site and watch the support forum for a few months before paying for anything.",
+  "objection": "A young plugin that rewrites the admin is exactly the kind of thing that breaks after a WooCommerce update or gets abandoned, and then I'm the one explaining it to 10 clients. I can't tell yet if the 4.7 stars are real users.",
+  "would_change_my_mind": "Another year of steady updates with reviews from people I can see are real store owners, plus the free variations editor saving me real hours on my own weekly product uploads.",
+  "price_too_cheap": 49,
+  "price_cheap": 129,
+  "price_expensive": 249,
+  "price_too_expensive": 399
+}

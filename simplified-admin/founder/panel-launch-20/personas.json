@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Ezra",
+  "age": 52,
+  "segment": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+  "income": 97000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks WordPress.org rating, active installs, last-updated date and support threads before installing anything.",
+  "objection": "It's a new plugin with no reviews yet",
+  "habit": "you build two or three new WooCommerce stores a quarter"
+ },
+ {
+  "id": "P002",
+  "name": "Ben",
+  "age": 44,
+  "segment": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+  "income": 63000,
+  "behaviour": "Plugin minimalist",
+  "behaviour_how": "Avoids adding plugins to client sites; every new one must replace something or prove it won't slow the admin.",
+  "objection": "Will it break my other plugins or after a WooCommerce update?",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P003",
+  "name": "June",
+  "age": 26,
+  "segment": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+  "income": 53000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks WordPress.org rating, active installs, last-updated date and support threads before installing anything.",
+  "objection": "My clients are already used to the normal WooCommerce admin",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ },
+ {
+  "id": "P004",
+  "name": "Callum",
+  "age": 30,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 99000,
+  "behaviour": "Care-plan maintainer",
+  "behaviour_how": "Charges clients a fixed monthly fee for maintenance and absorbs every 'how do I…' support call in that fee.",
+  "objection": "€799 a year for unlimited sites is more than I pay for any other plugin",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P005",
+  "name": "Julian",
+  "age": 46,
+  "segment": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+  "income": 74000,
+  "behaviour": "Burned before",
+  "behaviour_how": "Once had an admin plugin break a client site after an update and had to clean up the mess.",
+  "objection": "What happens to my store if they stop updating it?",
+  "habit": "a client asked about Shopify last month"
+ },
+ {
+  "id": "P006",
+  "name": "Olivia",
+  "age": 39,
+  "segment": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+  "income": 42000,
+  "behaviour": "Care-plan maintainer",
+  "behaviour_how": "Charges clients a fixed monthly fee for maintenance and absorbs every 'how do I…' support call in that fee.",
+  "objection": "Another plugin on an already heavy site",
+  "habit": "you spend Monday mornings answering client support emails"
+ },
+ {
+  "id": "P007",
+  "name": "Rafael",
+  "age": 41,
+  "segment": "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
+  "income": 160000,
+  "behaviour": "Lifetime-deal hunter",
+  "behaviour_how": "Prefers lifetime licences, waits for Black Friday or AppSumo-style offers, dislikes yearly renewals.",
+  "objection": "My clients are already used to the normal WooCommerce admin",
+  "habit": "you read WordPress newsletters and agency Slack groups"
+ },
+ {
+  "id": "P008",
+  "name": "Min",
+  "age": 53,
+  "segment": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+  "income": 40000,
+  "behaviour": "Lifetime-deal hunter",
+  "behaviour_how": "Prefers lifetime licences, waits for Black Friday or AppSumo-style offers, dislikes yearly renewals.",
+  "objection": "Will it break my other plugins or after a WooCommerce update?",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P009",
+  "name": "Oscar",
+  "age": 49,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 114000,
+  "behaviour": "Already stacks paid tools",
+  "behaviour_how": "Already pays for a menu editor or white-label plugin and a variation swatches plugin, and renews them every year.",
+  "objection": "Why pay every year when a free plugin might do this?",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ },
+ {
+  "id": "P010",
+  "name": "Declan",
+  "age": 50,
+  "segment": "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
+  "income": 134000,
+  "behaviour": "Care-plan maintainer",
+  "behaviour_how": "Charges clients a fixed monthly fee for maintenance and absorbs every 'how do I…' support call in that fee.",
+  "objection": "Why pay every year when a free plugin might do this?",
+  "habit": "you read WordPress newsletters and agency Slack groups"
+ },
+ {
+  "id": "P011",
+  "name": "Luis",
+  "age": 33,
+  "segment": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+  "income": 41000,
+  "behaviour": "Care-plan maintainer",
+  "behaviour_how": "Charges clients a fixed monthly fee for maintenance and absorbs every 'how do I…' support call in that fee.",
+  "objection": "€799 a year for unlimited sites is more than I pay for any other plugin",
+  "habit": "you build two or three new WooCommerce stores a quarter"
+ },
+ {
+  "id": "P012",
+  "name": "Felix",
+  "age": 48,
+  "segment": "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
+  "income": 69000,
+  "behaviour": "Already stacks paid tools",
+  "behaviour_how": "Already pays for a menu editor or white-label plugin and a variation swatches plugin, and renews them every year.",
+  "objection": "It's a new plugin with no reviews yet",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ },
+ {
+  "id": "P013",
+  "name": "Malik",
+  "age": 37,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 88000,
+  "behaviour": "Burned before",
+  "behaviour_how": "Once had an admin plugin break a client site after an update and had to clean up the mess.",
+  "objection": "Another plugin on an already heavy site",
+  "habit": "you read WordPress newsletters and agency Slack groups"
+ },
+ {
+  "id": "P014",
+  "name": "Dev",
+  "age": 32,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 100000,
+  "behaviour": "Plugin minimalist",
+  "behaviour_how": "Avoids adding plugins to client sites; every new one must replace something or prove it won't slow the admin.",
+  "objection": "Why pay every year when a free plugin might do this?",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P015",
+  "name": "Chloe",
+  "age": 48,
+  "segment": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+  "income": 37000,
+  "behaviour": "Plugin minimalist",
+  "behaviour_how": "Avoids adding plugins to client sites; every new one must replace something or prove it won't slow the admin.",
+  "objection": "Will it break my other plugins or after a WooCommerce update?",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ },
+ {
+  "id": "P016",
+  "name": "Maya",
+  "age": 34,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 126000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks WordPress.org rating, active installs, last-updated date and support threads before installing anything.",
+  "objection": "Why pay every year when a free plugin might do this?",
+  "habit": "you spend Monday mornings answering client support emails"
+ },
+ {
+  "id": "P017",
+  "name": "Noah",
+  "age": 43,
+  "segment": "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
+  "income": 100000,
+  "behaviour": "Burned before",
+  "behaviour_how": "Once had an admin plugin break a client site after an update and had to clean up the mess.",
+  "objection": "What happens to my store if they stop updating it?",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ },
+ {
+  "id": "P018",
+  "name": "Tess",
+  "age": 55,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 127000,
+  "behaviour": "Shopify-curious",
+  "behaviour_how": "Clients (or you yourself) keep asking whether moving to Shopify would make managing products easier.",
+  "objection": "It's a new plugin with no reviews yet",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P019",
+  "name": "Elle",
+  "age": 43,
+  "segment": "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+  "income": 41000,
+  "behaviour": "Shopify-curious",
+  "behaviour_how": "Clients (or you yourself) keep asking whether moving to Shopify would make managing products easier.",
+  "objection": "Another plugin on an already heavy site",
+  "habit": "you renew plugin licences every January and question each one"
+ },
+ {
+  "id": "P020",
+  "name": "Tariq",
+  "age": 44,
+  "segment": "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+  "income": 100000,
+  "behaviour": "Already stacks paid tools",
+  "behaviour_how": "Already pays for a menu editor or white-label plugin and a variation swatches plugin, and renews them every year.",
+  "objection": "Why pay every year when a free plugin might do this?",
+  "habit": "you add new products to your store every week, each with 10 to 40 variations"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "P080",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "I'd install the free version on a couple of client stores and see if the variations editor survives a WooCommerce update or two. Paying €599 lifetime for the 10-site plan in the middle of the year makes no sense when I can wait for a Black Friday deal, and €249 a year is one more renewal I'd be arguing with myself about every January.",
+  "objection": "It's a six-month-old plugin from a small agency. A lifetime licence only pays off if they're still around in three years, and I've been burned by lifetime deals where the developer vanished or quietly stopped updating.",
+  "would_change_my_mind": "A Black Friday or AppSumo-style lifetime deal around €300 to €350 for 10 sites, after the free version has run on my stores through a few WooCommerce updates without breaking anything.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 179,
+  "price_too_expensive": 260
+}

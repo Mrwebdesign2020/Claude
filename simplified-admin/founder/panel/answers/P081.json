@@ -1,0 +1,13 @@
+{
+  "id": "P081",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six months and 45 reviews is too short a track record for me to put it on client stores I'm responsible for. I'd install the free version on one store first and watch it through a couple of WooCommerce updates before paying for anything.",
+  "objection": "If it breaks a client's store or conflicts with their other plugins after a WooCommerce update, I'm the one who gets the call and eats the hours, and a young plugin from a small agency could also just get abandoned.",
+  "would_change_my_mind": "Running the free version on a client store for two or three months through WooCommerce updates without a single conflict, and a client asking for the simpler admin so I can pass the cost on to them.",
+  "price_too_cheap": 30,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 300
+}

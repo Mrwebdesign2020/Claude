@@ -1,0 +1,13 @@
+{
+  "id": "P070",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "With 40 to 150 stores I'd be looking at the €799 unlimited plan, and nothing in that list clearly kills a plugin I already pay for. I'd try the free version on a few client sites first and leave Pro for January when I review licences.",
+  "objection": "It's one more bill and one more plugin on every client site. Bulk edit by percent and a branded login are nice, but I can't point to a licence I'd cancel because of it, and I don't know what it does to admin speed across 100 stores.",
+  "would_change_my_mind": "A clear list of the paid plugins it replaces (swatches, bulk price editor, white label or admin menu editor) that adds up to more than €799 a year, plus proof it doesn't slow the admin.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

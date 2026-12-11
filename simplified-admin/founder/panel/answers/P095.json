@@ -1,0 +1,13 @@
+{
+  "id": "P095",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "The free version already gives me the variations editor and basic bulk edit, which is the part I actually need. I'd install free, see if it survives a couple of WooCommerce updates, and only grab Pro lifetime if it shows up discounted on Black Friday or an AppSumo-style deal; €199 full price for one store isn't something I pay in a normal week.",
+  "objection": "Will it clash with my other plugins or break after the next WooCommerce update, and am I paying €199 up front for a lifetime licence from a small agency that might drop the plugin in two years?",
+  "would_change_my_mind": "A Black Friday lifetime deal around €99 for one site, after the free version has run on my store through a WooCommerce update without breaking anything.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 79,
+  "price_too_expensive": 120
+}

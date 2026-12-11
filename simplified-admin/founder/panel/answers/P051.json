@@ -1,0 +1,13 @@
+{
+  "id": "P051",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free variations editor is the bit I'd actually use, and I'd put that on one or two client stores first to see if it slows the admin. The Pro extras like role menus, branded login and emails are nice-to-haves my clients don't ask for, so I'm not paying €249 a year for them in month one.",
+  "objection": "It's one more plugin on client sites. If a WooCommerce update breaks it, I'm the one fielding the calls, and 2,000 installs after six months isn't long enough to show me how it holds up over a couple of years.",
+  "would_change_my_mind": "If after a few months on free it hasn't broken anything and the settings sync plus white label really saves me setup time on new builds, I'd pay for the 10-site plan, but only at around €150 a year.",
+  "price_too_cheap": 30,
+  "price_cheap": 99,
+  "price_expensive": 180,
+  "price_too_expensive": 260
+}

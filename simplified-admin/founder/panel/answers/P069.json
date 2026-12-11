@@ -1,0 +1,13 @@
+{
+  "id": "P069",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason": "The free version already gives me the cleaner menu and the variations editor, which is the part that matters when a client starts asking about Shopify. I'd run the free one on my store for a couple of months first, and nothing in Pro is something I can't live without yet.",
+  "reason_code": "need",
+  "objection": "Another admin layer sitting on top of WooCommerce is one more thing that can break after an update, and I'm the one who absorbs the support calls when it does. Six months on the market isn't long enough for me to trust it.",
+  "would_change_my_mind": "A week of fiddling with price changes across hundreds of variations that the % adjust and ,95 rounding in Pro would have done in minutes, after the free version has run through a couple of WooCommerce updates without breaking anything.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 149
+}

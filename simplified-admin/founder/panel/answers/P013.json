@@ -3,11 +3,11 @@
   "buys": false,
   "purchases_first_month": 0,
   "reason_code": "trust",
-  "reason": "I'm not putting a brand-new admin plugin from an unknown agency on 20-plus client stores I'm paid to keep stable. I've cleaned up after an admin plugin breaking a client site once, and the care-plan margin doesn't cover doing that again.",
-  "objection": "It hooks into the product editor and variations on every client site, and it hasn't been through a single WooCommerce major update yet. If it breaks after an update, I'm the one answering the client at 9pm, not them.",
-  "would_change_my_mind": "Six months or more of a clean track record through WooCommerce and WordPress updates, with people I trust in my agency Slack groups vouching for it on real client stores. Then I'd test it on one or two sites first.",
-  "price_too_cheap": 79,
-  "price_cheap": 149,
-  "price_expensive": 299,
-  "price_too_expensive": 450
+  "reason": "The free version already gives me the variations editor and the cleaner menu, so I'd put that on two or three client stores first and see if the 'how do I' calls actually drop. I'm not tying ten client sites to a plugin that's six months old until I know it'll still be around and updated.",
+  "objection": "Six months is nothing. If I roll this out to all my clients and train them on it, and the agency loses interest in two years, I'm stuck ripping it out of every store and retraining everyone on my own unpaid time.",
+  "would_change_my_mind": "A few months of the free version on my own client stores without it breaking on a WooCommerce update, plus clear proof the support calls went down. Then the 10-site plan with white label is worth it.",
+  "price_too_cheap": 40,
+  "price_cheap": 120,
+  "price_expensive": 249,
+  "price_too_expensive": 400
 }

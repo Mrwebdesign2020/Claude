@@ -1,0 +1,13 @@
+{
+  "id": "P056",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already does the part that would cut my support calls: the cleaner menu and the variations editor. Percentage price changes and branded login pages are nice, but my clients don't ask for them, and I'm not adding another €169 a year to my January renewal pile for them.",
+  "objection": "Pro only adds extras on top of a free plugin that already solves my real problem. On my income, every yearly licence has to save me actual hours, and I can't see these extras doing that.",
+  "would_change_my_mind": "If white label and settings sync were in the 5-site plan, so I could roll out one locked-down, branded admin to all my client stores and stop answering the same 'where is that button' calls.",
+  "price_too_cheap": 15,
+  "price_cheap": 49,
+  "price_expensive": 99,
+  "price_too_expensive": 149
+}

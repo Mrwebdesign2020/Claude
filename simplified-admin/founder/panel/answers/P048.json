@@ -1,0 +1,13 @@
+{
+  "id": "P048",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already gives me the cleaner menu and the variations editor, which is what my clients actually complain about. I'd roll the free one out on a few client stores first and only pay for Pro once someone asks for white label or I'm tired of setting each site up by hand.",
+  "objection": "With 25-odd client sites I'm looking at €399 a year or €899 lifetime for a plugin that's only six months old. Lifetime from a small agency that could drop it next year feels like a gamble, and yearly renewals pile up on top of everything else I already pay for.",
+  "would_change_my_mind": "If clients started pushing to leave for Shopify and white label plus settings sync clearly saved me hours a month on care plans, I'd buy the 25-site plan and charge it into the care plan fee.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 500
+}

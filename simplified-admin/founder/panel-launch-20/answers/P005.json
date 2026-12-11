@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not putting a brand-new admin plugin on paying clients' stores, not after the last one broke a site on update and I ate the cleanup. I might try the free version on a staging copy of one store, but paying for 25 sites on day one isn't happening.",
+  "objection": "What happens to my clients' stores if this agency loses interest in a year? It's a plugin launching in 2027 with no track record, and I'm the one who gets the angry phone call when an update breaks a variations page.",
+  "would_change_my_mind": "Seeing it run for six months or more on WordPress.org with regular updates, good reviews from other freelancers, and proof it stays compatible with WooCommerce releases. If a client asking about Shopify actually liked the simpler admin in a demo, that would help too.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 450
+}

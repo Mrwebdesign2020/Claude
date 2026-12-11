@@ -1,0 +1,13 @@
+{
+  "id": "P064",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Fewer 'how do I add a size' calls would genuinely save my team time, but I'm not putting a six-month-old plugin across 100+ client stores and paying €799 a year for it. I'd put the free version on two or three of our own stores and see how it behaves through a couple of WooCommerce updates first.",
+  "objection": "If this agency loses interest or gets acquired in two years, I've trained 100 clients on an admin that disappears and I eat the support fallout inside a fixed fee.",
+  "would_change_my_mind": "A year or more of steady updates plus a written promise that a dropped plugin leaves stores on the standard admin with no cleanup, and then a trial of Pro unlimited on our real client stores before the January licence review.",
+  "price_too_cheap": 150,
+  "price_cheap": 349,
+  "price_expensive": 799,
+  "price_too_expensive": 1200
+}

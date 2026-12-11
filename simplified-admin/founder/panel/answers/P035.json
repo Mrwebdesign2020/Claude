@@ -1,0 +1,13 @@
+{
+  "id": "P035",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "With 40 to 150 client stores I'm looking at the unlimited plan, and I'm not putting €799 a year behind a six-month-old plugin with 45 reviews. I'd run the free version on two or three of our own test stores through a WooCommerce update or two before Pro is even on the table.",
+  "objection": "2,000 installs is small. I've got no idea yet how it plays with the page builders, product add-on plugins and custom fields across our client stores, and if a WooCommerce update breaks the variations editor I'm the one taking 100 support tickets.",
+  "would_change_my_mind": "Two or three months of the free version running clean on our own stores through at least one major WooCommerce release, plus a support thread history that shows conflicts with common plugins getting fixed quickly.",
+  "price_too_cheap": 99,
+  "price_cheap": 299,
+  "price_expensive": 599,
+  "price_too_expensive": 999
+}

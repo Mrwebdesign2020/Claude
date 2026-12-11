@@ -1,0 +1,13 @@
+{
+  "id": "P047",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "The free version already fixes what bugs me: the messy menu and setting up shirts in every size and colour. I'd install it gladly, but adjusting by percentage and rounding to ,95 is something I do a few times a year, and a branded login page means nothing when I'm the only one logging in.",
+  "objection": "I have one store and I run it myself. Most of Pro is agency stuff like white label, role menus and syncing settings across sites, so I'd be paying €79 a year for one or two things I could live without.",
+  "would_change_my_mind": "If I run a big seasonal sale and spend a whole evening changing prices on hundreds of variations by hand in the free version, I'd pay for the % bulk edit the next morning.",
+  "price_too_cheap": 10,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 99
+}

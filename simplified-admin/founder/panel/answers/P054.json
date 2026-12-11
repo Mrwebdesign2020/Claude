@@ -1,0 +1,13 @@
+{
+  "id": "P054",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Another plugin on an already heavy client site is exactly what I avoid, and nothing in Pro replaces something I already run. At most I'd test the free variations editor on the one client who keeps asking about Shopify, and only pay if that client actually notices the difference.",
+  "objection": "It doesn't say what it does to admin speed, and it's a whole admin layer from a six-month-old plugin I'd then have to babysit across a dozen client stores for years.",
+  "would_change_my_mind": "Proof it adds no measurable admin load and lets me remove an existing bulk-edit or swatches plugin, plus a client willing to pay for it as part of their maintenance fee.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 249
+}

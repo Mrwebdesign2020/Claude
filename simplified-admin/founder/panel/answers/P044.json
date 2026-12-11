@@ -1,0 +1,13 @@
+{
+  "id": "P044",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'm not putting a six-month-old plugin on 25 client sites and tying my care plans to it. I'd put the free version on my own store and maybe one friendly client first, and only think about Pro once it's proven itself over a year or more.",
+  "objection": "If this agency loses interest or gets bought in two years, I'm the one ripping it off 25 client stores and explaining it to every client. Six months and 45 reviews doesn't tell me it will still be maintained in three years.",
+  "would_change_my_mind": "A year or more of steady updates plus proof it adds no admin slowdown, and a lifetime or agency deal that covers my client sites without me paying €400 every year on a bet.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

@@ -2,12 +2,12 @@
   "id": "P006",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "need",
-  "reason": "The free version already has the part that might cut my Monday 'how do I add a size' emails: the cleaner menu and the variations editor. I'd put that on one client store and watch it for a couple of months before paying anything, and I'm not paying €399 a year for the 25-site plan for my 8 or so stores just to get white label and settings sync from a plugin that doesn't exist yet.",
-  "objection": "It's another plugin on stores that are already heavy, from a brand-new vendor. If it slows the admin, clashes with some other plugin or gets abandoned in a year, I'm the one cleaning it up across every client site, and that eats the care-plan fee I already get paid.",
-  "would_change_my_mind": "Running the free version on a client store for a month and seeing the support emails actually drop with no conflicts, plus a 10-site tier somewhere around €150 to €200 a year so I'm not paying for 25.",
-  "price_too_cheap": 30,
-  "price_cheap": 99,
-  "price_expensive": 199,
-  "price_too_expensive": 299
+  "reason_code": "trust",
+  "reason": "I'd install the free version and use the variations editor, because that's the bit that actually saves me time. But I'm not paying yearly for a plugin that's six months old when the free part already covers most of what I'd use.",
+  "objection": "Six months is not long. If the agency gets bored or busy and stops updating it, I'm stuck with a store built around an abandoned plugin and I've paid for nothing.",
+  "would_change_my_mind": "Running the free version for a few months without it breaking on a WooCommerce update, then hitting a big sale where I need the percentage price changes and rounding across hundreds of variants.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 120
 }

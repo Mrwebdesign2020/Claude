@@ -1,0 +1,13 @@
+{
+  "id": "P063",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Six months and 45 reviews isn't long enough for me to put it on client stores I'm on the hook for. At most I'd run the free version on my own test site for a couple of months, and I wouldn't pay for Pro until it had made it through a few WooCommerce major updates without breaking anything.",
+  "objection": "Another admin layer on sites that are already heavy. If an update breaks a client's product editor, I'm the one doing unpaid cleanup at midnight, and a 14-day refund doesn't cover that.",
+  "would_change_my_mind": "A year or more of clean updates across WooCommerce releases, plus proof that deactivating it really leaves nothing behind, ideally confirmed by another freelancer I know who runs it on client stores.",
+  "price_too_cheap": 30,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 300
+}

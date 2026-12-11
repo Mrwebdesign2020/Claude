@@ -2,12 +2,12 @@
   "id": "P019",
   "buys": false,
   "purchases_first_month": 0,
-  "reason": "If anything I'd install the free version first and see if the variations editor actually saves me time. I'm not paying for Pro on a plugin that hasn't even launched yet when the free part might be all I need.",
   "reason_code": "need",
-  "objection": "It's another plugin on a site that's already slow and heavy, from a brand nobody's heard of. If it breaks something or the company disappears next year, I'm the one cleaning up, and every January I'm already cutting licences, not adding them.",
-  "would_change_my_mind": "Using the free version for a couple of months through a sale season and seeing that the percentage price changes and ,95 rounding really save me hours, without slowing the admin down.",
-  "price_too_cheap": 15,
-  "price_cheap": 35,
-  "price_expensive": 69,
-  "price_too_expensive": 99
+  "reason": "My clients already know the normal WooCommerce admin, and the free version covers the variations editor that would actually stop the 'should we move to Shopify' questions. I'd try the free plugin on two or three client stores first, not drop €399 a year on a 25-site plan before I see anyone use it.",
+  "objection": "Retraining clients on a different admin means more Monday-morning support emails, not fewer, and the Pro extras like branded login and role menus are nice-to-haves my care plan clients won't pay me extra for.",
+  "would_change_my_mind": "If the free version on a few client stores clearly cut my support emails about products and variations, I'd buy the 25-site plan for white label and settings sync so I can roll it out across all my care plan stores in one go.",
+  "price_too_cheap": 60,
+  "price_cheap": 150,
+  "price_expensive": 300,
+  "price_too_expensive": 500
 }

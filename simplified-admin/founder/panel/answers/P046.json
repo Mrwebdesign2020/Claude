@@ -1,0 +1,13 @@
+{
+  "id": "P046",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "I'd try the free version on one or two client stores first, and honestly the variations editor and basic bulk edit are what I'd actually use. Branded logins and role menus are nice, but €399 a year for 25 sites is real money on my income for things my clients aren't asking for.",
+  "objection": "I've had an admin plugin break a client site after an update and I spent days cleaning up. Putting something that rewrites the admin on 25 client stores means one bad update hits all of them at once, and six months on the market isn't long enough for me to trust that.",
+  "would_change_my_mind": "If after a few months on the free version my clients kept asking for white label and I found myself repeating the same settings on every store, the settings sync might pay for itself in saved Monday mornings.",
+  "price_too_cheap": 49,
+  "price_cheap": 129,
+  "price_expensive": 249,
+  "price_too_expensive": 399
+}

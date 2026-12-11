@@ -2,12 +2,12 @@
   "id": "P007",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "price",
-  "reason": "With 40 to 150 client stores I'm on the unlimited plan, so that's €799 every year, or about €480 with the founding discount, and it renews forever for a plugin nobody has heard of yet. My clients already know the normal WooCommerce admin, so I'd install the free version on a few stores and wait for a lifetime deal.",
-  "objection": "Another yearly renewal on a brand new plugin that could get abandoned or bumped in price, and I'd have to retrain clients who are fine with the standard admin.",
-  "would_change_my_mind": "A lifetime licence for unlimited sites on a launch or AppSumo-style deal, somewhere around €300 to €400 one-off.",
-  "price_too_cheap": 49,
-  "price_cheap": 149,
-  "price_expensive": 299,
-  "price_too_expensive": 450
+  "reason_code": "need",
+  "reason": "I already pay every year for a white-label menu plugin and a swatches plugin, and the free version here covers most of what I'd use. I'd try the free variations editor on one client store, but I can't justify another yearly renewal when my clients are already used to the normal WooCommerce admin.",
+  "objection": "It overlaps with tools I already pay for, and white label and settings sync only come with the €249 10-site plan. That's a lot to add on top of my existing renewals for features I'd only half switch to.",
+  "would_change_my_mind": "If the 10-site plan could replace both of my current plugins outright, and the free variations editor saved me real hours on client support, I'd move over and drop the other two.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 199,
+  "price_too_expensive": 299
 }

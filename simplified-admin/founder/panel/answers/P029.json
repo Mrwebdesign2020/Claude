@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "At most I'd put the free version on one or two client stores with lots of variations and see if the support emails go down. Pro is percentage price changes, role menus and white label, and nothing on that list replaces a plugin I already pay for, so I can't justify €399 a year for 25 sites.",
+  "objection": "It's one more plugin on 25 client sites that I have to keep updated and answer for when something breaks. Two thousand installs and six months on the market isn't long enough for me to trust that it will still be maintained in three years, which is also why the lifetime price doesn't tempt me.",
+  "would_change_my_mind": "Proof, after a couple of months of the free version on real client stores, that it cuts my Monday support emails and doesn't slow the admin. Plus white label and settings sync on the 25-site plan at around €249 a year.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

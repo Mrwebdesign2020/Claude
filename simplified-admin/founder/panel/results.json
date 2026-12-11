@@ -1,149 +1,261 @@
 {
  "business": "Simplified Admin for WooCommerce (a WordPress plugin that makes the WooCommerce admin simpler, above all for products with variations; free plugin plus paid Pro)",
- "seed": 681813,
- "dealt": 20,
- "answered": 20,
+ "seed": 392219,
+ "dealt": 100,
+ "answered": 100,
  "skipped": [],
- "buys": 0,
- "passes": 20,
- "buy_rate": 0.0,
+ "buys": 1,
+ "passes": 99,
+ "buy_rate": 0.01,
  "by_segment": [
   [
-   "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
-   5,
+   "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
+   34,
+   0.029411764705882353
+  ],
+  [
+   "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
+   14,
    0.0
   ],
   [
    "Freelance WordPress developer looking after 3 to 12 client WooCommerce stores",
-   5,
+   28,
    0.0
   ],
   [
-   "Owner of a small web agency (2 to 10 people) with 10 to 40 WooCommerce client stores, many on monthly care plans",
-   7,
-   0.0
-  ],
-  [
-   "Owner or operations lead of a mid-sized agency (11 to 25 people) with 40 to 150 WooCommerce client stores",
-   3,
+   "Owner of a WooCommerce store selling clothing, shoes or jewellery with 50 to 800 variable products, managing it yourself",
+   24,
    0.0
   ]
  ],
  "by_behaviour": [
   [
-   "Reads every review",
-   3,
+   "Care-plan maintainer",
+   20,
+   0.05
+  ],
+  [
+   "Lifetime-deal hunter",
+   12,
    0.0
   ],
   [
    "Plugin minimalist",
-   3,
-   0.0
-  ],
-  [
-   "Care-plan maintainer",
-   4,
-   0.0
-  ],
-  [
-   "Burned before",
-   3,
-   0.0
-  ],
-  [
-   "Lifetime-deal hunter",
-   2,
+   15,
    0.0
   ],
   [
    "Already stacks paid tools",
-   3,
+   13,
+   0.0
+  ],
+  [
+   "Reads every review",
+   15,
    0.0
   ],
   [
    "Shopify-curious",
-   2,
+   12,
+   0.0
+  ],
+  [
+   "Burned before",
+   13,
    0.0
   ]
  ],
  "by_income": [
   [
-   "$63,000 to $100,000",
-   6,
+   "$72,000 to $101,000",
+   32,
+   0.03125
+  ],
+  [
+   "$101,000 and up",
+   35,
    0.0
   ],
   [
-   "under $63,000",
-   6,
-   0.0
-  ],
-  [
-   "$100,000 and up",
-   8,
+   "under $72,000",
+   33,
    0.0
   ]
  ],
  "why_not": [
   [
-   "trust",
-   14,
+   "need",
+   47,
    [
-    "I don't pay for a plugin that launched last week with zero reviews, zero active installs and no support history, least of all one that hooks into the admin on every store I build. I might try the free version on a staging site, but Pro waits until the WordPress.org page shows me it's still maintained and actually answers support threads.",
-    "It's brand new and it hooks into the product editor and variations, which is exactly where a WooCommerce update or another plugin clash would hurt me most. I'd try the free version on a staging copy maybe, but I'm not paying €79 a year for something with no track record and that doesn't replace a plugin I already pay for."
+    "I might put the free version on the one client store that keeps asking about Shopify and see if it calms them down, but nothing in Pro is something I can't live without. Paying €169 a year so I can round prices to ,95 and brand a login page isn't worth adding another plugin to every client site.",
+    "The free version already gives me the menu, the variations editor and swatches, so I'd put it on the store whose owner keeps mentioning Shopify and probably drop my swatches plugin. Pro's extras are nice, but I'm not paying €249 a year on top of what I already renew until I know it really replaces my white-label plugin."
    ],
    [
-    "P001",
-    "P002"
+    "P004",
+    "P005"
    ]
   ],
   [
-   "need",
-   4,
+   "trust",
+   33,
    [
-    "The free version already has the part that might cut my Monday 'how do I add a size' emails: the cleaner menu and the variations editor. I'd put that on one client store and watch it for a couple of months before paying anything, and I'm not paying €399 a year for the 25-site plan for my 8 or so stores just to get white label and settings sync from a plugin that doesn't exist yet.",
-    "The thing that would actually save me support calls is the variations editor and the cleaner menu, and those are free, so I'd install the free version on a couple of client stores and see. With the number of stores I build I'd be on the 25-site plan at €399 a year, and on my income I'm not paying that for % price rounding and a branded login for a plugin that doesn't exist yet."
+    "I'd install the free version and use the variations editor, because that's the bit that actually saves me time. But I'm not paying yearly for a plugin that's six months old when the free part already covers most of what I'd use.",
+    "I'd put the free version on my own test site and maybe two friendly client stores, but I'm not paying €399 a year for 25 sites on a plugin that's six months old. If I roll it out to client care plans and it gets abandoned, I'm the one ripping it out of 25 stores."
    ],
    [
     "P006",
-    "P011"
+    "P009"
+   ]
+  ],
+  [
+   "timing",
+   10,
+   [
+    "I'd put the free version on a couple of client stores and see if it holds up, but I'm not paying €799 a year or €1,799 up front in a random week. If it's any good it'll show up on a Black Friday or AppSumo-style lifetime deal and I'll grab the unlimited licence then.",
+    "I'd install the free version straight away, since the variations editor and swatches are most of what I actually need. €199 lifetime for one site isn't crazy, but I never pay full price in the middle of the year. I'd bookmark it and wait for a Black Friday or AppSumo-style deal."
+   ],
+   [
+    "P001",
+    "P015"
+   ]
+  ],
+  [
+   "habit",
+   8,
+   [
+    "My clients already know the normal WooCommerce admin, and switching 20-odd stores to a different interface means a wave of 'where did my menu go' calls that I eat inside a fixed fee. At most I'd put the free version on one store with a lot of variations and see if anyone notices, but I'm not paying €399 a year for 25 sites on a hunch.",
+    "My clients already know the normal WooCommerce admin and rarely complain about it, so paying €399 a year to add another plugin to 25 sites doesn't solve a problem I actually have. At most I'd try the free variations editor on one new build and see."
+   ],
+   [
+    "P002",
+    "P003"
    ]
   ],
   [
    "price",
-   2,
+   1,
    [
-    "With 40 to 150 client stores I'm on the unlimited plan, so that's €799 every year, or about €480 with the founding discount, and it renews forever for a plugin nobody has heard of yet. My clients already know the normal WooCommerce admin, so I'd install the free version on a few stores and wait for a lifetime deal.",
-    "I'd need the 5-site plan at least, and €169 every year is exactly the kind of renewal I cut in January. I'd install the free version on one client store to see if it holds up, but I'm not paying yearly for a brand-new plugin with no track record."
+    "The free version already gives me the variations editor and swatches, which is what I actually need for my one store. €199 lifetime for one site is not a deal in my book, so I'd install the free one and wait for a Black Friday price."
    ],
    [
-    "P007",
-    "P008"
+    "P094"
    ]
   ]
  ],
- "why_yes": [],
- "flip": [
-  "Six months of a solid WordPress.org track record: a 4.5+ rating from a few dozen real reviews, a few thousand active installs, regular updates and support threads that get answered quickly.",
-  "If the Pro bulk edit and swatches let me drop my current paid swatches or bulk-edit plugin, and it had a year of solid reviews showing it survives WooCommerce updates.",
-  "Six months or so on WordPress.org with a solid rating, a few thousand active installs, regular updates and support threads that actually get answered.",
-  "A few months of the free version running cleanly on my own client stores through WooCommerce updates, with clients clearly calling me less. Then the 25-site plan with the founding discount is an easy yes at renewal time.",
-  "Seeing it run for six months or more on WordPress.org with regular updates, good reviews from other freelancers, and proof it stays compatible with WooCommerce releases. If a client asking about Shopify actually liked the simpler admin in a demo, that would help too.",
-  "Running the free version on a client store for a month and seeing the support emails actually drop with no conflicts, plus a 10-site tier somewhere around €150 to €200 a year so I'm not paying for 25.",
-  "A lifetime licence for unlimited sites on a launch or AppSumo-style deal, somewhere around €300 to €400 one-off.",
-  "A lifetime deal for 5 to 10 sites around €150 to €200 one-off, plus a few months of seeing it survive WooCommerce updates without breaking anything.",
-  "A few months of clean updates across real agency client stores, plus proof that white label and settings sync can actually replace my current white-label and swatches plugins so I can cancel those renewals.",
-  "A few months of clean updates alongside WooCommerce releases, plus a couple of agencies in my Slack groups saying it really cut their client support tickets.",
-  "A few months of the free version running on my client stores without breaking on WooCommerce updates, plus clear proof the Pro bulk edit and role menus cut my 'how do I' calls, at a founding price near €150 a year for the plan that covers my stores.",
-  "A few months of solid WordPress.org reviews and update history, plus the free version surviving a couple of WooCommerce updates on my own test store without trouble.",
-  "Six months or more of a clean track record through WooCommerce and WordPress updates, with people I trust in my agency Slack groups vouching for it on real client stores. Then I'd test it on one or two sites first.",
-  "Six months of track record on real stores plus proof it replaces something I already pay for, like my bulk edit or swatches plugin, so the licence nets out cheaper instead of adding another line to January's renewal list.",
-  "Seeing the free version run on my own store for a couple of months, through at least one major WooCommerce update, without slowing the admin or breaking anything, plus proof that the Pro bulk price tools (% adjust, rounding to ,95) save me real hours every week.",
-  "Six months of solid WordPress.org reviews and support threads that actually get answered, plus the free version proving clients email me less about variations.",
-  "Six to twelve months of a stable free version on WordPress.org with good reviews and quick fixes after WooCommerce updates. Then I'd test it on a couple of our own stores before I paid for unlimited.",
-  "Six months of the free version running cleanly through WooCommerce updates on a few of my client stores, plus real reviews from other agencies, and then the founding 40% off the 25-site plan would get me to buy.",
-  "Using the free version for a couple of months through a sale season and seeing that the percentage price changes and ,95 rounding really save me hours, without slowing the admin down.",
-  "Six months of the free version running cleanly on my own client stores through WooCommerce updates, plus a lifetime deal or founding price that lets me drop my current swatches and white-label plugins so the total cost goes down."
+ "why_yes": [
+  [
+   "convenience",
+   1,
+   [
+    "Every 'how do I add a size' call eats into my fixed care-plan fee, and white label plus settings sync across client sites is exactly what I'd otherwise script myself. I'd run the free version on two or three client stores for a couple of weeks, and if the calls drop I take the 25-site plan, probably yearly first rather than locking in €899."
+   ],
+   [
+    "P023"
+   ]
+  ]
  ],
- "purchases_first_month_per_buyer": null,
- "price_answers": 20
+ "flip": [
+  "A limited unlimited-sites lifetime deal around €600-800, ideally after the free version has run on a few of my client stores for a month without slowing them down.",
+  "Seeing it actually cut support calls on a couple of my own client stores for a few months, with white label so clients think it's part of my care plan.",
+  "Seeing it replace two plugins I already pay for, like a swatches plugin and a bulk-edit plugin, on a real client store, with no measurable slowdown in the admin.",
+  "If the free version runs on a client store for a few months through a couple of WooCommerce updates with zero conflicts, and the client actually stops asking about Shopify, I'd pay for the 10-site plan to get settings sync and white label.",
+  "Seeing on a client store that the 10-site plan fully replaces my current white-label/menu editor plugin, so my total plugin bill stays the same or goes down.",
+  "Running the free version for a few months without it breaking on a WooCommerce update, then hitting a big sale where I need the percentage price changes and rounding across hundreds of variants.",
+  "If the 10-site plan could replace both of my current plugins outright, and the free variations editor saved me real hours on client support, I'd move over and drop the other two.",
+  "If the free version saved me real hours on weekly product uploads and Pro added something for that same job, like copying a full variation setup from one product to the next or bulk image-per-colour that works reliably, I'd pay the €79.",
+  "Another six to twelve months of the same update rhythm and support response on WordPress.org, plus a written commitment that sites keep working as plain WooCommerce if Pro lapses or the developer stops.",
+  "Hitting the limit of basic bulk edit during my next seasonal sale, when I need to cut every price by a percentage and round to ,95 across hundreds of variations, and seeing that Pro lets me cancel both plugins I pay for now.",
+  "If Pro clearly replaced a bulk edit or swatches plugin I already pay for, so my total spend goes down instead of up.",
+  "If after a month on the free version my clients' 'how do I change a price' emails clearly dropped, and Pro let me cancel at least one plugin I pay for now, like my white-label or bulk edit plugin, so it costs me about nothing overall.",
+  "A few months of the free version on my own client stores without it breaking on a WooCommerce update, plus clear proof the support calls went down. Then the 10-site plan with white label is worth it.",
+  "A client who's seriously thinking about leaving for Shopify because the admin is too complicated, and the free version holding up on a real store for a few months without breaking on a WooCommerce update.",
+  "A Black Friday lifetime deal around €99 for one site, or Pro's bulk edit replacing a bulk-edit plugin I already pay for so it costs me nothing extra.",
+  "If after a couple of months on free my clients stop raising Shopify and the white label plus settings sync clearly saves me hours across 25 stores, I'd buy the 25-site plan at renewal time.",
+  "Clients on the free version telling me it saved them time, plus white label and settings sync on a cheaper tier so I could roll it out under my own agency name across all care-plan stores in one go.",
+  "If free runs on my stores through two or three WooCommerce updates without trouble and clients really call less, the 10-site plan with white label and settings sync would be worth it so I can bill it into my care plans.",
+  "If the free version on a few client stores clearly cut my support emails about products and variations, I'd buy the 25-site plan for white label and settings sync so I can roll it out across all my care plan stores in one go.",
+  "If clients on the free version keep asking for percentage price changes and white label, or if Pro clearly lets me drop a bulk-edit or white-label plugin I already pay for, so the bill nets out.",
+  "Several clients asking me outright for an easier way to manage their size and colour variations, after I'd run the free version on a couple of stores for a few months with no update problems.",
+  "Seeing it survive two or three WooCommerce updates cleanly on my own test stores, plus a few agency people in my Slack groups saying they run it across their client sites without trouble.",
+  "A Black Friday or AppSumo-style lifetime deal for 25 sites around €400 to €500, with white label included.",
+  "Running a big sale across a few hundred variable products and finding the free bulk edit can't do a percentage change with rounding, so I'm stuck editing by hand again.",
+  "Running the free version for a few months across several client stores with zero breakage through WooCommerce updates, plus a client who wants the white-label admin and will pay for it.",
+  "Seeing it survive a couple of major WooCommerce updates on our own pilot stores without a single conflict, plus a client actually telling us the simpler admin stopped them asking about Shopify.",
+  "If the free version ran on a few of my heaviest client stores for a month with no slowdown and no breakage, and support calls actually went down, I'd buy the 25-site plan.",
+  "Proof, after a couple of months of the free version on real client stores, that it cuts my Monday support emails and doesn't slow the admin. Plus white label and settings sync on the 25-site plan at around €249 a year.",
+  "Proof it replaces something I already pay for, like my current bulk-edit or swatches plugin, with measured admin load times, plus a client who would pay for the simpler admin themselves.",
+  "If Pro's bulk edit could fully replace my current bulk-edit plugin so my total plugin spend actually goes down.",
+  "A Black Friday or AppSumo-style lifetime deal around €300 to €400 for 25 sites with white label and settings sync included.",
+  "White label and settings sync on the 5-site plan at around €169, so I could cancel both my current plugins and come out even or ahead.",
+  "If the free version stopped covering my swatches or bulk price changes, or if Pro for one site were a one-time payment of around €99 that could replace both my menu editor and swatches licences.",
+  "Two or three months of the free version running clean on our own stores through at least one major WooCommerce release, plus a support thread history that shows conflicts with common plugins getting fixed quickly.",
+  "A client asking for it by name because they're stuck on variations, plus proof it adds no admin load time and leaves nothing behind when deactivated, from someone in my agency Slack who's run it for a year.",
+  "If a couple of my clients kept asking me to bulk-change prices by percentage, or wanted the admin white-labelled as my own care plan, and I could pass the cost on to them.",
+  "A Black Friday or AppSumo-style lifetime deal on unlimited sites at a few hundred euros, with white label included.",
+  "A Black Friday or AppSumo-style lifetime deal for 25 sites with white label, somewhere around €400 one-off.",
+  "If I'd run the free version for a couple of months with no conflicts, and the percentage price changes and ,95 rounding saved me real hours during a sale, I'd consider the single-site plan.",
+  "Seeing on my own client stores that the simplified admin clearly cuts support tickets, so white label and settings sync pay for themselves in saved hours.",
+  "If after a few weeks on the free version I found myself doing seasonal price changes across hundreds of variations by hand, and the Pro percentage bulk edit clearly saved me hours, I'd pay for the single-site plan.",
+  "A year or more of clean updates that I've watched myself on the free version, plus agency peers I trust saying they run Pro across their client stores without problems.",
+  "A year or more of steady updates plus proof it adds no admin slowdown, and a lifetime or agency deal that covers my client sites without me paying €400 every year on a bet.",
+  "Proof, after a few months on the free version, that Pro's white label and settings sync can fully replace my current white-label plugin, so the net cost is roughly zero.",
+  "If after a few months on the free version my clients kept asking for white label and I found myself repeating the same settings on every store, the settings sync might pay for itself in saved Monday mornings.",
+  "If I run a big seasonal sale and spend a whole evening changing prices on hundreds of variations by hand in the free version, I'd pay for the % bulk edit the next morning.",
+  "If clients started pushing to leave for Shopify and white label plus settings sync clearly saved me hours a month on care plans, I'd buy the 25-site plan and charge it into the care plan fee.",
+  "A Black Friday lifetime deal for the 25-site plan at around €450, plus proof it adds no noticeable load to the admin.",
+  "If it could fully replace both my menu/white-label plugin and my swatches plugin across all client sites for less than I pay for those two combined, and it proved light on a real store, I'd switch.",
+  "If after a few months on free it hasn't broken anything and the settings sync plus white label really saves me setup time on new builds, I'd pay for the 10-site plan, but only at around €150 a year.",
+  "A client actually asking me for an easier variations editor, plus another year of clean updates and a few hundred more reviews from agencies running it on many stores.",
+  "Seeing the free version on a few of my own client stores actually cut 'how do I...' support calls over a couple of months, especially for clients with lots of size and colour variations.",
+  "Proof it adds no measurable admin load and lets me remove an existing bulk-edit or swatches plugin, plus a client willing to pay for it as part of their maintenance fee.",
+  "Seeing it survive a major WooCommerce update cleanly while I'm on the free version, plus a clear public promise about what happens to my lifetime or yearly licence if they stop development.",
+  "If white label and settings sync were in the 5-site plan, so I could roll out one locked-down, branded admin to all my client stores and stop answering the same 'where is that button' calls.",
+  "Running a seasonal sale across hundreds of variations and hitting the wall of basic bulk edit, so the % adjust and ,95 rounding saves me a real afternoon.",
+  "Seeing the free version survive a major WooCommerce update on my own client stores with no conflicts, plus a public changelog and compatibility list showing it's tested with the big plugins we use.",
+  "A Black Friday or AppSumo-style lifetime deal on the 25-site or unlimited plan at roughly half price, ideally with a public roadmap or a pledge about what happens to licences if development stops.",
+  "If the free version proved it replaced my current bulk-edit plugin and kept the admin fast, I'd consider the one-site lifetime licence so I'm never renewing it.",
+  "Three or four months of the free version running on my own test stores through WooCommerce updates without a single issue, and then it's January when I review licences anyway.",
+  "Seeing it survive two or three major WooCommerce releases on my own test stores with no conflicts and no slower admin, plus a clear statement of what happens to client sites if the developer stops maintaining it.",
+  "A year or more of clean updates across WooCommerce releases, plus proof that deactivating it really leaves nothing behind, ideally confirmed by another freelancer I know who runs it on client stores.",
+  "A year or more of steady updates plus a written promise that a dropped plugin leaves stores on the standard admin with no cleanup, and then a trial of Pro unlimited on our real client stores before the January licence review.",
+  "A client asking for it, i.e. a store owner who struggles with variations and would happily pay for it themselves, plus a few months of the free version running clean on my own stores through WooCommerce updates.",
+  "If Pro had scheduled sale pricing, like set 20% off a whole collection for a weekend and have it revert automatically, so it actually replaced a tool or a chore I pay for now.",
+  "Seeing it survive two or three WooCommerce major updates without breaking on my own test stores, plus a few long, critical reviews from agencies I don't know that still rate it well.",
+  "Another year or two of steady updates, plus running the free version on my own store for a few months without it slowing the admin or clashing with anything.",
+  "A week of fiddling with price changes across hundreds of variations that the % adjust and ,95 rounding in Pro would have done in minutes, after the free version has run through a couple of WooCommerce updates without breaking anything.",
+  "A clear list of the paid plugins it replaces (swatches, bulk price editor, white label or admin menu editor) that adds up to more than €799 a year, plus proof it doesn't slow the admin.",
+  "A client actually needing percentage price changes across hundreds of variations, or another year of steady updates so I'd trust the 10-site lifetime with white label enough to bill it into my maintenance plans.",
+  "Three months running the free version on a few client stores without a conflict, plus proof I can drop my current white-label and swatches plugins so the cost is a swap rather than an extra.",
+  "Running the free version on a handful of client stores through two or three WooCommerce major updates with zero conflicts, plus clients actually spending fewer support hours on product edits.",
+  "If I could show the support calls actually dropped after rolling out the free version on my stores, and the per-role menus in Pro would cut them further, I'd pay for the 5-site plan.",
+  "If the free version runs cleanly on my client stores for a couple of months and I can drop both of my current paid plugins, I'd buy the 10-site plan, probably lifetime, because it would replace two yearly renewals.",
+  "If white label and settings sync were in the 25-site plan at about half the price, and I could clearly drop my admin-menu and login-branding plugins because of it, I'd buy it and fold it into the care plans.",
+  "If after a couple of months on the free version it fully replaces both my menu plugin and my swatches plugin without breaking anything, and Pro costs less than what I'd save by cancelling those two.",
+  "A year or more of clean updates with no breakage reports, plus my own months on the free version with no conflicts or slowdowns on a real client store.",
+  "A year-plus track record with a few hundred reviews and proof that other agencies run it across dozens of client stores without breakage after WooCommerce updates.",
+  "A Black Friday or AppSumo-style lifetime deal around €300 to €350 for 10 sites, after the free version has run on my stores through a few WooCommerce updates without breaking anything.",
+  "Running the free version on a client store for two or three months through WooCommerce updates without a single conflict, and a client asking for the simpler admin so I can pass the cost on to them.",
+  "Three months of the free version on my own client stores showing a clear drop in support tickets, plus a written commitment on what happens to lifetime licences if they stop developing it.",
+  "Proof it fully replaces both my white-label menu plugin and my swatches plugin on a real client store, with settings sync working, so the 25-site plan costs less than the two renewals combined.",
+  "Running the free version without problems on a handful of our stores through a couple of WooCommerce updates, and then needing white label plus settings sync to manage them all from one place.",
+  "If Pro could fully replace both my white-label/menu plugin and my swatches plugin at the 10-site tier, so my yearly costs went down overall, I'd switch.",
+  "Another year of steady updates, plus the free version cutting support calls on my test stores. And a clear promise on what happens to the stores if development stops, like it falling back cleanly to the standard admin.",
+  "Three months of it running clean on our own test stores through WooCommerce updates, plus a clear statement of which paid plugins it replaces so the cost nets out.",
+  "A year or more of steady updates plus a clear statement of what happens to Pro features and my sites if development stops, and a client leaning toward Shopify that I need to keep happy right now.",
+  "Proof that white label plus role-based menus actually cuts support tickets across client stores. Say a measurable drop in 'how do I' calls, enough to pay for the licence in saved staff hours.",
+  "A Black Friday or AppSumo-style lifetime deal at around half price for 25 sites with white label and settings sync, plus another year of steady updates to prove they're sticking around.",
+  "Needing to reprice the whole range for a sale, if the free bulk edit can't do a percentage change and the ,95 rounding saves me an afternoon each time.",
+  "Proof that Pro's bulk edit and swatches fully replace the paid bulk-edit and swatch plugins I put on client sites now, with no slowdown in the admin, so the licence pays for itself.",
+  "If the free version proves light and stable on my client stores for a couple of months and clients notice the cleaner admin, then the white label and settings sync on the 10-site plan would be worth paying for, probably as a lifetime licence.",
+  "A Black Friday or AppSumo-style lifetime deal around €79 for one site.",
+  "A Black Friday lifetime deal around €99 for one site, after the free version has run on my store through a WooCommerce update without breaking anything.",
+  "Seeing clients stop emailing me about variations after a month on the free version, plus a lower lifetime price for the 25-site tier.",
+  "A year or more of clean updates with no breakage on our test stores, plus something in writing about long-term maintenance, like a source-code escrow or a promise that the lifetime licence stays supported.",
+  "Another year of steady updates with reviews from people I can see are real store owners, plus the free variations editor saving me real hours on my own weekly product uploads.",
+  "A few months of the free version surviving updates cleanly on my client stores, plus a lifetime 10-site deal closer to €399 so I'm not paying renewals forever.",
+  "If white label and settings sync came with the 25-site plan at around €249 a year, or the lifetime 25-site licence was closer to €600, so I could fold it into my care plans and stop thinking about it."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 100
 }

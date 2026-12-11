@@ -1,0 +1,13 @@
+{
+  "id": "P078",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I've cleaned up after an admin plugin that broke a client site on update, so I'm not rolling a six-month-old plugin out across 25 client stores and paying €399 for it. At most I'd put the free version on my own test site and one friendly client for a few months and see how it holds up.",
+  "objection": "It's another plugin on already heavy sites, it hooks into the admin and the product editor, and if one update goes wrong I'm the one answering 25 angry clients on a Monday morning. 45 reviews and six months isn't long enough for me to trust it.",
+  "would_change_my_mind": "A year or more of clean updates with no breakage reports, plus my own months on the free version with no conflicts or slowdowns on a real client store.",
+  "price_too_cheap": 49,
+  "price_cheap": 149,
+  "price_expensive": 349,
+  "price_too_expensive": 499
+}

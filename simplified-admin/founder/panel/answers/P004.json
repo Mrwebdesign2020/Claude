@@ -2,12 +2,12 @@
   "id": "P004",
   "buys": false,
   "purchases_first_month": 0,
-  "reason_code": "trust",
-  "reason": "Fewer 'how do I add a size' calls would actually save me money on my care plans, but I'm not putting a brand-new plugin from an unknown agency on 25 client stores straight away. I'd run the free version on two or three of my own client sites for a few months first and see if the support calls really drop.",
-  "objection": "It hasn't launched yet and nobody I know has used it. If it breaks with a WooCommerce update or the developer gives up after a year, I'm the one ripping it out of 25 stores and retraining clients, and that costs me far more than the licence.",
-  "would_change_my_mind": "A few months of the free version running cleanly on my own client stores through WooCommerce updates, with clients clearly calling me less. Then the 25-site plan with the founding discount is an easy yes at renewal time.",
-  "price_too_cheap": 60,
-  "price_cheap": 150,
-  "price_expensive": 350,
-  "price_too_expensive": 550
+  "reason_code": "need",
+  "reason": "I might put the free version on the one client store that keeps asking about Shopify and see if it calms them down, but nothing in Pro is something I can't live without. Paying €169 a year so I can round prices to ,95 and brand a login page isn't worth adding another plugin to every client site.",
+  "objection": "It's one more plugin hooking into the product editor on stores I'm responsible for. If a WooCommerce update or some other plugin clashes with it, I'm the one fixing it at 10pm, and 45 reviews isn't enough history for me to trust it on all my clients' stores.",
+  "would_change_my_mind": "If the free version runs on a client store for a few months through a couple of WooCommerce updates with zero conflicts, and the client actually stops asking about Shopify, I'd pay for the 10-site plan to get settings sync and white label.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 169,
+  "price_too_expensive": 299
 }
