@@ -1,9 +1,10 @@
-import { __ } from '@wordpress/i18n';
-import { Card, Field, Toggle } from '../components';
+import { __, sprintf } from '@wordpress/i18n';
+import { Card, Field, Notice, Toggle } from '../components';
 import type { SwatchSettings } from './types';
 
 type Props = {
 	swatches: SwatchSettings;
+	otherPlugin: string;
 	onChange: ( patch: Partial< SwatchSettings > ) => void;
 };
 
@@ -12,7 +13,7 @@ type Props = {
  * Which options show as colours, buttons or a dropdown is set per product,
  * in the variations editor.
  */
-export function SwatchesTab( { swatches, onChange }: Props ) {
+export function SwatchesTab( { swatches, otherPlugin, onChange }: Props ) {
 	return (
 		<Card
 			title={ __(
@@ -24,6 +25,18 @@ export function SwatchesTab( { swatches, onChange }: Props ) {
 				'simplified-admin-for-woocommerce'
 			) }
 		>
+			{ otherPlugin && (
+				<Notice tone="warning">
+					{ sprintf(
+						/* translators: %s: name of another plugin. */
+						__(
+							'%s also shows swatches, so your product pages use its swatches and these settings are paused. Deactivate it in Plugins to use the swatches from Simplified Admin.',
+							'simplified-admin-for-woocommerce'
+						),
+						otherPlugin
+					) }
+				</Notice>
+			) }
 			<Toggle
 				label={ __(
 					'Show swatches',

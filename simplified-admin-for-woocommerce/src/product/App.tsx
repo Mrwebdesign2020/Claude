@@ -10,7 +10,7 @@ import { InventoryCard } from './InventoryCard';
 import { LinkedCard } from './LinkedCard';
 import { PricingCard } from './PricingCard';
 import { SaveBar } from './SaveBar';
-import { SeoCard } from './SeoCard';
+import { SeoCard, seoStoreDirty } from './SeoCard';
 import { ShippingCard } from './ShippingCard';
 import { StatusCard, type Target } from './StatusCard';
 import { TermsCard } from './TermsCard';
@@ -51,6 +51,9 @@ function allowLeaving() {
 		.off( 'beforeunload.edit-post' );
 	window.onbeforeunload = null;
 }
+
+/** How long after the last key press or click a changed field still counts as the person's edit. */
+const IDLE_MS = 2000;
 
 export function App( { boot, header, side }: Props ) {
 	const [ type, setType ] = useState( readProductType );
@@ -97,13 +100,25 @@ export function App( { boot, header, side }: Props ) {
 							{ isDirty?: () => boolean } | null | undefined
 					 )?.isDirty?.() ?? false
 			);
+		// Other plugins (SEO scores, for example) keep writing hidden fields while
+		// nobody types. A change made while the person has not touched the page for
+		// a moment goes into the baseline instead of counting as their edit.
+		let lastAct = 0;
+		let userDirty = false;
 		const check = () => {
 			if ( baseline.current === null ) {
 				return;
 			}
-			setFormDirty(
-				formFingerprint( form ) !== baseline.current || editorDirty()
-			);
+			const now = formFingerprint( form );
+			if (
+				now !== baseline.current &&
+				! userDirty &&
+				Date.now() - lastAct > IDLE_MS
+			) {
+				baseline.current = now;
+			}
+			userDirty = now !== baseline.current;
+			setFormDirty( userDirty || editorDirty() || seoStoreDirty() );
 			setTick( ( t ) => t + 1 );
 		};
 		// WooCommerce's scripts adjust some fields on load; start comparing after
@@ -115,11 +130,20 @@ export function App( { boot, header, side }: Props ) {
 				touched = true;
 			}
 		};
+		const onAct = ( e: Event ) => {
+			if ( e.isTrusted ) {
+				lastAct = Date.now();
+			}
+		};
 		const start = window.setTimeout( () => {
 			baseline.current = touched ? initial : formFingerprint( form );
 			check();
 		}, 600 );
 		const poll = window.setInterval( check, 1500 );
+		const acts = [ 'input', 'change', 'keydown', 'pointerdown', 'drop' ];
+		acts.forEach( ( name ) =>
+			document.addEventListener( name, onAct, true )
+		);
 		form.addEventListener( 'input', onTouch, true );
 		form.addEventListener( 'change', onTouch, true );
 		form.addEventListener( 'input', check );
@@ -127,6 +151,9 @@ export function App( { boot, header, side }: Props ) {
 		return () => {
 			window.clearTimeout( start );
 			window.clearInterval( poll );
+			acts.forEach( ( name ) =>
+				document.removeEventListener( name, onAct, true )
+			);
 			form.removeEventListener( 'input', onTouch, true );
 			form.removeEventListener( 'change', onTouch, true );
 			form.removeEventListener( 'input', check );

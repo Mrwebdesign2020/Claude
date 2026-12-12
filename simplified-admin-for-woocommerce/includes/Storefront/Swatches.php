@@ -50,10 +50,42 @@ final class Swatches {
 	}
 
 	/**
+	 * Swatch plugins that draw over the same variation selects, by a constant they define.
+	 */
+	private const OTHER_PLUGINS = array(
+		'WOO_VARIATION_SWATCHES_PLUGIN_VERSION' => 'Variation Swatches for WooCommerce',
+		'YITH_WCCL'                             => 'YITH WooCommerce Color and Label Variations',
+		'CFVSW_VER'                             => 'Variation Swatches for WooCommerce by CartFlows',
+		'WPCVS_VERSION'                         => 'WPC Variation Swatches',
+	);
+
+	/**
+	 * Name of another active swatch plugin, or '' when there is none.
+	 * Two swatch plugins on one select fight over it, so ours steps aside.
+	 */
+	public static function other_plugin(): string {
+		$found = '';
+		foreach ( self::OTHER_PLUGINS as $constant => $name ) {
+			if ( defined( $constant ) ) {
+				$found = $name;
+				break;
+			}
+		}
+		/**
+		 * Filters the name of another swatch plugin that makes ours step aside.
+		 * Return '' to show our swatches anyway.
+		 *
+		 * @param string $found Plugin name, or ''.
+		 */
+		return (string) apply_filters( 'sawc_other_swatch_plugin', $found );
+	}
+
+	/**
 	 * Whether swatches are switched on in Settings › Simplified Admin.
 	 */
 	private function enabled(): bool {
-		return (bool) apply_filters( 'sawc_swatches_enabled', Options::swatches()['enabled'] );
+		$enabled = Options::swatches()['enabled'] && '' === self::other_plugin();
+		return (bool) apply_filters( 'sawc_swatches_enabled', $enabled );
 	}
 
 	/**

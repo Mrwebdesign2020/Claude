@@ -244,6 +244,11 @@
 	background: var(--sawc-surface-card);
 }
 
+.sawc-notice--warning {
+	border-left-color: var(--sawc-warning);
+	background: var(--sawc-warning-bg);
+}
+
 .sawc-notice--error {
 	border-left-color: var(--sawc-error);
 	background: var(--sawc-error-bg);

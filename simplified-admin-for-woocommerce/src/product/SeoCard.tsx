@@ -13,29 +13,89 @@ type Editor = {
 };
 type Tiny = { get: ( id: string ) => Editor | null };
 
+type RankMathSelect = { getTitle: () => string; getDescription: () => string };
+type RankMathDispatch = {
+	updateTitle: ( value: string ) => void;
+	updateDescription: ( value: string ) => void;
+};
+
 declare global {
 	interface Window {
 		tinymce?: Tiny;
 	}
 }
 
+type Store = {
+	plugin: string;
+	/** False when the page title is always the product title. */
+	hasTitle: boolean;
+	readTitle: () => string;
+	writeTitle: ( value: string ) => void;
+	readDescription: () => string;
+	writeDescription: ( value: string ) => void;
+};
+
+/** Rank Math's editor data store, when Rank Math runs on this screen. */
+function rankMath(): {
+	select: RankMathSelect;
+	dispatch: RankMathDispatch;
+} | null {
+	const data = window.wp?.data;
+	const select = data?.select( 'rank-math' ) as RankMathSelect | undefined;
+	if ( ! data || typeof select?.getTitle !== 'function' ) {
+		return null;
+	}
+	return {
+		select,
+		dispatch: data.dispatch( 'rank-math' ) as RankMathDispatch,
+	};
+}
+
 /** Where the search title and description are stored: Yoast SEO, Rank Math, or the short description. */
-function adapter() {
+function adapter(): Store {
 	if ( hasField( 'yoast_wpseo_metadesc' ) ) {
 		return {
 			plugin: 'Yoast SEO',
-			title: 'yoast_wpseo_title',
-			description: 'yoast_wpseo_metadesc',
+			hasTitle: true,
+			readTitle: () => readValue( 'yoast_wpseo_title' ),
+			writeTitle: ( v ) => writeValue( 'yoast_wpseo_title', v ),
+			readDescription: () => readValue( 'yoast_wpseo_metadesc' ),
+			writeDescription: ( v ) => writeValue( 'yoast_wpseo_metadesc', v ),
 		};
 	}
-	if ( hasField( 'rank_math_description' ) ) {
+	// Rank Math keeps these in its data store and saves them when the form is sent.
+	const rm = rankMath();
+	if ( rm ) {
 		return {
 			plugin: 'Rank Math',
-			title: 'rank_math_title',
-			description: 'rank_math_description',
+			hasTitle: true,
+			readTitle: () => rm.select.getTitle() ?? '',
+			writeTitle: ( v ) => rm.dispatch.updateTitle( v ),
+			readDescription: () => rm.select.getDescription() ?? '',
+			writeDescription: ( v ) => rm.dispatch.updateDescription( v ),
 		};
 	}
-	return { plugin: '', title: '', description: 'excerpt' };
+	return {
+		plugin: '',
+		hasTitle: false,
+		readTitle: () => '',
+		writeTitle: () => undefined,
+		readDescription: () => plainText( editorContent( 'excerpt' ) ),
+		writeDescription: ( v ) => setEditorContent( 'excerpt', v ),
+	};
+}
+
+/** True when the search title or description was changed in Rank Math and not saved yet. */
+export function seoStoreDirty(): boolean {
+	const select = window.wp?.data?.select( 'rank-math' ) as
+		{ getDirtyMetadata?: () => Record< string, unknown > } | undefined;
+	const dirty = select?.getDirtyMetadata?.() ?? {};
+	return 'rank_math_title' in dirty || 'rank_math_description' in dirty;
+}
+
+/** A title made of variables such as %title% is the plugin's default, not a written title. */
+function writtenTitle( value: string ): string {
+	return value.includes( '%' ) ? '' : value;
 }
 
 /** The HTML of a classic editor field, from TinyMCE when it is showing. */
@@ -67,13 +127,9 @@ export function SeoCard( { boot, title, priceLine }: Props ) {
 	const [ store ] = useState( adapter );
 	const [ editing, setEditing ] = useState( false );
 	const [ seoTitle, setSeoTitle ] = useState( () =>
-		store.title ? readValue( store.title ) : ''
+		writtenTitle( store.readTitle() )
 	);
-	const [ description, setDescription ] = useState( () =>
-		store.description === 'excerpt'
-			? plainText( editorContent( 'excerpt' ) )
-			: readValue( store.description )
-	);
+	const [ description, setDescription ] = useState( store.readDescription );
 	const [ slug, setSlug ] = useState( () => readValue( 'post_name' ) );
 	const [ fallback, setFallback ] = useState( '' );
 
@@ -86,10 +142,9 @@ export function SeoCard( { boot, title, priceLine }: Props ) {
 		return () => window.clearInterval( timer );
 	}, [] );
 
-	const shownTitle =
-		seoTitle && ! seoTitle.includes( '%' )
-			? seoTitle
-			: `${ title || __( 'Product name', 'simplified-admin-for-woocommerce' ) } – ${ boot.site.name }`;
+	const shownTitle = seoTitle
+		? seoTitle
+		: `${ title || __( 'Product name', 'simplified-admin-for-woocommerce' ) } – ${ boot.site.name }`;
 	const shownSlug = slug || slugify( title );
 
 	return (
@@ -134,7 +189,7 @@ export function SeoCard( { boot, title, priceLine }: Props ) {
 
 			{ editing && (
 				<div className="sawc-pseo__form">
-					{ store.title ? (
+					{ store.hasTitle ? (
 						<Field
 							label={ __(
 								'Page title',
@@ -158,7 +213,7 @@ export function SeoCard( { boot, title, priceLine }: Props ) {
 								placeholder={ shownTitle }
 								onChange={ ( e ) => {
 									setSeoTitle( e.target.value );
-									writeValue( store.title, e.target.value );
+									store.writeTitle( e.target.value );
 								} }
 							/>
 						</Field>
@@ -206,17 +261,7 @@ export function SeoCard( { boot, title, priceLine }: Props ) {
 							value={ description }
 							onChange={ ( e ) => {
 								setDescription( e.target.value );
-								if ( store.description === 'excerpt' ) {
-									setEditorContent(
-										'excerpt',
-										e.target.value
-									);
-								} else {
-									writeValue(
-										store.description,
-										e.target.value
-									);
-								}
+								store.writeDescription( e.target.value );
 							} }
 						/>
 					</Field>

@@ -33,6 +33,8 @@ export type BootData = {
 	branding: Branding;
 	menu: MenuSettings;
 	swatches: SwatchSettings;
+	/** Another active swatch plugin that makes ours step aside, or ''. */
+	swatchesOtherPlugin: string;
 	roles: { value: string; label: string }[];
 	siteName: string;
 	wcActive: boolean;

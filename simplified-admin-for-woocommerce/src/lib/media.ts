@@ -17,6 +17,10 @@ declare global {
 	interface Window {
 		wp?: {
 			media?: ( options: Record< string, unknown > ) => WpMediaFrame;
+			data?: {
+				select: ( store: string ) => unknown;
+				dispatch: ( store: string ) => unknown;
+			};
 		};
 	}
 }

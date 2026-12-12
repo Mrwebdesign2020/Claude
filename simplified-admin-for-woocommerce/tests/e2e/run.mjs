@@ -48,7 +48,11 @@ await context.route( '**/*', ( route ) =>
 context.setDefaultNavigationTimeout( 60000 );
 const page = await context.newPage();
 const errors = [];
-page.on( 'pageerror', ( e ) => errors.push( e.message ) );
+page.on( 'pageerror', ( e ) =>
+	errors.push(
+		`${ e.message } (${ page.url().replace( BASE, '' ) }) ${ ( e.stack ?? '' ).split( '\n' )[ 1 ]?.trim() ?? '' }`.trim()
+	)
+);
 
 const visibleMenu = () =>
 	page.$$eval( '#adminmenu > li', ( items ) =>
@@ -674,10 +678,14 @@ await step( 'A variable product edits its variations in the Variations card', as
 	assert.equal( await page.inputValue( stock ), before );
 } );
 
+// A row by its title link: other plugins' columns can mention other products.
+const productRow = ( title ) =>
+	page.locator( `#the-list tr:has(a.row-title:text-is("${ title }"))` );
+
 await step( 'Products list shows status, stock and the low stock view', async () => {
 	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product`, { waitUntil: 'load' } );
 	assert.equal( await page.evaluate( () => document.body.classList.contains( 'sawc-product-list' ) ), true );
-	const tee = page.locator( '#the-list tr', { hasText: 'Essential Organic T-Shirt' } );
+	const tee = productRow( 'Essential Organic T-Shirt' );
 	assert.match( await tee.locator( '.sawc-type-line' ).textContent(), /Variable product · 12 variations/ );
 	assert.match( await tee.locator( 'td.column-sawc_status' ).textContent(), /Published/ );
 	assert.match( await tee.locator( 'td.column-sawc_stock' ).textContent(), /in stock/ );
@@ -686,12 +694,12 @@ await step( 'Products list shows status, stock and the low stock view', async ()
 	await Promise.all( [ page.waitForLoadState( 'load' ), page.click( '.subsubsub a:has-text("Low stock")' ) ] );
 	await page.waitForURL( /sawc_stock=low/ );
 	assert.ok( ( await page.locator( '#the-list tr' ).count() ) >= 1 );
-	assert.equal( await page.locator( '#the-list tr', { hasText: 'Canvas Tote Bag' } ).count(), 0 );
+	assert.equal( await productRow( 'Canvas Tote Bag' ).count(), 0 );
 } );
 
 await step( 'Double-click edits a price in the list', async () => {
 	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product`, { waitUntil: 'load' } );
-	const tote = page.locator( '#the-list tr', { hasText: 'Canvas Tote Bag' } );
+	const tote = productRow( 'Canvas Tote Bag' );
 	const before = ( await tote.locator( '.sawc-row-data' ).getAttribute( 'data-price' ) ) ?? '';
 	await tote.locator( 'td.column-price' ).dblclick();
 	await tote.locator( '.sawc-inline' ).fill( 'abc' );

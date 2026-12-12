@@ -13,6 +13,7 @@ namespace SimplifiedAdmin\Settings;
 use SimplifiedAdmin\Branding\Branding;
 use SimplifiedAdmin\Options;
 use SimplifiedAdmin\Plugin;
+use SimplifiedAdmin\Storefront\Swatches;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -114,20 +115,21 @@ final class SettingsPage {
 		$site_icon = (int) get_option( 'site_icon' );
 
 		return array(
-			'branding'  => $branding,
-			'menu'      => Options::menu(),
-			'swatches'  => Options::swatches(),
-			'roles'     => $roles,
-			'siteName'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-			'wcActive'  => Plugin::woocommerce_active(),
-			'media'     => array(
+			'branding'            => $branding,
+			'menu'                => Options::menu(),
+			'swatches'            => Options::swatches(),
+			'swatchesOtherPlugin' => Swatches::other_plugin(),
+			'roles'               => $roles,
+			'siteName'            => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'wcActive'            => Plugin::woocommerce_active(),
+			'media'               => array(
 				'menuLogo' => self::media( (int) $branding['menu_logo'] ),
 				'siteLogo' => self::media( $site_logo ),
 				'siteIcon' => self::media( $site_icon ),
 			),
-			'loginUrl'  => wp_login_url(),
-			'emailsUrl' => admin_url( 'admin.php?page=wc-settings&tab=email' ),
-			'tokens'    => ( new Branding() )->tokens(),
+			'loginUrl'            => wp_login_url(),
+			'emailsUrl'           => admin_url( 'admin.php?page=wc-settings&tab=email' ),
+			'tokens'              => ( new Branding() )->tokens(),
 		);
 	}
 

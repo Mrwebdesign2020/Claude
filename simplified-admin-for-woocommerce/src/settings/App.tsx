@@ -212,6 +212,7 @@ export function App( { initial }: { initial: BootData } ) {
 					{ tab === 'swatches' && (
 						<SwatchesTab
 							swatches={ state.swatches }
+							otherPlugin={ initial.swatchesOtherPlugin }
 							onChange={ setSwatches }
 						/>
 					) }
