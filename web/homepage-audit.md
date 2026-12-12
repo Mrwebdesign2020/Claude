@@ -92,3 +92,13 @@ After reviewing UBI, I kept Nextwell as the base and borrowed four UBI patterns 
 4. **Sticky comparison header** (from UBI table-1). The header row has a paper background, a bottom rule, and the yearly price for each plan. A Figma annotation marks it as sticky.
 
 New component: **Web/Tab pill** (component set 38:203, Active/Inactive). The audience tabs and the FAQ tabs both use it. The behavior notes (what each tab does, the sticky header, the card's entrance motion) are Figma annotations on the layers.
+
+### Centered hero, icon set and spot illustrations
+
+- **Hero** (30:222) follows UBI's centered layout. The text is centered on top: headline at 72px over two lines, one sentence, and two buttons ("Get it free", "See pricing"). Below it, an 820px admin screen is centered on a teal block. The screen is an illustration with a dark sidebar, a breadcrumb bar, and the Simple variant of Web/Admin view as the content. Two floating cards overlap its edges: a bulk-edit card (€49 → €39, 30 variations) on the left and the Shop Manager view card on the right. All values are sample content.
+- **Web/Icon** (component set 41:239): eight icons on a 24px grid with a 1.75px ink stroke, round caps and one teal accent shape each. The icons are Simple, Safe, Yours, Variations, Switch back, Bulk edit, Check and Arrow right.
+- **Pillar cards** have spot illustrations in place of the small icons:
+  - Simple: a three-field form with an "18 fields tucked away" chip.
+  - Safe: the Simple and Standard views linked to one data store.
+  - Yours: a mini admin in Northwind Coffee's colors.
+- The audience-tab bullets use the new Check icon.
