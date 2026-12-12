@@ -102,3 +102,13 @@ New component: **Web/Tab pill** (component set 38:203, Active/Inactive). The aud
   - Safe: the Simple and Standard views linked to one data store.
   - Yours: a mini admin in Northwind Coffee's colors.
 - The audience-tab bullets use the new Check icon.
+
+### Section spacing
+
+Every section had 120px of padding at the top and bottom on the same paper background, so each gap between sections added up to 240px. The new rhythm is 56px top and bottom, so 112px between sections:
+
+- Hero: 96px at the top and 48px at the bottom.
+- The pillar row has no top padding, so it reads as part of the hero.
+- Internal spacers were shortened: 120 → 64, 96 → 64, 80 → 48.
+
+The page went from 12,106px to 10,554px tall.
