@@ -8,7 +8,10 @@
 namespace SimplifiedAdmin;
 
 use SimplifiedAdmin\Branding\Branding;
+use SimplifiedAdmin\Dashboard\Home;
 use SimplifiedAdmin\Menu\Menu;
+use SimplifiedAdmin\Orders\OrderEditor;
+use SimplifiedAdmin\Orders\OrderList;
 use SimplifiedAdmin\Products\ProductEditor;
 use SimplifiedAdmin\Products\ProductList;
 use SimplifiedAdmin\Settings\SettingsPage;
@@ -45,6 +48,9 @@ final class Plugin {
 		( new Editor() )->register();
 		( new ProductEditor() )->register();
 		( new ProductList() )->register();
+		( new OrderList() )->register();
+		( new OrderEditor() )->register();
+		( new Home() )->register();
 		( new Swatches() )->register();
 	}
 

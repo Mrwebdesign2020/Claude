@@ -718,6 +718,91 @@ await step( 'Double-click edits a price in the list', async () => {
 	await page.waitForFunction( ( p ) => [ ...document.querySelectorAll( '#the-list tr' ) ].find( ( r ) => r.textContent.includes( 'Canvas Tote Bag' ) )?.querySelector( 'td.column-price' )?.textContent.includes( p ), before );
 } );
 
+// The Orders list lives at a different address with and without HPOS; take it from the menu.
+let ORDERS = `${ BASE }/wp-admin/admin.php?page=wc-orders`;
+await step( 'Orders menu item opens the Orders list', async () => {
+	await page.goto( `${ BASE }/wp-admin/index.php`, { waitUntil: 'load' } );
+	ORDERS = await page
+		.locator( '#adminmenu a[href*="page=wc-orders"], #adminmenu a[href*="post_type=shop_order"]' )
+		.first()
+		.evaluate( ( a ) => a.href );
+} );
+
+await step( 'Orders list shows the summary, columns and selection bar', async () => {
+	await page.goto( ORDERS, { waitUntil: 'load' } );
+	await page.waitForSelector( '.sawc-summary' );
+	assert.ok( await page.isVisible( 'th.column-sawc_status' ), 'Status column' );
+	assert.ok( await page.isVisible( 'th.column-sawc_origin' ), 'Origin column' );
+	assert.equal( await page.locator( 'th.column-origin' ).count(), 0, 'no second Origin column' );
+	assert.match( await page.textContent( '.sawc-showing' ), /Showing 1–\d+ of \d+ orders?/ );
+	await page.locator( '#the-list tr .check-column input' ).first().check();
+	await page.waitForSelector( '.sawc-selbar', { state: 'visible' } );
+	assert.match( await page.textContent( '.sawc-selbar__count' ), /1 order selected/ );
+	assert.ok( await page.isVisible( '.sawc-selbar__trash' ), 'Move to Trash' );
+	await page.screenshot( { path: `${ SHOTS }10-orders.png` } );
+} );
+
+const orderStatus = () => page.textContent( '.sawc-oheader__title .sawc-status' );
+async function saveOrder() {
+	await Promise.all( [
+		page.waitForNavigation( { waitUntil: 'load' } ),
+		page.click( '.sawc-osavebar .sawc-button--primary' ),
+	] );
+}
+
+await step( 'Order screen shows the order and saves a status change', async () => {
+	await page.goto( ORDERS, { waitUntil: 'load' } );
+	const processing = page.locator( '#the-list tr', { has: page.locator( '.sawc-status--success' ) } ).first();
+	await Promise.all( [
+		page.waitForNavigation( { waitUntil: 'load' } ),
+		processing.locator( '.sawc-order-link' ).click(),
+	] );
+	await page.waitForSelector( '.sawc-olayout' );
+	assert.match( await page.textContent( '.sawc-oheader__title' ), /Order #\d+/ );
+	assert.ok( ( await page.locator( '.sawc-oitem' ).count() ) > 0, 'items' );
+	assert.equal( ( await orderStatus() ).trim(), 'Processing' );
+	await page.selectOption( '#sawc-order-status-select', 'wc-on-hold' );
+	assert.ok( await page.isVisible( '.sawc-osavebar' ), 'save bar' );
+	await saveOrder();
+	assert.equal( ( await orderStatus() ).trim(), 'On hold' );
+	await page.screenshot( { path: `${ SHOTS }11-order.png`, fullPage: true } );
+	await page.selectOption( '#sawc-order-status-select', 'wc-processing' );
+	await saveOrder();
+	assert.equal( ( await orderStatus() ).trim(), 'Processing' );
+} );
+
+await step( 'Order notes add without leaving the page', async () => {
+	const text = `Packed and ready ${ Date.now() }`;
+	await page.fill( '#sawc-note-text', text );
+	await page.click( '.sawc-onote-add .sawc-button' );
+	await page.waitForSelector( `.sawc-otimeline__item:first-child:has-text("${ text }")` );
+	await page.reload( { waitUntil: 'load' } );
+	assert.ok( await page.isVisible( `.sawc-otimeline__item:has-text("${ text }")` ), 'note kept' );
+} );
+
+await step( 'Refund and address editing open WooCommerce’s own forms', async () => {
+	await page.click( '.sawc-oheader__actions button:text-is("Refund")' );
+	await page.waitForSelector( '.wc-order-refund-items', { state: 'visible' } );
+	await page.click( 'text=Back to summary' );
+	await page.waitForSelector( '.sawc-olayout' );
+	await page.click( '[aria-label="Edit shipping address"]' );
+	await page.waitForSelector( '#_shipping_city', { state: 'visible' } );
+	await page.click( 'text=Back to summary' );
+} );
+
+await step( 'Home dashboard shows the store overview above the widgets', async () => {
+	await page.goto( `${ BASE }/wp-admin/index.php`, { waitUntil: 'load' } );
+	await page.waitForSelector( '.sawc-hheader' );
+	assert.match( await page.textContent( '.sawc-hheader h1' ), /^Good (morning|afternoon|evening)$/ );
+	assert.equal( await page.locator( '.sawc-kpi' ).count(), 4 );
+	assert.ok( ( await page.locator( '.sawc-recent tbody tr' ).count() ) > 0, 'recent orders' );
+	const hit = await page.locator( '.sawc-chart__hit' ).boundingBox();
+	await page.mouse.move( hit.x + hit.width / 2, hit.y + hit.height / 2 );
+	await page.waitForSelector( '.sawc-chart__tip' );
+	assert.ok( await page.isVisible( '#dashboard-widgets' ), 'WordPress widgets stay' );
+	await page.screenshot( { path: `${ SHOTS }12-home.png`, fullPage: true } );
+} );
+
 await step( 'Branded login page', async () => {
 	await context.clearCookies();
 	await page.goto( `${ BASE }/wp-login.php`, {
@@ -803,6 +888,11 @@ await step( 'No accessibility problems in our screens (axe, WCAG 2.1 AA)', async
 	const tee = await productId( 'Essential Organic T-Shirt' );
 	await check( 'Product editor with variations', `${ BASE }/wp-admin/post.php?post=${ tee }&action=edit`, '.sawc-pcard' );
 	await check( 'Product page swatches', TSHIRT_PAGE, '.sawc-swatches' );
+	await check( 'Orders list', ORDERS, '#wpbody-content' );
+	await page.goto( ORDERS, { waitUntil: 'load' } );
+	const orderUrl = await page.locator( '.sawc-order-link' ).first().getAttribute( 'href' );
+	await check( 'Order screen', orderUrl, '#sawc-order' );
+	await check( 'Home dashboard', `${ BASE }/wp-admin/index.php`, '#sawc-home' );
 	assert.deepEqual( found, [] );
 } );
 

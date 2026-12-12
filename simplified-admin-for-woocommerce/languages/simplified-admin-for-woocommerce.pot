@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T10:04:19+00:00\n"
-"Project-Id-Version: Simplified Admin for WooCommerce 0.9.0\n"
+"POT-Creation-Date: 2026-12-12T22:56:50+00:00\n"
+"Project-Id-Version: Simplified Admin for WooCommerce 0.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simplified-admin-for-woocommerce\n"
 "X-Domain: simplified-admin-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -41,6 +41,132 @@ msgstr ""
 msgid "Your brand"
 msgstr ""
 
+#: includes/Dashboard/Home.php:124
+msgid "Good morning"
+msgstr ""
+
+#: includes/Dashboard/Home.php:127
+#: build/settings.js:3
+msgid "Good afternoon"
+msgstr ""
+
+#: includes/Dashboard/Home.php:129
+msgid "Good evening"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Dashboard/Home.php:168
+#, php-format
+msgid "%d order to ship"
+msgid_plural "%d orders to ship"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: when the oldest order came in, for example "Today, 09:41".
+#: includes/Dashboard/Home.php:170
+#, php-format
+msgid "Oldest: %s"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/Dashboard/Home.php:181
+#, php-format
+msgid "%d order on hold"
+msgid_plural "%d orders on hold"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Home.php:182
+#: build/order-list.js:3
+msgid "Waiting for payment"
+msgstr ""
+
+#. translators: %d: number of products.
+#: includes/Dashboard/Home.php:193
+#, php-format
+msgid "%d product out of stock"
+msgid_plural "%d products out of stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of plugin updates.
+#: includes/Dashboard/Home.php:218
+#, php-format
+msgid "%d plugin update"
+msgid_plural "%d plugin updates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Home.php:333
+#, php-format
+msgid "%d variation out of stock"
+msgid_plural "%d variations out of stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Home.php:334
+#: includes/Products/ProductList.php:223
+#: includes/Products/ProductList.php:299
+#: build/product.js:5
+#: build/product.js:15
+#: build/variations.js:33
+msgid "Out of stock"
+msgstr ""
+
+#: includes/Dashboard/Home.php:339
+#, php-format
+msgid "%d variation low on stock"
+msgid_plural "%d variations low on stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Home.php:341
+#, php-format
+msgid "Low stock: %d left"
+msgstr ""
+
+#: includes/Dashboard/Home.php:346
+#, php-format
+msgid "%d variation on backorder"
+msgid_plural "%d variations on backorder"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Dashboard/Home.php:347
+#: includes/Products/ProductList.php:224
+#: build/product.js:5
+#: build/variations.js:33
+msgid "On backorder"
+msgstr ""
+
+#: includes/Dashboard/Home.php:409
+msgid "Yesterday"
+msgstr ""
+
+#: includes/Dashboard/Home.php:462
+#: build/home.js:2
+msgid "Total sales"
+msgstr ""
+
+#: includes/Dashboard/Home.php:470
+#: includes/Menu/MenuSpec.php:38
+#: build/order-list.js:3
+#: build/settings.js:3
+msgid "Orders"
+msgstr ""
+
+#: includes/Dashboard/Home.php:478
+msgid "Average order value"
+msgstr ""
+
+#: includes/Dashboard/Home.php:486
+msgid "Items sold"
+msgstr ""
+
+#: includes/Dashboard/Home.php:537
+msgid "Other"
+msgstr ""
+
 #: includes/Menu/Menu.php:122
 msgid "Full WordPress menu"
 msgstr ""
@@ -58,11 +184,6 @@ msgstr ""
 msgid "Visit store"
 msgstr ""
 
-#: includes/Menu/MenuSpec.php:38
-#: build/settings.js:3
-msgid "Orders"
-msgstr ""
-
 #: includes/Menu/MenuSpec.php:49
 #: build/settings.js:3
 msgid "Customers"
@@ -74,6 +195,228 @@ msgstr ""
 
 #: includes/Menu/MenuSpec.php:120
 msgid "WooCommerce"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:95
+msgid "Use the simplified order screens"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:206
+msgid "Refunded"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:212
+msgid "Partially refunded"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:218
+#: build/settings.js:3
+msgid "Paid"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:223
+msgid "Unpaid"
+msgstr ""
+
+#. translators: 1: date, 2: time.
+#: includes/Orders/OrderEditor.php:238
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#. translators: %s: where the order came from, for example Instagram.
+#: includes/Orders/OrderEditor.php:242
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#. translators: %s: payment method, for example iDEAL.
+#: includes/Orders/OrderEditor.php:247
+#, php-format
+msgid "paid via %s"
+msgstr ""
+
+#. translators: 1: "Subtotal", 2: number of items.
+#: includes/Orders/OrderEditor.php:311
+#, php-format
+msgid "%1$s · %2$d item"
+msgid_plural "%1$s · %2$d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of orders, 2: year.
+#: includes/Orders/OrderEditor.php:346
+#, php-format
+msgid "%1$d order · customer since %2$s"
+msgid_plural "%1$d orders · customer since %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Orders/OrderEditor.php:351
+#: includes/Orders/OrderList.php:295
+msgid "Guest"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:399
+#: build/order.js:6
+msgid "Note to customer"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:402
+msgid "System"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:405
+#: build/order.js:6
+msgid "Private note"
+msgstr ""
+
+#. translators: %s: name of the person who added the note.
+#: includes/Orders/OrderEditor.php:409
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:440
+msgid "UTM"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:441
+msgid "Organic"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:442
+msgid "Referral"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:443
+#: includes/Orders/OrderList.php:344
+msgid "Direct"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:444
+msgid "Web admin"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:445
+#: includes/Orders/OrderList.php:346
+msgid "Mobile app"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:446
+#: includes/Orders/OrderList.php:350
+msgid "Point of Sale"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:450
+#: includes/Orders/OrderList.php:126
+msgid "Origin"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:454
+msgid "Source type"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:461
+msgid "Device type"
+msgstr ""
+
+#: includes/Orders/OrderEditor.php:468
+msgid "Session page views"
+msgstr ""
+
+#: includes/Orders/OrderList.php:121
+#: build/home.js:3
+msgid "Order"
+msgstr ""
+
+#: includes/Orders/OrderList.php:122
+#: includes/Products/ProductList.php:129
+#: build/home.js:3
+msgid "Date"
+msgstr ""
+
+#: includes/Orders/OrderList.php:123
+#: includes/Products/ProductList.php:115
+#: build/home.js:3
+#: build/order.js:6
+#: build/product.js:13
+#: build/variations.js:35
+msgid "Status"
+msgstr ""
+
+#: includes/Orders/OrderList.php:124
+#: build/order.js:2
+msgid "Items"
+msgstr ""
+
+#: includes/Orders/OrderList.php:125
+msgid "Ship to"
+msgstr ""
+
+#: includes/Orders/OrderList.php:134
+#: build/home.js:3
+msgid "Total"
+msgstr ""
+
+#: includes/Orders/OrderList.php:135
+msgid "Actions"
+msgstr ""
+
+#. translators: %d: number of items in an order.
+#: includes/Orders/OrderList.php:230
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Orders/OrderList.php:253
+#: build/product.js:3
+#: build/variations.js:23
+msgid "Preview"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/Orders/OrderList.php:255
+#, php-format
+msgid "Preview order #%s"
+msgstr ""
+
+#: includes/Orders/OrderList.php:262
+msgid "Complete"
+msgstr ""
+
+#. translators: %s: order number.
+#: includes/Orders/OrderList.php:264
+#, php-format
+msgid "order #%s"
+msgstr ""
+
+#. translators: %s: time of day.
+#: includes/Orders/OrderList.php:308
+#, php-format
+msgid "Today, %s"
+msgstr ""
+
+#. translators: %s: time of day.
+#: includes/Orders/OrderList.php:312
+#, php-format
+msgid "Yesterday, %s"
+msgstr ""
+
+#. translators: %s: search engine, for example Google.
+#: includes/Orders/OrderList.php:340
+#, php-format
+msgid "Organic: %s"
+msgstr ""
+
+#: includes/Orders/OrderList.php:348
+msgid "Added in the admin"
+msgstr ""
+
+#: includes/Orders/OrderList.php:352
+msgid "Unknown"
 msgstr ""
 
 #: includes/Products/ProductEditor.php:127
@@ -94,12 +437,6 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/Products/ProductList.php:115
-#: build/product.js:13
-#: build/variations.js:35
-msgid "Status"
-msgstr ""
-
 #: includes/Products/ProductList.php:116
 #: build/variations.js:20
 #: build/variations.js:35
@@ -113,10 +450,6 @@ msgstr ""
 
 #: includes/Products/ProductList.php:118
 msgid "Categories"
-msgstr ""
-
-#: includes/Products/ProductList.php:129
-msgid "Date"
 msgstr ""
 
 #: includes/Products/ProductList.php:166
@@ -180,20 +513,6 @@ msgstr ""
 #: includes/Products/ProductList.php:298
 #: build/variations.js:33
 msgid "Low stock"
-msgstr ""
-
-#: includes/Products/ProductList.php:223
-#: includes/Products/ProductList.php:299
-#: build/product.js:5
-#: build/product.js:15
-#: build/variations.js:33
-msgid "Out of stock"
-msgstr ""
-
-#: includes/Products/ProductList.php:224
-#: build/product.js:5
-#: build/variations.js:33
-msgid "On backorder"
 msgstr ""
 
 #: includes/Products/ProductList.php:225
@@ -337,6 +656,445 @@ msgstr ""
 msgid "Product not found."
 msgstr ""
 
+#: build/home.js:1
+msgid "This period"
+msgstr ""
+
+#: build/home.js:1
+msgid "Previous period"
+msgstr ""
+
+#: build/home.js:1
+msgid "Total sales per day"
+msgstr ""
+
+#: build/home.js:1
+msgid "Day"
+msgstr ""
+
+#: build/home.js:1
+msgid "Up"
+msgstr ""
+
+#: build/home.js:1
+msgid "Down"
+msgstr ""
+
+#: build/home.js:1
+#: build/order-list.js:3
+msgid "Last 7 days"
+msgstr ""
+
+#: build/home.js:1
+#: build/order-list.js:3
+msgid "Last 30 days"
+msgstr ""
+
+#: build/home.js:1
+msgid "Last 90 days"
+msgstr ""
+
+#. translators: %s: store name.
+#: build/home.js:2
+#, js-format
+msgid "Here’s what’s happening at %s."
+msgstr ""
+
+#: build/home.js:2
+#: build/order-list.js:3
+#: build/product.js:3
+msgid "Period"
+msgstr ""
+
+#: build/home.js:2
+msgid "vs previous period"
+msgstr ""
+
+#: build/home.js:2
+msgid "View store"
+msgstr ""
+
+#: build/home.js:2
+msgid "To do"
+msgstr ""
+
+#: build/home.js:2
+msgid "Sales figures appear here when WooCommerce Analytics is on (WooCommerce › Settings › Advanced › Features)."
+msgstr ""
+
+#: build/home.js:2
+msgid "View report"
+msgstr ""
+
+#: build/home.js:2
+msgid "Orders by origin"
+msgstr ""
+
+#: build/home.js:2
+msgid "No orders with an origin in this period."
+msgstr ""
+
+#. translators: %d: number of orders.
+#: build/home.js:3
+#, js-format
+msgid "From WooCommerce order attribution · %d order"
+msgid_plural "From WooCommerce order attribution · %d orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/home.js:3
+msgid "Recent orders"
+msgstr ""
+
+#: build/home.js:3
+#: build/settings.js:3
+msgid "View all orders"
+msgstr ""
+
+#: build/home.js:3
+#: build/order.js:6
+msgid "Customer"
+msgstr ""
+
+#: build/home.js:3
+msgid "No orders yet."
+msgstr ""
+
+#: build/home.js:3
+msgid "Top products"
+msgstr ""
+
+#. translators: %d: number of items sold.
+#: build/home.js:4
+#, js-format
+msgid "%d sold"
+msgstr ""
+
+#: build/home.js:4
+msgid "No sales in this period."
+msgstr ""
+
+#: build/home.js:4
+msgid "Stock alerts"
+msgstr ""
+
+#: build/home.js:4
+msgid "View all"
+msgstr ""
+
+#: build/home.js:4
+msgid "Restock"
+msgstr ""
+
+#: build/home.js:4
+msgid "WordPress & plugin widgets"
+msgstr ""
+
+#: build/home.js:4
+msgid "Your dashboard widgets keep working here"
+msgstr ""
+
+#: build/home.js:4
+msgid "Screen Options"
+msgstr ""
+
+#. translators: %s: change in percent, for example +50%.
+#: build/order-list.js:2
+#, js-format
+msgid "%s vs yesterday"
+msgstr ""
+
+#. translators: %s: change in percent, for example +50%.
+#: build/order-list.js:3
+#, js-format
+msgid "%s vs previous period"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "Today"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "Order summary"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "Sales"
+msgstr ""
+
+#: build/order-list.js:3
+#: build/order.js:2
+msgid "To ship"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "Processing"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "On hold"
+msgstr ""
+
+#: build/order-list.js:3
+#: build/product-list.js:1
+msgid "Search in"
+msgstr ""
+
+#: build/order-list.js:3
+msgid "Search orders"
+msgstr ""
+
+#: build/order-list.js:3
+#: build/product.js:3
+msgid "More actions"
+msgstr ""
+
+#. translators: %d: number of selected orders.
+#: build/order-list.js:4
+#, js-format
+msgid "%d order selected"
+msgid_plural "%d orders selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: order number, for example #1284.
+#: build/order-list.js:5
+#, js-format
+msgid "Select order %s"
+msgstr ""
+
+#: build/order-list.js:5
+#: build/product-list.js:1
+msgid "Rows per page"
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: number of orders.
+#: build/order-list.js:6
+#, js-format
+msgid "Showing %1$d–%2$d of %3$d order"
+msgid_plural "Showing %1$d–%2$d of %3$d orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/order.js:1
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: shipping method, for example PostNL Standard.
+#: build/order.js:2
+#, js-format
+msgid "To ship · %s"
+msgstr ""
+
+#. translators: %s: product SKU.
+#: build/order.js:3
+#, js-format
+msgid "SKU: %s"
+msgstr ""
+
+#. translators: %d: refunded quantity.
+#: build/order.js:4
+#, js-format
+msgid "%d refunded"
+msgstr ""
+
+#: build/order.js:4
+msgid "Edit items"
+msgstr ""
+
+#: build/order.js:4
+msgid "Add coupon"
+msgstr ""
+
+#: build/order.js:4
+msgid "Payment"
+msgstr ""
+
+#. translators: %s: payment method, for example iDEAL.
+#: build/order.js:5
+#, js-format
+msgid "Paid by customer · %s"
+msgstr ""
+
+#: build/order.js:5
+msgid "Paid by customer"
+msgstr ""
+
+#. translators: %s: transaction ID of the payment provider.
+#: build/order.js:6
+#, js-format
+msgid "Transaction ID: %s"
+msgstr ""
+
+#: build/order.js:6
+msgid "Copy transaction ID"
+msgstr ""
+
+#: build/order.js:6
+msgid "Order notes"
+msgstr ""
+
+#: build/order.js:6
+msgid "Add a note"
+msgstr ""
+
+#: build/order.js:6
+msgid "Add a note…"
+msgstr ""
+
+#: build/order.js:6
+msgid "Note type"
+msgstr ""
+
+#: build/order.js:6
+msgid "The note could not be added. Try again."
+msgstr ""
+
+#: build/order.js:6
+#: build/product.js:14
+msgid "Adding…"
+msgstr ""
+
+#: build/order.js:6
+msgid "Add note"
+msgstr ""
+
+#: build/order.js:6
+msgid "The customer gets this note by email."
+msgstr ""
+
+#: build/order.js:6
+#: build/product.js:9
+#: build/product.js:13
+msgid "Edit"
+msgstr ""
+
+#: build/order.js:6
+msgid "Edit customer details"
+msgstr ""
+
+#: build/order.js:6
+msgid "Shipping address"
+msgstr ""
+
+#: build/order.js:6
+msgid "Copy"
+msgstr ""
+
+#: build/order.js:6
+msgid "Edit shipping address"
+msgstr ""
+
+#: build/order.js:6
+msgid "No shipping address"
+msgstr ""
+
+#: build/order.js:6
+msgid "Billing address"
+msgstr ""
+
+#: build/order.js:6
+msgid "Edit billing address"
+msgstr ""
+
+#: build/order.js:6
+msgid "Same as shipping address"
+msgstr ""
+
+#: build/order.js:6
+msgid "No billing address"
+msgstr ""
+
+#: build/order.js:6
+msgid "Customer provided note"
+msgstr ""
+
+#: build/order.js:6
+msgid "Status & date"
+msgstr ""
+
+#: build/order.js:6
+msgid "Date created"
+msgstr ""
+
+#: build/order.js:6
+msgid "Time created"
+msgstr ""
+
+#: build/order.js:6
+msgid "Order attribution"
+msgstr ""
+
+#: build/order.js:6
+msgid "Order actions"
+msgstr ""
+
+#: build/order.js:6
+#: build/product.js:8
+#: build/variations.js:48
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/order.js:6
+msgid "Unsaved order changes"
+msgstr ""
+
+#: build/order.js:6
+#: build/product.js:9
+#: build/variations.js:49
+msgid "Discard"
+msgstr ""
+
+#: build/order.js:6
+#: build/product.js:9
+#: build/settings.js:4
+#: build/variations.js:49
+msgid "Saving…"
+msgstr ""
+
+#: build/order.js:6
+#: build/product-list.js:2
+msgid "Save"
+msgstr ""
+
+#: build/order.js:6
+msgid "Back to the order summary"
+msgstr ""
+
+#: build/order.js:6
+msgid "Back to Orders"
+msgstr ""
+
+#. translators: %s: order number.
+#: build/order.js:7
+#, js-format
+msgid "Order #%s"
+msgstr ""
+
+#: build/order.js:7
+msgid "Back to summary"
+msgstr ""
+
+#: build/order.js:7
+msgid "Refund"
+msgstr ""
+
+#: build/order.js:7
+msgid "Print"
+msgstr ""
+
+#: build/order.js:7
+msgid "Mark as completed"
+msgstr ""
+
+#: build/order.js:7
+msgid "All order fields"
+msgstr ""
+
+#: build/order.js:7
+msgid "Classic order screen"
+msgstr ""
+
 #: build/product-list.js:1
 #: build/product.js:6
 msgid "Search products"
@@ -380,10 +1138,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/product-list.js:2
-msgid "Rows per page"
-msgstr ""
-
-#: build/product-list.js:2
 msgid "+ Save view"
 msgstr ""
 
@@ -397,10 +1151,6 @@ msgstr ""
 
 #: build/product-list.js:2
 msgid "View name"
-msgstr ""
-
-#: build/product-list.js:2
-msgid "Save"
 msgstr ""
 
 #: build/product-list.js:2
@@ -520,15 +1270,6 @@ msgid "Copy to a new draft"
 msgstr ""
 
 #: build/product.js:3
-#: build/variations.js:23
-msgid "Preview"
-msgstr ""
-
-#: build/product.js:3
-msgid "More actions"
-msgstr ""
-
-#: build/product.js:3
 msgid "View in the shop"
 msgstr ""
 
@@ -543,10 +1284,6 @@ msgstr ""
 
 #: build/product.js:3
 msgid "Insights"
-msgstr ""
-
-#: build/product.js:3
-msgid "Period"
 msgstr ""
 
 #. translators: %d: number of days.
@@ -728,11 +1465,6 @@ msgid "Schedule a sale"
 msgstr ""
 
 #: build/product.js:8
-#: build/variations.js:48
-msgid "Unsaved changes"
-msgstr ""
-
-#: build/product.js:8
 msgid "Unsaved product changes"
 msgstr ""
 
@@ -743,17 +1475,6 @@ msgid "including %d variation change"
 msgid_plural "including %d variation changes"
 msgstr[0] ""
 msgstr[1] ""
-
-#: build/product.js:9
-#: build/variations.js:49
-msgid "Discard"
-msgstr ""
-
-#: build/product.js:9
-#: build/settings.js:4
-#: build/variations.js:49
-msgid "Saving…"
-msgstr ""
 
 #: build/product.js:9
 msgid "Product name"
@@ -768,11 +1489,6 @@ msgstr ""
 #: build/variations.js:12
 #: build/variations.js:30
 msgid "Done"
-msgstr ""
-
-#: build/product.js:9
-#: build/product.js:13
-msgid "Edit"
 msgstr ""
 
 #: build/product.js:9
@@ -919,10 +1635,6 @@ msgstr ""
 
 #: build/product.js:13
 msgid "Shop and search results"
-msgstr ""
-
-#: build/product.js:14
-msgid "Adding…"
 msgstr ""
 
 #. translators: %s: new term name.
@@ -1270,10 +1982,6 @@ msgid "Unsaved"
 msgstr ""
 
 #: build/settings.js:3
-msgid "Good afternoon"
-msgstr ""
-
-#: build/settings.js:3
 msgid "3 orders to ship"
 msgstr ""
 
@@ -1282,15 +1990,7 @@ msgid "View orders"
 msgstr ""
 
 #: build/settings.js:3
-msgid "View all orders"
-msgstr ""
-
-#: build/settings.js:3
 msgid "Returning"
-msgstr ""
-
-#: build/settings.js:3
-msgid "Paid"
 msgstr ""
 
 #: build/settings.js:3

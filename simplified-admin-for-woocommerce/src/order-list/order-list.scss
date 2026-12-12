@@ -1,0 +1,314 @@
+@use "../styles/tokens";
+@use "../styles/status";
+@use "../styles/list-table";
+
+// The Orders list (Figma screen 12), for HPOS and post storage.
+// Scoped to body.sawc-order-list.
+
+.sawc-order-list {
+	@include list-table.list-table(":is(#posts-filter, #wc-orders-filter)");
+
+	// Summary strip under the title.
+	.wrap > .sawc-summary {
+		order: 3;
+	}
+
+	.sawc-summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		box-sizing: border-box;
+		margin: 4px 0 16px;
+		border: 1px solid var(--sawc-border);
+		border-radius: var(--sawc-radius-lg, 8px);
+		background: var(--sawc-surface-card);
+
+		> * {
+			flex: 1 1 160px;
+			padding: 14px 18px;
+			border-left: 1px solid var(--sawc-border);
+
+			&:first-child {
+				flex: 0 0 auto;
+				border-left: 0;
+			}
+		}
+	}
+
+	.sawc-summary__period {
+		display: flex;
+		align-items: center;
+
+		select {
+			min-height: 34px;
+			padding-right: 28px;
+			border-color: var(--sawc-border-strong);
+			border-radius: var(--sawc-radius-sm, 4px);
+		}
+	}
+
+	.sawc-summary__stat {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		color: var(--sawc-text-primary);
+		text-decoration: none;
+	}
+
+	a.sawc-summary__stat:hover {
+		background: var(--sawc-surface-subtle);
+	}
+
+	.sawc-summary__label {
+		color: var(--sawc-text-secondary);
+		font-size: 12px;
+	}
+
+	.sawc-summary__line {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 8px;
+		align-items: baseline;
+	}
+
+	.sawc-summary__value {
+		font-size: 20px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.sawc-summary__change,
+	.sawc-summary__note {
+		color: var(--sawc-text-muted);
+		font-size: 12px;
+	}
+
+	.sawc-summary__change.is-up {
+		color: var(--sawc-success);
+	}
+
+	.sawc-summary__change.is-down {
+		color: var(--sawc-error);
+	}
+
+	// Selection bar: replaces the filters while orders are selected.
+	.sawc-selbar {
+		display: none;
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+	}
+
+	.tablenav.top .bulkactions {
+		display: none !important;
+	}
+
+	&.sawc-has-selection {
+
+		.sawc-selbar {
+			display: flex;
+		}
+
+		.sawc-filters {
+			display: none;
+		}
+	}
+
+	.sawc-selbar__count {
+		margin-right: 8px;
+		font-weight: 600;
+	}
+
+	.sawc-selbar__action,
+	.sawc-selbar__trash {
+		min-height: 32px;
+		padding: 0 12px;
+		border: 1px solid var(--sawc-border-strong);
+		border-radius: var(--sawc-radius-sm, 4px);
+		background: var(--sawc-surface-card);
+		color: var(--sawc-text-primary);
+		font: inherit;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--sawc-surface-subtle);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--sawc-brand);
+			outline-offset: 1px;
+		}
+	}
+
+	.sawc-selbar__more {
+		min-height: 32px;
+		border-color: var(--sawc-border-strong);
+		border-radius: var(--sawc-radius-sm, 4px);
+	}
+
+	.sawc-selbar__trash {
+		margin-left: auto;
+		border-color: transparent;
+		background: none;
+		color: var(--sawc-error);
+
+		&:hover {
+			background: var(--sawc-error-bg);
+		}
+	}
+
+	// Columns.
+	.wp-list-table {
+
+		tbody tr {
+			cursor: pointer;
+		}
+
+		.column-sawc_order {
+			width: 16%;
+		}
+
+		.column-sawc_date {
+			width: 150px;
+		}
+
+		.column-sawc_status {
+			width: 13%;
+		}
+
+		.column-sawc_items {
+			width: 8%;
+		}
+
+		.column-sawc_total {
+			width: 10%;
+			text-align: right;
+		}
+
+		.column-sawc_actions {
+			width: 140px;
+			text-align: right;
+		}
+
+		td {
+			color: var(--sawc-text-secondary);
+		}
+
+		.sawc-order-link,
+		.sawc-order-customer {
+			display: block;
+		}
+
+		.column-sawc_date,
+		.column-sawc_origin,
+		.column-sawc_ship_to {
+			white-space: nowrap;
+		}
+
+		.sawc-order-link {
+			color: var(--sawc-text-primary);
+			font-weight: 600;
+			text-decoration: none;
+
+			&:hover {
+				color: var(--sawc-brand);
+				text-decoration: underline;
+			}
+		}
+
+		.sawc-order-customer {
+			color: var(--sawc-text-secondary);
+		}
+
+		.sawc-order-total {
+			color: var(--sawc-text-primary);
+			font-weight: 500;
+			font-variant-numeric: tabular-nums;
+
+			&.is-muted {
+				color: var(--sawc-text-muted);
+				text-decoration: line-through;
+			}
+		}
+
+		.sawc-muted {
+			color: var(--sawc-text-muted);
+		}
+
+		// WooCommerce's toggle for hidden columns on small screens.
+		.toggle-row {
+			display: none;
+		}
+	}
+
+	.sawc-row-buttons {
+		display: inline-flex;
+		gap: 6px;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	// The eye button opens WooCommerce's own order preview.
+	a.order-preview.sawc-icon-button {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 32px;
+		height: 32px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--sawc-border);
+		border-radius: var(--sawc-radius-sm, 4px);
+		background: var(--sawc-surface-card);
+		color: var(--sawc-text-secondary);
+		text-indent: 0;
+		overflow: visible;
+
+		&::before {
+			content: "\f177"; // dashicons-visibility
+			position: static;
+			display: block;
+			width: auto;
+			height: auto;
+			margin: 0;
+			font-family: dashicons, sans-serif;
+			font-size: 18px;
+			line-height: 1;
+			text-indent: 0;
+		}
+
+		&:hover {
+			border-color: var(--sawc-border-strong);
+			background: var(--sawc-surface-subtle);
+			color: var(--sawc-text-primary);
+		}
+
+		&.disabled::before {
+			content: "\f177";
+			opacity: 0.5;
+		}
+	}
+
+	.sawc-complete {
+		display: inline-flex;
+		gap: 4px;
+		align-items: center;
+		min-height: 32px;
+		padding: 0 10px;
+		border: 1px solid var(--sawc-border-strong);
+		border-radius: var(--sawc-radius-sm, 4px);
+		background: var(--sawc-surface-card);
+		color: var(--sawc-text-primary);
+		font-size: 13px;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover {
+			border-color: var(--sawc-brand);
+			color: var(--sawc-brand);
+		}
+	}
+}

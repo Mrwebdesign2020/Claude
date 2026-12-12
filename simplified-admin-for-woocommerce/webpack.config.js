@@ -13,6 +13,9 @@ module.exports = {
 		variations: path.resolve( __dirname, 'src/variations/index.tsx' ),
 		product: path.resolve( __dirname, 'src/product/index.tsx' ),
 		'product-list': path.resolve( __dirname, 'src/product-list/index.ts' ),
+		'order-list': path.resolve( __dirname, 'src/order-list/index.ts' ),
+		order: path.resolve( __dirname, 'src/order/index.tsx' ),
+		home: path.resolve( __dirname, 'src/home/index.tsx' ),
 		swatches: path.resolve( __dirname, 'src/swatches/index.ts' ),
 	},
 };

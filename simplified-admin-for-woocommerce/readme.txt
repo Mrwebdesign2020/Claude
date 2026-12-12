@@ -4,11 +4,11 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A calmer WooCommerce admin: a store-first menu, your own branding, an easier product and variations editor, and product page swatches.
+A calmer WooCommerce admin: a store-first menu, your own branding, easier products, orders and dashboard, and product page swatches.
 
 == Description ==
 
@@ -41,6 +41,25 @@ Simplified Admin for WooCommerce makes wp-admin feel calmer for store owners, wi
 * Double-click a price or stock value to change it right in the list.
 * Search and filters in one row; bulk actions appear when you select products.
 
+**Orders**
+
+* The Orders list shows today's orders and sales next to yesterday's, orders to ship and orders on hold, with a period choice of today, 7 or 30 days.
+* Columns for what you look for: order and customer, date, status, items, ship to, origin and total. Preview an order or mark it complete from its row.
+* Selecting orders shows the common actions as buttons (Change status to completed, Print packing slips with a PDF plugin) and Move to Trash.
+* Works with orders in WooCommerce's high-performance order storage (HPOS) and in posts.
+
+**Order screen**
+
+* One page with the items, payment, order notes, customer and addresses, status and date, and where the order came from.
+* Mark as completed, Order actions, Print (with PDF Invoices & Packing Slips) and private notes or notes to the customer without leaving the page.
+* Refunds, item editing and address editing open WooCommerce's own forms, so money, tax and stock are always handled by WooCommerce. "All order fields" shows every box, from WooCommerce and other plugins.
+
+**Home dashboard**
+
+* A store overview on the Dashboard: what needs doing (orders to ship, orders on hold, products out of stock, plugin updates), sales, orders, average order value and items sold against the previous period.
+* A sales chart with the previous period, orders by origin, recent orders, top products and stock alerts.
+* WordPress's and plugins' dashboard widgets stay below it and keep working. Sales figures need WooCommerce Analytics.
+
 **Swatches on the product page**
 
 * Colour dots, photo swatches and size buttons instead of dropdowns, in classic and block themes. Choose per option in the variations editor.
@@ -59,7 +78,7 @@ This version does not collect or send any data. A future version will ask for op
 
 1. Install and activate the plugin.
 2. Go to Settings › Simplified Admin to set your logo, colours, menu and swatch options.
-3. Open a product: the product editor and the variations editor are on the normal product screen.
+3. Open a product: the product editor and the variations editor are on the normal product screen. Orders and the Dashboard change too.
 
 WooCommerce is recommended. Without it, the menu and branding work and the product features stay off.
 
@@ -75,7 +94,7 @@ Where WooCommerce keeps it. The product editor and the variations editor save th
 
 = Can I go back to the standard screens? =
 
-Yes, at any time. Every user can switch to the full WordPress menu, the classic product screen and WooCommerce's own variations panel. Deactivating the plugin brings back the standard admin with all products as they were.
+Yes, at any time. Every user can switch to the full WordPress menu, the classic product screen, WooCommerce's own variations panel and WooCommerce's order screens ("Classic order screen" on an order). Deactivating the plugin brings back the standard admin with all products as they were.
 
 = What happens when I delete the plugin? =
 
@@ -97,13 +116,21 @@ Yes. The Search engine listing card on the product screen reads and saves the pa
 
 The variations editor creates up to 250 variations per product. A product that already has more, made elsewhere or imported, can still be edited and saved. Developers can change the limit with the `sawc_max_variations` filter.
 
+= Does the plugin change how orders, refunds or payments work? =
+
+No. The order screen saves through WooCommerce's own order form, and refunds, item changes and addresses use WooCommerce's own forms. The plugin only changes how orders are shown.
+
+= Where do the dashboard figures come from? =
+
+From WooCommerce Analytics, the same numbers as Analytics › Revenue: sales after refunds, without the order statuses you excluded in Analytics settings. Origin comes from WooCommerce order attribution. Conversion rate and visitors are not shown, because WooCommerce does not record visits.
+
 = Does it work with my theme? =
 
 The swatches work with block themes and classic themes. They take the theme's font and colours, and WooCommerce's own variation form stays in the page, so themes and plugins that change it keep working.
 
 = Can developers change the menu? =
 
-Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu. Each feature can be switched off in code with `sawc_product_editor_active`, `sawc_variations_editor_active`, `sawc_product_list_active` and `sawc_swatches_enabled`. `sawc_other_swatch_plugin` decides whether another swatch plugin makes ours step aside.
+Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu. Each feature can be switched off in code with `sawc_product_editor_active`, `sawc_variations_editor_active`, `sawc_product_list_active`, `sawc_orders_active`, `sawc_home_active` and `sawc_swatches_enabled`. `sawc_order_print_url` sets the Print link of the order screen. `sawc_other_swatch_plugin` decides whether another swatch plugin makes ours step aside.
 
 == Screenshots ==
 
@@ -113,8 +140,17 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 4. The product editor for a simple product.
 5. The Products list with stock at a glance.
 6. Colour and size swatches on the product page.
+7. The Orders list with today's summary.
+8. The order screen.
+9. The Home dashboard.
 
 == Changelog ==
+
+= 0.10.0 =
+* Orders list: summary of today, 7 or 30 days; clearer columns with origin; preview and Complete in each row; selection bar with the common actions. For HPOS and orders stored as posts.
+* Order screen: items, payment, notes, customer, addresses, status and date, and order attribution on one page, with Mark as completed, Order actions, Print and notes. Refunds and editing use WooCommerce's own forms.
+* Home dashboard: to-do cards, sales figures against the previous period, a sales chart, orders by origin, recent orders, top products and stock alerts above the dashboard widgets.
+* Tested with PDF Invoices & Packing Slips and Germanized.
 
 = 0.9.0 =
 Beta for client stores.

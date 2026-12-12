@@ -31,6 +31,6 @@ if ( is_multisite() ) {
 }
 
 // User meta is shared by all sites of a network.
-foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views' ) as $sawc_meta_key ) {
+foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views', 'sawc_classic_orders' ) as $sawc_meta_key ) {
 	delete_metadata( 'user', 0, $sawc_meta_key, '', true );
 }

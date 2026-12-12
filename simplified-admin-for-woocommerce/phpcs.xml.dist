@@ -37,13 +37,15 @@
 			</property>
 		</properties>
 	</rule>
-	<!-- WooCommerce's product capabilities. -->
+	<!-- WooCommerce's product and order capabilities. -->
 	<rule ref="WordPress.WP.Capabilities">
 		<properties>
 			<property name="custom_capabilities" type="array">
 				<element value="edit_products"/>
 				<element value="publish_products"/>
 				<element value="manage_woocommerce"/>
+				<element value="edit_shop_orders"/>
+				<element value="view_woocommerce_reports"/>
 			</property>
 		</properties>
 	</rule>

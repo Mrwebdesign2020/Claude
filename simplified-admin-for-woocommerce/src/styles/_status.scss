@@ -1,4 +1,4 @@
-// Status pill with a dot: Published, Draft, Scheduled.
+// Status pill with a dot: Published, Draft, Scheduled, order statuses.
 // Shared by the product editor and the Products list.
 
 .sawc-status {
@@ -31,6 +31,16 @@
 	&--warning {
 		background: var(--sawc-warning-bg);
 		color: var(--sawc-warning);
+	}
+
+	&--info {
+		background: var(--sawc-info-bg);
+		color: var(--sawc-info);
+	}
+
+	&--error {
+		background: var(--sawc-error-bg);
+		color: var(--sawc-error);
 	}
 
 	&--brand {

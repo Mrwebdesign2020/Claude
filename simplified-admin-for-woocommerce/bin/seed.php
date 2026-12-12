@@ -65,9 +65,141 @@ $demo = static function (): void {
 	}
 };
 
+
+// Orders over the last 60 days, so Orders, the order screen and the dashboard have something to show.
+$orders = function () {
+	if ( count( wc_get_orders( array( 'limit' => 25, 'return' => 'ids' ) ) ) >= 20 ) {
+		return;
+	}
+	mt_srand( 7 );
+	$people = array(
+		array( 'Emma', 'de Vries', 'Keizersgracht 123', '1015 CJ', 'Amsterdam', 'NL', '+31 6 12 34 56 78' ),
+		array( 'Lars', 'Jansen', 'Oudegracht 45', '3511 AB', 'Utrecht', 'NL', '+31 6 23 45 67 89' ),
+		array( 'Sophie', 'Bakker', 'Meir 12', '2000', 'Antwerpen', 'BE', '+32 470 12 34 56' ),
+		array( 'Noah', 'Visser', 'Witte de Withstraat 8', '3012 BP', 'Rotterdam', 'NL', '+31 6 34 56 78 90' ),
+		array( 'Julia', 'Smit', 'Lange Voorhout 3', '2514 EA', 'Den Haag', 'NL', '+31 6 45 67 89 01' ),
+		array( 'Daan', 'Mulder', 'Grote Markt 20', '2011 RD', 'Haarlem', 'NL', '+31 6 56 78 90 12' ),
+		array( 'Mila', 'de Boer', 'Vismarkt 5', '9712 CA', 'Groningen', 'NL', '+31 6 67 89 01 23' ),
+		array( 'Sem', 'Meijer', 'Stratumseind 30', '5611 ET', 'Eindhoven', 'NL', '+31 6 78 90 12 34' ),
+		array( 'Tess', 'de Graaf', 'Breestraat 70', '2311 CS', 'Leiden', 'NL', '+31 6 89 01 23 45' ),
+		array( 'Finn', 'Bos', 'Veldstraat 15', '9000', 'Gent', 'BE', '+32 471 23 45 67' ),
+	);
+	// Three of them have an account.
+	$accounts = array();
+	foreach ( array( 0, 2, 5 ) as $i ) {
+		$p     = $people[ $i ];
+		$email = strtolower( $p[0] ) . '.' . sanitize_title( $p[1] ) . '@example.com';
+		$id    = email_exists( $email ) ?: wc_create_new_customer( $email, '', wp_generate_password(), array( 'first_name' => $p[0], 'last_name' => $p[1] ) );
+		if ( ! is_wp_error( $id ) ) {
+			wp_update_user( array( 'ID' => $id, 'user_registered' => gmdate( 'Y-m-d H:i:s', strtotime( '-14 months' ) ) ) );
+			$accounts[ $i ] = $id;
+		}
+	}
+	$sellable = array();
+	foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish' ) ) as $product ) {
+		if ( $product->is_type( 'variable' ) ) {
+			foreach ( $product->get_children() as $child ) {
+				$sellable[] = wc_get_product( $child );
+			}
+		} elseif ( 'Gift Card' !== $product->get_name() ) {
+			$sellable[] = $product;
+		}
+	}
+	$sellable = array_values( array_filter( $sellable, fn( $p ) => $p && $p->get_price() !== '' ) );
+	$origins  = array(
+		array( 'organic', 'google' ),
+		array( 'organic', 'google' ),
+		array( 'utm', 'instagram' ),
+		array( 'utm', 'instagram' ),
+		array( 'typein', '(direct)' ),
+		array( 'typein', '(direct)' ),
+		array( 'utm', 'email' ),
+		array( 'referral', 'facebook' ),
+	);
+	$notes    = array( 'Could you leave it with the neighbours at no. 125 if I\'m not home?', 'It is a present, please leave out the receipt.', '' );
+	$total    = 45;
+	for ( $n = 0; $n < $total; $n++ ) {
+		// Newest first: the first three are today and still to ship.
+		$days    = $n < 3 ? 0 : ( $n < 6 ? 1 : (int) floor( ( $n - 4 ) * 1.4 ) );
+		$created = strtotime( "-{$days} days" ) - ( $n < 3 ? 3600 * ( 1 + 2 * $n ) : mt_rand( 0, 36000 ) );
+		if ( $n < 3 ) {
+			$status = 'processing';
+		} elseif ( 3 === $n ) {
+			$status = 'on-hold';
+		} elseif ( in_array( $n, array( 4, 17 ), true ) ) {
+			$status = 'pending';
+		} elseif ( in_array( $n, array( 9, 26 ), true ) ) {
+			$status = 'refunded';
+		} elseif ( in_array( $n, array( 12, 33 ), true ) ) {
+			$status = 'cancelled';
+		} elseif ( 21 === $n ) {
+			$status = 'failed';
+		} else {
+			$status = 'completed';
+		}
+		$who    = $n % count( $people );
+		$p      = $people[ $who ];
+		$order  = wc_create_order( array( 'customer_id' => $accounts[ $who ] ?? 0 ) );
+		$lines  = 1 + ( $n % 3 === 0 ? 1 : 0 ) + ( $n % 7 === 0 ? 1 : 0 );
+		for ( $l = 0; $l < $lines; $l++ ) {
+			$order->add_product( $sellable[ ( $n * 3 + $l * 5 ) % count( $sellable ) ], 1 + ( ( $n + $l ) % 4 === 0 ? 1 : 0 ) );
+		}
+		$address = array(
+			'first_name' => $p[0],
+			'last_name'  => $p[1],
+			'address_1'  => $p[2],
+			'postcode'   => $p[3],
+			'city'       => $p[4],
+			'country'    => $p[5],
+		);
+		$order->set_address( $address + array( 'email' => strtolower( $p[0] ) . '.' . sanitize_title( $p[1] ) . '@example.com', 'phone' => $p[6] ), 'billing' );
+		$order->set_address( $address, 'shipping' );
+		$shipping = new WC_Order_Item_Shipping();
+		$shipping->set_method_title( 'BE' === $p[5] ? 'PostNL Belgium' : 'PostNL Standard' );
+		$shipping->set_method_id( 'flat_rate' );
+		$shipping->set_total( 'BE' === $p[5] ? '6.95' : '4.95' );
+		$order->add_item( $shipping );
+		if ( 'on-hold' === $status ) {
+			$order->set_payment_method( 'bacs' );
+			$order->set_payment_method_title( 'Direct bank transfer' );
+		} else {
+			$order->set_payment_method( 'mollie_wc_gateway_ideal' );
+			$order->set_payment_method_title( 'iDEAL' );
+		}
+		$order->set_customer_note( 0 === $n ? $notes[0] : ( 11 === $n ? $notes[1] : '' ) );
+		$order->set_created_via( 'checkout' );
+		[ $type, $source ] = $origins[ $n % count( $origins ) ];
+		$order->update_meta_data( '_wc_order_attribution_source_type', $type );
+		$order->update_meta_data( '_wc_order_attribution_utm_source', $source );
+		$order->update_meta_data( '_wc_order_attribution_device_type', $n % 3 ? 'Mobile' : 'Desktop' );
+		$order->update_meta_data( '_wc_order_attribution_session_pages', (string) ( 2 + $n % 6 ) );
+		$order->calculate_totals();
+		$order->set_date_created( $created );
+		if ( in_array( $status, array( 'processing', 'completed', 'refunded' ), true ) ) {
+			$order->set_date_paid( $created + 120 );
+			$order->set_transaction_id( 'tr_' . substr( md5( (string) $n ), 0, 10 ) );
+		}
+		if ( 'completed' === $status ) {
+			$order->set_date_completed( $created + 86400 );
+		}
+		$order->set_status( $status );
+		$order->save();
+		if ( 0 === $n ) {
+			$order->add_order_note( 'Customer asked to leave the parcel with the neighbours at no. 125 — added to the shipping label.' );
+		}
+		if ( 'refunded' === $status ) {
+			wc_create_refund( array( 'order_id' => $order->get_id(), 'amount' => $order->get_total(), 'reason' => 'Returned within 14 days' ) );
+		}
+		if ( class_exists( '\Automattic\WooCommerce\Internal\Admin\Schedulers\OrdersScheduler' ) ) {
+			\Automattic\WooCommerce\Internal\Admin\Schedulers\OrdersScheduler::import( $order->get_id() );
+		}
+	}
+};
+
 if ( get_page_by_path( 'essential-organic-t-shirt', OBJECT, 'product' ) ) {
 	$demo();
-	WP_CLI::success( 'Store already seeded; demo settings updated.' );
+	$orders();
+	WP_CLI::success( 'Store already seeded; demo settings and orders updated.' );
 	return;
 }
 
@@ -149,19 +281,6 @@ foreach ( array( 'Canvas Tote Bag' => 19.95, 'Organic Crew Socks · 3-pack' => 1
 	$simple->save();
 }
 
-// A few orders so Orders has something to show.
-$products = wc_get_products( array( 'type' => 'simple', 'limit' => 3 ) );
-foreach ( array( 'processing', 'processing', 'on-hold', 'completed' ) as $n => $status ) {
-	$order = wc_create_order();
-	$order->add_product( $products[ $n % count( $products ) ], 1 + $n % 2 );
-	$order->set_billing_first_name( array( 'Sanne', 'Daan', 'Emma', 'Lucas' )[ $n ] );
-	$order->set_billing_last_name( array( 'de Vries', 'Jansen', 'Bakker', 'Visser' )[ $n ] );
-	$order->set_billing_email( 'customer' . $n . '@example.test' );
-	$order->calculate_totals();
-	$order->set_status( $status );
-	$order->save();
-}
-
 $coupon = new WC_Coupon();
 $coupon->set_code( 'WELCOME10' );
 $coupon->set_discount_type( 'percent' );
@@ -169,5 +288,6 @@ $coupon->set_amount( 10 );
 $coupon->save();
 
 $demo();
+$orders();
 
 WP_CLI::success( 'Seeded Studio Basics with products, variations, orders and a coupon.' );

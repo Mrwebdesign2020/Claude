@@ -1,4 +1,4 @@
-# Beta guide: Simplified Admin for WooCommerce 0.9.0
+# Beta guide: Simplified Admin for WooCommerce 0.10.0
 
 Two weeks on 3–5 client stores before 1.0. This guide is for whoever runs the
 beta on a store: what to install, what to try, what to send back and how to
@@ -66,6 +66,24 @@ one, go through this list with them (30 minutes):
 - [ ] Search engine listing: change the description and save; with Yoast SEO or
       Rank Math it lands in that plugin.
 
+**Orders**
+
+- [ ] The summary above the list matches what they expect for today; try
+      7 and 30 days.
+- [ ] Find an order with the search, the date filter and the customer filter.
+- [ ] Select a few orders and change their status with the buttons.
+- [ ] Open an order: the items, totals, customer and addresses are right.
+- [ ] Mark an order as completed; add a private note and a note to the customer.
+- [ ] Refund one item of a test order (WooCommerce's own refund form opens).
+- [ ] Edit a shipping address, save, check it stayed.
+- [ ] With a PDF plugin: Print and the packing slip buttons work.
+
+**Dashboard**
+
+- [ ] The to-do cards and the figures match the Orders list and
+      Analytics › Revenue.
+- [ ] Their usual dashboard widgets are still below the overview.
+
 **Product page (the shop)**
 
 - [ ] Colours show as dots or photos, sizes as buttons; sold-out sizes are
@@ -99,10 +117,13 @@ From the smallest step to the largest:
 2. **The menu is in the way:** the user picks "Full WordPress menu" at the
    bottom of the menu. Or turn the simplified menu off for a role in
    Settings › Simplified Admin › Menu.
-3. **Swatches cause trouble on the shop:** turn them off in
+3. **An order screen is in the way:** "Classic order screen" at the bottom of
+   an order brings back WooCommerce's own Orders list and order screen for that
+   user; "Use the simplified order screens" switches back.
+4. **Swatches cause trouble on the shop:** turn them off in
    Settings › Simplified Admin › Swatches. Product pages show WooCommerce's
    dropdowns again.
-4. **Anything else:** deactivate the plugin in Plugins. Products, prices,
+5. **Anything else:** deactivate the plugin in Plugins. Products, prices,
    stock and orders are WooCommerce's own data and are not changed; the store
    works as before at once.
 

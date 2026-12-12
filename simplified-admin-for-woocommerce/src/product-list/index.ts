@@ -3,7 +3,8 @@ import domReady from '@wordpress/dom-ready';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { formatAmount, parseAmount } from '../variations/lib/money';
 import type { Currency } from '../variations/types';
-import { pageRange, parseStock } from './range';
+import { parseStock } from './range';
+import { arrangeFilters, el, footer, watchSelection } from '../lib/list-table';
 import './product-list.scss';
 
 type Data = {
@@ -22,91 +23,6 @@ declare global {
 	interface Window {
 		sawcProductList?: Data;
 	}
-}
-
-const el = < K extends keyof HTMLElementTagNameMap >(
-	tag: K,
-	props: Partial< HTMLElementTagNameMap[ K ] > = {},
-	children: ( Node | string )[] = []
-): HTMLElementTagNameMap[ K ] => {
-	const node = Object.assign( document.createElement( tag ), props );
-	node.append( ...children );
-	return node;
-};
-
-/** Search, category, type and stock filters in one row; a change applies at once. */
-function arrangeFilters() {
-	const top = document.querySelector( '.tablenav.top' );
-	const filters = top?.querySelector( '.actions:not(.bulkactions)' );
-	if ( ! top || ! filters ) {
-		return;
-	}
-	const search = document.querySelector( '#posts-filter .search-box' );
-	const row = el( 'div', { className: 'sawc-filters' } );
-	if ( search ) {
-		row.append( search );
-		const input = search.querySelector< HTMLInputElement >(
-			'input[type="search"]'
-		);
-		if ( input ) {
-			input.placeholder = __(
-				'Search products',
-				'simplified-admin-for-woocommerce'
-			);
-		}
-	}
-	row.append( filters );
-	top.prepend( row );
-
-	// WooCommerce's filters have no label; their first option says what they filter.
-	filters.querySelectorAll( 'select' ).forEach( ( select ) => {
-		const labelled =
-			select.labels?.length ||
-			select.hasAttribute( 'aria-label' ) ||
-			select.hasAttribute( 'aria-labelledby' );
-		const first = select.options[ 0 ]?.textContent?.trim();
-		if ( ! labelled && first ) {
-			select.setAttribute( 'aria-label', first );
-		}
-	} );
-
-	const submit = document.getElementById(
-		'post-query-submit'
-	) as HTMLInputElement | null;
-	filters
-		.querySelectorAll( 'select' )
-		.forEach( ( select ) =>
-			select.addEventListener( 'change', () => submit?.click() )
-		);
-	// Some filters use select2 (selectWoo), which only fires jQuery events.
-	const $ = (
-		window as unknown as {
-			jQuery?: ( s: Element ) => {
-				on: ( e: string, cb: () => void ) => void;
-			};
-		}
-	 ).jQuery;
-	filters
-		.querySelectorAll( 'select' )
-		.forEach( ( select ) =>
-			$?.( select ).on( 'select2:select select2:clear', () =>
-				submit?.click()
-			)
-		);
-}
-
-/** Bulk actions only when rows are selected. */
-function bulkActionsOnSelection() {
-	const table = document.querySelector( '.wp-list-table' );
-	const update = () => {
-		const any = !! table?.querySelector(
-			'tbody .check-column input:checked'
-		);
-		document.body.classList.toggle( 'sawc-has-selection', any );
-	};
-	table?.addEventListener( 'change', () => window.setTimeout( update, 0 ) );
-	table?.addEventListener( 'click', () => window.setTimeout( update, 0 ) );
-	update();
 }
 
 /** A star after featured product names. */
@@ -313,46 +229,6 @@ function inlineEditing( data: Data ) {
 	} );
 }
 
-/** "Showing 1–8 of 48 products" and "Rows per page". */
-function footer( data: Data ) {
-	const bottom = document.querySelector( '.tablenav.bottom' );
-	if ( ! bottom || ! data.total ) {
-		return;
-	}
-	const [ first, last ] = pageRange( data.page, data.perPage, data.shown );
-	const summary = el( 'div', { className: 'sawc-showing' }, [
-		sprintf(
-			/* translators: 1: first row, 2: last row, 3: number of products. */
-			_n(
-				'Showing %1$d–%2$d of %3$d product',
-				'Showing %1$d–%2$d of %3$d products',
-				data.total,
-				'simplified-admin-for-woocommerce'
-			),
-			first,
-			last,
-			data.total
-		),
-	] );
-
-	const select = el( 'select', { id: 'sawc-per-page' } );
-	[ 10, 20, 50, 100 ].forEach( ( n ) =>
-		select.append(
-			new Option( String( n ), String( n ), false, n === data.perPage )
-		)
-	);
-	select.addEventListener( 'change', () => {
-		window.location.href = `${ data.perPageUrl }&per_page=${ select.value }`;
-	} );
-	const perPage = el(
-		'label',
-		{ className: 'sawc-per-page', htmlFor: 'sawc-per-page' },
-		[ __( 'Rows per page', 'simplified-admin-for-woocommerce' ), select ]
-	);
-	bottom.prepend( summary );
-	bottom.querySelector( '.tablenav-pages' )?.before( perPage );
-}
-
 /** "+ Save view": keeps the current filters as a named view. */
 function saveView( data: Data ) {
 	const views = document.querySelector( '.subsubsub' );
@@ -465,11 +341,28 @@ domReady( () => {
 	if ( ! data ) {
 		return;
 	}
-	arrangeFilters();
-	bulkActionsOnSelection();
+	arrangeFilters(
+		__( 'Search products', 'simplified-admin-for-woocommerce' )
+	);
+	watchSelection();
 	featuredStars();
 	inlineEditing( data );
-	footer( data );
+	footer( {
+		...data,
+		label: ( first, last, total ) =>
+			sprintf(
+				/* translators: 1: first row, 2: last row, 3: number of products. */
+				_n(
+					'Showing %1$d–%2$d of %3$d product',
+					'Showing %1$d–%2$d of %3$d products',
+					total,
+					'simplified-admin-for-woocommerce'
+				),
+				first,
+				last,
+				total
+			),
+	} );
 	saveView( data );
 	tip();
 } );
