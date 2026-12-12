@@ -74,7 +74,7 @@ Sections, top to bottom, with the Nextwell section each one is built from:
 9. Get started (nextwell-cta-1)
 10. Footer
 
-Left out: the template's testimonial, case studies and metrics sections. We have no real quotes or numbers yet.
+Added later as placeholders, in the template's order: a testimonial with an intro and stats (after the three pillars), case studies (after "Who it's for"), and metrics with a help tile (after the case studies). Each one carries a "Placeholder, replace with real content" tag. The quotes, names, logos and numbers are dummies such as 00% and Customer name, so nothing can be read as real proof. Hide these sections until real content exists.
 
 Sample content to confirm before launch:
 - Plugin names in the marquee. Real logos need each brand's permission.
