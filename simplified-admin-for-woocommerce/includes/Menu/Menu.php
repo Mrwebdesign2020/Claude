@@ -273,6 +273,7 @@ final class Menu {
 
 		$asset = Plugin::asset( 'admin' );
 		wp_enqueue_style( 'sawc-admin', SAWC_URL . 'build/admin.css', array(), $asset['version'] );
+		wp_style_add_data( 'sawc-admin', 'rtl', 'replace' );
 		wp_enqueue_script( 'sawc-admin', SAWC_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true );
 
 		$branding = Options::branding();

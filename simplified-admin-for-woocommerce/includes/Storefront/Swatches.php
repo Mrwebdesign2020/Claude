@@ -101,6 +101,7 @@ final class Swatches {
 
 		wp_register_script( 'sawc-swatches', SAWC_URL . 'build/swatches.js', $deps, $asset['version'], true );
 		wp_register_style( 'sawc-swatches', SAWC_URL . 'build/swatches.css', array(), $asset['version'] );
+		wp_style_add_data( 'sawc-swatches', 'rtl', 'replace' );
 	}
 
 	/**

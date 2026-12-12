@@ -422,142 +422,153 @@ export function VariationsTable( {
 						<div key={ id } className="sawc-group" role="rowgroup">
 							{ group.value && groupAttribute && (
 								<div className="sawc-group__header" role="row">
-									<Check
-										checked={ group.rows.every( ( v ) =>
-											selected.has( rowKey( v ) )
-										) }
-										mixed={ group.rows.some( ( v ) =>
-											selected.has( rowKey( v ) )
-										) }
-										label={ sprintf(
-											/* translators: %s: value, for example "Black". */
-											__(
-												'Select all %s variations',
-												'simplified-admin-for-woocommerce'
-											),
-											group.value.label
-										) }
-										onChange={ ( on ) =>
-											select( group.rows, on )
-										}
-									/>
-									<button
-										type="button"
-										className={ `sawc-group__toggle${ isCollapsed ? ' is-collapsed' : '' }` }
-										aria-expanded={ ! isCollapsed }
-										onClick={ () =>
-											setCollapsed( {
-												...collapsed,
-												[ id ]: ! isCollapsed,
-											} )
-										}
+									<div
+										className="sawc-group__cell"
+										role="cell"
 									>
-										<Chevron />
-										{ groupAttribute.display ===
-											'color' && (
-											<span
-												className={ `sawc-dot${ group.value.color ? '' : ' is-empty' }` }
-												style={ {
-													background:
-														group.value.color ??
-														undefined,
-												} }
-											/>
-										) }
-										<strong>{ group.value.label }</strong>
-									</button>
-									<span className="sawc-group__meta">
-										{ [
-											sprintf(
-												/* translators: %d: number of variations. */
-												_n(
-													'%d variation',
-													'%d variations',
-													group.all.length,
-													'simplified-admin-for-woocommerce'
-												),
-												group.all.length
-											),
-											priceRange(
-												group.all.map(
-													( v ) => v.regular_price
-												),
-												currency
-											),
-											sprintf(
-												/* translators: %d: items in stock. */
-												__(
-													'%d in stock',
-													'simplified-admin-for-woocommerce'
-												),
-												stockTotal
-											),
-										]
-											.filter( Boolean )
-											.join( ' · ' ) }
-									</span>
-									<span className="sawc-group__image">
-										<span
-											className="sawc-thumb sawc-thumb--small"
-											style={ {
-												backgroundImage: image
-													? `url(${ image })`
-													: undefined,
-												background: image
-													? undefined
-													: ( group.value.color ??
-														undefined ),
-											} }
-										/>
-										<span className="sawc-group__image-label">
-											{ sprintf(
+										<Check
+											checked={ group.rows.every( ( v ) =>
+												selected.has( rowKey( v ) )
+											) }
+											mixed={ group.rows.some( ( v ) =>
+												selected.has( rowKey( v ) )
+											) }
+											label={ sprintf(
 												/* translators: %s: value, for example "Black". */
 												__(
-													'Image for all %s',
+													'Select all %s variations',
 													'simplified-admin-for-woocommerce'
 												),
 												group.value.label
 											) }
-										</span>
+											onChange={ ( on ) =>
+												select( group.rows, on )
+											}
+										/>
 										<button
 											type="button"
-											className="sawc-link-button"
+											className={ `sawc-group__toggle${ isCollapsed ? ' is-collapsed' : '' }` }
+											aria-expanded={ ! isCollapsed }
 											onClick={ () =>
-												setGroupImage(
-													group.all,
-													group.value!.label
-												)
+												setCollapsed( {
+													...collapsed,
+													[ id ]: ! isCollapsed,
+												} )
 											}
 										>
-											{ __(
-												'Change',
-												'simplified-admin-for-woocommerce'
+											<Chevron />
+											{ groupAttribute.display ===
+												'color' && (
+												<span
+													className={ `sawc-dot${ group.value.color ? '' : ' is-empty' }` }
+													style={ {
+														background:
+															group.value.color ??
+															undefined,
+													} }
+												/>
 											) }
+											<strong>
+												{ group.value.label }
+											</strong>
 										</button>
-										<button
-											type="button"
-											className="sawc-link-button"
-											onClick={ () => {
-												setSelected(
-													new Set(
-														group.all.map( rowKey )
+										<span className="sawc-group__meta">
+											{ [
+												sprintf(
+													/* translators: %d: number of variations. */
+													_n(
+														'%d variation',
+														'%d variations',
+														group.all.length,
+														'simplified-admin-for-woocommerce'
+													),
+													group.all.length
+												),
+												priceRange(
+													group.all.map(
+														( v ) => v.regular_price
+													),
+													currency
+												),
+												sprintf(
+													/* translators: %d: items in stock. */
+													__(
+														'%d in stock',
+														'simplified-admin-for-woocommerce'
+													),
+													stockTotal
+												),
+											]
+												.filter( Boolean )
+												.join( ' · ' ) }
+										</span>
+										<span className="sawc-group__image">
+											<span
+												className="sawc-thumb sawc-thumb--small"
+												style={ {
+													backgroundImage: image
+														? `url(${ image })`
+														: undefined,
+													background: image
+														? undefined
+														: ( group.value.color ??
+															undefined ),
+												} }
+											/>
+											<span className="sawc-group__image-label">
+												{ sprintf(
+													/* translators: %s: value, for example "Black". */
+													__(
+														'Image for all %s',
+														'simplified-admin-for-woocommerce'
+													),
+													group.value.label
+												) }
+											</span>
+											<button
+												type="button"
+												className="sawc-link-button"
+												onClick={ () =>
+													setGroupImage(
+														group.all,
+														group.value!.label
 													)
-												);
-												// The bar appears after this render.
-												window.requestAnimationFrame(
-													() =>
-														bar.current?.scrollIntoView(
-															{ block: 'nearest' }
+												}
+											>
+												{ __(
+													'Change',
+													'simplified-admin-for-woocommerce'
+												) }
+											</button>
+											<button
+												type="button"
+												className="sawc-link-button"
+												onClick={ () => {
+													setSelected(
+														new Set(
+															group.all.map(
+																rowKey
+															)
 														)
-												);
-											} }
-										>
-											{ __(
-												'Edit group',
-												'simplified-admin-for-woocommerce'
-											) }
-										</button>
-									</span>
+													);
+													// The bar appears after this render.
+													window.requestAnimationFrame(
+														() =>
+															bar.current?.scrollIntoView(
+																{
+																	block: 'nearest',
+																}
+															)
+													);
+												} }
+											>
+												{ __(
+													'Edit group',
+													'simplified-admin-for-woocommerce'
+												) }
+											</button>
+										</span>
+									</div>
 								</div>
 							) }
 

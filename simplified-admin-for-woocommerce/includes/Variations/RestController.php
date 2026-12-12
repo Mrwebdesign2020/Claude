@@ -76,7 +76,9 @@ final class RestController {
 	 */
 	public function update( \WP_REST_Request $request ) {
 		try {
-			$data = Payload::normalize( $request->get_json_params() );
+			$product = wc_get_product( (int) $request['id'] );
+			$limit   = $product ? Store::max_variations( $product ) : Payload::MAX_VARIATIONS;
+			$data    = Payload::normalize( $request->get_json_params(), $limit );
 			return rest_ensure_response( Store::write( (int) $request['id'], $data ) );
 		} catch ( \InvalidArgumentException | \WC_Data_Exception $e ) {
 			return new \WP_Error( 'sawc_invalid_variants', $e->getMessage(), array( 'status' => 400 ) );

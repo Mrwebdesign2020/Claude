@@ -58,6 +58,18 @@ function arrangeFilters() {
 	row.append( filters );
 	top.prepend( row );
 
+	// WooCommerce's filters have no label; their first option says what they filter.
+	filters.querySelectorAll( 'select' ).forEach( ( select ) => {
+		const labelled =
+			select.labels?.length ||
+			select.hasAttribute( 'aria-label' ) ||
+			select.hasAttribute( 'aria-labelledby' );
+		const first = select.options[ 0 ]?.textContent?.trim();
+		if ( ! labelled && first ) {
+			select.setAttribute( 'aria-label', first );
+		}
+	} );
+
 	const submit = document.getElementById(
 		'post-query-submit'
 	) as HTMLInputElement | null;

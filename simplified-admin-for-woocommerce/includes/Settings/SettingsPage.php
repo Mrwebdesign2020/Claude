@@ -88,6 +88,7 @@ final class SettingsPage {
 		$asset = Plugin::asset( 'settings' );
 		wp_enqueue_script( 'sawc-settings', SAWC_URL . 'build/settings.js', $asset['dependencies'], $asset['version'], true );
 		wp_enqueue_style( 'sawc-settings', SAWC_URL . 'build/settings.css', array( 'wp-components' ), $asset['version'] );
+		wp_style_add_data( 'sawc-settings', 'rtl', 'replace' );
 		wp_set_script_translations( 'sawc-settings', 'simplified-admin-for-woocommerce' );
 
 		wp_add_inline_script( 'sawc-settings', 'window.sawcSettings = ' . wp_json_encode( $this->boot_data() ) . ';', 'before' );

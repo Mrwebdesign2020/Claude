@@ -4,7 +4,7 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,13 +85,25 @@ Its settings and each user's choices are removed. Swatch colours, swatch photos 
 
 Boxes and product data tabs from other plugins stay on the product screen under More settings, and their menu items stay under the full WordPress menu. If something does not show or save, switch that user to the classic product screen and let us know which plugin it is.
 
+= I already use another swatch plugin =
+
+Then your product pages keep using its swatches and ours stay out of the way; Settings › Simplified Admin › Swatches says so. Deactivate the other plugin to switch to ours. Your colours and photos are set per value in the variations editor.
+
+= Does it work with Yoast SEO and Rank Math? =
+
+Yes. The Search engine listing card on the product screen reads and saves the page title and meta description of Yoast SEO or Rank Math. Without an SEO plugin it uses the product's short description.
+
+= How many variations can a product have? =
+
+The variations editor creates up to 250 variations per product. A product that already has more, made elsewhere or imported, can still be edited and saved. Developers can change the limit with the `sawc_max_variations` filter.
+
 = Does it work with my theme? =
 
 The swatches work with block themes and classic themes. They take the theme's font and colours, and WooCommerce's own variation form stays in the page, so themes and plugins that change it keep working.
 
 = Can developers change the menu? =
 
-Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu. Each feature can be switched off in code with `sawc_product_editor_active`, `sawc_variations_editor_active`, `sawc_product_list_active` and `sawc_swatches_enabled`.
+Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu. Each feature can be switched off in code with `sawc_product_editor_active`, `sawc_variations_editor_active`, `sawc_product_list_active` and `sawc_swatches_enabled`. `sawc_other_swatch_plugin` decides whether another swatch plugin makes ours step aside.
 
 == Screenshots ==
 
@@ -103,6 +115,18 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 6. Colour and size swatches on the product page.
 
 == Changelog ==
+
+= 0.9.0 =
+Beta for client stores.
+
+* Tested with Yoast SEO, Rank Math, Germanized, PDF Invoices & Packing Slips, YITH Wishlist, Elementor, WP Mail SMTP, ACF, WPC Product Bundles, Advanced Product Fields, Stripe and Variation Swatches for WooCommerce.
+* The product screen no longer says there are unsaved changes when another plugin updates its own fields on load.
+* The Search engine listing card saves Rank Math's title and description.
+* Swatches step aside when another swatch plugin is active.
+* Products with more than 250 variations can be edited and saved; checked with 320 variations.
+* Accessibility: text and badge colours meet WCAG AA contrast, the variations table has correct table roles, and the Products list filters have labels. Every screen is checked with axe in the end-to-end tests.
+* Right-to-left languages get mirrored styles.
+* Uninstall removes settings and each user's choices; declares compatibility with HPOS and the cart and checkout blocks; translation template included; tested on PHP 8.1 to 8.4.
 
 = 0.1.0 =
 * Swatches on the product page: colour, photo and button swatches with live stock, colour galleries, variation prices, low stock badge, shareable URLs and a Swatches settings tab.

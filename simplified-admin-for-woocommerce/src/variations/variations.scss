@@ -598,14 +598,17 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
 }
 
 .sawc-group__header {
+	border-bottom: 1px solid var(--sawc-border);
+	background: var(--sawc-surface-subtle);
+}
+
+.sawc-group__cell {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px 12px;
 	align-items: center;
 	min-height: 48px;
 	padding: 6px 14px;
-	border-bottom: 1px solid var(--sawc-border);
-	background: var(--sawc-surface-subtle);
 }
 
 .sawc-group__toggle {

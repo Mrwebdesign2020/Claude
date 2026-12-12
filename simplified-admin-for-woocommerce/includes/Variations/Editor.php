@@ -199,6 +199,7 @@ final class Editor {
 		wp_enqueue_media();
 		$asset = Plugin::asset( 'variations' );
 		wp_enqueue_style( 'sawc-variations', SAWC_URL . 'build/variations.css', array( 'wp-components' ), $asset['version'] );
+		wp_style_add_data( 'sawc-variations', 'rtl', 'replace' );
 		wp_enqueue_script( 'sawc-variations', SAWC_URL . 'build/variations.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'sawc-variations', 'simplified-admin-for-woocommerce' );
 
@@ -214,7 +215,7 @@ final class Editor {
 				'decimals' => wc_get_price_decimals(),
 			),
 			'lowStock'      => (int) get_option( 'woocommerce_notify_low_stock_amount', 2 ),
-			'maxVariations' => Payload::MAX_VARIATIONS,
+			'maxVariations' => Store::max_variations( $product ),
 			'classicUrl'    => $this->toggle_url(),
 			'shipping'      => array(
 				'classes'       => Store::shipping_classes(),

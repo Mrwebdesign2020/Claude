@@ -509,6 +509,7 @@ final class ProductList {
 		global $wp_query;
 		$asset = Plugin::asset( 'product-list' );
 		wp_enqueue_style( 'sawc-product-list', SAWC_URL . 'build/product-list.css', array(), $asset['version'] );
+		wp_style_add_data( 'sawc-product-list', 'rtl', 'replace' );
 		wp_enqueue_script( 'sawc-product-list', SAWC_URL . 'build/product-list.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'sawc-product-list', 'simplified-admin-for-woocommerce' );
 

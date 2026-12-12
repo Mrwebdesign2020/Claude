@@ -33,10 +33,11 @@ final class Payload {
 	 * Checks the payload and returns it cleaned up.
 	 *
 	 * @param mixed $data Decoded JSON body.
+	 * @param int   $limit Most variations allowed.
 	 * @return array{attributes: array, variations: array}
 	 * @throws \InvalidArgumentException With a message for the user when something is wrong.
 	 */
-	public static function normalize( $data ): array {
+	public static function normalize( $data, int $limit = self::MAX_VARIATIONS ): array {
 		if ( ! is_array( $data ) ) {
 			throw new \InvalidArgumentException( 'The request body must be an object.' );
 		}
@@ -138,8 +139,8 @@ final class Payload {
 			);
 		}
 
-		if ( count( $variations ) > self::MAX_VARIATIONS ) {
-			throw new \InvalidArgumentException( sprintf( 'A product can have at most %d variations.', self::MAX_VARIATIONS ) );
+		if ( count( $variations ) > $limit ) {
+			throw new \InvalidArgumentException( sprintf( 'A product can have at most %d variations.', $limit ) );
 		}
 
 		$skus = array_filter( array_column( $variations, 'sku' ) );

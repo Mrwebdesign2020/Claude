@@ -147,6 +147,34 @@ final class PayloadTest extends TestCase {
 		Payload::normalize( $break( $this->tshirt() ) );
 	}
 
+	/**
+	 * A product with as many values as $count, one variation per value.
+	 *
+	 * @param int $count Number of values.
+	 */
+	private function numbered( int $count ): array {
+		$values = array();
+		for ( $i = 0; $i < $count; $i++ ) {
+			$values[] = array( 'key' => "v$i" );
+		}
+		return array(
+			'attributes' => array(
+				array(
+					'uid'    => 'n',
+					'name'   => 'Number',
+					'values' => $values,
+				),
+			),
+			'variations' => array_map( fn( $v ) => array( 'attributes' => array( 'n' => $v['key'] ) ), $values ),
+		);
+	}
+
+	public function test_higher_limit_for_products_that_already_have_more(): void {
+		$this->assertCount( 320, Payload::normalize( $this->numbered( 320 ), 320 )['variations'] );
+		$this->expectExceptionMessage( 'at most 320' );
+		Payload::normalize( $this->numbered( 321 ), 320 );
+	}
+
 	public function test_too_many_variations(): void {
 		$values = array();
 		for ( $i = 0; $i <= Payload::MAX_VARIATIONS; $i++ ) {

@@ -6,7 +6,8 @@
  *   BASE_URL=http://localhost:8888 WP_USER=admin WP_PASS=password npm run test:e2e
  */
 import { chromium } from 'playwright';
-import fs, { mkdirSync } from 'node:fs';
+import fs, { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:8888';
@@ -753,6 +754,57 @@ await step(
 		await page.screenshot( { path: `${ SHOTS }09-shop-manager.png` } );
 	}
 );
+
+// WCAG 2.1 A and AA checks on what this plugin draws. Rules that only flag
+// WordPress core or the theme are left out by excluding those elements.
+const AXE = readFileSync(
+	createRequire( import.meta.url ).resolve( 'axe-core/axe.min.js' ),
+	'utf8'
+);
+async function axeViolations( include ) {
+	await page.addScriptTag( { content: AXE } );
+	return page.evaluate( async ( selector ) => {
+		const nodes = [ ...document.querySelectorAll( selector ) ];
+		if ( ! nodes.length ) {
+			return [ `nothing matches ${ selector }` ];
+		}
+		const result = await window.axe.run(
+			{ include: nodes, exclude: [ '#collapse-button' ] },
+			{ runOnly: [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa' ] }
+		);
+		return result.violations.map(
+			( v ) =>
+				`${ v.id }: ${ v.nodes
+					.slice( 0, 3 )
+					.map( ( n ) => n.target.join( ' ' ) )
+					.join( ', ' ) }`
+		);
+	}, include );
+}
+
+await step( 'No accessibility problems in our screens (axe, WCAG 2.1 AA)', async () => {
+	await login();
+	const found = [];
+	const check = async ( name, url, include ) => {
+		await page.goto( url, { waitUntil: 'load' } );
+		await page.waitForTimeout( 1000 );
+		for ( const v of await axeViolations( include ) ) {
+			found.push( `${ name } › ${ v }` );
+		}
+	};
+	const settings = `${ BASE }/wp-admin/options-general.php?page=simplified-admin`;
+	await check( 'Settings › Branding', settings, '#wpbody-content' );
+	await check( 'Settings › Menu', `${ settings }#menu`, '#wpbody-content' );
+	await check( 'Settings › Swatches', `${ settings }#swatches`, '#wpbody-content' );
+	await check( 'Admin menu', `${ BASE }/wp-admin/index.php`, '#adminmenuwrap' );
+	await check( 'Products list', `${ BASE }/wp-admin/edit.php?post_type=product`, '#wpbody-content' );
+	const tote = await productId( 'Canvas Tote Bag' );
+	await check( 'Product editor', `${ BASE }/wp-admin/post.php?post=${ tote }&action=edit`, '.sawc-pcard' );
+	const tee = await productId( 'Essential Organic T-Shirt' );
+	await check( 'Product editor with variations', `${ BASE }/wp-admin/post.php?post=${ tee }&action=edit`, '.sawc-pcard' );
+	await check( 'Product page swatches', TSHIRT_PAGE, '.sawc-swatches' );
+	assert.deepEqual( found, [] );
+} );
 
 await step( 'No JavaScript errors', async () => {
 	assert.deepEqual( errors, [] );

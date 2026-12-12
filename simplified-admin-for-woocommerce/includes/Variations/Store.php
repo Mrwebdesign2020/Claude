@@ -33,6 +33,23 @@ final class Store {
 	public const META_VALUE_MEDIA = '_sawc_value_media';
 
 	/**
+	 * Most variations the editor lets this product have. A product that already
+	 * has more (made elsewhere or imported) keeps its count, so it can still be saved.
+	 *
+	 * @param \WC_Product $product Product.
+	 */
+	public static function max_variations( \WC_Product $product ): int {
+		/**
+		 * Filters the most variations a product can get in the variations editor.
+		 *
+		 * @param int         $max     Default 250.
+		 * @param \WC_Product $product Product.
+		 */
+		$max = (int) apply_filters( 'sawc_max_variations', Payload::MAX_VARIATIONS, $product );
+		return max( $max, count( $product->get_children() ) );
+	}
+
+	/**
 	 * The editor data for a product.
 	 *
 	 * @param \WC_Product $product         Product.

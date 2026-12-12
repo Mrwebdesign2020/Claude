@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T09:10:55+00:00\n"
-"Project-Id-Version: Simplified Admin for WooCommerce 0.1.0\n"
+"POT-Creation-Date: 2026-12-12T10:04:19+00:00\n"
+"Project-Id-Version: Simplified Admin for WooCommerce 0.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simplified-admin-for-woocommerce\n"
 "X-Domain: simplified-admin-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -50,11 +50,11 @@ msgstr ""
 msgid "Simplified menu"
 msgstr ""
 
-#: includes/Menu/Menu.php:290
+#: includes/Menu/Menu.php:291
 msgid "Site"
 msgstr ""
 
-#: includes/Menu/Menu.php:291
+#: includes/Menu/Menu.php:292
 msgid "Visit store"
 msgstr ""
 
@@ -80,7 +80,7 @@ msgstr ""
 msgid "Use the simplified product editor"
 msgstr ""
 
-#: includes/Products/ProductEditor.php:304
+#: includes/Products/ProductEditor.php:306
 #: build/product.js:7
 msgid "Standard"
 msgstr ""
@@ -243,84 +243,84 @@ msgstr ""
 msgid "The price must be higher than the sale price."
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:47
 #: includes/Settings/SettingsPage.php:48
-#: build/settings.js:3
+#: includes/Settings/SettingsPage.php:49
+#: build/settings.js:4
 msgid "Simplified Admin"
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:64
+#: includes/Settings/SettingsPage.php:65
 #: build/settings.js:3
 msgid "Settings"
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:72
+#: includes/Settings/SettingsPage.php:73
 msgid "Loading…"
 msgstr ""
 
 #. translators: %s: value, for example "Black".
-#: includes/Storefront/Swatches.php:345
+#: includes/Storefront/Swatches.php:378
 #, php-format
 msgid "%s · in stock"
 msgstr ""
 
 #. translators: %s: the other choice, for example "Sand".
-#: includes/Storefront/Swatches.php:347
+#: includes/Storefront/Swatches.php:380
 #, php-format
 msgid "Sold out in %s"
 msgstr ""
 
 #. translators: %s: values where it is available, for example "Black, White".
-#: includes/Storefront/Swatches.php:349
+#: includes/Storefront/Swatches.php:382
 #, php-format
 msgid "available in %s"
 msgstr ""
 
 #. translators: %s: value.
-#: includes/Storefront/Swatches.php:351
+#: includes/Storefront/Swatches.php:384
 #, php-format
 msgid "%s · sold out"
 msgstr ""
 
 #. translators: %s: value.
-#: includes/Storefront/Swatches.php:353
+#: includes/Storefront/Swatches.php:386
 #, php-format
 msgid "%s · not available with this choice"
 msgstr ""
 
 #. translators: 1: one value, for example "M", 2: the other choice, for example "Sand".
-#: includes/Storefront/Swatches.php:355
+#: includes/Storefront/Swatches.php:388
 #, php-format
 msgid "%1$s is sold out in %2$s."
 msgstr ""
 
 #. translators: 1: values, for example "M and XL", 2: the other choice, for example "Sand".
-#: includes/Storefront/Swatches.php:357
+#: includes/Storefront/Swatches.php:390
 #, php-format
 msgid "%1$s are sold out in %2$s."
 msgstr ""
 
 #. translators: 1: number of units, 2: the chosen variation, for example "Sand / L".
-#: includes/Storefront/Swatches.php:359
+#: includes/Storefront/Swatches.php:392
 #, php-format
 msgid "Only %1$d left in %2$s"
 msgstr ""
 
 #. translators: %s: value name.
-#: includes/Storefront/Swatches.php:361
+#: includes/Storefront/Swatches.php:394
 #, php-format
 msgid "Showing %s photos"
 msgstr ""
 
-#: includes/Storefront/Swatches.php:362
+#: includes/Storefront/Swatches.php:395
 msgid "and"
 msgstr ""
 
-#: includes/Storefront/Swatches.php:363
+#: includes/Storefront/Swatches.php:396
 msgid "Choose options"
 msgstr ""
 
-#: includes/Storefront/Swatches.php:364
+#: includes/Storefront/Swatches.php:397
 msgid "Add to cart"
 msgstr ""
 
@@ -750,7 +750,7 @@ msgid "Discard"
 msgstr ""
 
 #: build/product.js:9
-#: build/settings.js:3
+#: build/settings.js:4
 #: build/variations.js:49
 msgid "Saving…"
 msgstr ""
@@ -1313,59 +1313,65 @@ msgstr ""
 msgid "Shows colour dots and buttons instead of dropdowns, in classic and block themes. Choose per option how it shows in the variations editor of a product."
 msgstr ""
 
-#: build/settings.js:3
+#. translators: %s: name of another plugin.
+#: build/settings.js:4
+#, js-format
+msgid "%s also shows swatches, so your product pages use its swatches and these settings are paused. Deactivate it in Plugins to use the swatches from Simplified Admin."
+msgstr ""
+
+#: build/settings.js:4
 msgid "Show swatches"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "When off, every option shows as a dropdown, as in WooCommerce."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Long lists become a dropdown"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Options with more values than this show as a dropdown."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Add to cart bar on phones"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Keeps the choice, the price and the button at the bottom of the screen once the form scrolls away."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Make the admin feel like your own: logo, colours and menu, plus the swatches on your product pages."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Simplified Admin settings"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Branding"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Menu"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Swatches"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Reset to WordPress default"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "The settings could not be saved. Please try again."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Save changes"
 msgstr ""
 

@@ -198,9 +198,11 @@ final class ProductEditor {
 		// Shared styles (inputs, popovers, chips) live in the variations stylesheet.
 		$variations = Plugin::asset( 'variations' );
 		wp_enqueue_style( 'sawc-variations', SAWC_URL . 'build/variations.css', array( 'wp-components' ), $variations['version'] );
+		wp_style_add_data( 'sawc-variations', 'rtl', 'replace' );
 
 		$asset = Plugin::asset( 'product' );
 		wp_enqueue_style( 'sawc-product', SAWC_URL . 'build/product.css', array( 'sawc-variations' ), $asset['version'] );
+		wp_style_add_data( 'sawc-product', 'rtl', 'replace' );
 		wp_enqueue_script( 'sawc-product', SAWC_URL . 'build/product.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'sawc-product', 'simplified-admin-for-woocommerce' );
 		wp_add_inline_script( 'sawc-product', 'window.sawcProduct = ' . wp_json_encode( $this->boot( $product, 'post-new.php' === $hook ) ) . ';', 'before' );

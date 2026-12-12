@@ -3,7 +3,7 @@
  * Plugin Name:       Simplified Admin for WooCommerce
  * Plugin URI:        https://mrwebdesign.nl/
  * Description:       A cleaner, simpler WordPress admin for WooCommerce stores: a focused menu, your own branding and an easier variations editor. Keeps WordPress names and data.
- * Version:           0.1.0
+ * Version:           0.9.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            mrwebdesign
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAWC_VERSION', '0.1.0' );
+define( 'SAWC_VERSION', '0.9.0' );
 define( 'SAWC_FILE', __FILE__ );
 define( 'SAWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAWC_URL', plugin_dir_url( __FILE__ ) );
