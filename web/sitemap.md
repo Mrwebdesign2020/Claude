@@ -298,3 +298,13 @@ When these pages exist, the homepage prototype links change:
   - The filter names `sa_product_fields` and `sa_use_simple_view` are proposals.
   - The version tag is a placeholder.
   - The article figure is the design mock; replace it with a real screenshot.
+- **/changelog:** designed in Figma as "Changelog (v1)" (frame 65:1110), with prototype start point "Changelog". Built on the Read template:
+  1. Nav.
+  2. Header: the title "Changelog" and the line "Every change to Simplified Admin, newest first.", with a visible "Sample entries" tag.
+  3. A left column with type filters (All / New / Improved / Fix) and a version list. The latest version is highlighted.
+  4. The entries in the middle. Each version shows its number, its date, an optional one-line summary, and one line per change with a New, Improved or Fix label. Pro and Agency changes carry a plan tag.
+  5. A right column, "Get updates": how updates arrive, plus links to RSS, the roadmap and "Report a problem".
+  6. The left and right columns are meant to stay in place while the entries scroll.
+  7. Footer.
+
+  To replace before launch: every version, date and change is sample content that shows the format.
