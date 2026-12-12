@@ -265,3 +265,15 @@ When these pages exist, the homepage prototype links change:
   - All rows are sample results, tagged on the page as "Sample results, replace with real test results". Replace them with real test data.
   - The "How we test" steps are a proposal.
   - Plugin names stay text-only: no logos without each brand owner's permission.
+- **/support:** designed in Figma as "Support (v1)" (frame 59:915), with prototype start point "Support". Sections:
+  1. Nav.
+  2. Centered header: "How can we help?", a docs search field and "Popular" topic pills.
+  3. Ways to get help: three cards. Read the docs (everyone), Ask on the forum (free plugin), Email us (Pro plans, teal card).
+  4. Quick answers: four common questions, each with a short answer and a link to its guide.
+  5. Contact: a "Write to us" form (name, email, optional license key, topic pills, message) next to a "What to include" panel and a "When you'll hear back" table.
+  6. Footer.
+
+  To confirm before launch:
+  - The quick answers describe planned product behavior (field settings, where Switch back sits).
+  - "Copy details for support" and its menu path are planned plugin features.
+  - Response times per plan are placeholders, tagged on the page.
