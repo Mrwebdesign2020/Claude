@@ -240,3 +240,16 @@ When these pages exist, the homepage prototype links change:
   To confirm before launch:
   - the free plugin's feature list (sample content);
   - the renewal, upgrade and VAT answers, which depend on the licensing provider.
+- **/features:** designed in Figma as "Features (v1)" (frame 56:619), with prototype start point "Features". Sections:
+  1. Nav, with Features shown as active.
+  2. Centered hero: "Everything it does, and what it leaves alone." Below it, the Standard and Simple product screens overlap on teal, with field-count chips.
+  3. Four feature rows with image and text on alternating sides, each linking to its phase 2 subpage:
+     - Simple view (light teal);
+     - Variations and bulk edit (blush, with the bulk-edit card);
+     - Views per role (teal, screens-per-role widget);
+     - White label (before/after).
+  4. "What it never changes" dark band: your data, your other plugins, the way back.
+  5. "Free to start. Pro when you grow." teaser with Free and Pro cards.
+  6. Get started CTA and footer.
+
+  The field counts (24 vs 6) and the user counts in the roles widget are sample values.
