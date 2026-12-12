@@ -14,8 +14,8 @@ tiers_html = ''.join(f'<div{" class=hi" if n == "Agency" else ""}><span>{n} · {
 CSS = (here / 'page.css').read_text()
 html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simplified Admin brand and pricing</title>
-<meta name="claude:search" content="A strategy document for a WooCommerce admin plugin: brand story, positioning, core values, value-based selling with ROI examples, and pricing from a free plugin through Store, Studio, Agency and Unlimited plans. Newspaper-style layout on a pale pink ground with teal and claret accents and a bar chart comparing yearly value with plan price. Also called a go-to-market brief or positioning and pricing memo.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A strategy document for a WooCommerce admin plugin: brand story, positioning, core values, value-based selling with ROI examples, and pricing from a free plugin through Store, Studio, Agency and Unlimited plans. Newspaper-style layout on a warm paper ground with deep teal and berry accents and a bar chart comparing yearly value with plan price. Also called a go-to-market brief or positioning and pricing memo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style><script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script></head><body>
 <header class="band"><div class="in hero"><div>
 <p class="meta">Simplified Admin for WooCommerce · 11 Dec 2026 · draft for discussion, companion to the v1 build plan</p>

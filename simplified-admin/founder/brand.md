@@ -1,5 +1,7 @@
 # Brand: checked against the brand guide in Figma
 
+**Status: agreed on 12 Dec 2026; Figma and the brand page updated.**
+
 *12 Dec 2026. Starting point: the existing **Brand guide & logo kit v1.0** in Figma (file `btlfBpyiSk329il0mjps4v`: 11 pages, from brand strategy to usage guide). It is checked against what was agreed since: positioning, offer v2, the CFO setup with automated support, and the marketing plan. This document doesn't replace the guide. It lists what holds, what has to change, and the checks still open.*
 
 ## Verdict in one paragraph
@@ -38,7 +40,7 @@
 | 9 | 08 Design principles / 05 Icons | (not changed) | Add a handover-mode icon and a "compatibility log" badge | New touchpoints from the offer |
 | 10 | Cover | v1.0 · December 2026 | v1.1 after the changes above | Version control |
 
-I haven't edited the Figma file. These are recommendations. Say the word and I'll make changes 1–8 in Figma.
+**Done on 12 Dec 2026:** changes 1–8 and 10 are made in Figma (guide now v1.1). The social quote template is now a compatibility-log post. The deck shows 47× with "illustrative". The licence email names the Studio plan and describes automated support honestly. Change 9 (new icons) is still open.
 
 ## 3. The name: checks
 
@@ -113,6 +115,6 @@ The guide covers colour, type and logo in full (pages 02–04). Only these addit
 
 ## 7. Outside Figma: the brand page I made earlier
 
-The page published earlier (`brand-positioning-pricing.html`) uses **teal #0d7680, claret #990f3d, blush #ffe3dc and Libre Franklin**. The guide uses **#0B5C63, berry #A3123F, #FFE3DD, paper #F7F5F2 and Inter**. It should match the guide: swap those four values and the font in `page.css`. It's a ten-minute change, not yet done.
+The page published earlier (`brand-positioning-pricing.html`) uses **teal #0d7680, claret #990f3d, blush #ffe3dc and Libre Franklin**. The guide uses **#0B5C63, berry #A3123F, #FFE3DD, paper #F7F5F2 and Inter**. **Done on 12 Dec 2026:** `page.css` now uses the guide's colours (paper, ink, slate, teal, berry) and Inter, and the page is republished.
 
 Next: `/founder-ops` (how support, releases and the compatibility log run with Claude and automation), then `/founder-launch`.
