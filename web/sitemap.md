@@ -253,3 +253,15 @@ When these pages exist, the homepage prototype links change:
   6. Get started CTA and footer.
 
   The field counts (24 vs 6) and the user counts in the roles widget are sample values.
+- **/compatibility:** designed in Figma as "Compatibility (v1)" (frame 58:868), with prototype start point "Compatibility". Sections:
+  1. Nav.
+  2. Split header: "Works with the plugins your store already runs." on the left; on the right, a search field and category filter pills (Web/Tab pill).
+  3. Status legend: Works / Works, with a note / Not affected / Known issue.
+  4. The plugin list grouped by type: SEO, Translation, Caching, Page builders, Product fields, Payments, Email. Columns: plugin, what we checked, status, last tested.
+  5. "Using a plugin that isn't listed?": a conflict report form next to a dark "How we test" panel.
+  6. Get started CTA and footer.
+
+  To replace before launch:
+  - All rows are sample results, tagged on the page as "Sample results, replace with real test results". Replace them with real test data.
+  - The "How we test" steps are a proposal.
+  - Plugin names stay text-only: no logos without each brand owner's permission.
