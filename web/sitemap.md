@@ -214,3 +214,16 @@ When these pages exist, the homepage prototype links change:
 3. **Domain and product URL style.** This plan uses short root paths (/pricing, /agencies).
 4. **Demo:** whether For agencies offers a booked demo call or a sandbox store visitors can try themselves. A sandbox would be the stronger proof.
 5. **Partner program terms**, before /partners goes live.
+
+## Design status
+
+- **/agencies:** designed in Figma as "For agencies (v1)" (frame 51:453), with prototype start point "For agencies". Sections:
+  1. Nav, with For agencies shown as active.
+  2. Centered hero: a client-branded admin screen with a white-label card and the client-sites widget floating over its edges. "Choose Agency" scrolls to the licenses.
+  3. Problem told maker to maker, with three sample support tickets. The tickets are an illustration, not real ones.
+  4. How it works: save a view, apply it to client sites, add the client's logo.
+  5. White label before/after: standard menu with 9 pages vs Northwind Coffee with 5.
+  6. Licenses: the Studio, Agency and Agency Unlimited cards from the homepage, plus a link to the Store plan.
+  7. Partner program teaser, marked "Coming soon", with an email signup.
+  8. Agency FAQ with six questions.
+  9. Get started CTA and footer.
