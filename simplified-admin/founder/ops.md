@@ -1,5 +1,7 @@
 # Operations: how one founder, Claude and some automation run it
 
+**Status: agreed on 12 Dec 2026.**
+
 *12 Dec 2026. Setup as agreed in `cfo.md`:*
 - *Development with Claude (vibe coding).*
 - *Support automated by email.*
