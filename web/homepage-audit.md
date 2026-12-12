@@ -112,3 +112,19 @@ Every section had 120px of padding at the top and bottom on the same paper backg
 - Internal spacers were shortened: 120 → 64, 96 → 64, 80 → 48.
 
 The page went from 12,106px to 10,554px tall.
+
+### Prototype
+
+The prototype's starting point is **"Homepage v3"**, on frame 30:205.
+
+- **Sticky nav:** the nav is pinned to the top while the page scrolls, with an 84px spacer holding its place in the layout. Clicks scroll smoothly to each section: Features → tabbed features, Pricing → pricing, For agencies → audience tabs, Docs → FAQ (for now), and the logo → the top.
+- **Buttons:**
+  - "Get it free" (nav and hero) → Get started.
+  - "See pricing", "See agency plans", "See Studio plan" and "See Store plan" → Pricing.
+  - "How it works" → the feature tabs.
+  - The "Get it free" and "Choose …" buttons inside sections have no target yet. They'll link to WordPress.org and checkout.
+- **Interactive components:** each tab set is a component set that switches state on click with a 0.25–0.3s smart animate:
+  - Web/Feature tabs (48:586): Simple view / Variations / White label.
+  - Web/Audience tabs (48:888): Agencies / Freelancers / Store owners.
+  - Web/FAQ topics (48:1072): All questions / Setup / Billing & licenses / Compatibility.
+- **Hover states:** Web/Pill button has a new State property. On hover, Dark turns teal, Light turns lift and Teal turns ink. Web/Tab pill has a Hover state for its Inactive variant.
