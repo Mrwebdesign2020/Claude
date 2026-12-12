@@ -57,3 +57,27 @@ Sections, top to bottom: hero (headline across two fields), three color chapters
 - Deviation from the direction sheet: the lower headline copy is paper instead of dark teal, because dark teal on teal was hard to read.
 - Not checked: tasteskill's inspector and lint read HTML only, so they could not run on a Figma file. impeccable's reference files were missing, so the audit was done by hand.
 - Still to do: a phone layout. Replace the sample content (Northwind Coffee, product data, plan feature lines) and confirm the support contact.
+
+## Homepage v3, frame 30:205: rebuilt on the BYQ Nextwell template
+
+The v2 direction was rejected. v3 follows the Nextwell template, which was the BYQ recommendation. It keeps the template's section order and its spacing (32px page margins, 120px between sections, 8px radius cards on a lighter panel color, black pill buttons). It also keeps Nextwell's habit of setting the second half of a headline in muted grey. Our brand changes three things: Inter replaces Geist, IBM Plex Mono is used for labels, and the photo backgrounds become teal, blush and light-teal panels.
+
+Sections, top to bottom, with the Nextwell section each one is built from:
+1. Nav (bar)
+2. Hero (nextwell-hero-7)
+3. A row of three features, one per brand pillar
+4. Tabbed features (nextwell-tabs-1)
+5. Who it's for: three columns, modeled on the template's approach section
+6. Plugin logo marquee (nextwell-brands-logos-2)
+7. Pricing plus a comparison table (nextwell-pricing-3)
+8. FAQ (nextwell-faq-2)
+9. Get started (nextwell-cta-1)
+10. Footer
+
+Left out: the template's testimonial, case studies and metrics sections. We have no real quotes or numbers yet.
+
+Sample content to confirm before launch:
+- Plugin names in the marquee. Real logos need each brand's permission.
+- How features are split between the plans in the comparison table.
+- Northwind Coffee and the product data.
+- The footer links.
