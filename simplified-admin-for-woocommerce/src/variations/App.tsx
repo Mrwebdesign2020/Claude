@@ -68,6 +68,23 @@ const productName = () =>
 	( document.getElementById( 'title' ) as HTMLInputElement | null )?.value ??
 	'';
 
+/** The price of the product while it was a simple product, for its first variations. */
+const simplePrices = () => {
+	const read = ( id: string ) => {
+		const input = document.getElementById( id ) as HTMLInputElement | null;
+		const decimal = window.sawcVariations?.currency.decimal ?? '.';
+		const value = ( input?.value ?? '' ).trim().replace( decimal, '.' );
+		return /^\d+(\.\d+)?$/.test( value ) ? value : '';
+	};
+	const regular = read( '_regular_price' );
+	const sale = read( '_sale_price' );
+	return {
+		regular_price: regular,
+		sale_price:
+			sale && regular && Number( sale ) < Number( regular ) ? sale : '',
+	};
+};
+
 const productType = () =>
 	( document.getElementById( 'product-type' ) as HTMLSelectElement | null )
 		?.value;
@@ -97,7 +114,7 @@ export function App( { boot, root }: Props ) {
 			];
 			return {
 				attributes,
-				variations: rebuild( attributes, pool ).filter(
+				variations: rebuild( attributes, pool, simplePrices() ).filter(
 					( v ) => ! skip.some( ( d ) => covers( d, v.attributes ) )
 				),
 			};
@@ -254,6 +271,9 @@ export function App( { boot, root }: Props ) {
 						: undefined
 				);
 			} else {
+				window.dispatchEvent(
+					new Event( 'sawc:variations-save-failed' )
+				);
 				document
 					.querySelector< HTMLAnchorElement >(
 						'.sawc_variants_options a'
@@ -267,13 +287,30 @@ export function App( { boot, root }: Props ) {
 				e.preventDefault();
 			}
 		};
+		const onLeave = () => {
+			state.current.bypass = true;
+		};
 		window.addEventListener( 'submit', onSubmit, true );
 		window.addEventListener( 'beforeunload', onUnload );
+		window.addEventListener( 'sawc:leave', onLeave );
 		return () => {
 			window.removeEventListener( 'submit', onSubmit, true );
 			window.removeEventListener( 'beforeunload', onUnload );
+			window.removeEventListener( 'sawc:leave', onLeave );
 		};
 	}, [ root ] );
+
+	// The product editor shows one save bar for the product and its variations.
+	useEffect( () => {
+		window.dispatchEvent(
+			new CustomEvent( 'sawc:variations-state', {
+				detail: {
+					dirty: dirty && productType() === 'variable',
+					changes,
+				},
+			} )
+		);
+	}, [ dirty, changes ] );
 
 	// Variation count next to the tab name.
 	useEffect( () => {
@@ -362,7 +399,7 @@ export function App( { boot, root }: Props ) {
 				/>
 			) }
 
-			{ ! data.attributes.length && (
+			{ ! data.attributes.length && ! boot.embedded && (
 				<p className="sawc-variants__footnote">
 					{ __(
 						'No attributes? Choose “Simple product” above to sell it with one price.',
@@ -371,7 +408,7 @@ export function App( { boot, root }: Props ) {
 				</p>
 			) }
 
-			{ dirty && (
+			{ dirty && ! boot.embedded && (
 				<div
 					className="sawc-savebar-dark"
 					role="region"

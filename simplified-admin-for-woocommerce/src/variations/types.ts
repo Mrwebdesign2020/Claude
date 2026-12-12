@@ -78,6 +78,8 @@ export type BootData = {
 	maxVariations: number;
 	classicUrl: string;
 	shipping: Shipping;
+	/** True when the variations editor sits in a card of the simplified product editor. */
+	embedded?: boolean;
 };
 
 export type Shipping = {

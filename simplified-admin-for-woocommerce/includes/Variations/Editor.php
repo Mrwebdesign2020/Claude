@@ -165,7 +165,20 @@ final class Editor {
 	 * URL of the switch between the editors.
 	 */
 	private function toggle_url(): string {
-		return wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACTION ), self::ACTION );
+		return self::switch_url();
+	}
+
+	/**
+	 * URL that switches the current user between this editor and WooCommerce's.
+	 */
+	public static function switch_url(): string {
+		return add_query_arg(
+			array(
+				'action'   => self::ACTION,
+				'_wpnonce' => wp_create_nonce( self::ACTION ),
+			),
+			admin_url( 'admin-post.php' )
+		);
 	}
 
 	/**
@@ -209,6 +222,12 @@ final class Editor {
 				'dimensionUnit' => (string) get_option( 'woocommerce_dimension_unit', 'cm' ),
 			),
 		);
+		/**
+		 * Filters the data the variations editor starts with.
+		 *
+		 * @param array $boot Boot data.
+		 */
+		$boot = apply_filters( 'sawc_variations_boot_data', $boot );
 		wp_add_inline_script( 'sawc-variations', 'window.sawcVariations = ' . wp_json_encode( $boot ) . ';', 'before' );
 	}
 }

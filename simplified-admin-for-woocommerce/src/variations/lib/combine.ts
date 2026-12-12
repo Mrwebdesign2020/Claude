@@ -74,7 +74,8 @@ export function score( combo: Combo, variation: Variation ): number {
  */
 export function rebuild(
 	attributes: Attribute[],
-	current: Variation[]
+	current: Variation[],
+	seed: Partial< Pick< Variation, 'regular_price' | 'sale_price' > > = {}
 ): Variation[] {
 	const combos = combinations( attributes );
 	const used = new Set< number >();
@@ -141,7 +142,9 @@ export function rebuild(
 			current.find( ( variation ) => variation.regular_price !== '' );
 		return {
 			...blankVariation( combo ),
-			regular_price: priced?.regular_price ?? '',
+			// The first variations of a simple product start at its price.
+			regular_price: priced?.regular_price ?? seed.regular_price ?? '',
+			sale_price: priced ? '' : ( seed.sale_price ?? '' ),
 			image_id: group?.image_id ?? 0,
 			image_url: group?.image_url ?? '',
 			// Usually the same garment, so the same parcel.

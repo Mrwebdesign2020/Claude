@@ -28,6 +28,19 @@ Simplified Admin for WooCommerce makes wp-admin feel calmer for store owners, wi
 * Use the brand for everyone or as an extra Admin Color Scheme each user can pick.
 * Optional: brand the login page and WooCommerce emails.
 
+**Product editor**
+
+* Edit simple and variable products as cards: photos, pricing, inventory, variations, shipping, search engine listing, status, categories, tags and brand, linked products and insights.
+* Built on WordPress's own product screen and fields, so saving runs every WooCommerce and plugin hook, and boxes from other plugins stay under More settings.
+* Variations are edited in the same page and saved with the same Update button. Adding attributes to a simple product turns it into a variable one and gives the new variations its price.
+* One switch per user goes back to WooCommerce's classic product screen.
+
+**Products list**
+
+* Status, stock and price at a glance, with Low stock and Out of stock views and your own saved views.
+* Double-click a price or stock value to change it right in the list.
+* Search and filters in one row; bulk actions appear when you select products.
+
 WordPress naming stays the same (Plugins, Appearance, Settings), so developers and agencies find everything where they expect it.
 
 **Privacy**
@@ -54,4 +67,6 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 == Changelog ==
 
 = 0.1.0 =
+* Product editor: card layout for simple and variable products on WordPress's own product screen, with the variations editor inside it and one save bar for both.
+* Products list: status and stock columns, Low stock and Out of stock views, saved views, rows per page, and inline price and stock editing.
 * First development version: simplified menu, branding, and the "Attributes & variations" editor for variable products with bulk edit, CSV import/export, photo swatches and per-value photo galleries.

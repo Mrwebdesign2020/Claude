@@ -1,0 +1,45 @@
+// Status pill with a dot: Published, Draft, Scheduled.
+// Shared by the product editor and the Products list.
+
+.sawc-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--sawc-surface-subtle);
+	color: var(--sawc-text-secondary);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentcolor;
+	}
+
+	&--success {
+		background: var(--sawc-success-bg);
+		color: var(--sawc-success);
+	}
+
+	&--warning {
+		background: var(--sawc-warning-bg);
+		color: var(--sawc-warning);
+	}
+
+	&--brand {
+		background: var(--sawc-brand-50);
+		color: var(--sawc-brand);
+	}
+
+	&--neutral {
+		background: var(--sawc-surface-subtle);
+		color: var(--sawc-text-secondary);
+	}
+}

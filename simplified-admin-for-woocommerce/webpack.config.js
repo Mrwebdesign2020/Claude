@@ -11,5 +11,7 @@ module.exports = {
 		colors: path.resolve( __dirname, 'src/admin/colors.scss' ),
 		settings: path.resolve( __dirname, 'src/settings/index.tsx' ),
 		variations: path.resolve( __dirname, 'src/variations/index.tsx' ),
+		product: path.resolve( __dirname, 'src/product/index.tsx' ),
+		'product-list': path.resolve( __dirname, 'src/product-list/index.ts' ),
 	},
 };

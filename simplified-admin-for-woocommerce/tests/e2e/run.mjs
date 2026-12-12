@@ -1,6 +1,6 @@
 /**
   * End-to-end checks: simplified menu, full-menu switch, branding, login
- * page, and the variations editor. Runs against any WordPress + WooCommerce site with the plugin
+ * page, the variations editor, the product editor and the Products list. Runs against any WordPress + WooCommerce site with the plugin
  * active (wp-env by default) and the store from bin/seed.php.
  *
  *   BASE_URL=http://localhost:8888 WP_USER=admin WP_PASS=password npm run test:e2e
@@ -326,6 +326,26 @@ await step( 'Saving applies the brand to the whole admin', async () => {
 } );
 
 // Variations editor (Products › edit a variable product › Attributes & variations).
+// These steps use WooCommerce's classic product screen, where the editor is a
+// tab in the Product data box; the simplified product editor is tested below.
+
+await step( 'Switching to the classic product screen', async () => {
+	const edit = `${ BASE }/wp-admin/post.php?post=${ await productId( 'Essential Organic T-Shirt' ) }&action=edit`;
+	await page.goto( edit, { waitUntil: 'load' } );
+	const url = await page.evaluate( () => window.sawcProduct?.classicUrl );
+	if ( url ) {
+		await page.goto( url, { waitUntil: 'load' } );
+		await page.goto( edit, { waitUntil: 'load' } );
+	}
+	assert.equal( await page.evaluate( () => document.body.classList.contains( 'sawc-product-editor' ) ), false );
+	assert.equal( await page.locator( 'text=Use the simplified product editor' ).count(), 1 );
+} );
+
+async function productId( title ) {
+	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product&s=${ encodeURIComponent( title ) }`, { waitUntil: 'domcontentloaded' } );
+	const href = await page.getAttribute( `.row-title:text-is("${ title }")`, 'href' );
+	return new URL( href, BASE ).searchParams.get( 'post' );
+}
 
 const rowPrice = ( title ) =>
 	page.inputValue( `.sawc-row:has(.sawc-row__title:text-is("${ title }")) .sawc-money input >> nth=0` );
@@ -510,6 +530,120 @@ await step( 'A new product starts from the Clothing template', async () => {
 	assert.equal( await page.inputValue( '#original_post_status' ), 'publish' );
 	// Clean up.
 	await Promise.all( [ page.waitForURL( /trashed=1/ ), page.click( '#delete-action a' ) ] );
+} );
+
+// Simplified product editor (screens 08 and 09) and the Products list (screen 11).
+
+await step( 'Switching back to the simplified product editor', async () => {
+	const id = await productId( 'Organic Crew Socks · 3-pack' );
+	await page.goto( `${ BASE }/wp-admin/post.php?post=${ id }&action=edit`, { waitUntil: 'load' } );
+	await Promise.all( [
+		page.waitForLoadState( 'load' ),
+		page.waitForURL( /post\.php/ ),
+		page.click( 'text=Use the simplified product editor' ),
+	] );
+	await page.waitForSelector( '.sawc-pcard' );
+	assert.equal( await page.evaluate( () => document.body.classList.contains( 'sawc-product-editor' ) ), true );
+} );
+
+const card = ( title ) => page.locator( '.sawc-pcard', { has: page.locator( `.sawc-pcard__title:text-is("${ title }")` ) } );
+
+async function updateSimplified() {
+	await Promise.all( [
+		page.waitForURL( /message=\d+/, { waitUntil: 'load' } ),
+		page.click( '.sawc-psavebar .sawc-button--primary' ),
+	] );
+	await page.waitForSelector( '.sawc-pcard' );
+}
+
+await step( 'Product editor shows the cards for a simple product', async () => {
+	for ( const title of [ 'Product image & gallery', 'Pricing', 'Inventory', 'Variations', 'Shipping', 'Search engine listing', 'Status', 'Categories, tags & brand', 'Linked products', 'Advanced' ] ) {
+		assert.equal( await card( title ).count(), 1, title );
+	}
+	// WordPress's own boxes the cards replace are hidden but still in the form.
+	assert.equal( await page.isVisible( '#submitdiv' ), false );
+	assert.equal( await page.isVisible( '#product_catdiv' ), false );
+	assert.equal( await page.locator( '#_regular_price' ).count(), 1 );
+	assert.equal( await page.isVisible( '.sawc-psavebar' ), false );
+	await page.screenshot( { path: `${ SHOTS }15-product-editor-simple.png`, fullPage: true } );
+} );
+
+await step( 'Price, stock and visibility save with Update', async () => {
+	await page.fill( '.sawc-pcard [aria-label="Regular price"]', '16.50' );
+	await page.fill( '.sawc-pcard [aria-label="Sale price"]', '12.00' );
+	assert.match( await card( 'Pricing' ).textContent(), /Shown as €16\.50 → €12\.00/ );
+	await card( 'Inventory' ).getByLabel( 'Track stock quantity for this product' ).check();
+	await page.fill( '#sawc-stock', '33' );
+	await card( 'Status' ).getByLabel( 'Featured product' ).check();
+	await page.waitForSelector( '.sawc-psavebar' );
+	await updateSimplified();
+	assert.equal( await page.inputValue( '#_regular_price' ), '16.50' );
+	assert.equal( await page.inputValue( '#_sale_price' ), '12.00' );
+	assert.equal( await page.inputValue( '#sawc-stock' ), '33' );
+	assert.equal( await card( 'Status' ).getByLabel( 'Featured product' ).isChecked(), true );
+	// Back to how it was.
+	await page.fill( '.sawc-pcard [aria-label="Regular price"]', '14.95' );
+	await page.fill( '.sawc-pcard [aria-label="Sale price"]', '' );
+	await card( 'Inventory' ).getByLabel( 'Track stock quantity for this product' ).uncheck();
+	await card( 'Status' ).getByLabel( 'Featured product' ).uncheck();
+	await updateSimplified();
+	assert.equal( await page.inputValue( '#_regular_price' ), '14.95' );
+} );
+
+await step( 'A variable product edits its variations in the Variations card', async () => {
+	const id = await productId( 'Essential Organic T-Shirt' );
+	await page.goto( `${ BASE }/wp-admin/post.php?post=${ id }&action=edit`, { waitUntil: 'load' } );
+	await page.waitForSelector( '.sawc-pcard--variations .sawc-row' );
+	assert.equal( await page.locator( '.sawc-pcard--variations .sawc-row' ).count(), 12 );
+	assert.equal( await card( 'Pricing' ).count(), 0 );
+	const stock = '[aria-label="Stock of Black / S"]';
+	const before = await page.inputValue( stock );
+	await page.fill( stock, '6' );
+	await page.waitForSelector( '.sawc-psavebar' );
+	assert.match( await page.textContent( '.sawc-psavebar' ), /including 1 variation change/ );
+	await page.screenshot( { path: `${ SHOTS }16-product-editor-variable.png` } );
+	await updateSimplified();
+	await page.waitForSelector( stock );
+	assert.equal( await page.inputValue( stock ), '6' );
+	await page.fill( stock, before );
+	await updateSimplified();
+	await page.waitForSelector( stock );
+	assert.equal( await page.inputValue( stock ), before );
+} );
+
+await step( 'Products list shows status, stock and the low stock view', async () => {
+	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product`, { waitUntil: 'load' } );
+	assert.equal( await page.evaluate( () => document.body.classList.contains( 'sawc-product-list' ) ), true );
+	const tee = page.locator( '#the-list tr', { hasText: 'Essential Organic T-Shirt' } );
+	assert.match( await tee.locator( '.sawc-type-line' ).textContent(), /Variable product · 12 variations/ );
+	assert.match( await tee.locator( 'td.column-sawc_status' ).textContent(), /Published/ );
+	assert.match( await tee.locator( 'td.column-sawc_stock' ).textContent(), /in stock/ );
+	assert.match( await page.textContent( '.sawc-showing' ), /Showing 1–\d+ of \d+ products/ );
+	await page.screenshot( { path: `${ SHOTS }17-products-list.png`, fullPage: true } );
+	await Promise.all( [ page.waitForLoadState( 'load' ), page.click( '.subsubsub a:has-text("Low stock")' ) ] );
+	await page.waitForURL( /sawc_stock=low/ );
+	assert.ok( ( await page.locator( '#the-list tr' ).count() ) >= 1 );
+	assert.equal( await page.locator( '#the-list tr', { hasText: 'Canvas Tote Bag' } ).count(), 0 );
+} );
+
+await step( 'Double-click edits a price in the list', async () => {
+	await page.goto( `${ BASE }/wp-admin/edit.php?post_type=product`, { waitUntil: 'load' } );
+	const tote = page.locator( '#the-list tr', { hasText: 'Canvas Tote Bag' } );
+	const before = ( await tote.locator( '.sawc-row-data' ).getAttribute( 'data-price' ) ) ?? '';
+	await tote.locator( 'td.column-price' ).dblclick();
+	await tote.locator( '.sawc-inline' ).fill( 'abc' );
+	await tote.locator( '.sawc-inline' ).press( 'Enter' );
+	assert.match( await tote.locator( '.sawc-inline-message' ).textContent(), /valid price/ );
+	await tote.locator( '.sawc-inline' ).fill( '21.95' );
+	await tote.locator( '.sawc-inline' ).press( 'Enter' );
+	await page.waitForFunction( () => /21\.95/.test( [ ...document.querySelectorAll( '#the-list tr' ) ].find( ( r ) => r.textContent.includes( 'Canvas Tote Bag' ) )?.querySelector( 'td.column-price' )?.textContent ?? '' ) );
+	await page.reload( { waitUntil: 'load' } );
+	assert.match( await tote.locator( 'td.column-price' ).textContent(), /21\.95/ );
+	// Back to how it was.
+	await tote.locator( 'td.column-price' ).dblclick();
+	await tote.locator( '.sawc-inline' ).fill( before );
+	await tote.locator( '.sawc-inline' ).press( 'Enter' );
+	await page.waitForFunction( ( p ) => [ ...document.querySelectorAll( '#the-list tr' ) ].find( ( r ) => r.textContent.includes( 'Canvas Tote Bag' ) )?.querySelector( 'td.column-price' )?.textContent.includes( p ), before );
 } );
 
 await step( 'Branded login page', async () => {
