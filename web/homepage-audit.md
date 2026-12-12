@@ -81,3 +81,14 @@ Sample content to confirm before launch:
 - How features are split between the plans in the comparison table.
 - Northwind Coffee and the product data.
 - The footer links.
+
+## Homepage v3: four sections borrowed from the BYQ UBI template
+
+After reviewing UBI, I kept Nextwell as the base and borrowed four UBI patterns into frame 30:205:
+
+1. **Hero floating card** (from UBI hero-1). A small "Shop Manager view" card sits over the edge of the teal panel, showing the Simple view toggle and "6 of 24 fields shown" (sample values). It's the only element on the page with a shadow, because it's the only one that floats.
+2. **Audience tabs** (from UBI's audience tabs). "Who it's for" changed from three columns to Agencies / Freelancers / Store owners tabs. The Agencies pane has copy, three plan features, a "See agency plans" button and a client-sites widget. The client names are sample content. The section now comes after Case studies, so it no longer sits next to the tabbed features section.
+3. **FAQ topic tabs** (from UBI faq-1). All questions / Setup / Billing & licenses / Compatibility, added above the question grid.
+4. **Sticky comparison header** (from UBI table-1). The header row has a paper background, a bottom rule, and the yearly price for each plan. A Figma annotation marks it as sticky.
+
+New component: **Web/Tab pill** (component set 38:203, Active/Inactive). The audience tabs and the FAQ tabs both use it. The behavior notes (what each tab does, the sticky header, the card's entrance motion) are Figma annotations on the layers.
