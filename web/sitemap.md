@@ -227,3 +227,16 @@ When these pages exist, the homepage prototype links change:
   7. Partner program teaser, marked "Coming soon", with an email signup.
   8. Agency FAQ with six questions.
   9. Get started CTA and footer.
+- **/pricing:** designed in Figma as "Pricing (v1)" (frame 55:568), with prototype start point "Pricing". Sections:
+  1. Nav, with Pricing shown as active.
+  2. Header: "Clear plans. Pay per site."
+  3. A Free band (€0 on WordPress.org) above the four plan cards.
+  4. A trust line: money-back guarantee, data kept if Pro lapses, priced per site.
+  5. "Which plan fits?" guide: one row per situation, pointing to a plan.
+  6. Comparison table with a sticky header.
+  7. Billing FAQ with six questions.
+  8. "Not sure yet? Start with the free plugin." CTA, and the footer.
+
+  To confirm before launch:
+  - the free plugin's feature list (sample content);
+  - the renewal, upgrade and VAT answers, which depend on the licensing provider.
