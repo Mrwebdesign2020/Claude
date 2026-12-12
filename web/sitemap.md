@@ -1,0 +1,216 @@
+# Sitemap: Simplified Admin website
+
+A plan for every page after the homepage. Each page is listed with its purpose, its one main action, its sections, and which existing Figma components it can reuse. The pages are grouped into launch phases.
+
+## Who the site serves, and what each visitor should do
+
+| Visitor | Arrives from | What we want them to do |
+| --- | --- | --- |
+| Agency owner or developer (first audience) | LinkedIn, the WordPress.org listing, referrals | Buy Agency or Studio, or install the free plugin on one client store |
+| Store owner (second audience) | WordPress.org, search ("WooCommerce product page too complicated") | Install the free plugin, then upgrade to Store |
+| Existing customer | The plugin's admin links, email | Find a docs answer, manage their license, read what changed |
+
+Every page has one main action. Depending on the page it is **Get it free** (WordPress.org), **Choose a plan** (pricing or checkout), or **Read the docs** (help pages).
+
+## Site tree
+
+```
+/                                   Home (built: Homepage v3)
+├── /features                       Features overview
+│   ├── /features/simple-view       Simple product screens
+│   ├── /features/variations        Variations table and bulk edit
+│   ├── /features/roles             Views per user role
+│   └── /features/white-label       White label
+├── /agencies                       For agencies
+├── /store-owners                   For store owners
+├── /pricing                        Pricing and plan comparison
+│   └── /pricing/founding           Founding offer (40%, time-limited, unlisted)
+├── /compare                        Simple view vs the standard product screen
+├── /calculator                     Time-saved calculator
+├── /compatibility                  Plugins and themes we test with
+├── /case-studies                   Case studies (once we have real ones)
+│   └── /case-studies/{slug}
+├── /docs                           Docs home
+│   ├── /docs/getting-started
+│   ├── /docs/{topic}/{article}
+│   └── /docs/developers            Hooks, filters, REST
+├── /changelog                      Release notes
+├── /roadmap                        What's next
+├── /partners                       Partner program for agencies
+├── /support                        Support options and contact
+├── /about                          Who makes it and why
+├── /blog                           Guides (phase 3)
+│   └── /blog/{slug}
+├── /account                        License and downloads (hosted by the licensing provider)
+└── /legal
+    ├── /legal/privacy
+    ├── /legal/terms
+    └── /legal/refunds              14-day money-back guarantee
+```
+
+## Navigation
+
+**Main nav, 4 links plus 1 button.** It keeps the current homepage nav, but each link now goes to a real page:
+
+| Label | Goes to | Was (homepage prototype) |
+| --- | --- | --- |
+| Features | /features | Scroll to the feature tabs |
+| Pricing | /pricing | Scroll to pricing |
+| For agencies | /agencies | Scroll to the audience tabs |
+| Docs | /docs | Scroll to the FAQ |
+| **Get it free** (button) | WordPress.org plugin page | Scroll to Get started |
+
+The nav has no dropdowns. "For store owners" is reached from the homepage audience tabs and the footer; adding it to the nav would make five links and split the focus away from agencies.
+
+**Footer columns.** These match the current homepage footer, with a page behind every link:
+
+- **Product:** Features, Pricing, Compare, Changelog, Roadmap
+- **For agencies:** For agencies, White label, Agency plans (/pricing#agency), Partner program
+- **Help:** Docs, Developer docs, Support, Compatibility, Contact
+- **Company:** About, Blog (phase 3), Privacy, Terms, Refunds
+
+## Pages
+
+Some sections below reuse components that already exist in Figma: Web/Feature tabs, Web/Audience tabs, Web/FAQ topics, Web/Tab pill, Web/Pill button, Web/Icon, Web/Admin view, and the plan cards and comparison table from Homepage v3.
+
+### Features `/features` (phase 1)
+- **Purpose:** show every feature in one place, for visitors who want details before they install.
+- **Main action:** Get it free.
+- **Sections:**
+  1. Centered hero over the admin screen, using the homepage stage pattern with a different crop.
+  2. Four feature rows, one per subpage, with image and text alternating sides.
+  3. "What it never changes": your data, other plugins, the switch back. This is the Safe pillar, expanded.
+  4. A comparison table teaser that links to /pricing.
+  5. CTA.
+- **Feature subpages** (phase 2, for search): one template, made up of a hero with the feature name and one sentence, a large product crop, how-it-works steps, plan availability, the FAQ for that feature, and a CTA. White label's main action is Choose Agency.
+
+### For agencies `/agencies` (phase 1, highest priority after Pricing)
+- **Purpose:** the sales page for our first audience.
+- **Main action:** Choose Agency (/pricing#agency). Second action: book a demo or contact us.
+- **Sections:**
+  1. Hero: "Set it up once, for every client store", with a client-sites widget.
+  2. The support-call problem told maker to maker: "Your clients edit products. You get the support tickets."
+  3. Setup flow in three steps: save a view, apply it to client sites, add the client's logo.
+  4. White label shown on a client admin.
+  5. A license-to-sites explainer for Studio, Agency and Agency Unlimited.
+  6. Partner program teaser.
+  7. FAQ filtered to agency questions, using Web/FAQ topics.
+  8. CTA.
+- **Proof:** case-study placeholder slots only until real stores agree to be named.
+
+### For store owners `/store-owners` (phase 2)
+- **Purpose:** a calm, practical page for owners who run their own store.
+- **Main action:** Get it free. Second action: Store plan.
+- **Sections:**
+  1. Hero: "Fewer fields, faster edits."
+  2. A before-and-after view of the product screen, using Web/Admin view Simple vs Standard.
+  3. A bulk-edit demo: €49 → €39 across 30 variations.
+  4. "Your data stays in WooCommerce."
+  5. Store plan card.
+  6. FAQ.
+  7. CTA.
+
+### Pricing `/pricing` (phase 1)
+- **Purpose:** choose a plan. It reuses the homepage pricing section as the full page.
+- **Main action:** Choose (opens checkout).
+- **Sections:**
+  1. Header.
+  2. Free plus four plan cards.
+  3. Money-back line.
+  4. Comparison table with a sticky header.
+  5. Billing FAQ: renewals, what happens when Pro lapses, refunds, VAT, upgrading between plans.
+  6. "Not sure? Start free" CTA.
+- **Anchors:** #store, #studio, #agency, #unlimited, so other pages can link to a specific plan.
+- **Founding offer `/pricing/founding`:** the same page showing founding prices. It is unlisted and shared by email and LinkedIn. It has a real end date and states it once; no countdown timers.
+
+### Compare `/compare` (phase 2)
+- **Purpose:** show the difference against the standard WooCommerce product screen, not against competitors. The voice guide rules out attacking WooCommerce or Shopify.
+- **Main action:** Get it free.
+- **Sections:**
+  1. Side-by-side screens, Simple vs Standard.
+  2. A field count (6 of 24).
+  3. A task table, e.g. "Add a T-shirt in 6 colors and 5 sizes", with steps for each screen. Only real, measured numbers go here.
+  4. CTA.
+
+### Calculator `/calculator` (phase 2)
+- **Purpose:** the value calculator from the positioning document. Visitors enter their stores, product edits per week and hourly rate, and see the time and money saved.
+- **Main action:** Choose the plan the result points to.
+- **Note:** this is the site's "live" element. The calculation has to be honest and its assumptions shown on the page. Numbers use IBM Plex Mono, as the identity brief specifies.
+
+### Compatibility `/compatibility` (phase 1, short)
+- **Purpose:** answer "does it work with my plugins?" before visitors install.
+- **Main action:** Get it free. Second action: report a conflict.
+- **Sections:** a searchable list grouped by type (SEO, translation, caching, page builders, product add-ons), with a "last tested" version for each. Plugin names stay text-only unless the brand owner gives permission to show their logo.
+
+### Docs `/docs` (phase 1: getting started only)
+- **Purpose:** help existing users. This is a Read surface: no marketing, a plain layout, and search.
+- **Structure:**
+  - Getting started: install, first view, switch back.
+  - Product screens.
+  - Variations and bulk edit.
+  - Roles and views.
+  - White label.
+  - Licenses and billing.
+  - Troubleshooting.
+  - Developers: hooks such as `sa_product_fields`, filters, REST.
+- **Decision needed:** the docs live either on the main site or on a docs tool under the same domain. The URLs above work with both.
+
+### Changelog `/changelog` (phase 1)
+Terse, user-facing entries, as the voice guide specifies ("New: …", "Fix: …"), with version and date. It is linked from inside the plugin.
+
+### Roadmap `/roadmap` (phase 2)
+Three columns: Now, Next, Later. No dates, plus a "Suggest a feature" link. The footer already links to it.
+
+### Partner program `/partners` (phase 2)
+For agencies that resell or install the plugin on many stores. It covers the terms, the benefits, an application form and the partner FAQ. It goes live only once the terms are decided.
+
+### Support `/support` (phase 1)
+- Free users are sent to the WordPress.org forum. Pro users get email support, with the response time stated.
+- The page also links to the docs and the conflict report.
+- The contact form lives here; /contact redirects to it.
+
+### About `/about` (phase 2)
+Why the plugin exists ("We kept getting the same support call"), told maker to maker. It never names the agency unless you decide to, and it uses real photos only.
+
+### Case studies `/case-studies` (phase 3)
+This page is built only once at least two real customers agree to be named. Until then, the homepage placeholder section stays hidden on the live site.
+
+### Blog `/blog` (phase 3)
+Practical WooCommerce guides for search, such as "How to bulk edit variation prices". Each post ends with a soft Get it free CTA.
+
+### Account `/account` and checkout
+These are hosted by the licensing provider. They need the same logo, colors and wording on the provider's checkout and receipt emails.
+
+### Legal `/legal/*` (phase 1)
+Privacy, terms, and refunds (14 days, stated plainly). Plain layout; legal text is reviewed by a professional.
+
+## Launch phases
+
+| Phase | Pages | Why |
+| --- | --- | --- |
+| **1. Launch** | Home, Features, For agencies, Pricing, Compatibility, Docs (getting started + licenses), Changelog, Support, Legal | Everything needed to install, buy, and get help |
+| **2. Growth** | Feature subpages, For store owners, Compare, Calculator, Roadmap, Partners, About, Founding offer | Search traffic, second audience, agency deals |
+| **3. Proof and content** | Case studies, Blog, the rest of the docs including developer docs | Needs real customers and time |
+
+That makes 10 page designs in phase 1. Several share templates: the docs article, the legal page and the changelog can use one plain "Read" template. That leaves about **6 unique layouts** to design: Features, Agencies, Pricing, Compatibility, Support, and the Read template.
+
+## Homepage links to update
+
+When these pages exist, the homepage prototype links change:
+
+- "How it works" → /features (now: scrolls to the feature tabs)
+- "See agency plans" → /pricing#agency
+- "See Studio plan" → /pricing#studio
+- "See Store plan" → /pricing#store
+- "All case studies" → /case-studies (phase 3; hidden until then)
+- "See compatible plugins" → /compatibility
+- "Get support" → /support
+- "Choose …" buttons → checkout for that plan
+
+## Open decisions
+
+1. **Licensing and checkout provider.** This decides the /account and checkout URLs and how much of checkout we can brand.
+2. **Docs location:** docs on the main site, or a docs tool on a subpath.
+3. **Domain and product URL style.** This plan uses short root paths (/pricing, /agencies).
+4. **Demo:** whether For agencies offers a booked demo call or a sandbox store visitors can try themselves. A sandbox would be the stronger proof.
+5. **Partner program terms**, before /partners goes live.
