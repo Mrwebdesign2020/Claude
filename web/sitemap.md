@@ -308,3 +308,23 @@ When these pages exist, the homepage prototype links change:
   7. Footer.
 
   To replace before launch: every version, date and change is sample content that shows the format.
+- **/legal:** designed in Figma as three frames on the Read template:
+  - "Legal: Refund policy (v1)" (66:1134), with prototype start point "Legal: Refunds".
+  - "Legal: Privacy policy (v1)" (66:1252).
+  - "Legal: Terms of service (v1)" (66:1371).
+
+  Each page has:
+  - A Legal sidebar with Privacy / Terms / Refunds. The current page is highlighted, and in the prototype the sidebar links open the other two pages.
+  - The article, 720px wide: title, "Last updated", and a draft tag.
+  - "On this page" on the right, with a "Questions? Contact us" link.
+
+  Content:
+  - **Refund policy** has a full plain-language draft: a "short version" box and five sections, built on the 14-day money-back guarantee. The renewal rule is left open and marked "To decide".
+  - **Privacy and Terms** have the section structure only. Each pink block marks text a lawyer has to write; no legal wording was invented.
+
+  To do before launch:
+  - A lawyer writes Privacy and Terms and reviews the Refund policy.
+  - Decide whether the 14 days apply to renewals.
+  - Fill in the "Last updated" dates.
+
+**Phase 1 design status:** all 10 phase 1 pages are designed: Home, Features, For agencies, Pricing, Compatibility, Docs (home and article), Changelog, Support and Legal.
