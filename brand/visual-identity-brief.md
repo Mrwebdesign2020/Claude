@@ -8,7 +8,7 @@
 
 ## 01 · Identity strategy statement
 
-Our customers meet us at the moment the WooCommerce admin feels like too much, so the identity has to be the calmest thing on their screen. We design like a well-organised workshop: a warm paper background, one confident deep teal, lots of room, and nothing that shouts. Every visual should show order arriving: rows lining up, clutter folded away, one clear next step. That is the Folded S, applied to everything else. The brand stays quiet and native inside WordPress, so the agency's client feels at home and the agency's own brand can take over (white label). It only steps forward with full colour on WordPress.org, our website and partner material.
+Our customers meet us at the moment the WooCommerce admin feels like too much, so the identity has to be the calmest thing on their screen. We design like a well-organised workshop: a warm paper background, one confident deep teal, lots of room, and nothing that shouts. Every visual should show order arriving: rows lining up, clutter folded away, one clear next step. That is the Folded S, applied to everything else. The brand stays quiet and native inside WordPress, so the agency's client feels at home and the agency's own brand can take over (white label). It only steps forward with full color on WordPress.org, our website and partner material.
 
 ---
 
@@ -31,31 +31,31 @@ Our customers meet us at the moment the WooCommerce admin feels like too much, s
 - Retyping the wordmark.
 
 **Three reference logos and what to borrow from each:**
-1. **Wise (2021 rebrand)**: owning one signature colour in a crowded, look-alike category. Our deep teal must do the same in the WordPress plugin aisle, which is full of purple, blue and red.
+1. **Wise (2021 rebrand)**: owning one signature color in a crowded, look-alike category. Our deep teal must do the same in the WordPress plugin aisle, which is full of purple, blue and red.
 2. **Notion**: a mark that reads as a *tool*, not a mascot. It's simple, works in black only, and sits comfortably inside other people's software.
 3. **Linear**: restraint in a symbol that lives mostly as an app icon at 16–32 px. One shape, perfect at small sizes, with the brand carried by space and typography rather than decoration.
 
 ---
 
-## 03 · Colour palette
+## 03 · Color palette
 
 **Primary: Teal `#0B5C63`** (RGB 11 92 99 · ≈ Pantone 7721 C). Deep, steady and trustworthy without being corporate blue. It is calm enough to carry "Safe" (*your data never moves*) and warm enough not to feel clinical. White text on teal is 7.7 : 1 (AAA).
 
-**Secondary colours**
+**Secondary colors**
 
-| Colour | HEX | Role |
+| Color | HEX | Role |
 |---|---|---|
 | Paper | `#F7F5F2` | Default page background. The warm off-white that makes us feel calm, not sterile |
-| Ink | `#16181D` | Text, one-colour logo, dark sections |
+| Ink | `#16181D` | Text, one-color logo, dark sections |
 | Blush | `#FFE3DD` | Warm surfaces: callouts, testimonial cards, link-preview images. The friendly side |
 | Berry | `#A3123F` | Accent, at most ~3 % of any layout: highlighted prices, "Most popular", one key number |
 | Slate `#5B6670` / Teal light `#E3F0F0` | | Secondary text / tints, info panels, table stripes |
 
-**Colour personality:** quiet confidence. It sits between a Scandinavian interior and a well-run studio: a cool, trustworthy anchor with warm, human surfaces around it.
+**Color personality:** quiet confidence. It sits between a Scandinavian interior and a well-run studio: a cool, trustworthy anchor with warm, human surfaces around it.
 
 **Usage rules**
 - Rough split: about 60 % paper and white, about 20 % teal, about 12 % ink, a little blush, and a trace of berry.
-- Use one saturated colour per view: teal, or berry for a single highlight. Never both at full strength side by side.
+- Use one saturated color per view: teal, or berry for a single highlight. Never both at full strength side by side.
 - Approved text pairs: white on teal, ink on paper/white/blush, teal on paper/blush, slate on white.
 - **Avoid:** teal text on ink, berry on teal, purple anywhere, and gradients. Don't use green or red for brand moments; keep them for real status messages (stock, errors), as WordPress does.
 
@@ -93,10 +93,10 @@ Our customers meet us at the moment the WooCommerce admin feels like too much, s
 
 **Subject matter, in order of priority:**
 1. **The product UI itself.** Clean screenshots of the simplified admin, cropped to one task (the variations table, the bulk price change), on a paper or blush background with generous margins. The UI is our hero image.
-2. **Variations, made visible.** Flat-lays of one product in its options: a shirt in six colours, rings in four sizes, coffee in three bags, lined up in rows on a plain surface. This is the Folded S in real life.
+2. **Variations, made visible.** Flat-lays of one product in its options: a shirt in six colors, rings in four sizes, coffee in three bags, lined up in rows on a plain surface. This is the Folded S in real life.
 3. **People in their store.** Store owners and agency people in real places: a fashion studio, a print-on-demand workshop, a deli counter. A laptop is visible but not the subject.
 
-**Colour treatment:** natural daylight, slightly warm, gently desaturated (about −10 %). Light, neutral backgrounds that sit well on paper `#F7F5F2`, with an occasional teal or blush prop. No heavy filters.
+**Color treatment:** natural daylight, slightly warm, gently desaturated (about −10 %). Light, neutral backgrounds that sit well on paper `#F7F5F2`, with an occasional teal or blush prop. No heavy filters.
 
 **What to avoid:**
 - Stock "business people pointing at a screen" or handshakes.
@@ -131,9 +131,9 @@ Use teal and ink lines on paper, with one blush or berry highlight. These can be
 ## 07 · Design principles
 
 - **Clarity over cleverness.** If a layout needs explaining, it's wrong: one message, one primary action and one highlight per view. Cut decoration before you add it, just as the product cuts settings before adding features.
-- **Native, not foreign.** Inside WordPress we look like WordPress (system fonts, WP icons, WP colour conventions) and the brand recedes. Full brand expression is for our own surfaces: WordPress.org, the website, decks and partner kits.
+- **Native, not foreign.** Inside WordPress we look like WordPress (system fonts, WP icons, WP color conventions) and the brand recedes. Full brand expression is for our own surfaces: WordPress.org, the website, decks and partner kits.
 - **Show the fold.** Wherever possible, show order arriving: rows aligning, many becoming one, a clear way back. Grids, rows and tidy alignment are the brand's visual signature.
-- **Calm by default.** Lots of space (at least a 48 px gutter on desktop), warm paper rather than pure white, and movement that settles rather than bounces. Urgency comes from the words and numbers (hours saved), never from colour or effects.
+- **Calm by default.** Lots of space (at least a 48 px gutter on desktop), warm paper rather than pure white, and movement that settles rather than bounces. Urgency comes from the words and numbers (hours saved), never from color or effects.
 
 ---
 
@@ -141,7 +141,7 @@ Use teal and ink lines on paper, with one blush or berry highlight. These can be
 
 **WordPress.org listing (our main shop window)**
 - Teal banner (1544 × 500 and 772 × 250) with the white lockup on the left two-thirds and the ghost S bleeding off the right edge. Plugin icon 256/128: the white S on teal.
-- Screenshots are cropped single tasks with a one-line caption in plain WordPress terms ("Add a T-shirt in 6 colours and 5 sizes").
+- Screenshots are cropped single tasks with a one-line caption in plain WordPress terms ("Add a T-shirt in 6 colors and 5 sizes").
 - Files: `logo/kit/wporg/`.
 
 **Website and Pro site**
@@ -152,11 +152,11 @@ Use teal and ink lines on paper, with one blush or berry highlight. These can be
 
 **Inside the admin (the product)**
 - Brand appears only in the menu icon (the small cut, tinted by WordPress), a small horizontal lockup in the plugin header, and teal for the active menu item and primary buttons.
-- With white label on, all of it is replaced by the agency's logo and colour.
+- With white label on, all of it is replaced by the agency's logo and color.
 - A "Full WordPress menu" link is always visible: that is the brand promise made visible.
 
 **Social and agency outreach (LinkedIn first, then X/Bluesky)**
-- Avatar: the symbol on teal. Link-preview image (1200 × 630): blush background, an ink headline of up to 6 words, the colour lockup bottom-left and the ghost S bottom-right.
+- Avatar: the symbol on teal. Link-preview image (1200 × 630): blush background, an ink headline of up to 6 words, the color lockup bottom-left and the ghost S bottom-right.
 - Post templates alternate between three types:
   - one UI tip (screenshot plus caption)
   - one number from the beta (Plex Mono numeral on paper)
@@ -168,9 +168,9 @@ Use teal and ink lines on paper, with one blush or berry highlight. These can be
 - The partner kit includes the "Agency partner" badge, the lockups, a one-page product sheet and the white-label menu-icon template.
 
 **Emails (Freemius / transactional)**
-- White card on a paper background, a small colour lockup at the top, and a teal button.
+- White card on a paper background, a small color lockup at the top, and a teal button.
 - Plain text first: the brand is calm, so no hero banners in transactional mail.
 
 ---
 
-*Related next steps: a brand voice guide (expanding the "Words we use / avoid" table), a website design system in Figma using the existing colour variables, and a 6-template social kit.*
+*Related next steps: a brand voice guide (expanding the "Words we use / avoid" table), a website design system in Figma using the existing color variables, and a 6-template social kit.*
