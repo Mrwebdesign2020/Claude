@@ -1,7 +1,7 @@
 # Simplified Admin for WooCommerce — logo kit v1.0
 
 **Concept:** the Folded S. Three admin rows folded neatly into one S inside a calm tile.
-Figma (source of truth for layouts and components): https://www.figma.com/design/btlfBpyiSk329il0mjps4v
+Figma brand guide + logo kit (11 chapters, components, colour variables, Brand/… text styles): https://www.figma.com/design/btlfBpyiSk329il0mjps4v
 
 ## Files
 | Folder | What |
