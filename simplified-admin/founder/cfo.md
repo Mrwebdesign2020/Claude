@@ -1,5 +1,7 @@
 # CFO: Simplified Admin for WooCommerce
 
+**Status: agreed on 11 Dec 2026** (founder-only setup: development with Claude, automated email support, own time, no marketing cash).
+
 *11 Dec 2026, revised. Offer agreed (Client-Proof Agency Kit). The one-click import is assumed built and working. **Setup as stated by the founder:** all development is done with Claude (vibe coding), support is automated by email, and the only investment is the founder's own time, with no other people or money. So this model counts **cash costs only**. The founder's hours sit outside it, as the price of the bet. Most inputs are estimates; see `cfo-sources.md`. Prices are before VAT; Freemius, as merchant of record, adds and remits it. This is not financial, tax or legal advice. An accountant should check the structure and tax before money moves.*
 
 **How to read the tables:** one unit is one paying licence for one month. The tool counts in days, so it was run with one "day" per month: every "a month" volume below is a count of **paying licences**. €8.72 is the blended year-1 price per licence per month (€104.60 a year), with the founding 40% off on every agency plan. The mix is Store 35%, Studio 35%, Agency 22%, Unlimited 8%.
