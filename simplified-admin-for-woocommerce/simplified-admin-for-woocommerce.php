@@ -27,12 +27,17 @@ define( 'SAWC_URL', plugin_dir_url( __FILE__ ) );
 
 require_once SAWC_DIR . 'includes/autoload.php';
 
-// Declare compatibility with WooCommerce High-Performance Order Storage.
+// Tell WooCommerce which of its features this plugin works with.
 add_action(
 	'before_woocommerce_init',
 	static function () {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			// Orders are only ever read through WooCommerce's own classes.
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+			// Cart and checkout are left alone.
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+			// The product editor builds on the classic product screen, not on WooCommerce's block-based one.
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'product_block_editor', __FILE__, false );
 		}
 	}
 );

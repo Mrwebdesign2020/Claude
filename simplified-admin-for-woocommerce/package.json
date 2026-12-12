@@ -14,7 +14,8 @@
     "env": "wp-env",
     "env:start": "wp-env start && wp-env run cli wp eval-file wp-content/plugins/simplified-admin-for-woocommerce/bin/seed.php",
     "test:e2e": "node tests/e2e/run.mjs",
-    "plugin-zip": "wp-scripts plugin-zip"
+    "plugin-zip": "wp-scripts plugin-zip",
+    "make-pot": "wp-env run cli --env-cwd=wp-content/plugins/simplified-admin-for-woocommerce wp i18n make-pot . languages/simplified-admin-for-woocommerce.pot --exclude=node_modules,vendor,tests,src,bin"
   },
   "files": [
     "build",

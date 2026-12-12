@@ -1,0 +1,2088 @@
+# Copyright (C) 2026 mrwebdesign
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T09:10:55+00:00\n"
+"Project-Id-Version: Simplified Admin for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simplified-admin-for-woocommerce\n"
+"X-Domain: simplified-admin-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: simplified-admin-for-woocommerce.php:3
+msgid "Simplified Admin for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: simplified-admin-for-woocommerce.php:4
+#: simplified-admin-for-woocommerce.php:10
+msgid "https://mrwebdesign.nl/"
+msgstr ""
+
+#. Description of the plugin
+#: simplified-admin-for-woocommerce.php:5
+msgid "A cleaner, simpler WordPress admin for WooCommerce stores: a focused menu, your own branding and an easier variations editor. Keeps WordPress names and data."
+msgstr ""
+
+#. Author of the plugin
+#: simplified-admin-for-woocommerce.php:9
+msgid "mrwebdesign"
+msgstr ""
+
+#: includes/Branding/Branding.php:78
+#: build/settings.js:3
+msgid "Your brand"
+msgstr ""
+
+#: includes/Menu/Menu.php:122
+msgid "Full WordPress menu"
+msgstr ""
+
+#: includes/Menu/Menu.php:123
+#: build/settings.js:3
+msgid "Simplified menu"
+msgstr ""
+
+#: includes/Menu/Menu.php:290
+msgid "Site"
+msgstr ""
+
+#: includes/Menu/Menu.php:291
+msgid "Visit store"
+msgstr ""
+
+#: includes/Menu/MenuSpec.php:38
+#: build/settings.js:3
+msgid "Orders"
+msgstr ""
+
+#: includes/Menu/MenuSpec.php:49
+#: build/settings.js:3
+msgid "Customers"
+msgstr ""
+
+#: includes/Menu/MenuSpec.php:55
+msgid "Coupons"
+msgstr ""
+
+#: includes/Menu/MenuSpec.php:120
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/Products/ProductEditor.php:127
+msgid "Use the simplified product editor"
+msgstr ""
+
+#: includes/Products/ProductEditor.php:304
+#: build/product.js:7
+msgid "Standard"
+msgstr ""
+
+#: includes/Products/ProductList.php:113
+#: build/variations.js:20
+msgid "Image"
+msgstr ""
+
+#: includes/Products/ProductList.php:114
+msgid "Name"
+msgstr ""
+
+#: includes/Products/ProductList.php:115
+#: build/product.js:13
+#: build/variations.js:35
+msgid "Status"
+msgstr ""
+
+#: includes/Products/ProductList.php:116
+#: build/variations.js:20
+#: build/variations.js:35
+msgid "Stock"
+msgstr ""
+
+#: includes/Products/ProductList.php:117
+#: build/variations.js:35
+msgid "Price"
+msgstr ""
+
+#: includes/Products/ProductList.php:118
+msgid "Categories"
+msgstr ""
+
+#: includes/Products/ProductList.php:129
+msgid "Date"
+msgstr ""
+
+#: includes/Products/ProductList.php:166
+msgid "Variable product"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: includes/Products/ProductList.php:169
+#: build/variations.js:13
+#: build/variations.js:37
+#, js-format,php-format
+msgid "%d variation"
+msgid_plural "%d variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Products/ProductList.php:176
+msgid "Virtual"
+msgstr ""
+
+#: includes/Products/ProductList.php:197
+#: build/product.js:3
+#: build/product.js:13
+msgid "Published"
+msgstr ""
+
+#: includes/Products/ProductList.php:198
+#: build/product.js:3
+#: build/product.js:13
+msgid "Scheduled"
+msgstr ""
+
+#: includes/Products/ProductList.php:199
+#: build/product.js:3
+#: build/product.js:13
+msgid "Draft"
+msgstr ""
+
+#: includes/Products/ProductList.php:200
+#: build/product.js:3
+#: build/product.js:13
+msgid "Pending review"
+msgstr ""
+
+#: includes/Products/ProductList.php:201
+#: build/product.js:3
+msgid "Private"
+msgstr ""
+
+#: includes/Products/ProductList.php:202
+msgid "In the trash"
+msgstr ""
+
+#. translators: %s: stock quantity.
+#: includes/Products/ProductList.php:219
+#, php-format
+msgid "%s in stock"
+msgstr ""
+
+#: includes/Products/ProductList.php:222
+#: includes/Products/ProductList.php:298
+#: build/variations.js:33
+msgid "Low stock"
+msgstr ""
+
+#: includes/Products/ProductList.php:223
+#: includes/Products/ProductList.php:299
+#: build/product.js:5
+#: build/product.js:15
+#: build/variations.js:33
+msgid "Out of stock"
+msgstr ""
+
+#: includes/Products/ProductList.php:224
+#: build/product.js:5
+#: build/variations.js:33
+msgid "On backorder"
+msgstr ""
+
+#: includes/Products/ProductList.php:225
+msgid "Not tracked"
+msgstr ""
+
+#. translators: %s: stock quantity.
+#: includes/Products/ProductList.php:230
+#, php-format
+msgid "%s left"
+msgid_plural "%s left"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of variations.
+#: includes/Products/ProductList.php:232
+#, php-format
+msgid "%s variation out of stock"
+msgid_plural "%s variations out of stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of variations, 2: stock quantity.
+#: includes/Products/ProductList.php:235
+#, php-format
+msgid "%1$s variation below %2$s"
+msgid_plural "%1$s variations below %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: view name.
+#: includes/Products/ProductList.php:322
+#, php-format
+msgid "Delete the view “%s”"
+msgstr ""
+
+#: includes/Products/RestController.php:117
+msgid "Edit the variations of this product in the product editor."
+msgstr ""
+
+#: includes/Products/RestController.php:124
+#: build/product-list.js:1
+msgid "Enter a valid price."
+msgstr ""
+
+#: includes/Products/RestController.php:128
+msgid "The price must be higher than the sale price."
+msgstr ""
+
+#: includes/Settings/SettingsPage.php:47
+#: includes/Settings/SettingsPage.php:48
+#: build/settings.js:3
+msgid "Simplified Admin"
+msgstr ""
+
+#: includes/Settings/SettingsPage.php:64
+#: build/settings.js:3
+msgid "Settings"
+msgstr ""
+
+#: includes/Settings/SettingsPage.php:72
+msgid "Loading…"
+msgstr ""
+
+#. translators: %s: value, for example "Black".
+#: includes/Storefront/Swatches.php:345
+#, php-format
+msgid "%s · in stock"
+msgstr ""
+
+#. translators: %s: the other choice, for example "Sand".
+#: includes/Storefront/Swatches.php:347
+#, php-format
+msgid "Sold out in %s"
+msgstr ""
+
+#. translators: %s: values where it is available, for example "Black, White".
+#: includes/Storefront/Swatches.php:349
+#, php-format
+msgid "available in %s"
+msgstr ""
+
+#. translators: %s: value.
+#: includes/Storefront/Swatches.php:351
+#, php-format
+msgid "%s · sold out"
+msgstr ""
+
+#. translators: %s: value.
+#: includes/Storefront/Swatches.php:353
+#, php-format
+msgid "%s · not available with this choice"
+msgstr ""
+
+#. translators: 1: one value, for example "M", 2: the other choice, for example "Sand".
+#: includes/Storefront/Swatches.php:355
+#, php-format
+msgid "%1$s is sold out in %2$s."
+msgstr ""
+
+#. translators: 1: values, for example "M and XL", 2: the other choice, for example "Sand".
+#: includes/Storefront/Swatches.php:357
+#, php-format
+msgid "%1$s are sold out in %2$s."
+msgstr ""
+
+#. translators: 1: number of units, 2: the chosen variation, for example "Sand / L".
+#: includes/Storefront/Swatches.php:359
+#, php-format
+msgid "Only %1$d left in %2$s"
+msgstr ""
+
+#. translators: %s: value name.
+#: includes/Storefront/Swatches.php:361
+#, php-format
+msgid "Showing %s photos"
+msgstr ""
+
+#: includes/Storefront/Swatches.php:362
+msgid "and"
+msgstr ""
+
+#: includes/Storefront/Swatches.php:363
+msgid "Choose options"
+msgstr ""
+
+#: includes/Storefront/Swatches.php:364
+msgid "Add to cart"
+msgstr ""
+
+#: includes/Variations/Editor.php:95
+msgid "Attributes & variations"
+msgstr ""
+
+#: includes/Variations/Editor.php:145
+#: build/product.js:15
+msgid "Use the simplified variations editor"
+msgstr ""
+
+#: includes/Variations/RestController.php:66
+msgid "Product not found."
+msgstr ""
+
+#: build/product-list.js:1
+#: build/product.js:6
+msgid "Search products"
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Featured"
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Edit variations in the product editor"
+msgstr ""
+
+#: build/product-list.js:1
+#: build/product.js:7
+msgid "Regular price"
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Stock quantity (empty: not tracked)"
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Enter a whole number."
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Could not save."
+msgstr ""
+
+#: build/product-list.js:1
+msgid "Double-click to edit"
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: number of products.
+#: build/product-list.js:2
+#, js-format
+msgid "Showing %1$d–%2$d of %3$d product"
+msgid_plural "Showing %1$d–%2$d of %3$d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/product-list.js:2
+msgid "Rows per page"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "+ Save view"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "Save the current filters as a view"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "Choose filters first, then save them as a view"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "View name"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "Save"
+msgstr ""
+
+#: build/product-list.js:2
+#: build/variations.js:22
+msgid "Cancel"
+msgstr ""
+
+#: build/product-list.js:2
+msgid "Tip: double-click a price or stock value to edit it right in the list. Bulk edit keeps working as in WordPress (select rows → Bulk actions)."
+msgstr ""
+
+#: build/product.js:1
+msgid "Advanced"
+msgstr ""
+
+#: build/product.js:1
+msgid "Enable reviews"
+msgstr ""
+
+#: build/product.js:1
+msgid "On"
+msgstr ""
+
+#: build/product.js:1
+msgid "Off"
+msgstr ""
+
+#: build/product.js:1
+msgid "Customers can review this product"
+msgstr ""
+
+#: build/product.js:1
+msgid "Purchase note"
+msgstr ""
+
+#: build/product.js:1
+msgid "Sent to the customer after they buy this product."
+msgstr ""
+
+#: build/product.js:1
+msgid "Tax class"
+msgstr ""
+
+#: build/product.js:1
+msgid "Menu order"
+msgstr ""
+
+#: build/product.js:1
+msgid "Lower numbers come first when the shop is sorted by “Default sorting”."
+msgstr ""
+
+#: build/product.js:1
+#: build/variations.js:10
+msgid "Add photos"
+msgstr ""
+
+#: build/product.js:1
+msgid "Product images"
+msgstr ""
+
+#: build/product.js:1
+msgid "Product image & gallery"
+msgstr ""
+
+#: build/product.js:1
+msgid "Add images"
+msgstr ""
+
+#: build/product.js:1
+msgid "Product image"
+msgstr ""
+
+#. translators: %d: position of the photo.
+#: build/product.js:2
+#, js-format
+msgid "Remove photo %d"
+msgstr ""
+
+#. translators: %d: position of the photo.
+#: build/product.js:3
+#, js-format
+msgid "Photo %d. Use the arrow keys to move it."
+msgstr ""
+
+#: build/product.js:3
+#: build/product.js:5
+#: build/variations.js:11
+msgid "Add"
+msgstr ""
+
+#: build/product.js:3
+msgid "Tip: link images to a color in Variations — the product page then shows the right images per color."
+msgstr ""
+
+#: build/product.js:3
+msgid "Drag to change the order. The first photo is the product image."
+msgstr ""
+
+#: build/product.js:3
+msgid "Not saved yet"
+msgstr ""
+
+#: build/product.js:3
+msgid "Back to products"
+msgstr ""
+
+#: build/product.js:3
+msgid "Add new product"
+msgstr ""
+
+#: build/product.js:3
+msgid "(no title)"
+msgstr ""
+
+#: build/product.js:3
+msgid "Copy to a new draft"
+msgstr ""
+
+#: build/product.js:3
+#: build/variations.js:23
+msgid "Preview"
+msgstr ""
+
+#: build/product.js:3
+msgid "More actions"
+msgstr ""
+
+#: build/product.js:3
+msgid "View in the shop"
+msgstr ""
+
+#: build/product.js:3
+#: build/variations.js:48
+msgid "Classic editor"
+msgstr ""
+
+#: build/product.js:3
+msgid "Move to Trash"
+msgstr ""
+
+#: build/product.js:3
+msgid "Insights"
+msgstr ""
+
+#: build/product.js:3
+msgid "Period"
+msgstr ""
+
+#. translators: %d: number of days.
+#: build/product.js:4
+#, js-format
+msgid "Last %d days"
+msgstr ""
+
+#: build/product.js:4
+msgid "Insights are not available. They need WooCommerce Analytics."
+msgstr ""
+
+#: build/product.js:4
+msgid "sold"
+msgstr ""
+
+#: build/product.js:4
+msgid "sales"
+msgstr ""
+
+#: build/product.js:4
+msgid "orders"
+msgstr ""
+
+#: build/product.js:4
+msgid "Units sold per day"
+msgstr ""
+
+#. translators: 1: date, 2: number of units sold.
+#: build/product.js:5
+#, js-format
+msgid "%1$s · %2$d sold"
+msgid_plural "%1$s · %2$d sold"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/product.js:5
+msgid "Inventory"
+msgstr ""
+
+#: build/product.js:5
+msgid "Track stock quantity for this product"
+msgstr ""
+
+#: build/product.js:5
+msgid "Stock quantity"
+msgstr ""
+
+#: build/product.js:5
+msgid "Stock status"
+msgstr ""
+
+#: build/product.js:5
+#: build/product.js:15
+#: build/variations.js:33
+msgid "In stock"
+msgstr ""
+
+#: build/product.js:5
+#: build/variations.js:35
+msgid "SKU"
+msgstr ""
+
+#: build/product.js:5
+msgid "GTIN, UPC, EAN or ISBN"
+msgstr ""
+
+#: build/product.js:5
+msgid "Allow backorders"
+msgstr ""
+
+#: build/product.js:5
+msgid "Low stock threshold"
+msgstr ""
+
+#: build/product.js:5
+msgid "Linked products"
+msgstr ""
+
+#: build/product.js:5
+msgid "Link a product"
+msgstr ""
+
+#: build/product.js:5
+#: build/product.js:6
+msgid "Upsell"
+msgstr ""
+
+#: build/product.js:5
+#: build/product.js:6
+msgid "Cross-sell"
+msgstr ""
+
+#. translators: %s: product name.
+#. translators: %s: term name.
+#. translators: %s: value, for example "Sand".
+#. translators: %s: attribute name.
+#: build/product.js:6
+#: build/product.js:14
+#: build/variations.js:3
+#: build/variations.js:16
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#: build/product.js:6
+msgid "Suggest other products to buy with this one."
+msgstr ""
+
+#: build/product.js:6
+msgid "Upsells on the product page · cross-sells in the cart"
+msgstr ""
+
+#: build/product.js:6
+msgid "Searching…"
+msgstr ""
+
+#: build/product.js:6
+msgid "No products found."
+msgstr ""
+
+#: build/product.js:6
+msgid "The sale price must be lower than the regular price."
+msgstr ""
+
+#. translators: 1: regular price, 2: sale price.
+#: build/product.js:7
+#, js-format
+msgid "Shown as %1$s → %2$s on the product page"
+msgstr ""
+
+#: build/product.js:7
+msgid "Pricing"
+msgstr ""
+
+#: build/product.js:7
+#: build/variations.js:20
+#: build/variations.js:26
+#: build/variations.js:35
+msgid "Sale price"
+msgstr ""
+
+#. translators: %s: tax class, for example "Standard · 21%".
+#: build/product.js:8
+#, js-format
+msgid "Taxable · tax class %s"
+msgstr ""
+
+#: build/product.js:8
+msgid "Cost of goods"
+msgstr ""
+
+#: build/product.js:8
+msgid "Customers won’t see this"
+msgstr ""
+
+#: build/product.js:8
+msgid "Profit"
+msgstr ""
+
+#: build/product.js:8
+msgid "Margin"
+msgstr ""
+
+#: build/product.js:8
+msgid "Sale starts"
+msgstr ""
+
+#: build/product.js:8
+msgid "Sale ends"
+msgstr ""
+
+#: build/product.js:8
+msgid "Remove schedule"
+msgstr ""
+
+#: build/product.js:8
+msgid "Schedule a sale"
+msgstr ""
+
+#: build/product.js:8
+#: build/variations.js:48
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/product.js:8
+msgid "Unsaved product changes"
+msgstr ""
+
+#. translators: %d: number of changed variations.
+#: build/product.js:9
+#, js-format
+msgid "including %d variation change"
+msgid_plural "including %d variation changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/product.js:9
+#: build/variations.js:49
+msgid "Discard"
+msgstr ""
+
+#: build/product.js:9
+#: build/settings.js:3
+#: build/variations.js:49
+msgid "Saving…"
+msgstr ""
+
+#: build/product.js:9
+msgid "Product name"
+msgstr ""
+
+#: build/product.js:9
+msgid "Search engine listing"
+msgstr ""
+
+#: build/product.js:9
+#: build/product.js:13
+#: build/variations.js:12
+#: build/variations.js:30
+msgid "Done"
+msgstr ""
+
+#: build/product.js:9
+#: build/product.js:13
+msgid "Edit"
+msgstr ""
+
+#: build/product.js:9
+msgid "Add a description so people know what they will find."
+msgstr ""
+
+#: build/product.js:9
+msgid "Page title"
+msgstr ""
+
+#. translators: 1: number of characters, 2: plugin name.
+#: build/product.js:10
+#, js-format
+msgid "%1$d of 60 characters · saved in %2$s"
+msgstr ""
+
+#: build/product.js:10
+msgid "The page title is the product title. Install an SEO plugin such as Yoast SEO or Rank Math to write a separate one."
+msgstr ""
+
+#: build/product.js:10
+msgid "Meta description"
+msgstr ""
+
+#: build/product.js:10
+msgid "Short description"
+msgstr ""
+
+#. translators: %d: number of characters.
+#: build/product.js:11
+#, js-format
+msgid "%d of 160 characters"
+msgstr ""
+
+#: build/product.js:11
+msgid "Also shown next to the price on the product page."
+msgstr ""
+
+#: build/product.js:11
+msgid "URL handle"
+msgstr ""
+
+#: build/product.js:11
+msgid "Shipping"
+msgstr ""
+
+#: build/product.js:11
+msgid "Virtual (no shipping needed)"
+msgstr ""
+
+#: build/product.js:11
+msgid "Downloadable (customers get files after paying)"
+msgstr ""
+
+#: build/product.js:11
+msgid "Add the files in the Product data box under More settings."
+msgstr ""
+
+#: build/product.js:11
+#: build/variations.js:17
+msgid "Weight"
+msgstr ""
+
+#: build/product.js:11
+#: build/variations.js:17
+msgid "Shipping class"
+msgstr ""
+
+#: build/product.js:11
+msgid "No shipping class"
+msgstr ""
+
+#: build/product.js:11
+msgid "Dimensions (L × W × H)"
+msgstr ""
+
+#: build/product.js:11
+#: build/variations.js:17
+msgid "Length"
+msgstr ""
+
+#: build/product.js:11
+#: build/variations.js:17
+msgid "Width"
+msgstr ""
+
+#: build/product.js:11
+#: build/variations.js:17
+msgid "Height"
+msgstr ""
+
+#: build/product.js:11
+msgid "+ Add dimensions (L × W × H)"
+msgstr ""
+
+#: build/product.js:11
+msgid "Publish immediately"
+msgstr ""
+
+#. translators: %s: date.
+#: build/product.js:12
+#, js-format
+msgid "Scheduled for: %s"
+msgstr ""
+
+#. translators: %s: date.
+#: build/product.js:13
+#, js-format
+msgid "Published on: %s"
+msgstr ""
+
+#: build/product.js:13
+msgid "Private (only for logged-in staff)"
+msgstr ""
+
+#: build/product.js:13
+msgid "Visibility"
+msgstr ""
+
+#: build/product.js:13
+msgid "Featured product"
+msgstr ""
+
+#: build/product.js:13
+msgid "Password protected"
+msgstr ""
+
+#: build/product.js:13
+#: build/settings.js:3
+msgid "Password"
+msgstr ""
+
+#: build/product.js:13
+msgid "Publish date"
+msgstr ""
+
+#: build/product.js:13
+msgid "Shop only (hidden in search results)"
+msgstr ""
+
+#: build/product.js:13
+msgid "Search results only (hidden in the shop)"
+msgstr ""
+
+#: build/product.js:13
+msgid "Shop and search results"
+msgstr ""
+
+#: build/product.js:14
+msgid "Adding…"
+msgstr ""
+
+#. translators: %s: new term name.
+#: build/product.js:15
+#, js-format
+msgid "Add “%s”"
+msgstr ""
+
+#: build/product.js:15
+msgid "Categories, tags & brand"
+msgstr ""
+
+#: build/product.js:15
+msgid "Product categories"
+msgstr ""
+
+#: build/product.js:15
+msgid "Choose or add a category"
+msgstr ""
+
+#: build/product.js:15
+msgid "Product tags"
+msgstr ""
+
+#: build/product.js:15
+msgid "Add tags"
+msgstr ""
+
+#: build/product.js:15
+msgid "Brands"
+msgstr ""
+
+#: build/product.js:15
+msgid "Choose or add a brand"
+msgstr ""
+
+#: build/product.js:15
+#: build/variations.js:33
+#: build/variations.js:35
+msgid "Variations"
+msgstr ""
+
+#: build/product.js:15
+msgid "Close full-width editor"
+msgstr ""
+
+#: build/product.js:15
+msgid "Open full-width editor"
+msgstr ""
+
+#: build/product.js:15
+msgid "You edit variations in WooCommerce’s own editor, in the Product data box under More settings."
+msgstr ""
+
+#: build/product.js:15
+msgid "Sell with one price instead (simple product)"
+msgstr ""
+
+#: build/product.js:15
+msgid "Add attributes like size or color"
+msgstr ""
+
+#: build/product.js:15
+msgid "The price then moves to each variation automatically"
+msgstr ""
+
+#: build/product.js:15
+msgid "More settings"
+msgstr ""
+
+#: build/product.js:15
+msgid "Boxes from WordPress and other plugins."
+msgstr ""
+
+#: build/product.js:15
+#: build/variations.js:49
+msgid "Update"
+msgstr ""
+
+#: build/product.js:15
+msgid "Submit for review"
+msgstr ""
+
+#: build/product.js:15
+msgid "Save draft"
+msgstr ""
+
+#: build/product.js:15
+msgid "Schedule"
+msgstr ""
+
+#: build/product.js:15
+msgid "Publish"
+msgstr ""
+
+#: build/product.js:15
+msgid "Title"
+msgstr ""
+
+#: build/product.js:15
+#: build/variations.js:28
+msgid "Description"
+msgstr ""
+
+#: build/settings.js:1
+msgid "Too light"
+msgstr ""
+
+#. translators: %s: field label, for example "Primary colour".
+#: build/settings.js:2
+#, js-format
+msgid "%s picker"
+msgstr ""
+
+#: build/settings.js:2
+msgid "Automatic"
+msgstr ""
+
+#: build/settings.js:2
+msgid "Text on this colour is hard to read."
+msgstr ""
+
+#. translators: %s: hex colour, for example #1F5A8C.
+#: build/settings.js:3
+#, js-format
+msgid "Use %s instead"
+msgstr ""
+
+#: build/settings.js:3
+msgid "No image"
+msgstr ""
+
+#: build/settings.js:3
+#: build/variations.js:1
+msgid "Use this image"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Replace"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Choose image"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Remove"
+msgstr ""
+
+#: build/settings.js:3
+msgid "WordPress default"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Modern"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Midnight"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Ocean"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Coffee"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Logo"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Uses your WordPress Site Logo and Site Icon, so the theme, the login page and the admin always match."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Logo for the admin menu"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Shown at the top of the menu. Use a light version on a dark menu. SVG or PNG, at least 320 px wide."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Logo for light backgrounds"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Used on the login page and in WooCommerce emails. Same setting as the Site Logo of your theme."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Site icon"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Browser tab, bookmarks and the WordPress app. Square, at least 512 × 512 px. Same setting as Settings › General › Site Icon."
+msgstr ""
+
+#: build/settings.js:3
+#: build/variations.js:40
+msgid "Change"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Brand colours"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Changes buttons, links, the active menu item and the menu background for the whole admin."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Start from"
+msgstr ""
+
+#: build/settings.js:3
+msgid "WordPress default, Modern, Midnight, Ocean and Coffee are the built-in WordPress admin colour schemes."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Primary colour"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Buttons, links, toggles, the active menu item and focus outlines."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Menu background"
+msgstr ""
+
+#: build/settings.js:3
+msgid "The admin menu on the left."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Menu text"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Picked automatically for readability on the menu background."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Light tint"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Selected rows, highlights and info badges. Made from the primary colour."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Green, orange and red status colours don’t change, so “Paid”, “On hold” and “Out of stock” always look the same. If a colour is too light to read, you’ll get a warning and a darker suggestion."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Where to use your branding"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Who sees the brand colours"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Everyone on this site"
+msgstr ""
+
+#: build/settings.js:3
+msgid "All users see your brand colours. Admin Color Scheme is hidden in their profile."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Let each user choose"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Your brand becomes an extra option under Users › Profile › Admin Color Scheme."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Login page"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Your logo and primary colour on the WordPress login screen."
+msgstr ""
+
+#: build/settings.js:3
+msgid "WooCommerce emails"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Sets the email header image and base colour (WooCommerce › Settings › Emails)."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Available when WooCommerce is active."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Groups the admin menu into Store and Site, with WordPress names. Menu items from other plugins stay available under “Full WordPress menu” at the bottom of the menu."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Use the simplified menu"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Each user can still switch to the full WordPress menu at any time."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Who gets the simplified menu"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Other roles keep the standard WordPress menu."
+msgstr ""
+
+#: build/settings.js:3
+msgid "User roles"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Dashboard"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Products"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Analytics"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Live preview"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Unsaved"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Good afternoon"
+msgstr ""
+
+#: build/settings.js:3
+msgid "3 orders to ship"
+msgstr ""
+
+#: build/settings.js:3
+msgid "View orders"
+msgstr ""
+
+#: build/settings.js:3
+msgid "View all orders"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Returning"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Paid"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Username or Email Address"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Log In"
+msgstr ""
+
+#: build/settings.js:3
+msgid "The preview updates as you change the logo or colours. Nothing changes for other users until you save."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Swatches on the product page"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Shows colour dots and buttons instead of dropdowns, in classic and block themes. Choose per option how it shows in the variations editor of a product."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Show swatches"
+msgstr ""
+
+#: build/settings.js:3
+msgid "When off, every option shows as a dropdown, as in WooCommerce."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Long lists become a dropdown"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Options with more values than this show as a dropdown."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Add to cart bar on phones"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Keeps the choice, the price and the button at the bottom of the screen once the form scrolls away."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Make the admin feel like your own: logo, colours and menu, plus the swatches on your product pages."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Simplified Admin settings"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Branding"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Menu"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Swatches"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Reset to WordPress default"
+msgstr ""
+
+#: build/settings.js:3
+msgid "The settings could not be saved. Please try again."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Save changes"
+msgstr ""
+
+#: build/variations.js:1
+msgid "Click the fabric to use its colour."
+msgstr ""
+
+#: build/variations.js:1
+msgid "Use this photo"
+msgstr ""
+
+#: build/variations.js:1
+msgid "This photo cannot be read. Type the colour code instead."
+msgstr ""
+
+#: build/variations.js:1
+msgid "Back"
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:2
+#, js-format
+msgid "%s: swatch and photos. Alt and arrow keys move it."
+msgstr ""
+
+#: build/variations.js:3
+msgid "Add value, press Enter…"
+msgstr ""
+
+#. translators: %s: attribute name, for example "Color".
+#: build/variations.js:4
+#, js-format
+msgid "Add a value to %s"
+msgstr ""
+
+#: build/variations.js:4
+msgid "this attribute"
+msgstr ""
+
+#: build/variations.js:4
+msgid "This order applies to all products that use these values."
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:5
+#: build/variations.js:7
+#, js-format
+msgid "Swatch for “%s”"
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:6
+#, js-format
+msgid "Pick the colour of “%s”"
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:8
+#, js-format
+msgid "Photos for “%s”"
+msgstr ""
+
+#: build/variations.js:8
+msgid "Swatch type"
+msgstr ""
+
+#: build/variations.js:8
+#: build/variations.js:17
+msgid "Color"
+msgstr ""
+
+#: build/variations.js:8
+msgid "Photo"
+msgstr ""
+
+#: build/variations.js:8
+msgid "Pick a colour"
+msgstr ""
+
+#: build/variations.js:8
+msgid "Hex colour"
+msgstr ""
+
+#: build/variations.js:8
+msgid "Pick from photo"
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:9
+#, js-format
+msgid "Swatch photo for %s"
+msgstr ""
+
+#: build/variations.js:9
+msgid "Change photo"
+msgstr ""
+
+#: build/variations.js:9
+msgid "Choose photo"
+msgstr ""
+
+#: build/variations.js:9
+msgid "A close-up of the fabric or pattern."
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:10
+#, js-format
+msgid "Photos for %s · shown in the gallery"
+msgstr ""
+
+#: build/variations.js:10
+msgid "Remove photo"
+msgstr ""
+
+#: build/variations.js:10
+msgid "Make first"
+msgstr ""
+
+#. translators: %s: value, for example "Sand".
+#: build/variations.js:11
+#, js-format
+msgid "Photos for %s"
+msgstr ""
+
+#. translators: 1: number of variations, 2: value, for example "Sand".
+#: build/variations.js:12
+#, js-format
+msgid "Use the first photo for %1$d %2$s variation"
+msgid_plural "Use the first photo for all %1$d %2$s variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:12
+msgid "Buttons"
+msgstr ""
+
+#: build/variations.js:12
+msgid "Color dots"
+msgstr ""
+
+#: build/variations.js:12
+msgid "Dropdown"
+msgstr ""
+
+#. translators: %d: number of deleted variations.
+#: build/variations.js:14
+#, js-format
+msgid "%d deleted"
+msgstr ""
+
+#: build/variations.js:14
+msgid "Attributes"
+msgstr ""
+
+#: build/variations.js:14
+msgid "Add attributes like size or color. Variations are created for you."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: build/variations.js:15
+#, js-format
+msgid "Move %s. Drag, or use the up and down arrow keys."
+msgstr ""
+
+#: build/variations.js:15
+#: build/variations.js:16
+msgid "attribute"
+msgstr ""
+
+#: build/variations.js:15
+msgid "Attribute name"
+msgstr ""
+
+#: build/variations.js:15
+msgid "For example Size"
+msgstr ""
+
+#: build/variations.js:15
+msgid "Shared with other products"
+msgstr ""
+
+#: build/variations.js:15
+msgid "Show as"
+msgstr ""
+
+#: build/variations.js:15
+msgid "Values"
+msgstr ""
+
+#: build/variations.js:16
+msgid "Add another attribute"
+msgstr ""
+
+#. translators: 1: number of variations, 2: maximum.
+#: build/variations.js:17
+#, js-format
+msgid "%1$d variations is more than the maximum of %2$d. Remove some values."
+msgstr ""
+
+#: build/variations.js:17
+msgid "existing prices are kept"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Restore"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Size"
+msgstr ""
+
+#: build/variations.js:17
+msgid "S, M, L, XL prefilled"
+msgstr ""
+
+#: build/variations.js:17
+msgid "With swatches"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Material"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Cotton, Linen…"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Does this product have variations, like size or color?"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Add attributes like size or color. Every combination becomes a variation automatically — you only fill in price and stock."
+msgstr ""
+
+#: build/variations.js:17
+msgid "Custom attribute"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Name it yourself"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Or start from a template:"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Clothing (Size + Color)"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Shoes (EU sizes)"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Rings (Ring size)"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Keep"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Same as product"
+msgstr ""
+
+#: build/variations.js:17
+msgid "Dimensions"
+msgstr ""
+
+#. translators: 1: action, for example "Adjust price", 2: number of variations.
+#: build/variations.js:18
+#, js-format
+msgid "%1$s · %2$d variation"
+msgid_plural "%1$s · %2$d variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:18
+#: build/variations.js:33
+msgid "Bulk edit"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:19
+#, js-format
+msgid "%d variation selected"
+msgid_plural "%d variations selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:20
+#, js-format
+msgid "Select all %d"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Set price"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Adjust price"
+msgstr ""
+
+#: build/variations.js:20
+#: build/variations.js:28
+msgid "Weight & shipping"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Turn on"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Turn off"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Delete"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Clear selection"
+msgstr ""
+
+#: build/variations.js:20
+msgid "Delete variations"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:21
+#, js-format
+msgid "Delete %d variation?"
+msgid_plural "Delete %d variations?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:21
+msgid "Customers can no longer choose these combinations. They are deleted when you click Update, and the attributes summary can restore them until then."
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:22
+#, js-format
+msgid "Delete %d variation"
+msgid_plural "Delete %d variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:23
+#, js-format
+msgid "Apply to %d variation"
+msgid_plural "Apply to %d variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:23
+msgid "New price"
+msgstr ""
+
+#: build/variations.js:23
+#: build/variations.js:26
+#: build/variations.js:27
+msgid "How"
+msgstr ""
+
+#: build/variations.js:23
+#: build/variations.js:27
+msgid "Set to"
+msgstr ""
+
+#: build/variations.js:23
+msgid "Increase"
+msgstr ""
+
+#: build/variations.js:23
+msgid "Decrease"
+msgstr ""
+
+#: build/variations.js:23
+msgid "Amount"
+msgstr ""
+
+#: build/variations.js:23
+msgid "Unit"
+msgstr ""
+
+#. translators: %d: number of other variations.
+#: build/variations.js:24
+#, js-format
+msgid "and %d more"
+msgstr ""
+
+#. translators: %s: ",95" or ".95".
+#: build/variations.js:25
+#, js-format
+msgid "Round to %s"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:26
+#, js-format
+msgid "%d variation would have a sale price that is not lower than its price. Change its sale price too."
+msgid_plural "%d variations would have a sale price that is not lower than their price. Change their sale prices too."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:26
+msgid "% off"
+msgstr ""
+
+#: build/variations.js:26
+msgid "Fixed price"
+msgstr ""
+
+#: build/variations.js:26
+msgid "No sale"
+msgstr ""
+
+#: build/variations.js:26
+msgid "Discount in %"
+msgstr ""
+
+#: build/variations.js:26
+msgid "Sale amount"
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:27
+#, js-format
+msgid "The sale price of %d variation would not be lower than its price."
+msgid_plural "The sale price of %d variations would not be lower than their price."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:27
+msgid "Add or remove"
+msgstr ""
+
+#: build/variations.js:27
+msgid "Don’t track"
+msgstr ""
+
+#: build/variations.js:27
+msgid "Stock amount"
+msgstr ""
+
+#: build/variations.js:27
+msgid "These variations stay in stock without counting."
+msgstr ""
+
+#: build/variations.js:27
+msgid "Empty fields stay as they are."
+msgstr ""
+
+#. translators: %s: variation, for example "Black / S".
+#: build/variations.js:28
+#, js-format
+msgid "More options for %s"
+msgstr ""
+
+#: build/variations.js:28
+msgid "Turn off (not for sale)"
+msgstr ""
+
+#: build/variations.js:28
+msgid "Turn on (for sale)"
+msgstr ""
+
+#: build/variations.js:28
+msgid "Delete variation"
+msgstr ""
+
+#. translators: %s: variation, for example "Black / S".
+#: build/variations.js:29
+#, js-format
+msgid "Weight & shipping · %s"
+msgstr ""
+
+#. translators: %s: variation, for example "Black / S".
+#: build/variations.js:30
+#, js-format
+msgid "Description · %s"
+msgstr ""
+
+#: build/variations.js:30
+msgid "Shown on the product page when this variation is chosen."
+msgstr ""
+
+#: build/variations.js:30
+msgid "Import / export CSV"
+msgstr ""
+
+#: build/variations.js:30
+msgid "Import or export variations"
+msgstr ""
+
+#: build/variations.js:30
+msgid "Edit variations in a spreadsheet"
+msgstr ""
+
+#: build/variations.js:30
+msgid "Download the variations and open the file in Excel, Numbers or Google Sheets."
+msgstr ""
+
+#: build/variations.js:30
+msgid "Change prices, stock, SKUs or weights. Keep the attribute columns as they are; they tell which row is which."
+msgstr ""
+
+#: build/variations.js:30
+msgid "Upload the file. Check the changes, then click Update."
+msgstr ""
+
+#: build/variations.js:30
+msgid "Download CSV"
+msgstr ""
+
+#: build/variations.js:30
+msgid "Upload CSV"
+msgstr ""
+
+#: build/variations.js:30
+msgid "CSV file"
+msgstr ""
+
+#. translators: 1: line number, 2: cell text, 3: column name.
+#: build/variations.js:31
+#, js-format
+msgid "Line %1$d: “%2$s” in the %3$s column is not a number, so it was skipped."
+msgstr ""
+
+#. translators: %d: number of variations.
+#: build/variations.js:32
+#, js-format
+msgid "Updated %d variation. Click Update to save."
+msgid_plural "Updated %d variations. Click Update to save."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:32
+msgid "No rows matched these variations. Keep the attribute columns or the SKU column from the download."
+msgstr ""
+
+#. translators: %s: line numbers, for example "4, 9".
+#: build/variations.js:33
+#, js-format
+msgid "Skipped lines that match no variation: %s. New combinations are added with attribute values, not by import."
+msgstr ""
+
+#: build/variations.js:33
+msgid "Search by variation or SKU"
+msgstr ""
+
+#: build/variations.js:33
+msgid "Search variations"
+msgstr ""
+
+#. translators: %s: attribute name.
+#: build/variations.js:34
+#, js-format
+msgid "Filter by %s"
+msgstr ""
+
+#. translators: %s: attribute name.
+#: build/variations.js:35
+#, js-format
+msgid "%s: All"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Filter by stock"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Stock: All"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Group by"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Nothing"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Select all variations"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Variation"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Options"
+msgstr ""
+
+#: build/variations.js:35
+msgid "No variations match these filters."
+msgstr ""
+
+#. translators: %s: value, for example "Black".
+#: build/variations.js:36
+#, js-format
+msgid "Select all %s variations"
+msgstr ""
+
+#. translators: %d: items in stock.
+#: build/variations.js:38
+#, js-format
+msgid "%d in stock"
+msgstr ""
+
+#. translators: %s: value, for example "Black".
+#: build/variations.js:39
+#, js-format
+msgid "Image for all %s"
+msgstr ""
+
+#. translators: %s: value, for example "Black".
+#: build/variations.js:40
+#, js-format
+msgid "Image for all %s variations"
+msgstr ""
+
+#: build/variations.js:40
+msgid "Edit group"
+msgstr ""
+
+#. translators: %s: variation, for example "Black / S".
+#: build/variations.js:41
+#, js-format
+msgid "Select %s"
+msgstr ""
+
+#. translators: %s: variation, for example "Black / S".
+#: build/variations.js:42
+#, js-format
+msgid "Image for %s"
+msgstr ""
+
+#: build/variations.js:42
+msgid "New"
+msgstr ""
+
+#. translators: %s: variation.
+#: build/variations.js:43
+#, js-format
+msgid "Price of %s"
+msgstr ""
+
+#. translators: %s: variation.
+#: build/variations.js:44
+#, js-format
+msgid "Sale price of %s"
+msgstr ""
+
+#. translators: %s: variation.
+#: build/variations.js:45
+#, js-format
+msgid "SKU of %s"
+msgstr ""
+
+#. translators: %s: variation.
+#: build/variations.js:46
+#, js-format
+msgid "Stock of %s"
+msgstr ""
+
+#: build/variations.js:46
+msgid "Not for sale"
+msgstr ""
+
+#: build/variations.js:46
+msgid "Give every attribute a name."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: build/variations.js:47
+#, js-format
+msgid "Add at least one value to %s, or remove it."
+msgstr ""
+
+#. translators: %d: maximum number of variations.
+#: build/variations.js:48
+#, js-format
+msgid "A product can have at most %d variations."
+msgstr ""
+
+#: build/variations.js:48
+msgid "Fix the highlighted prices and stock amounts first."
+msgstr ""
+
+#: build/variations.js:48
+msgid "The variations could not be saved."
+msgstr ""
+
+#: build/variations.js:48
+msgid "Switch to the classic editor? Your unsaved changes here will be lost."
+msgstr ""
+
+#: build/variations.js:48
+msgid "No attributes? Choose “Simple product” above to sell it with one price."
+msgstr ""
+
+#. translators: %d: number of changes.
+#: build/variations.js:49
+#, js-format
+msgid "%d unsaved change"
+msgid_plural "%d unsaved changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/variations.js:49
+msgid "Product and all variations are saved together"
+msgstr ""

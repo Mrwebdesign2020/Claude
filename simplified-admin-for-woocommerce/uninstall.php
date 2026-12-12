@@ -1,13 +1,36 @@
 <?php
 /**
- * Removes the plugin's options and user meta when the plugin is deleted.
- * Product data is never touched: the plugin stores none of its own.
+ * Removes the plugin's settings and per-user choices when the plugin is deleted.
+ *
+ * Product data is never touched. The swatch colours, photos and "Show as"
+ * choices made in the variations editor stay with the products, so they are
+ * still there if the plugin is installed again.
  *
  * @package SimplifiedAdmin
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-delete_option( 'sawc_branding' );
-delete_option( 'sawc_menu' );
-delete_metadata( 'user', 0, 'sawc_full_menu', '', true );
+/**
+ * Deletes the settings of the current site.
+ */
+function sawc_uninstall_site(): void {
+	foreach ( array( 'sawc_branding', 'sawc_menu', 'sawc_swatches' ) as $option ) {
+		delete_option( $option );
+	}
+}
+
+if ( is_multisite() ) {
+	foreach ( get_sites( array( 'fields' => 'ids' ) ) as $sawc_site_id ) {
+		switch_to_blog( (int) $sawc_site_id );
+		sawc_uninstall_site();
+		restore_current_blog();
+	}
+} else {
+	sawc_uninstall_site();
+}
+
+// User meta is shared by all sites of a network.
+foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views' ) as $sawc_meta_key ) {
+	delete_metadata( 'user', 0, $sawc_meta_key, '', true );
+}

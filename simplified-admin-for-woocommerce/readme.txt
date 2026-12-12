@@ -1,6 +1,6 @@
 === Simplified Admin for WooCommerce ===
 Contributors: mrwebdesign
-Tags: woocommerce, admin, admin menu, branding, white label
+Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -8,7 +8,7 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A cleaner, store-first wp-admin: a simplified menu and your own logo and brand colours.
+A calmer WooCommerce admin: a store-first menu, your own branding, an easier product and variations editor, and product page swatches.
 
 == Description ==
 
@@ -58,9 +58,10 @@ This version does not collect or send any data. A future version will ask for op
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to Settings › Simplified Admin to set your logo, colours and menu options.
+2. Go to Settings › Simplified Admin to set your logo, colours, menu and swatch options.
+3. Open a product: the product editor and the variations editor are on the normal product screen.
 
-WooCommerce is recommended. Without it, the menu shows the site items only.
+WooCommerce is recommended. Without it, the menu and branding work and the product features stay off.
 
 == Frequently Asked Questions ==
 
@@ -68,9 +69,38 @@ WooCommerce is recommended. Without it, the menu shows the site items only.
 
 No. Hidden items stay registered with their own capabilities, so links and bookmarks keep working. Use "Full WordPress menu" at the bottom of the menu to see everything.
 
+= Where does my product data go? =
+
+Where WooCommerce keeps it. The product editor and the variations editor save through WooCommerce's own product classes, and the normal Update button runs every WooCommerce and plugin hook. The plugin adds no database tables.
+
+= Can I go back to the standard screens? =
+
+Yes, at any time. Every user can switch to the full WordPress menu, the classic product screen and WooCommerce's own variations panel. Deactivating the plugin brings back the standard admin with all products as they were.
+
+= What happens when I delete the plugin? =
+
+Its settings and each user's choices are removed. Swatch colours, swatch photos and the "Show as" choices stay with your products, so they are back if you install the plugin again.
+
+= Does it work with other plugins? =
+
+Boxes and product data tabs from other plugins stay on the product screen under More settings, and their menu items stay under the full WordPress menu. If something does not show or save, switch that user to the classic product screen and let us know which plugin it is.
+
+= Does it work with my theme? =
+
+The swatches work with block themes and classic themes. They take the theme's font and colours, and WooCommerce's own variation form stays in the page, so themes and plugins that change it keep working.
+
 = Can developers change the menu? =
 
-Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu.
+Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_eligible` to decide who gets the simplified menu. Each feature can be switched off in code with `sawc_product_editor_active`, `sawc_variations_editor_active`, `sawc_product_list_active` and `sawc_swatches_enabled`.
+
+== Screenshots ==
+
+1. The simplified menu with your own logo and colours.
+2. The variations editor: attributes, swatches and variations grouped by colour.
+3. Bulk editing the prices of a group of variations.
+4. The product editor for a simple product.
+5. The Products list with stock at a glance.
+6. Colour and size swatches on the product page.
 
 == Changelog ==
 

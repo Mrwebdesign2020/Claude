@@ -35,7 +35,7 @@ final class RestController {
 						'type'    => 'string',
 						'default' => '',
 					),
-					'exclude' => array(
+					'exclude' => array( // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- A REST argument, not a query.
 						'type'    => 'array',
 						'items'   => array( 'type' => 'integer' ),
 						'default' => array(),
@@ -82,10 +82,10 @@ final class RestController {
 			$ids = wc_get_products(
 				array(
 					'status'  => array( 'publish', 'private' ),
-					'limit'   => 8,
+					// Fetch a few extra and drop the excluded ones below, instead of a NOT IN query.
+					'limit'   => 8 + min( count( $exclude ), 50 ),
 					'orderby' => 'date',
 					'order'   => 'DESC',
-					'exclude' => $exclude,
 					'type'    => array( 'simple', 'variable', 'grouped', 'external' ),
 					'return'  => 'ids',
 				)
