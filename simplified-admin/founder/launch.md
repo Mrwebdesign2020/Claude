@@ -1,5 +1,7 @@
 # Launch plan: Simplified Admin for WooCommerce
 
+**Status: agreed on 12 Dec 2026.**
+
 *12 Dec 2026. Compiled from the agreed offer, CFO, marketing, brand and ops documents. **Target launch: Tuesday 16 February 2027.** The build starts Monday 14 December (about 7 weeks with Claude Code, as in the build plan), followed by a short beta. Owner of every task: **you (the founder)**, with Claude for code. "Reviewer" means the WooCommerce-experienced developer from the build plan who reviews data-saving code.*
 
 ## 1. Test before you spend
