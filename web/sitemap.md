@@ -277,3 +277,24 @@ When these pages exist, the homepage prototype links change:
   - The quick answers describe planned product behavior (field settings, where Switch back sits).
   - "Copy details for support" and its menu path are planned plugin features.
   - Response times per plan are placeholders, tagged on the page.
+- **/docs:** designed in Figma as two frames, each with its own prototype start point.
+  - "Docs home (v1)" (frame 62:998), start point "Docs". A plain reading page, with no marketing sections:
+    1. Nav, with Docs marked as the current page.
+    2. Header: the title "Docs" on the left and a search field on the right ("/" opens search).
+    3. "New here? Start with these three.": install, set up the first view, switch back. It links to the getting started guide.
+    4. "Browse by topic": eight topics with four articles each, laid out as two rows divided by lines.
+    5. "For developers": a dark panel with a filter example for `sa_product_fields`.
+    6. "Can't find what you need?": links to the forum, email support and the changelog.
+    7. Footer.
+  - "Docs article (v1)" (frame 64:1037), start point "Docs article". This is the shared "Read" template for docs articles, the changelog and the legal pages:
+    1. A docs sidebar on the left with search and the topics, with the current article highlighted.
+    2. The article in the middle, 720px wide: breadcrumb, title, lead paragraph, plan and version tags, steps, figure, note box, code block, "Was this page helpful?", and previous/next links.
+    3. "On this page" on the right, with a "Still stuck?" link to Support.
+    4. The sidebar and "On this page" are meant to stay in place while the article scrolls.
+
+  To confirm before launch:
+  - Phase 1 ships Getting started and Licenses and billing only. The other topics show the full structure.
+  - The example article and the article titles describe planned plugin behavior: the Simple/Standard switch and Simplified Admin → Views.
+  - The filter names `sa_product_fields` and `sa_use_simple_view` are proposals.
+  - The version tag is a placeholder.
+  - The article figure is the design mock; replace it with a real screenshot.
