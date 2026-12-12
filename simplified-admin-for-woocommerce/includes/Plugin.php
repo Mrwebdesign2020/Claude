@@ -12,6 +12,7 @@ use SimplifiedAdmin\Menu\Menu;
 use SimplifiedAdmin\Products\ProductEditor;
 use SimplifiedAdmin\Products\ProductList;
 use SimplifiedAdmin\Settings\SettingsPage;
+use SimplifiedAdmin\Storefront\Swatches;
 use SimplifiedAdmin\Variations\Editor;
 
 defined( 'ABSPATH' ) || exit;
@@ -44,6 +45,7 @@ final class Plugin {
 		( new Editor() )->register();
 		( new ProductEditor() )->register();
 		( new ProductList() )->register();
+		( new Swatches() )->register();
 	}
 
 	/**

@@ -19,6 +19,7 @@ final class Options {
 
 	public const BRANDING = 'sawc_branding';
 	public const MENU     = 'sawc_menu';
+	public const SWATCHES = 'sawc_swatches';
 
 	/**
 	 * Default branding settings: WordPress default colours, branding off.
@@ -51,10 +52,24 @@ final class Options {
 	}
 
 	/**
-	 * Registers both settings for the options API and the REST API.
+	 * Default storefront swatch settings.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function swatches_defaults(): array {
+		return array(
+			'enabled'        => true,
+			'dropdown_after' => 12,
+			'mobile_bar'     => true,
+		);
+	}
+
+	/**
+	 * Registers the settings for the options API and the REST API.
 	 */
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'register_settings' ) );
+		add_action( 'init', array( self::class, 'register_swatches' ) );
 	}
 
 	/**
@@ -111,6 +126,64 @@ final class Options {
 					),
 				),
 			)
+		);
+	}
+
+	/**
+	 * Callback for init: the storefront swatch setting.
+	 */
+	public static function register_swatches(): void {
+		register_setting(
+			'sawc',
+			self::SWATCHES,
+			array(
+				'type'              => 'object',
+				'default'           => self::swatches_defaults(),
+				'sanitize_callback' => array( self::class, 'sanitize_swatches' ),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'                 => 'object',
+						'additionalProperties' => false,
+						'properties'           => array(
+							'enabled'        => array( 'type' => 'boolean' ),
+							'dropdown_after' => array(
+								'type'    => 'integer',
+								'minimum' => 2,
+								'maximum' => 100,
+							),
+							'mobile_bar'     => array( 'type' => 'boolean' ),
+						),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Current storefront swatch settings merged over the defaults.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function swatches(): array {
+		$saved = get_option( self::SWATCHES, array() );
+		return self::sanitize_swatches( is_array( $saved ) ? $saved : array() );
+	}
+
+	/**
+	 * Sanitises the swatch option.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize_swatches( $value ): array {
+		$defaults = self::swatches_defaults();
+		$value    = is_array( $value ) ? $value : array();
+		$after    = (int) ( $value['dropdown_after'] ?? $defaults['dropdown_after'] );
+
+		return array(
+			'enabled'        => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
+			'dropdown_after' => min( 100, max( 2, $after ) ),
+			'mobile_bar'     => (bool) ( $value['mobile_bar'] ?? $defaults['mobile_bar'] ),
 		);
 	}
 

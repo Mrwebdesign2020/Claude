@@ -532,6 +532,69 @@ await step( 'A new product starts from the Clothing template', async () => {
 	await Promise.all( [ page.waitForURL( /trashed=1/ ), page.click( '#delete-action a' ) ] );
 } );
 
+// Product page swatches (screens 04–07).
+
+const TSHIRT_PAGE = `${ BASE }/product/essential-organic-t-shirt/`;
+
+await step( 'Show as colour dots and buttons in the variations editor', async () => {
+	await openTshirt();
+	await page.selectOption( '#sawc-attr-display-pa_color', 'color' );
+	await page.selectOption( '#sawc-attr-display-pa_size', 'buttons' );
+	// The save bar only shows when something changed.
+	if ( await page.locator( '.sawc-savebar-dark .sawc-button--primary' ).count() ) {
+		await updateProduct();
+	}
+	assert.equal( await page.inputValue( '#sawc-attr-display-pa_color' ), 'color' );
+	assert.equal( await page.inputValue( '#sawc-attr-display-pa_size' ), 'buttons' );
+} );
+
+await step( 'Product page shows swatches that drive the variation form', async () => {
+	await page.goto( TSHIRT_PAGE, { waitUntil: 'load' } );
+	await page.waitForSelector( '.sawc-has-swatches .sawc-swatches--color:not([hidden])' );
+	assert.equal( await page.locator( 'select[name="attribute_pa_color"]' ).isVisible(), false );
+	await page.click( '.sawc-swatches--color .sawc-swatch[data-value="black"]' );
+	await page.click( '.sawc-swatches--buttons .sawc-swatch[data-value="m"]' );
+	await page.waitForFunction( () => ! document.querySelector( '.single_add_to_cart_button' )?.classList.contains( 'disabled' ) );
+	assert.equal( await page.inputValue( 'select[name="attribute_pa_color"]' ), 'black' );
+	assert.equal( await page.inputValue( 'select[name="attribute_pa_size"]' ), 'm' );
+	assert.match( page.url(), /color=black&size=m/ );
+	assert.match( await page.textContent( 'label[for="pa_color"]' ), /: Black/ );
+	assert.equal( await page.getAttribute( '.sawc-swatch[data-value="m"]', 'aria-checked' ), 'true' );
+	await page.screenshot( { path: `${ SHOTS }18-swatches.png` } );
+} );
+
+await step( 'Swatches: keyboard, shareable URL and sold-out sizes', async () => {
+	await page.goto( `${ TSHIRT_PAGE }?color=black`, { waitUntil: 'load' } );
+	await page.waitForSelector( '.sawc-swatches--color:not([hidden])' );
+	assert.equal( await page.inputValue( 'select[name="attribute_pa_color"]' ), 'black' );
+	// No size is chosen up front.
+	assert.equal( await page.inputValue( 'select[name="attribute_pa_size"]' ), '' );
+	// Black / S is sold out in the seed data: struck through, with a tooltip.
+	assert.equal( await page.locator( '.sawc-swatch.is-out[data-value="s"]' ).count(), 1 );
+	assert.match( await page.getAttribute( '.sawc-swatch[data-value="s"]', 'data-tip' ), /Sold out in Black/ );
+	await page.focus( '.sawc-swatch[data-value="black"]' );
+	await page.keyboard.press( 'ArrowRight' );
+	assert.notEqual( await page.inputValue( 'select[name="attribute_pa_color"]' ), 'black' );
+	assert.equal( await page.evaluate( () => document.activeElement?.getAttribute( 'aria-checked' ) ), 'true' );
+} );
+
+await step( 'Settings › Swatches turns the swatches off and on', async () => {
+	const toggle = '.sawc-toggle:has-text("Show swatches") button';
+	const save = async () =>
+		Promise.all( [ page.waitForEvent( 'load' ), page.click( '.sawc-savebar .sawc-button--primary' ) ] );
+	await page.goto( `${ BASE }/wp-admin/options-general.php?page=simplified-admin#swatches`, { waitUntil: 'load' } );
+	await page.click( toggle );
+	await save();
+	await page.goto( TSHIRT_PAGE, { waitUntil: 'load' } );
+	assert.equal( await page.locator( '.sawc-swatches' ).count(), 0 );
+	assert.equal( await page.locator( 'select[name="attribute_pa_color"]' ).isVisible(), true );
+	await page.goto( `${ BASE }/wp-admin/options-general.php?page=simplified-admin#swatches`, { waitUntil: 'load' } );
+	await page.click( toggle );
+	await save();
+	await page.goto( TSHIRT_PAGE, { waitUntil: 'load' } );
+	assert.equal( await page.locator( '.sawc-swatches' ).count(), 2 );
+} );
+
 // Simplified product editor (screens 08 and 09) and the Products list (screen 11).
 
 await step( 'Switching back to the simplified product editor', async () => {

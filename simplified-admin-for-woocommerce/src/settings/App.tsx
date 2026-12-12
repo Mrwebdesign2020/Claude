@@ -6,25 +6,41 @@ import { DEFAULT_PRIMARY, DEFAULT_SIDEBAR, tokens } from '../lib/palette';
 import { BrandingTab } from './BrandingTab';
 import { MenuTab } from './MenuTab';
 import { Preview } from './Preview';
-import type { BootData, Branding, MediaSet, MenuSettings } from './types';
+import { SwatchesTab } from './SwatchesTab';
+import type {
+	BootData,
+	Branding,
+	MediaSet,
+	MenuSettings,
+	SwatchSettings,
+} from './types';
 
-type Tab = 'branding' | 'menu';
+type Tab = 'branding' | 'menu' | 'swatches';
 
-type State = { branding: Branding; menu: MenuSettings; media: MediaSet };
+const TABS: Tab[] = [ 'branding', 'menu', 'swatches' ];
+
+type State = {
+	branding: Branding;
+	menu: MenuSettings;
+	swatches: SwatchSettings;
+	media: MediaSet;
+};
 
 export function App( { initial }: { initial: BootData } ) {
 	const saved = useMemo< State >(
 		() => ( {
 			branding: initial.branding,
 			menu: initial.menu,
+			swatches: initial.swatches,
 			media: initial.media,
 		} ),
 		[ initial ]
 	);
 	const [ state, setState ] = useState< State >( saved );
-	const [ tab, setTab ] = useState< Tab >( () =>
-		window.location.hash === '#menu' ? 'menu' : 'branding'
-	);
+	const [ tab, setTab ] = useState< Tab >( () => {
+		const hash = window.location.hash.slice( 1 ) as Tab;
+		return TABS.includes( hash ) ? hash : 'branding';
+	} );
 	const [ saving, setSaving ] = useState( false );
 	const [ error, setError ] = useState< string | null >( null );
 
@@ -50,6 +66,11 @@ export function App( { initial }: { initial: BootData } ) {
 		} ) );
 	const setMenu = ( patch: Partial< MenuSettings > ) =>
 		setState( ( s ) => ( { ...s, menu: { ...s.menu, ...patch } } ) );
+	const setSwatches = ( patch: Partial< SwatchSettings > ) =>
+		setState( ( s ) => ( {
+			...s,
+			swatches: { ...s.swatches, ...patch },
+		} ) );
 	const setMedia = ( patch: Partial< MediaSet > ) =>
 		setState( ( s ) => ( {
 			...s,
@@ -70,6 +91,7 @@ export function App( { initial }: { initial: BootData } ) {
 						menu_logo: next.media.menuLogo?.id ?? 0,
 					},
 					sawc_menu: next.menu,
+					sawc_swatches: next.swatches,
 					site_logo: next.media.siteLogo?.id ?? 0,
 					site_icon: next.media.siteIcon?.id ?? 0,
 				},
@@ -115,7 +137,7 @@ export function App( { initial }: { initial: BootData } ) {
 				</h1>
 				<p className="sawc-settings__intro">
 					{ __(
-						'Make the admin feel like your own: logo, colours and menu.',
+						'Make the admin feel like your own: logo, colours and menu, plus the swatches on your product pages.',
 						'simplified-admin-for-woocommerce'
 					) }
 				</p>
@@ -139,6 +161,13 @@ export function App( { initial }: { initial: BootData } ) {
 								'menu',
 								__(
 									'Menu',
+									'simplified-admin-for-woocommerce'
+								),
+							],
+							[
+								'swatches',
+								__(
+									'Swatches',
 									'simplified-admin-for-woocommerce'
 								),
 							],
@@ -172,11 +201,18 @@ export function App( { initial }: { initial: BootData } ) {
 							onBranding={ setBranding }
 							onMedia={ setMedia }
 						/>
-					) : (
+					) : null }
+					{ tab === 'menu' && (
 						<MenuTab
 							menu={ state.menu }
 							roles={ initial.roles }
 							onChange={ setMenu }
+						/>
+					) }
+					{ tab === 'swatches' && (
+						<SwatchesTab
+							swatches={ state.swatches }
+							onChange={ setSwatches }
 						/>
 					) }
 

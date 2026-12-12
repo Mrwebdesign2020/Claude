@@ -116,6 +116,7 @@ final class SettingsPage {
 		return array(
 			'branding'  => $branding,
 			'menu'      => Options::menu(),
+			'swatches'  => Options::swatches(),
 			'roles'     => $roles,
 			'siteName'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 			'wcActive'  => Plugin::woocommerce_active(),

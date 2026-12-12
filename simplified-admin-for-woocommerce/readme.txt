@@ -41,6 +41,14 @@ Simplified Admin for WooCommerce makes wp-admin feel calmer for store owners, wi
 * Double-click a price or stock value to change it right in the list.
 * Search and filters in one row; bulk actions appear when you select products.
 
+**Swatches on the product page**
+
+* Colour dots, photo swatches and size buttons instead of dropdowns, in classic and block themes. Choose per option in the variations editor.
+* Sold-out sizes are struck through with a note ("M and XL are sold out in Sand."), the gallery shows the chosen colour's photos, the price follows the variation and low stock shows as "Only 3 left".
+* Keyboard friendly radio groups with 44px targets, and shareable links such as ?color=sand&size=l.
+* Long lists fall back to the dropdown (12 values by default), and phones get an add to cart bar. Settings › Simplified Admin › Swatches.
+* WooCommerce's own selects stay in the form, so the cart and other plugins keep working.
+
 WordPress naming stays the same (Plugins, Appearance, Settings), so developers and agencies find everything where they expect it.
 
 **Privacy**
@@ -67,6 +75,7 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 == Changelog ==
 
 = 0.1.0 =
+* Swatches on the product page: colour, photo and button swatches with live stock, colour galleries, variation prices, low stock badge, shareable URLs and a Swatches settings tab.
 * Product editor: card layout for simple and variable products on WordPress's own product screen, with the variations editor inside it and one save bar for both.
 * Products list: status and stock columns, Low stock and Out of stock views, saved views, rows per page, and inline price and stock editing.
 * First development version: simplified menu, branding, and the "Attributes & variations" editor for variable products with bulk edit, CSV import/export, photo swatches and per-value photo galleries.

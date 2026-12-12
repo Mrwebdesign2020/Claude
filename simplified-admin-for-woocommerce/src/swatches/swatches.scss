@@ -1,0 +1,342 @@
+// Product page swatches (Figma screens 04–06). They take the theme's font and
+// text colour; the neutral colours are defaults a theme can override with the
+// custom properties below.
+
+.sawc-swatch-field {
+	--sawc-sw-ink: currentcolor;
+	--sawc-sw-line: color-mix(in srgb, currentcolor 18%, transparent);
+	--sawc-sw-muted: color-mix(in srgb, currentcolor 55%, transparent);
+	--sawc-sw-fill: color-mix(in srgb, currentcolor 5%, transparent);
+	--sawc-sw-selected-bg: #1a1a1a;
+	--sawc-sw-selected-text: #fff;
+	--sawc-sw-focus: #2271b1;
+
+	display: block;
+	width: 100%;
+}
+
+// WooCommerce's select stays in the form for the variation script.
+.sawc-has-swatches select.sawc-swatch-select {
+	display: none !important;
+}
+
+.sawc-has-swatches table.variations {
+
+	th.label,
+	td.value {
+		display: block;
+		width: 100%;
+		padding-left: 0;
+		padding-right: 0;
+		text-align: start;
+	}
+
+	th.label {
+		padding-bottom: 8px;
+		font-weight: 400;
+	}
+
+	td.value {
+		padding-bottom: 20px;
+	}
+
+	// The "Clear" link sits on its own line under the last swatches.
+	.reset_variations {
+		display: inline-block;
+		margin-top: 8px;
+		font-size: 0.875em;
+	}
+}
+
+.sawc-has-swatches table.variations th.label label {
+	font-weight: 400;
+}
+
+.sawc-swatch-chosen {
+	font-weight: 600;
+}
+
+.sawc-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.sawc-swatch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--sawc-sw-line);
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+	box-shadow: none;
+	text-transform: none;
+	letter-spacing: normal;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover {
+		border-color: var(--sawc-sw-ink);
+		background: transparent;
+		color: inherit;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--sawc-sw-focus);
+		outline-offset: 3px;
+	}
+
+	// Tooltip: "White · in stock", "Sold out in Sand · available in Black, White".
+	&[data-tip]:hover::after,
+	&[data-tip]:focus-visible::after {
+		content: attr(data-tip);
+		position: absolute;
+		bottom: calc(100% + 8px);
+		left: 50%;
+		z-index: 20;
+		transform: translateX(-50%);
+		padding: 6px 10px;
+		border-radius: 4px;
+		background: #1a1a1a;
+		color: #fff;
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 1.3;
+		white-space: nowrap;
+		text-decoration: none;
+		pointer-events: none;
+	}
+}
+
+// Text buttons: sizes and other values without a colour.
+.sawc-swatch--text {
+	min-width: 58px;
+	padding: 0 14px;
+	background: #fff;
+
+	&:hover {
+		background: #fff;
+	}
+
+	&[aria-checked="true"],
+	&[aria-checked="true"]:hover {
+		border-color: var(--sawc-sw-selected-bg);
+		background: var(--sawc-sw-selected-bg);
+		color: var(--sawc-sw-selected-text);
+	}
+
+	// Sold out: struck through, still clickable.
+	&.is-out {
+		background: var(--sawc-sw-fill);
+		color: var(--sawc-sw-muted);
+
+		.sawc-swatch__text {
+			text-decoration: line-through;
+		}
+	}
+
+	&.is-out[aria-checked="true"] {
+		color: var(--sawc-sw-selected-text);
+	}
+
+	&.is-none {
+		opacity: 0.45;
+	}
+}
+
+// Colour dots and photo swatches.
+.sawc-swatch--color,
+.sawc-swatch--image {
+	width: 44px;
+	padding: 3px;
+	border-color: transparent;
+	border-radius: 50%;
+
+	.sawc-swatch__fill {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: inherit;
+	}
+
+	&:hover {
+		border-color: var(--sawc-sw-line);
+		box-shadow: inset 0 0 0 1px var(--sawc-sw-line);
+	}
+
+	&[aria-checked="true"],
+	&[aria-checked="true"]:hover {
+		border-color: var(--sawc-sw-ink);
+		box-shadow: inset 0 0 0 1px var(--sawc-sw-ink);
+	}
+
+	// Sold out in every size: a diagonal line through the dot.
+	&.is-out .sawc-swatch__fill,
+	&.is-none .sawc-swatch__fill {
+		opacity: 0.45;
+	}
+
+	&.is-out::before {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 8px;
+		right: 8px;
+		z-index: 1;
+		height: 1.5px;
+		background: var(--sawc-sw-ink);
+		transform: rotate(-45deg);
+	}
+}
+
+.sawc-swatch--color.is-light .sawc-swatch__fill {
+	box-shadow: inset 0 0 0 1px var(--sawc-sw-line);
+}
+
+.sawc-swatch--image {
+	width: 56px;
+	height: 56px;
+	border-radius: 6px;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.sawc-swatch-note {
+	margin: 10px 0 0;
+	color: var(--sawc-sw-muted);
+	font-size: 0.875em;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.sawc-low-stock {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 6px 10px;
+	border-radius: 4px;
+	background: #fdf3e1;
+	color: #7a4a00;
+	font-size: 0.875em;
+	font-weight: 500;
+
+	&::before {
+		content: "";
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: currentcolor;
+	}
+}
+
+// The variation price moved to the main price: no second copy in the form.
+.sawc-price-moved .woocommerce-variation-price {
+	display: none;
+}
+
+.sawc-gallery {
+	position: relative;
+}
+
+.sawc-gallery-pill {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	z-index: 9;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #fff;
+	color: #1a1a1a;
+	font-size: 13px;
+	line-height: 1.3;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	pointer-events: none;
+}
+
+// Phones: the choice and the button stay in reach.
+.sawc-sticky-bar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 999;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+	background: #fff;
+	color: #1a1a1a;
+	box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.sawc-sticky-bar__info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	font-size: 14px;
+	line-height: 1.3;
+}
+
+.sawc-sticky-bar__choice {
+	overflow: hidden;
+	color: #555;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sawc-sticky-bar__price {
+	font-weight: 600;
+}
+
+.sawc-sticky-bar__button {
+	flex: none;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 4px;
+	background: #1a1a1a;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.sawc-swatch {
+		transition: none;
+	}
+}

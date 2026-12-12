@@ -35,10 +35,11 @@ final class Store {
 	/**
 	 * The editor data for a product.
 	 *
-	 * @param \WC_Product $product Product.
+	 * @param \WC_Product $product         Product.
+	 * @param bool        $with_variations Whether to read the variations too; the storefront needs only the attributes.
 	 * @return array{attributes: array, variations: array}
 	 */
-	public static function read( \WC_Product $product ): array {
+	public static function read( \WC_Product $product, bool $with_variations = true ): array {
 		$displays   = (array) $product->get_meta( self::META_DISPLAY );
 		$swatches   = (array) $product->get_meta( self::META_SWATCHES );
 		$media      = (array) $product->get_meta( self::META_VALUE_MEDIA );
@@ -85,7 +86,7 @@ final class Store {
 		}
 
 		$variations = array();
-		foreach ( $product->get_children() as $child_id ) {
+		foreach ( $with_variations ? $product->get_children() : array() as $child_id ) {
 			$variation = wc_get_product( $child_id );
 			if ( ! $variation instanceof \WC_Product_Variation ) {
 				continue;

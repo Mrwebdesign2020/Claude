@@ -17,6 +17,12 @@ export type MenuSettings = {
 	roles: string[];
 };
 
+export type SwatchSettings = {
+	enabled: boolean;
+	dropdown_after: number;
+	mobile_bar: boolean;
+};
+
 export type MediaSet = {
 	menuLogo: Media | null;
 	siteLogo: Media | null;
@@ -26,6 +32,7 @@ export type MediaSet = {
 export type BootData = {
 	branding: Branding;
 	menu: MenuSettings;
+	swatches: SwatchSettings;
 	roles: { value: string; label: string }[];
 	siteName: string;
 	wcActive: boolean;

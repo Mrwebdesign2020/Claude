@@ -10,3 +10,4 @@ require_once dirname( __DIR__, 2 ) . '/includes/Palette.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Menu/MenuBuilder.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Variations/Payload.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Products/StockSummary.php';
+require_once dirname( __DIR__, 2 ) . '/includes/Storefront/SwatchModel.php';
