@@ -1,6 +1,6 @@
 # Simplified Admin for WooCommerce
 
-A WordPress plugin that gives wp-admin a simplified, store-first menu and lets site owners apply their own logo and brand colours. See `readme.txt` for the user-facing description.
+A WordPress plugin that makes wp-admin and WooCommerce product editing simpler: a store-first menu, your own branding, a card-based product editor, a variations editor, a clearer Products list and swatches on the product page. See `readme.txt` for the user-facing description.
 
 ## Development
 
@@ -12,6 +12,28 @@ npm install
 npm run build        # or: npm start
 npm run env:start    # WordPress + WooCommerce at http://localhost:8888 (admin / password), seeded with a demo store
 ```
+
+### After pulling new code
+
+`build/` is not in git, so build again and re-run the seed (it only adds the demo settings to a store that exists):
+
+```bash
+git pull
+npm install
+npm run build
+npx wp-env run cli wp eval-file wp-content/plugins/simplified-admin-for-woocommerce/bin/seed.php
+```
+
+### Where to find things
+
+| Feature | Where |
+| --- | --- |
+| Simplified menu, branding | The admin menu; Settings › Simplified Admin › Branding / Menu |
+| Products list | Products |
+| Product editor (cards) | Products › click a product, e.g. Canvas Tote Bag |
+| Variations editor | Products › Essential Organic T-Shirt › Variations card |
+| Swatches | View the T-shirt in the shop: http://localhost:8888/product/essential-organic-t-shirt/ |
+| Swatch settings | Settings › Simplified Admin › Swatches |
 
 ## Checks
 

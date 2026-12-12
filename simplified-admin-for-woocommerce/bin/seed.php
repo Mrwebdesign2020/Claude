@@ -28,8 +28,46 @@ if ( ! get_user_by( 'login', 'shopmanager' ) ) {
 	);
 }
 
+/**
+ * Demo settings that show off the plugin. Also runs on a store that was seeded
+ * before, so pulling a new version and running the seed again is enough.
+ */
+$demo = static function (): void {
+	// New WooCommerce stores start in "coming soon" mode, which hides the shop from visitors.
+	update_option( 'woocommerce_coming_soon', 'no' );
+	update_option( 'woocommerce_store_pages_only', 'no' );
+
+	// Swatch colours and the order the values show in.
+	$values = array(
+		'pa_color' => array( 'black' => '#1D2327', 'white' => '#FFFFFF', 'sand' => '#D6C4A8' ),
+		'pa_size'  => array( 's' => '', 'm' => '', 'l' => '', 'xl' => '' ),
+	);
+	foreach ( $values as $taxonomy => $terms ) {
+		$order = 0;
+		foreach ( $terms as $slug => $hex ) {
+			$term = get_term_by( 'slug', $slug, $taxonomy );
+			if ( ! $term ) {
+				continue;
+			}
+			update_term_meta( $term->term_id, 'order', $order++ );
+			if ( $hex && ! get_term_meta( $term->term_id, 'sawc_swatch_color', true ) ) {
+				update_term_meta( $term->term_id, 'sawc_swatch_color', $hex );
+			}
+		}
+	}
+
+	// Colour dots and size buttons on the product pages, unless chosen already.
+	foreach ( wc_get_products( array( 'type' => 'variable', 'limit' => -1 ) ) as $product ) {
+		if ( ! $product->get_meta( '_sawc_attribute_display' ) ) {
+			$product->update_meta_data( '_sawc_attribute_display', array( 'pa_color' => 'color', 'pa_size' => 'buttons' ) );
+			$product->save();
+		}
+	}
+};
+
 if ( get_page_by_path( 'essential-organic-t-shirt', OBJECT, 'product' ) ) {
-	WP_CLI::success( 'Store already seeded.' );
+	$demo();
+	WP_CLI::success( 'Store already seeded; demo settings updated.' );
 	return;
 }
 
@@ -129,5 +167,7 @@ $coupon->set_code( 'WELCOME10' );
 $coupon->set_discount_type( 'percent' );
 $coupon->set_amount( 10 );
 $coupon->save();
+
+$demo();
 
 WP_CLI::success( 'Seeded Studio Basics with products, variations, orders and a coupon.' );
