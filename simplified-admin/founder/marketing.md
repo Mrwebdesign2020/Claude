@@ -1,5 +1,7 @@
 # Marketing: the first customers
 
+**Status: agreed on 12 Dec 2026.**
+
 *11 Dec 2026. Built on the agreed offer (`offer.md`), the agreed CFO numbers (`cfo.md`), the buyer panels (launch 20, six-month 100, offer re-test 20) and the competitor map (`competitors.md`). **Constraint: €0 marketing cash; the only budget is the founder's time.** Panel quotes below are research, never customer quotes. Nothing here may be used as a testimonial.*
 
 **Launch date used: Tuesday 16 February 2027.** That allows 7 weeks of build from mid-December plus 1 week of beta. Submit the free plugin to WordPress.org by **Monday 25 January** at the latest, because review can take days to weeks. If the listing isn't approved by 9 February, move every date below by the same number of days.
