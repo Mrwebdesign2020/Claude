@@ -137,7 +137,7 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 - **Feedback call link is set**, pushed to the plugin branch as d7f258b. The sandbox demo zip uses this build.
   - The default `SAWC_FEEDBACK_CALL_URL` is now the TidyCal page https://tidycal.com/mrwebdesign/simplified-admin-feedback (free, 15 minutes, private, Monday to Friday 17:00–21:00 Amsterdam time).
   - The readme has an answer that explains the link and how to remove it.
-- **Phase 4 (preview as a role) is built**, commit e662149 on the local plugin branch, not pushed yet.
+- **Phase 4 (preview as a role) is done**, pushed to the plugin branch as e662149. The sandbox demo zip uses this build.
   - Entry points: "Preview the Shop manager menu" on the Done screen (first client role) and a Preview card in Settings › Menu with one button per simplified role.
   - A teal bar above the toolbar: "Previewing the Shop manager menu. Pages you open still use your own permissions." with Exit preview. Exit returns to Settings › Menu, or to the page the preview started from.
   - Stored as user meta `sawc_preview_role`; ends after an hour, or when the role no longer has a simplified menu. Removed on uninstall.
