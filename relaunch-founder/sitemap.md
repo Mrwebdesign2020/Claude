@@ -100,4 +100,22 @@ Every Launch page is designed at desktop width (1440) and follows the Nerdstack 
 | Pages · Company & legal | About, Contact, Security and data, Legal (Terms · Privacy · DPA) |
 | Pages · App & utility | Start a free scan (1 Account, 2 Connect), Sign in, Report check, 404 |
 
-Not designed yet: the Later pages, mobile layouts, and the Dutch version.
+### Mobile (390)
+
+Each desktop frame has a mobile frame next to it on its own page. The mobile nav is a shared component (Nav/Mobile) and the mobile type styles are Relaunch/Mobile/*.
+
+| Figma page | Frames |
+|---|---|
+| Mobile · Homepage & How it works | Homepage, How it works |
+| Mobile · Product & pricing | Verified report, Works with, Pricing, Guarantee terms |
+| Mobile · Agencies & resources | For agencies, Pilot programme, Docs, Docs article (Mapping fields), Go-live runbook, Changelog |
+| Mobile · Company & legal | About, Contact, Security and data, Legal (Terms · Privacy · DPA) |
+| Mobile · App & utility | Start a free scan (1 Account, 2 Connect), Sign in, Report check, 404 |
+
+Mobile rules:
+- **Card rows and column rows become sliders.** Cards are about 84% of the screen wide, so the next one peeks in, with dots underneath.
+- **Tabs, filters, logo rows and doc sections become rows of chips that scroll sideways.**
+- **Short items (for example "What moves") become a 2-column grid.**
+- **Only text-plus-visual splits, forms, tables and FAQs stack.** The checks table becomes one row per check.
+
+Not designed yet: the Later pages and the Dutch version.
