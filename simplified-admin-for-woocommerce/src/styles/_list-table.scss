@@ -360,4 +360,30 @@
 		}
 	}
 
+
+	// Phones: title on its own line, and the columns that matter under each row.
+	@media (max-width: 782px) {
+
+		.wrap > .wp-heading-inline {
+			flex: 1 0 100%;
+		}
+
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_status,
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_stock,
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-price,
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_total,
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_actions {
+			display: block;
+			// Line up under the title: checkbox column (63px) + title padding (10px).
+			padding: 0 10px 8px 73px;
+			border-top: 0;
+			width: auto;
+			text-align: left;
+
+			&::before {
+				display: none;
+			}
+		}
+
+	}
 }

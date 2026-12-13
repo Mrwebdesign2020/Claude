@@ -680,7 +680,7 @@ export function VariationsTable( {
 													</span>
 												</span>
 											</span>
-											<span role="cell">
+											<span role="cell" data-label={ __( 'Price', 'simplified-admin-for-woocommerce' ) }>
 												<MoneyInput
 													value={ v.regular_price }
 													currency={ currency }
@@ -700,7 +700,7 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell">
+											<span role="cell" data-label={ __( 'Sale price', 'simplified-admin-for-woocommerce' ) }>
 												<MoneyInput
 													value={ v.sale_price }
 													currency={ currency }
@@ -720,7 +720,7 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell">
+											<span role="cell" data-label={ __( 'SKU', 'simplified-admin-for-woocommerce' ) }>
 												<input
 													className="sawc-cell-input"
 													value={ v.sku }
@@ -739,7 +739,7 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell">
+											<span role="cell" data-label={ __( 'Stock', 'simplified-admin-for-woocommerce' ) }>
 												<StockInput
 													value={ v.stock }
 													label={ sprintf(
@@ -757,7 +757,7 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell">
+											<span role="cell" data-label={ __( 'Status', 'simplified-admin-for-woocommerce' ) }>
 												{ v.enabled ? (
 													<span
 														className={ `sawc-badge sawc-badge--${ STATUS[ state ].tone }` }
@@ -778,7 +778,7 @@ export function VariationsTable( {
 													</span>
 												) }
 											</span>
-											<span role="cell">
+											<span role="cell" className="sawc-row__menu">
 												<RowMenu
 													variation={ v }
 													title={ title }

@@ -703,3 +703,21 @@
 .sawc-switch-editor {
 	margin: 8px 0;
 }
+
+// Phones: the item name gets the full width, price and total go below it.
+@media (max-width: 600px) {
+
+	.sawc-oitem {
+		grid-template-columns: 48px minmax(0, 1fr) auto;
+		grid-template-areas:
+			"image body body"
+			"image price total";
+		gap: 6px 12px;
+		align-items: start;
+
+		> .sawc-oitem__image { grid-area: image; }
+		> .sawc-oitem__body { grid-area: body; }
+		> .sawc-oitem__price { grid-area: price; }
+		> .sawc-oitem__total { grid-area: total; text-align: right; }
+	}
+}

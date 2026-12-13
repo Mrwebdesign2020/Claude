@@ -1371,3 +1371,91 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
 	font-size: 12px;
 	line-height: 1.4;
 }
+
+// Phones: each variation becomes a small card with labelled fields.
+@media (max-width: 640px) {
+
+	.sawc-table__head {
+		grid-template-columns: 18px 1fr;
+
+		> :nth-child(n + 3) {
+			display: none;
+		}
+	}
+
+	.sawc-row {
+		grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) 28px;
+		grid-template-areas:
+			"check variation variation menu"
+			". price sale ."
+			". sku stock ."
+			". status status .";
+		gap: 10px 10px;
+		align-items: start;
+		padding-top: 12px;
+		padding-bottom: 14px;
+
+		> :nth-child(1) { grid-area: check; align-self: center; }
+		> :nth-child(2) { grid-area: variation; }
+		> :nth-child(3) { grid-area: price; }
+		> :nth-child(4) { grid-area: sale; }
+		> :nth-child(5) { grid-area: sku; }
+		> :nth-child(6) { grid-area: stock; }
+		> :nth-child(7) { grid-area: status; }
+		> :nth-child(8) { grid-area: menu; align-self: center; }
+
+		> [data-label]::before {
+			content: attr(data-label);
+			display: block;
+			margin-bottom: 4px;
+			color: var(--sawc-text-secondary);
+			font-size: 12px;
+			font-weight: 500;
+		}
+
+		> :nth-child(7)::before {
+			display: none;
+		}
+	}
+
+	.sawc-row__details {
+		white-space: normal;
+	}
+
+	.sawc-row .sawc-money,
+	.sawc-row .sawc-cell-input {
+		width: 100%;
+	}
+
+	.sawc-cell-input {
+		min-height: 40px;
+		font-size: 16px !important; // No zoom on focus in iOS Safari.
+	}
+
+	.sawc-group__image {
+		margin-left: 0;
+	}
+
+	.sawc-variants-section__header {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+}
+
+// Phone: bulk-edit popovers open as a bottom sheet so they never run off the card.
+@media (max-width: 640px) {
+	.sawc-popover,
+	.sawc-popover--start,
+	.sawc-popover--end {
+		position: fixed;
+		top: auto;
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		z-index: 100000;
+		width: auto;
+		max-height: calc(100vh - 96px);
+		overflow-y: auto;
+		box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.2);
+	}
+}
