@@ -1,0 +1,58 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "landingPage": "/wp-admin/edit.php?post_type=product",
+  "steps": [
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "SAWC_USAGE_ENDPOINT": ""
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://simplified-admin.com/sandbox/simplified-admin-for-woocommerce.zip"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/seed.php",
+      "data": {
+        "resource": "url",
+        "url": "https://simplified-admin.com/sandbox/seed.php"
+      }
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp eval-file /wordpress/seed.php"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp action-scheduler run"
+    },
+    {
+      "step": "login",
+      "username": "shopmanager",
+      "password": "password"
+    }
+  ],
+  "meta": {
+    "title": "Simplified Admin for WooCommerce demo",
+    "description": "Studio Basics demo store with Simplified Admin. Draft: file URLs are placeholders until the files are hosted on simplified-admin.com."
+  }
+}
