@@ -134,6 +134,9 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
   - Checks run:
     - 80 PHPUnit tests, phpcs, tsc, lint and vitest pass.
     - Both paths were walked through in WordPress Playground on desktop and iPhone 13: the activation redirect, skip with the reminder, Custom, roles, branding (login button colour), the feedback card and "No thanks", and the menus each role ends up with.
+- **Feedback call link is set**, pushed to the plugin branch as d7f258b. The sandbox demo zip uses this build.
+  - The default `SAWC_FEEDBACK_CALL_URL` is now the TidyCal page https://tidycal.com/mrwebdesign/simplified-admin-feedback (free, 15 minutes, private, Monday to Friday 17:00–21:00 Amsterdam time).
+  - The readme has an answer that explains the link and how to remove it.
 - **Still to do:** phase 4 (preview as a role, the "See it as your client sees it" button) and the rest of phase 5 (setup checklist card, one-click Reset).
 
 ## Order and rough size
