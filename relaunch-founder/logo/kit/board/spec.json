@@ -1,0 +1,35 @@
+{
+  "brand": "Relaunch",
+  "tagline": "Every field moved. Proof that nothing was lost.",
+  "brief": "A WooCommerce migration plugin for agencies that rebuild client stores. It moves products, customers and orders into the new store and hands the client a signed report that proves nothing went missing. It should feel precise, calm and trustworthy, not like another import tool.",
+  "adjectives": ["precise", "calm", "trustworthy", "proven"],
+  "criteria": "Distinct from blue WordPress and purple Woo marks and from arrow and tick clichés, readable at 16 px, works in one colour, and carries the idea 'same data, new structure'.",
+  "mockups": ["website", "favicon-tab", "app-icon", "readme", "business-card", "sticker"],
+  "nav": ["How it works", "Verified report", "Pricing"],
+  "brand_color": "#0B7A5E",
+  "tile_color": "#14171F",
+  "greyscale": false,
+  "designer": "MR Webdesign",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Shift",
+      "symbol": "../relaunch-symbol-full.svg",
+      "lockup": "../relaunch-horizontal-full.svg",
+      "symbol_on_tile": "../relaunch-symbol-small-reversed.svg",
+      "lockup_on_dark": "../relaunch-horizontal-reversed.svg",
+      "idea": "A circle cut in two and shifted: the same pieces in a new structure, nothing lost.",
+      "rationale": [
+        "Says what Relaunch does (same data, rebuilt store) without drawing a box, an arrow or a tick",
+        "Two halves, one cut: still clear at 16 px thanks to a dedicated small-size cut",
+        "Green upper half is the part that moved; ink lower half is the data that stayed whole"
+      ]
+    }
+  ],
+  "recommendation": "Shift is final: two-tone on light backgrounds, Bright Green and white on ink, one colour wherever printing or embroidery needs it.",
+  "next_steps": [
+    "Use the web icon set in the plugin admin and on the site",
+    "Put the reversed lockup on the Relaunch Verified report cover",
+    "Trademark search for 'Relaunch' and 'Relaunch Verified' before launch"
+  ]
+}
