@@ -120,7 +120,7 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
   - tsc, lint and build pass.
   - In WordPress Playground: the old menu is unchanged. Shop preset with no link shows Dashboard, Orders, Products, Customers, Analytics, Pages, and the toggle URL is refused.
 
-- **Phases 2 and 3 (the setup wizard itself) are done**, committed locally in the plugin as ca5abe7 and not pushed yet.
+- **Phases 2 and 3 (the setup wizard itself) are done**, pushed to the plugin branch as ca5abe7. The sandbox demo zip uses this build.
   - The page is `admin.php?page=sawc-setup`. It opens once after activation on a new site, and from Settings › Simplified Admin › Menu ("Run setup again").
   - Client path: Who → Preset (live preview from the real menu, or Custom) → Roles → Branding (optional) → Done. Own-shop path: Who → Preset → Done.
   - The admin running setup always keeps the full menu (`exempt_users`). Client roles lose the "Full WordPress menu" link; own-shop roles keep it.
