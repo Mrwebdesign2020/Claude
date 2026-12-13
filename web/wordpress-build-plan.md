@@ -370,14 +370,21 @@ Decided on 13 December 2026:
   - With it, a small banner asks first. Google's script is only added after "Accept", and the choice is kept in the browser.
   - "Cookie settings" in the footer opens the banner again. Declining after accepting stops GA and clears its `_ga` cookies.
   - Tested with a dummy ID and Google's script blocked: no request before Accept, one after, none after Decline.
-- **SEO:**
-  - Every page has a meta description from its own copy (`rank_math_description`), and the homepage has a custom title.
-  - Rank Math picks these up once it is installed. The install is waiting for approval.
+- **SEO (Rank Math 1.0.284, installed after your OK):**
+  - The setup wizard was skipped with Rank Math's own "skip" option. No Rank Math account is connected, and none is needed.
+  - Modules on: sitemap, schema, SEO analysis, link counter. Off: Google analytics connection, AI, WooCommerce, instant indexing and the rest.
+  - Titles look like "Page – Simplified Admin". Pages get no Article schema; the site is described as a company. Author and date archives are off.
+  - Sitemap: pages only. No posts, authors, categories or HTML sitemap.
+  - Every page has a meta description from its own copy (`rank_math_description`), and the homepage has a custom title. Checked on the preview: the descriptions print.
+  - Private pages show `noindex` until they are published at launch.
+  - The sitemap returns 404 while no page is public. Check `/sitemap_index.xml` again after launch, then submit it in Google Search Console.
+- **"Get updates" reuses the waitlist (form 3):**
+  - The waitlist consent only covered one launch email, so the form now has an optional, unticked box: "Also email me when a new version comes out." Entries show it as "Release updates".
+  - The changelog's "Email me about new versions →" opens the same popup with the heading "Get updates by email." and the box highlighted. It is never ticked for the visitor.
+  - The popup's main text now ends "One email, no newsletter, unless you also ask for release updates."
+  - Email only people who ticked the box. When updates are sent, each email needs an unsubscribe link; Fluent Forms doesn't send newsletters, so that needs a mailing tool later.
 - **Fixed:** on phones, the hero on Pricing, the homepage and other pages had no side padding. All pages now have 20px side margins at 390px.
 - **Moved to launch (step 8),** because they would change the live site or the cached preview now:
   - Set the Home page (13) as the static front page, and switch `front-page.html` from the slug block to post-content.
   - Turn on Speed Optimizer and set it up, then purge the cache.
-- **Still needed from you:**
-  - approve the Rank Math install
-  - the GA4 measurement ID (G-…)
-  - a decision on the "Get updates" newsletter
+- **Still needed from you:** the GA4 measurement ID (G-…).
