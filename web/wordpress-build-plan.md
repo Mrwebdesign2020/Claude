@@ -300,3 +300,50 @@ Decided on 13 December 2026:
   - "Go to the forum" opens the waitlist until the plugin is approved on WordPress.org. Then it points to the plugin's support forum.
   - Docs links (popular topics, guides, "Read the guide") point to `/docs/` until step 5.
   - The consent text on the partner form needs the same legal review as the waitlist.
+
+### Step 5: Docs, Changelog and legal pages (done, draft only)
+
+- **The Read template.** It has three columns: the side menu, the article, and an "On this page" list.
+  - **Side menu:** a `<details>` element. On phones it folds into a dropdown, and it marks the current page.
+  - **"On this page":** built from the article's h2 headings. It highlights the section you are reading and only shows when there are two or more headings.
+  - **Tablets:** the "On this page" list is hidden.
+  - **Phones:** one column, with the side menu as a dropdown above the article.
+  - **Templates:** `page-switch-back.html`, `page-privacy.html`, `page-terms.html`, `page-refunds.html`, with `parts/sidebar-docs.html` and `parts/sidebar-legal.html`.
+  - **After launch:** turn it into an assignable custom template once the theme is live. REST only accepts templates of the live theme, so for now these are slug templates.
+- **Docs (page 70, `/docs/`, private):**
+  - a hero with a docs search (press "/" to focus it)
+  - "New here? Start with these three", a slider on phones
+  - 8 topic lists
+  - the "For developers" card with a code sample
+  - "Can't find what you need?"
+  - Topics without a guide are plain text, and the page says so.
+- **Docs article (page 74, `/docs/switch-back/`, child of Docs):** "Switch back to the standard screens", with numbered steps, a screenshot (media 68), a note and a code filter.
+  - Only this article is built, because only one is designed. The plan said two.
+  - Dropped because nothing exists behind them yet: "Getting started guide", "Developer docs", the previous/next links and "Was this page helpful?".
+- **Changelog (page 75, `/changelog/`, private):**
+  - filters (All / New / Improved / Fix) that hide the other kinds and any release left empty
+  - a versions list
+  - release entries with Pro/Agency tags
+  - "Get updates" and "Report a problem"
+  - Dropped: the RSS feed, the Roadmap link and "Older versions on WordPress.org".
+- **Legal:**
+  - Legal hub (page 69, `/legal/`) with three link cards.
+  - Privacy (71), Terms (72) and Refunds (73) under `/legal/`.
+- **Checked** on the preview at 1440 and 390px:
+  - headlines sit on two lines or fewer
+  - nothing scrolls sideways, no script errors, every image loads
+  - "On this page" fills (3, 7, 7 and 5 items) and leaves out the refund page's "The short version" heading
+  - the side menu marks the current page and is closed on phones
+  - the changelog's Fix filter leaves only the fix entries
+  - "/" focuses the docs search
+- **Open, before launch:**
+  - **The changelog entries are samples,** labelled in red. Replace them with real release notes.
+  - **Privacy and Terms are placeholders,** shown in red boxes. A lawyer writes them.
+  - **The refund policy is the design's draft wording,** labelled "review with a lawyer". The renewals rule is still to decide.
+  - **The docs content comes from the design.** Check it against the real plugin:
+    - the `sa_product_fields` and `sa_use_simple_view` hooks
+    - the Simplified Admin → Views menu
+    - the Simple/Standard switch
+  - **Write the missing guides,** then link them from the side menu and topics.
+  - "Ask on the forum" opens the waitlist until the WordPress.org forum exists.
+  - **WordPress's own "Privacy Policy" draft page still exists.** In step 6, point Settings → Privacy at page 71 and remove the draft.
