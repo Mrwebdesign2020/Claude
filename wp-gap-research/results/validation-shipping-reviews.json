@@ -1,0 +1,688 @@
+{
+ "woocommerce-shipping": [
+  {
+   "url": "https://wordpress.org/support/topic/fedex-extra-small-box-is-not-available/",
+   "stars": 1,
+   "title": "FedEx Extra Small Box is not available",
+   "text": "FedEx Extra Small Box is not available, although its a standard predefined packaging offered by Fedex Overall badly written plugin",
+   "date": "September 4, 2026 at 6:41 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/pricing-for-usps-is-no-longer-the-best-pricing-available/",
+   "stars": 1,
+   "title": "Pricing for USPS is no longer the best pricing available",
+   "text": "Pricing for USPS is no longer the best pricing available. Previously this plugin offered pricing that was the same as the other “commercial discount rates” offered by Shippo, PirateShipping, etc. Recently this has changed. The rates for USPS from this plugin are now about 7% higher than the others. I contacted their support about this was their answer: “Platforms like Pirateship and Shippo may offer lower figures on some shipments because they automatically compare weight-based and cubic pricing for each package and apply whichever is cheaper, and because they aggregate volume across all their merchants to access deeper rate tiers.” “This is not a price increase or a bug on our end. The gap reflects a structural difference in how each platform accesses USPS rates.” This is false information. The pricing has always been exactly the same as the others. They have definitely made an adjustment, i.e. added on more profit margin for the plugin. I should also note that this has nothing to do with cubic pricing as they falsely claim.. The other sites are not using cubic pricing when I compare rates. Guess it’s time to move on from this one.",
+   "date": "May 11, 2026 at 9:13 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/dont-make-a-notification-come-back-once-ive-cleared-it/",
+   "stars": 1,
+   "title": "DON’T make a notification come back once I’ve cleared it",
+   "text": "I get it, UPS Ground Saver is now available. Stop junking up the WordPress Dashboard with notifications that keep coming back even once you’ve dismissed them. I’m not exaggerating when I say I have dismissed this UPS Ground Saver notification at least 20-30 times a day every day for the past week or more, and yet it keeps coming back. It’s a waste of my screen real estate and a waste of my time. This is so incredibly disrespectful to the user I can’t even fathom what the though process behind it is.",
+   "date": "May 27, 2025 at 2:39 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/greedy-6/",
+   "stars": 1,
+   "title": "Greedy",
+   "text": "All these plugins require subscriptions and barely work.",
+   "date": "October 30, 2024 at 4:23 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/sucks-and-no-option-to-re-purchase-labels/",
+   "stars": 1,
+   "title": "Sucks – and no option to re-purchase labels",
+   "text": "Once an order is completed and shipped, there does not appear to be an option to purchase a new label. Such as, for example, if an order is returned for exchange or replacement, or if a wrong item is shipped out. In fact, this just happened. 30 minutes spent looking for a “purchase a new label option” and none to be found. Even resetting the order as “processing” didn’t work. Takes much longer to navigate than the good old tried-and-true “Woocommerce Shipping and Tax” plugin. I hate it. It just sucks.",
+   "date": "October 16, 2024 at 9:39 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/lost-thousands-of-dollars-after-activating/",
+   "stars": 1,
+   "title": "Lost Thousands of Dollars after activating",
+   "text": "After activating this plugin, our payment processor through Stripe completely broke. We had no idea for days that we were unable to accept orders. Will never activate this plugin again. Total loss of thousands of dollars.",
+   "date": "September 26, 2024 at 5:01 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/horrible-breaks-usps-shipping-and-forces-you-to-pay/",
+   "stars": 1,
+   "title": "Horrible – breaks USPS shipping and forces you to pay",
+   "text": "WARNING SHOP OWNERS: This removes all USPS shipping rates, and you will no longer be able to take orders if you use USPS. The worst thing its that this is a surprise and will break your ability to take orders while you troubleshoot, due to the underhanded and secret removal of features from your website. I’ve been involved in software development and this is very underhanded. After installing this “upgrade”, you will start getting contacted by your customers with “there’s no shipping options available, I can’t check out!” Woo used to include USPS shipping rates for free with their software, and many older website are grandfathered in, which is good and right. BUT If you install this update, they will remove your free USPS shipping rates without telling you, and you will be forced to pay a subscription to an additional replacement plugin. If you are one of these grandfathered in websites you are probably using a plugin called “WooCommerce Shipping & Tax” which is currently at v. 2.8.1 and is the free plugin which gives you USPS shipping options. On that plugin page it says: “Attention : Shipping features have moved to a new dedicated plugin.” That means If you install this plugin, that plugin will no longer work and you will have to start paying for USPS shipping method and rate calculations. This plugin is Woo’s ploy to scoop up all of the older website enjoying free USPS rates and force them to pay for the service that has been free for years.",
+   "date": "September 18, 2024 at 3:39 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/this-is-not-an-upgrade-but-a-downgrade/",
+   "stars": 1,
+   "title": "This is not an upgrade but a downgrade",
+   "text": "You should restore the previous version while this new one is still being refined since it was not ready for prime time. You should have left the old one in place and treat this as a and different plugin because that is what it really is. And it is horribly implemented I can’t believe it was based on research and user experience as claimed. A lot of functionality lost and really no new features except that there is now a need to make several more clicks to accomplish some of the old functionality that is still left. The ability to create a new shipping label is gone. Once you create a shipping label, there does not appear to be an option to create a new one for the same order. The button changes to “View purchased shipping labels”. Please restore functionality to create additional shipping labels for an order. Auto address verification is gone. Now everything has to be verified manually, resulting in additional clicks. The option to verify with Google Maps is also gone. The migration of settings did not work. Lost all custom package sizes and have to redo everything now. Very bad experience. Even though I have checked the following options, the new plugin just seems to ignore all of them. “Remember service selection” and “Remember package selection” There is no option to edit custom packages or create new ones except while creating a new shipping label. And remember, once you create a shipping label, the feature to add custom packages is no longer accessible unless it is is hidden somewhere I am struggling finding. How can one rollback to the previous version??",
+   "date": "September 17, 2024 at 5:45 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-usps-rates-at-checkout-bad-replacement-of-woocommerce-shipping-tax/",
+   "stars": 1,
+   "title": "No USPS rates at checkout. Bad replacement of “WooCommerce Shipping & Tax”",
+   "text": "The WooCommerce Shipping & Tax plugin no longer works if this is activated. This plugin doesn’t provide any USPS shipping methods or rates for customers to use at checkout.",
+   "date": "September 12, 2024 at 7:43 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/shipping-options-not-working-3/",
+   "stars": 1,
+   "title": "Shipping options not adequate",
+   "text": "Shipping methods are simply inadequate and worse that previous plugin. Don’t use this. I don’t want flat rate shipping method, but that’s the only option.",
+   "date": "September 12, 2024 at 5:00 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/was-great-now-not-so-much-2/",
+   "stars": 2,
+   "title": "Was great, now… not so much",
+   "text": "When this functionality was added to Woo Commerce, it was a game changer for me. The convenience was great and the cost was identical to other shipping services outside of Woo. Recently, the rates have changed and it’s no longer a value to use it. It’s convenient, but when you’re spending an additional $10 a day to use it, the decision to move away from it is easy to make. I hope things change, but until such time I will not be using their shipping module.",
+   "date": "May 22, 2026 at 1:03 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/huge-pain-to-print-lots-of-labels/",
+   "stars": 2,
+   "title": "Huge pain to print lots of labels",
+   "text": "If you want to fulfill 50 orders, even if they have the same box and weight, for each one you have to open up the product, press “Create Shipping Label”, wait for the pricing options to load, select one, press purchase, wait for it to purchase, and then hit print. When you print it it leaves half the page blank and since you can’t print multiple labels it won’t combine them into one page so you waste a ton of paper too. If a developer is reading this, please implement the ability to print multiple labels at once.",
+   "date": "March 11, 2025 at 4:27 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/ounces/",
+   "stars": 2,
+   "title": "OUNCES!",
+   "text": "I admit, I used it for one label. Change is hard. This seemed like a whole lot of extra stuff I didn’t need. However, I figured they would have fixed the ONE THING that every shipping service offers: putting in ounces as whole number, not a percentage of a pound. It’s a pain to have to know that 10oz is .625 of a pound. Will give it another try when they make it make sense. Also, the time to get me to switch isn’t when I’m in the throes of shipping. I thought I was dismissing yet another annoying banner and suddenly, poof! You’re shipping like this now, honey! And by poof, I mean spin, spin, spin the forever loading. Surprisingly slow!",
+   "date": "October 4, 2024 at 3:06 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/this-isnt-really-shipping-its-just-for-labels/",
+   "stars": 2,
+   "title": "This isn’t really “shipping”, it’s just for “labels”.",
+   "text": "Wasted a lot of time thinking this was supposed to be a complete online shipping solution. The name “WooCommerce Shipping” is misleading. Maybe they should change the name of this plugin to “WooCommerce Shipping Labels .” It’s just for buying and printing shipping labels , that’s all. It would also help if Woo would be more clear in their product info about what features are included, or not included , in their plugins. You can see from the other reviews that I’m not the only one who was fooled by this. If you’re looking for shipping methods to plug into WooCommerce, you need the USPS and/or DHL shipping method extensions. They may be worth the $109 you have to pay for a year of service for each of them… I’m willing to pay for a software license, but after the horrid nightmares I’ve had with Adobe, I have an extreme aversion to software subscriptions, so I’ve chosen another option.",
+   "date": "September 18, 2024 at 8:52 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/wait-before-upgrading/",
+   "stars": 3,
+   "title": "WAIT BEFORE “UPGRADING”! [REVISED]",
+   "text": "Update 9/25/2024: v1.1.4 restores USPS live rates to those who lost them with the upgrade. This is a MAJOR fix. You have to keep the old Shipping & Tax plugin active, and I’m sure they will try again at some point to make us pay for this functionality, but this update does eliminate the need to pay $109 for the USPS extension. I processed my refund this morning. Address auto-validation is fixed. I have not yet had a chance to test this functionality, but this was one of the biggest usability headaches. Based on fixes in the last three updates and the devs’ responsiveness to making things right, I am upgrading my star rating to 3/5. If it weren’t for the headache that this migration has been, I might say 4/5. DEVS: Two issues remain! Fix these and you’ll have 5 stars from me, for whatever that’s worth: BOX PACKING ALGORITHM: Shipping & Tax showed our packers what size box to use. We need this functionality back. RE-PURCHASE LABELS FOR SAME ORDER: Again, this was an often-used feature of Shipping & Tax. It’s been disruptive to lose it. Update 9/19/2024: Several major bugs have been fixed in the two releases since this initial review. An issue with label data stored in the order meta has been fixed. A bug affecting orders with virtual products has been fixed. You now have the option to modify or delete package templates, but these settings are still buried within the label purchasing dialog (instead of in the shipping settings, where they clearly belong). The Woo team is trying to ease the pain of losing live rates at checkout by offering a free year of the USPS add-on. Honestly, I don’t think the team realized how many of us had this functionality, or what it would mean for us to unexpectedly lose it. They claim it was a deprecated feature, but I had it, and I didn’t start using Shipping & Tax until after they claim the feature was retired. . . Update 9/11/2024: The box packing algorithm has also been removed from this version. You are no longer told which pre-saved box is appropriate for the order. —— DO NOT upgrade from Shipping & Tax until you absolutely must. The Woo team needs time to make this right. I’m utterly confused as to how this plugin made it to production. Shipping & Tax was a feature-rich, fully functional extension with nearly a million active installs. How did the Woo team come to the conclusion that this version was ready, or that it should be marketed as an “upgrade”? TAKE NOTE: There is not a single new feature in the plugin that is not available in the latest version of Shipping & Tax, and many essential functions of the old version were removed without warning. USPS rate quotes in cart/checkout are gone. You have to pay $109/year to get them back. Usability is worse. The process of purchasing labels takes more clicks and more steps. Many small, but essential features are removed. Specifically, the box-packing alogrithm, re-purchasing new labels for an order, auto-validation of addresses. You are likely to encounter bugs. You ",
+   "date": "September 10, 2024 at 7:21 pm",
+   "dev_replied": true
+  }
+ ],
+ "woocommerce-services": [
+  {
+   "url": "https://wordpress.org/support/topic/not-userfriendly-and-buggy/",
+   "stars": 1,
+   "title": "Not userfriendly and buggy.",
+   "text": "Not user friendly, complicated and unintuitive. The plugin stopped pulling tax data. The whole process of disconnecting the connection and reconnecting to WordPress AND WooCommerce is time consuming and buggy. In order make the connection work again, I had to install a custom code snippet to clear out the old connection to JetPack. No wonder people migrate to Shopify….",
+   "date": "November 15, 2026 at 6:30 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/hidden-jetpack-dependency-and-blocked-for-regulated-stores/",
+   "stars": 1,
+   "title": "Hidden Jetpack dependency and blocked for “regulated” stores",
+   "text": "Nowhere in the description does it say the plugin depends on Jetpack, yet support informed me that it uses Jetpack’s backend services. That means I’m forced to follow Jetpack’s terms even though Jetpack isn’t installed on my site. On top of that, WooCommerce is often suggested as a good option for “high-risk” industries like CBD, alcohol, or firearms accessories, but in practice Automattic blocks exactly those merchants from using WooCommerce Tax. This makes it very difficult to actually run a store in these categories. When I asked for clarification, WooCommerce support told me I should abandon this plugin and instead go use Avalara or TaxJar. If that’s the real answer, then the dependency and restrictions should be clearly stated in the plugin description up front so merchants don’t waste their time.",
+   "date": "September 8, 2025 at 3:03 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/my-site-went-down-after-updates/",
+   "stars": 1,
+   "title": "My site went down after updates",
+   "text": "It was reckless to update the plugin can caused error to my website, customers was so panic and they had to cancel my orders.",
+   "date": "July 21, 2025 at 4:07 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fatal-errors-109/",
+   "stars": 1,
+   "title": "fatal errors",
+   "text": "Releases a plugin that isn’t properly tested which causes 100s of sites to go down, cool stuff",
+   "date": "July 21, 2025 at 1:34 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/automated-tax-does-not-work/",
+   "stars": 1,
+   "title": "Automated tax does not work",
+   "text": "Don’t waste your time. automated tax does not work.",
+   "date": "March 14, 2025 at 9:29 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/requires-wordpress-com-connection-too-bad/",
+   "stars": 1,
+   "title": "Requires wordpress.com connection, too bad",
+   "text": "Automattic should stay far away from indipendent developers plugins.",
+   "date": "October 28, 2024 at 2:50 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-without-paypal-integration/",
+   "stars": 1,
+   "title": "Useless without Paypal integration",
+   "text": "Plugin only allows you to pay for labels using the credit card on your wordpress account. Completely useless if business transactions are all done using a different merchant processor like Paypal. Zero thought was put into this and uninstalled it once I found this issue.",
+   "date": "June 11, 2024 at 2:12 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-requires-jetpack-bloatware/",
+   "stars": 1,
+   "title": "Not working, requires Jetpack bloatware",
+   "text": "This plugin stopped working starting December 2023. It would still charge my card for the shipping labels but I would get an error before the label popped up to be printed. I couldn’t access the labels afterwards either. After WEEKS of trying to get help with support, they ended up saying it was an issue with my hosting service not having enough bandwidth. I’ve had the same hosting service for years with no issues. My thought is that they’ve continued to make the Jetpack plugin (which is required to make this plugin work) bigger and bigger, taking up more and more bandwidth to the point where you either have to increase your own hosting services or deal with it not working. Not worth it. Honestly would suggest new users go directly to Shopify instead of trying to deal with this nonsense.",
+   "date": "January 25, 2024 at 8:44 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/garbage-without-live-shipping-rates/",
+   "stars": 1,
+   "title": "Garbage without live shipping rates",
+   "text": "“WooCommerce Shipping no longer provides the option to set up live shipping rates in stores as of the release of WooCommerce 3.5. Live rates will continue to work for stores currently using them.” Since this change, you can only pay for USPS shipping when you ship to customer, but customer can NO LONGER select any method of shipping other than what you set for that zone. The only choices are free, flat rate, and local pickup. If you want to have live rates for the customer to select, you will need to pay $9 per month to greedy WooHooCommerce. This is the beginning of the end of the entire WooCommerce plugin. It’s been nice working with you, but bye bye!",
+   "date": "September 28, 2023 at 12:47 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/forcing-jetpack/",
+   "stars": 1,
+   "title": "Forcing JETPACK",
+   "text": "Forcing JETPACK down my throat. No thanks.",
+   "date": "August 15, 2023 at 6:27 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/requires-jetpack-4/",
+   "stars": 1,
+   "title": "Requires Jetpack",
+   "text": "Requires Jetpack",
+   "date": "July 5, 2023 at 4:45 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-updates-for-months/",
+   "stars": 1,
+   "title": "No updates for MONTHS??",
+   "text": "Seriously, 2 months to not even confirm that it’s compatible with WP 6.2? Yikes.",
+   "date": "May 1, 2023 at 10:02 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/dont-bother-76/",
+   "stars": 2,
+   "title": "Don’t bother",
+   "text": "requires a horrible plugin which is unnecesary for anything but this yet it blats your site. shipping options themselves are just so basic it’s useless",
+   "date": "October 27, 2023 at 2:48 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-the-plugin-really-require-the-jetpack-plugin/",
+   "stars": 2,
+   "title": "Does the plugin really require the JetPack Plugin?",
+   "text": "Looking at other plugins like WooCommerce payments, this plugin should follow suite and do the same thing. EVERY module is turned off and this plugin is unnecessary. However, even with all modules off, it’s still causing issues. So please do that.",
+   "date": "September 21, 2022 at 9:43 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/usps-issue/",
+   "stars": 2,
+   "title": "usps issue",
+   "text": "how do i get this plugin to get rates from USPS to automatically calculate shipping?",
+   "date": "October 24, 2019 at 9:26 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-requires-jetpack-to-use-which-severely-hinders-page-load-time/",
+   "stars": 2,
+   "title": "Plugin requires Jetpack to use, which severely hinders page load time",
+   "text": "Title pretty much says it all. You can’t use WooCommerce Services without installing the Jetpack plugin. Jetpack (link to my review for it below) kills page load time. https://wordpress.org/support/topic/functionality-is-good-but-hurts-page-load-time-significantly/ This plugin could be improved by allowing users to select which services they need (personally I just want discounted shipping labels and correctly calculated taxes) and doing those things without requiring touching WP.com (which happens a la Jetpack).",
+   "date": "August 22, 2018 at 5:49 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-havent-even-tried-it-yet-but-then-again-i-didnt-choose-to-install-it/",
+   "stars": 2,
+   "title": "DELETED",
+   "text": "**DELETED**",
+   "date": "October 11, 2017 at 3:01 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/promise-no-delivery/",
+   "stars": 2,
+   "title": "Promise, No Delivery",
+   "text": "So far, all this plugin does is promise. The documentation is terrible and I’ve spent hours trying to make it work. Now the latest version, while it will at least allow me to try and purchase a label, won’t accept my origin address, even if I copy and paste it from the USPS.COM site. To say this is frustrating is to make a serious understatement. UPDATE: Well, I got it to work so I changed my rating to 2 stars. I had to exit the label creation process and then return to it and it had stored my origin address. I recommend allowing the user to select the packaging whereas right now it selects the packaging and doesn’t allow changing that selected by the program.",
+   "date": "March 23, 2017 at 4:49 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-ok-but-slows-site-down/",
+   "stars": 2,
+   "title": "It works ok but slows site down",
+   "text": "The problem here appears to be the plugin using an old version of ajax-admin. Particularly /?wc-ajax=get_refreshed_fragments and admin-ajax.php take an average of 6 – 10 seconds generally speaking. Disabling the plugin gave me the results below. Statistics about the page: Performance grade: A – 95 Load time: 465 ms Faster than 97 % of tested sites Page size: 463.2 kB Requests: 27 Tested from New York City on Mar 6 at 20:26",
+   "date": "March 7, 2017 at 1:30 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-settings-21/",
+   "stars": 3,
+   "title": "Plugin settings",
+   "text": "Hi Team, I have the “WooCommerce Shipping & Tax” plugin installed, but I’m not able to find its settings page. There is a Tax tab in WooCommerce settings (***/wp-admin/admin.php?page=wc-settings&tab=tax) but I guess this is the original WooCommerce settings, not the plugin’s ones. Could you give me a direct link to the plugin settings (like the one above), please? Also, could you please advise on what does this plugin actually do (keeping in mind that I don’t have the Jatpack plugin installed)? Regards, Jake.",
+   "date": "April 28, 2023 at 3:06 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cela-bloque-activer-le-calcul-et-le-cout-des-taxes/",
+   "stars": 3,
+   "title": "Cela bloque “Activer le calcul et le coût des taxes”",
+   "text": "Sans doute un plugin utile pour ceux qui ont besoin de calculer les taxes de façon performante. Ce n’était pas notre cas, et il nous était impossible de désactiver le coût des taxes.",
+   "date": "November 6, 2020 at 9:05 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/when-it-works-its-great-but-they-need-to-support-it-better/",
+   "stars": 3,
+   "title": "When it works its great, but they need to support it better",
+   "text": "Automatic is offering this great functionality, but it covers to of critical functions of eCommerce, taxes, and shipping. The problem is when something goes wrong, it takes far too long to get a response and get the issue resolved. It’s hard to say to my clients I can guarantee uptime when I’m tied down to WooCommerces Support.",
+   "date": "November 12, 2018 at 7:37 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nice-idea-but-buggy/",
+   "stars": 3,
+   "title": "Nice idea, but buggy",
+   "text": "I like the idea of automated taxes and whatnot, but it’s buggy. I get notifications that notify even my vendor admins. Even if I uninstall the plugin it still forces a notification to install Woocommerce Services across all type of admin dashboard. I get “An error occurred in WooCommerce Services. Details are logged” and even when I fix the errors it still shows the error notification. There was a product that apparently didn’t have weight for shipping but did. I searched through products and found the actual product that had missing weight. So, it showed the there was a product without weight but displayed the wrong product. There’s another review in regards to the same issue of notifications being forced upon all dashboards, a fix is needed.",
+   "date": "June 13, 2018 at 4:38 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/first-class-mail-not-showing/",
+   "stars": 3,
+   "title": "First class mail not showing",
+   "text": "So i am shipping an item that weighs 1oz, however, during checkout, the option for first class mail is missing, it only shows priority mail and priority mail express. I never had this problem before when using woocommerce usps shipping plugin.",
+   "date": "September 2, 2017 at 2:36 am",
+   "dev_replied": false
+  }
+ ],
+ "woocommerce-shipstation-integration": [
+  {
+   "url": "https://wordpress.org/support/topic/plugin-no-longer-properly-syncs-to-woocomerce/",
+   "stars": 1,
+   "title": "Plugin no longer properly syncs to Woocomerce",
+   "text": "The plugin worked beautifully for a while but after their latest update it no longer synchronises properly with woocomerce. Once orders are paid and labels created, it does not communicate with woocomerce and does not mark orders as complete on the website. I have contacted support multiple times, and I always get the same generic answer, such as reset API keys, install and uninstall the plugin, which I have done it many times and yet problem still persists. Very disappointed at the support level received and looking at canceling my shipstation account all together for 4 stores, as soon as I find an alternative solution. In the end is causing me more headaches, than providing a solution.",
+   "date": "March 20, 2026 at 12:49 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/shipstation-free-plan-is-a-clickbait-to-get-subscribers/",
+   "stars": 1,
+   "title": "ShipStation Free Plan is a Clickbait to get subscribers!",
+   "text": "How good can it be a service that relays on deceiving tactics to enroll customers and get their data and info!! I decided to give ShipStation a shot because they offer a Free Plan for small business with only a few orders a month but it was only a clickbait . After subscribing, they automatically added me to a paid plan without option to downgrade. One hour wasted subscribing, setting up account, and contacting customer support only to learn they don’t offer the free plan included on their website.",
+   "date": "July 9, 2024 at 7:45 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/horrible-customer-service-18/",
+   "stars": 1,
+   "title": "HORRIBLE CUSTOMER SERVICE",
+   "text": "Stay away! They onboard you and then once the trial period is over NO ONE will talk to you. The platform charged us but did not credit the account so we could not ship AND the funds were frozen. You have to chat and demand and call and go crazy just for them to talk to you. THEY DONT CARE. They act like they’re doing you a favor for even getting on the phone. It took us 4hrs just to speak with someone. STAY AWAY!!!",
+   "date": "February 7, 2023 at 12:08 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/poor-support-poor-docs-and-broken-links-everywhere/",
+   "stars": 1,
+   "title": "Poor support, poor docs, and broken links everywhere",
+   "text": "Support is very hard to reach. Their links to “schedule a call” go to 404 pages. Their documentation is so bad it locked me out of my UPS account. And nearly everything in their instructions says “this setting only applies if only one of this one item is purchased”. Yeah, only 1 of an item is easy to deal with. The whole point of trying ShipStation was because I’m trying to do things that aren’t easy!",
+   "date": "December 29, 2021 at 4:55 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/still-no-live-rates/",
+   "stars": 2,
+   "title": "Still no live rates",
+   "text": "After waiting years (yes years) for a promised live rates integration with Woocommerce, we still have nothing. Forcing you to go to unreliable third-party plugins. Finally gave up on waiting and switched over to Easyship.",
+   "date": "November 20, 2023 at 9:12 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-but-dont-expect-frills/",
+   "stars": 3,
+   "title": "It works but don’t expect frills",
+   "text": "It works OK, but it’s missing important and basic features like sending barcode and customs data to Shipstation. It’s no excuse that these fields are not built into WooCommerce because they could let you specify fields where this data is stored. Also, for variable products it sends the parent title, so Shipstation has little idea which variation is being sent.",
+   "date": "October 14, 2022 at 7:09 am",
+   "dev_replied": true
+  }
+ ],
+ "sendcloud-connected-shipping": [
+  {
+   "url": "https://wordpress.org/support/topic/une-catastrophe-2/",
+   "stars": 1,
+   "title": "Une catastrophe",
+   "text": "Le plugin est complètement buggé. La version précédente n’était pas idéale, mais au moins elle fonctionnait. Avec cette V2, Sendcloud a réussi à proposer un plugin qui ne fonctionne pas correctement. Désormais, oubliez les méthodes de livraison en point relais : il n’est plus possible de les créer depuis le back-office. Quant aux options du plugin… il n’y en a pratiquement plus. Bref, j’ai réinstallé la V1, mais le support m’indique qu’elle n’est désormais plus maintenue ni mise à jour. Je suis donc à la recherche d’une autre solution afin de me passer de Sendcloud.",
+   "date": "June 2, 2026 at 8:30 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/outdated-technology-poor-plugin-quality-terrible-tech-support/",
+   "stars": 1,
+   "title": "Outdated technology, poor plugin quality, terrible tech support",
+   "text": "The Sendcloud plugin relies on outdated technology that is no longer supported by default in recent versions of WooCommerce. It communicates via the legacy v2 API which has been deprecated for years, and uses admin-ajax.php for continuous polling — an approach that dates back to 2006 and has long been superseded by better alternatives. In practice, this means the configuration page in wp-admin puts a heavy load on the server as long as it’s open. In our case, this caused measurably high server load and 504 errors for shop visitors — on a server that was otherwise running fine. This is clearly visible in the server logs: 52.58.233.101 - - [23/Mar/2026:14:56:12 +0000] \"POST /wp-json/wc-sendcloudshipping/v2/ integration?consumer_key=...&oauth_signature_method=HMAC-SHA256... HTTP/1.0\" 504 4227 Every request from Sendcloud results in a 504 Gateway Timeout — caused by the server being overwhelmed by the plugin’s own polling behaviour. Support offers no real solution and points to workarounds rather than acknowledging the underlying issue. For a paid shipping service used by many webshops, this level of technical quality is simply not acceptable.",
+   "date": "March 23, 2026 at 4:10 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/unreliable-loses-connections-unacceptable-customer-service/",
+   "stars": 1,
+   "title": "Unreliable; loses connections, Unacceptable customer service",
+   "text": "Avoid at all costs! I spent over an hour talking to someone who was handling multiple clients simultaneously and kept me waiting for hours. In the end, it turned out the problem was exactly as described at the beginning: I couldn’t connect to Sendcloud! A response in a month!!! Bravo Sendcloud, what customer service!",
+   "date": "January 8, 2026 at 3:57 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-woocommerce-version-10-2-2/",
+   "stars": 1,
+   "title": "Not working – Woocommerce Version 10.2.2",
+   "text": "# Setup Information: Fresh install for testing – no plugin WooCommerce : Version 10.2.2 Sendcloud Shipping : Version 1.0.16 Theme : Twenty Twenty-Five — # Issue: The plugin and API connection are successful, but Service Point Delivery options are not appearing at checkout . The feature is correctly activated, and this has been confirmed by the Sendcloud support team. Debugging Details: While debugging, I found that a variable is never initialized in the following file: sendcloud-connected-shipping/includes/Controllers/Api/class-service-point-controller.php Specifically, this line seems problematic: $this->config_service->set_service_point_script( $data['script_url'] ); In the database table ####_sendcloud_configs , the plugin appears to be looking for the value with the key: SERVICE_POINT_SCRIPT But this value is never set , so the Service Point script is not being loaded on the frontend. — # Current Status: Awaiting support or further guidance to resolve the issue.",
+   "date": "October 15, 2025 at 5:10 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/adds-user-with-admin-rights/",
+   "stars": 1,
+   "title": "Adds User with Shop Manager Rights",
+   "text": "After reading the other reviews I checked the users and found the sendcloud_api User created with Shop Manager rights. There must be a better way to communicate with an external API but creating an user with privileged rights, sorry!",
+   "date": "August 6, 2025 at 6:56 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/already-have-api-but-no-api-fields/",
+   "stars": 2,
+   "title": "Already have API but no API fields.",
+   "text": "I already have the API information from my customer, but there is no option to fill those information. As the third party, i can not help my customer with the installation.",
+   "date": "September 23, 2025 at 3:29 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/creates-wordpress-user-without-consent-not-acceptable/",
+   "stars": 2,
+   "title": "Creates WordPress User Without Consent — Not Acceptable",
+   "text": "This plugin creates a WordPress user with Shop Manager privileges without notifying or asking the site admin — and it relies on that user account to maintain its integration with Sendcloud. That’s a serious security and transparency issue. The account isn’t optional or secondary; it’s a core part of how the plugin connects to the service, yet there’s no disclosure of this behavior during setup. Silent user creation with elevated privileges goes against WordPress best practices and undermines trust. Until this is made transparent and optional, I can’t recommend this plugin for any site concerned with proper access control and security hygiene.",
+   "date": "May 4, 2025 at 11:42 am",
+   "dev_replied": true
+  }
+ ],
+ "wc-shippo-shipping": [
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-support-is-too-busy/",
+   "stars": 1,
+   "title": "Doesnt work support is too busy",
+   "text": "I’ve installed this plug in and to get it working was difficult . To get support on the app, their response was we’re experience a high volume ……… I fixed my own issue after spending all weekend and half of the work week troubleshooting on my own. Thanks support!",
+   "date": "September 26, 2023 at 11:23 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-breaks-and-the-company-is-arrogant-and-spiteful/",
+   "stars": 1,
+   "title": "Plugin breaks and the company is arrogant and spiteful",
+   "text": "Plugin breaks and the company is arrogant and spiteful.",
+   "date": "November 10, 2022 at 5:32 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/significant-design-flaw-in-1teamsoftware-plugin/",
+   "stars": 2,
+   "title": "Significant Design Flaw in 1TeamSoftware Plugin",
+   "text": "Unless you only use flat rate boxes or never use flat rate boxes , this is not the plugin for you. We wanted to love this plugin but have been sorely disappointed. This plugin was developed without an understanding of modern ecommerce shipping and the design flaws likely apply to all of 1TeamSoftware’s shipping plugins. There is very little documentation to guide set up which would be fine if the plugin was well designed but it’s not. After much back and forth, we got everything properly set up but we started getting complaints from customers that they were getting ridiculous shipping prices at checkout. This wasn’t happening on every order so it took a bit to understand the issue. At times the plugin was selecting a flat rate box when a traditional parcel would provide better pricing and vice versa, selecting a traditional parcel when a flat rate box would provide better pricing. On many orders these discrepancies went unnoticed but in certain scenarios the difference is huge. I’m lucky to have those customers that complained and I was able to accommodate manually but I know that for every customer that took the time to complain there were others who walked away to purchase elsewhere. When we raised this issue with 1TeamSoftware, they confirmed that it is not a bug, just poorly designed and gave us the option to sponsor redesigning their program for them. After recovering from such a ridiculous suggestion we provided evidence of how a competitor plugin properly handles flat rate boxes in parallel (providing the flat rate box option in addition to a regular parcel) which is the natural solution when the goal is to provide the customer with the best shipping options. We also reached out to Shippo in an attempt to better understand the issue and have learned that they (Shippo) do not support live rates. 1TeamSoftware’s method for returning Shippo “live” rates appears to be an unconventional use of Shippo’s services, so that raised a concern for us as well. Throughout the correspondence with 1TeamSoftware they repeatedly said they were confident there was a work around to solve the issue. After much back and forth, it turns out their work around is that we should not offer our customers flat rate boxes. In today’s market, providing shoppers with the best shipping rates is essential to staying competitive. In modern e-commerce, the smallest box is not always the least expensive shipping option but 1TeamSoftware is committed to riding this strategy off the cliff.",
+   "date": "August 4, 2022 at 7:16 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-multi-carrier/",
+   "stars": 3,
+   "title": "Great plugin!",
+   "text": "<p>documentation could be a little bit better, but otherwise is a super simple way to be able to charge actual shipping rates from multiple carriers.</p> <p> </p> <p>The free version does not let you auto generate labels, despite not saying that anywhere. They need to be manually entered into shippo.</p>",
+   "date": "April 4, 2021 at 8:28 pm",
+   "dev_replied": true
+  }
+ ],
+ "easyship-woocommerce-shipping-rates": [
+  {
+   "url": "https://wordpress.org/support/topic/massively-overcharges-for-international-shipping/",
+   "stars": 1,
+   "title": "Massively overcharges for international shipping",
+   "text": "Massively overcharges for international shipping. Their 1st tier support team could not solve the issue after many rounds of emails, and finally gave up; they pushed it to the next level of support. Then it took far too long for the next level support to get back to us (weeks). When they did, they asked us to collect some data on test orders, etc., basically the same set of data that we had already given them weeks ago. Nevermind! Moved on to Shippo which handles the same international orders with no issues.",
+   "date": "May 16, 2026 at 9:56 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/kept-adding-errors-and-lines-of-text-in-cart-gave-up/",
+   "stars": 1,
+   "title": "kept adding errors and lines of text in cart – gave up",
+   "text": "failing on the cart, ading lots of lines of text and error messages – such a mess I was wondering if this is just a scam to access my courier account details.",
+   "date": "November 26, 2025 at 12:43 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-show-shipping-options-in-checkout-or-cart/",
+   "stars": 1,
+   "title": "Does not show shipping options in checkout or cart",
+   "text": "Could you help me solve the problem? It is integrated with the plugin but now it has not been showing the shipping options in the checkout and I cannot receive orders.",
+   "date": "December 11, 2024 at 7:29 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/stopped-working-during-crucial-black-friday-sale/",
+   "stars": 1,
+   "title": "Stopped working during crucial black friday sale",
+   "text": "I am a paid customer. During our Black Friday sale, live shipping rates abruptly ceased to function. I did not make any changes to my website. It is not the first time something like this has happened; I’ve had syncing issues and also addressed recognition issues causing errors nonstop. No update has been received since I contacted support. Just automated responses from them. This is super urgent. I ditched for Shippo.",
+   "date": "November 22, 2024 at 5:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/live-shipping-rate-stop-working-for-a-week-no-customer-support/",
+   "stars": 1,
+   "title": "Live shipping rate stop working for a week, no customer support",
+   "text": "I am a paid customer for their service. Live shipping rate stop working for a week while i didn’t do anything on my website including update. (It is not the first time something like this happened) Contacted support couple time still no update. They only reply you with a template email. All reply are the same.",
+   "date": "November 18, 2024 at 3:22 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-worst-customer-support-ever-3/",
+   "stars": 1,
+   "title": "the worst Customer support ever",
+   "text": "If there’s a rating for negative stars, I’ll give this company that rating. You are proficient on WordPress, yet you do not possess knowledge of the default admin login address. My 7-year-old child is familiar with that information. They respond rapidly to my requests, but I think it’s a language thing. Even when I send them a screenshot of their username, they reply with, “I don’t understand what you mean.” The best thing to do is hire a company that is from your country. If you’re shipping from Hong Kong, this is the company for you. And their support team set everything up about a month ago, and then I got prices that aren’t real. The extra shipping will be charged to your card after I paid and printed the label, what a ripoff! Then I completely lost all the settings. I went to my easy ship account, and they told me my WooCommerce was disconnected, my client received a price of $7 to ship from my warehouse to an in state client. The package weight was 4 pounds (1.81 kg). I’m pretty sure I’m going to get charged more for this package. I cancelled my account and paid for a membership that only lasts 2–3 months. It was a waste of money and time. At all costs, avoid them.",
+   "date": "July 10, 2023 at 12:20 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/did-not-work-at-all-11/",
+   "stars": 1,
+   "title": "Did not work at all",
+   "text": "I followed all the installation instructions to the letter but my WooCommerce store would not stay connected. The disable/enable button didn’t work. The plugin was untested with the current version of WordPress and hasn’t been updated in 7+ months.",
+   "date": "August 8, 2022 at 3:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/report-compatibility-with-wc-product-filter-n-just-ask-you-to-uninstall-easyship/",
+   "stars": 1,
+   "title": "Report compatibility with WC product filter n just ask you to uninstall Easyship",
+   "text": "After updated from 0.8.2 to 0.8.4 and found not work with some product filter, report to support and just ask you to uninstall Easyship, no any advise or help and even no sincerity to find out and solve the problem. Poor support. According to your advise, I have uninstall Easyship.",
+   "date": "January 13, 2021 at 4:32 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/beware-40/",
+   "stars": 1,
+   "title": "BEWARE",
+   "text": "After over a year of using this plugin, I was suddenly billed for numerous “residential delivery surcharges” dating back several months. Poor response from customer service concerning this issue. I have already pulled this plugin from my website. Look elsewhere.",
+   "date": "March 6, 2019 at 7:55 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/misleading-41/",
+   "stars": 1,
+   "title": "Misleading",
+   "text": "Only works with USPS. No documentation or configuration for setting up UPS, FEDEX or any other carrier. It’s a shame because this is an awesome platform minus the advertised features.",
+   "date": "April 5, 2018 at 10:05 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/buggy-bad-user-interface-slow-and-terrible-customer-service/",
+   "stars": 2,
+   "title": "buggy, bad user interface, slow and terrible customer service",
+   "text": "with each update comes a surprise. it may or may not mess your WooCommerce (and I have a premium plugin). that is to be expected with plugins overall and is usually fixed had it not been for a terrible customer service. I’m dealing with a representative for over a month trying to fix an error, they won’t connect you with a developer. using easyship interface is not user friendly, it is very slow and you may get your labels rejected. refreshing your orders can take some time and it is not done automatically (you have to do it yourself every time). getting an answer to your ticket can also take some time. i bought it and have regretted it. it’s better if you can find a better solution and save yourself some time.",
+   "date": "December 15, 2021 at 2:37 am",
+   "dev_replied": false
+  }
+ ],
+ "packlink-pro-shipping": [
+  {
+   "url": "https://wordpress.org/support/topic/useless-and-non-existent-customer-support/",
+   "stars": 1,
+   "title": "Useless and non-existent customer support",
+   "text": "Locked out of my account and unable to log in, with zero real support to help. Nobody answers the phone, and by email you only get useless, copy-pasted generic replies from bots that don’t even read your message. A shipping service with no real customer support is completely worthless. Avoid at all costs!",
+   "date": "December 8, 2026 at 9:52 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-horror/",
+   "stars": 1,
+   "title": "The horror",
+   "text": "The plugin is now worse than ever with the last changes but the worst is the Customer Service. Would not recommend it to my worst enemy.",
+   "date": "September 16, 2026 at 3:47 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-3259/",
+   "stars": 1,
+   "title": "Doesn’t work",
+   "text": "I enter my API key then get to the setup screen and no matter what information I enter for the parcel dimensions and contact information it deletes it and doesn’t accept it. Uninstalled.",
+   "date": "December 3, 2025 at 9:16 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/never-use-this-company-7-days-protection/",
+   "stars": 1,
+   "title": "Never use this company, 7 days protection",
+   "text": "If you own an e-commerce business, consider using other companies that offer extended protection for your shipments. I often ship with UPS via packlink and they offers 14 days of coverage.But Packlink does only 7 days. So No matter what you have insurance on your shipping, your insurance will be valid only 7 days after delivery including weekends. I have been using their service for over two years without issues until I encountered a problem this year. One of my shipments went missing, and I filed a claim on the 8th day, right after the weekend. Packlink rejected my claim, citing their policy of only accepting claims within 7 days after delivery to the UPS shop. Even though UPS confirmed my loss and was willing to refund it under their 14-day policy, they required Packlink to fill out the necessary forms. Packlink refused to cooperate. This experience revealed that Packlink’s policies are not aligned with EU regulations, which grant consumers protection for 14 days. Their refusal to comply with these regulations left me with no recourse. I discovered several other companies that offer better terms without membership fees. Many provide more affordable shipping rates and extended protection for up to 20 days. Switching to a more reliable company can better safeguard your business. For the sake of your business, seek out a more dependable shipping service that offers comprehensive protection and better customer support.",
+   "date": "May 19, 2024 at 11:21 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/traductions-non-fonctionnelles/",
+   "stars": 1,
+   "title": "Traductions non fonctionnelles",
+   "text": "Les fichiers de traduction sont bien présents avec le plugin mais ils ne sont pas pris en compte. Le plugin ne s’adapte pas à la langue de la boutique.",
+   "date": "January 12, 2024 at 1:42 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/0-sav-pas-de-point-relais/",
+   "stars": 1,
+   "title": "0 SAV, pas de point relais",
+   "text": "Les points relais (mondial relay, chronopost…) ne s’affichent pas sur mobile, ça affiche une page blanche et j’ai eu 0 retours du SAV. C’est embêtant car les clients ne pourront pas passer commande via leur mobile et ça peut faire perdre beaucoup de ventes inutilement. Il ne s’agit pas d’un conflit entre plugins car j’ai quasiment tout désactivé et le problème est toujours présent. Mon site est construis avec DIVI.",
+   "date": "September 4, 2023 at 3:25 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/couriers-plugin-issue/",
+   "stars": 1,
+   "title": "Couriers plugin issue",
+   "text": "I used your plugin together with another service, after the last update, you reset all couriers from you and I had to set up them again and it turned out that you disabled my main courier without asking me for permission, when I re-enabled it, I don’t see your couriers!!!. If you wish to have a monopoly like this, I will turn off your plug. Contact with help borders on a miracle, they never write back.",
+   "date": "August 18, 2023 at 10:33 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-work-1508/",
+   "stars": 1,
+   "title": "Does not work",
+   "text": "I tested on a fresh installed site and it does not work, it get stuck on basic configuration. I followed the step to step guide published on your page… I also contacted support and they call me back and said that the problem that I have “Add service: We are having troubles getting shipping services” happen to lot of users, but they does not have a solution because it could be “anything”… So they ask for full server access, ftp, wordpress, root, and after 10 days no solution given… So packlink, if this is a common problem, just solve it and update your plugin… don’t make clients wait forever.",
+   "date": "June 5, 2023 at 6:32 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/non-existent-support-20/",
+   "stars": 1,
+   "title": "Non-existent support",
+   "text": "In the support forum the plugin author very rarely replies.",
+   "date": "December 21, 2022 at 7:31 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/poorly-optimized-2/",
+   "stars": 1,
+   "title": "Poorly optimized",
+   "text": "I installed packlink plugin in my woocommerce site and suddenly, orders page went really slowly. Recently (maybe with an update) loading pages, saving pages and add to cart button also go terrible slowly. I installed queryMonitor and saw more than 500 querys like this: SELECT * FROM wp_packlink_entity WHERE type = 'ShippingService' LIMIT 0, 1 every time i load a page, update a page, product, add to cart, load orders list etc.. i 'temporary patched' this situation creating and index in type column, but i think this is not the correct solution. Please, fix this problem",
+   "date": "October 11, 2022 at 2:39 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/completement-nul/",
+   "stars": 1,
+   "title": "Complètement Nul",
+   "text": "Pack link pro n’ont strictement aucune considération pour leurs clients et si l’on regarde sur leur page FB ont peut se rendre compte avec les avis des uns et des autres à quel point ces gens sont des incompétents qui se moquent totalement des clients. Leu module est bugué et lorsque vous les contactez pour leur en faire part vous n’obtenez strictement aucune réponse, je ne comprend pas comment le patron de cette entreprise qui doit pourtant bien voir ce qu’il se passe ne réagisse pas…",
+   "date": "June 28, 2022 at 5:48 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/high-cpu-cosume-and-link-view-on-packlink-do-not-works/",
+   "stars": 1,
+   "title": "Support pathetic – High CPU cosume and Link View on Packlink do not works",
+   "text": "The support for this pluing is not good. They have many problem report for the same problems and never answer High CPU consume and Link View on Packlink do not works",
+   "date": "June 1, 2022 at 9:55 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/need-improvement-9/",
+   "stars": 2,
+   "title": "Need improvement",
+   "text": "Good : – shipping rate calculated automaticaly (no need to set mass rules with other plugin like shipping table rate…) – easy to use – fast implementation To be improved : – not working on LiteSpeed web server – weight synchronization incorrect, whatever unit is configured in woocommerce (ex : g) the product weight synchronized will be the weight not converted to kg => product 190 g in WooCommerce = 190 kg in Packlink app – very poor support (for dev requests)",
+   "date": "January 28, 2022 at 8:33 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/need-to-improve-it-2/",
+   "stars": 2,
+   "title": "Need to improve it !",
+   "text": "Support is pretty poor. Software bugged. Delivery PDF sometimes with borders problems. Address aren’t displayed correctly. Need to ass email address of customer but sometimes, we didn’t have it. Enable to work with others plugins like WooCommerce Weight Based Shipping… I uninstalled it quickly.",
+   "date": "April 10, 2020 at 2:02 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nouvelle-maj-casse-mondial-relay/",
+   "stars": 3,
+   "title": "Nouvelle maj casse mondial relay …",
+   "text": "Déjà que les traductions pour les livraisons via mondial relay ne sont pas faite, la dernière maj (3.3.1) à introduit pour ma part un bug sympa. Même en ayant choisi un point de livraison, le message “Please select drop-off location” continu d’être la et bloque la validation du panier 🙂 Aller la solution : éditer le fichier packlink-pro-shipping\\resources\\js\\packlink-checkout.js et on remplace les [1] par [0] aux lignes suivantes. function setHiddenFields(location) { let dropOffId = document.getElementsByName( 'packlink_drop_off_id' )[1]; let dropOffExtra = document.getElementsByName( 'packlink_drop_off_extra' )[1]; Les gens ont oubliés qu’en informatique les tableaux commence à 0 😉 Bien sûr désactiver les maj auto avant de faire la modif… en attendant une correction officielle 😀",
+   "date": "October 13, 2023 at 8:15 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-what-it-should-but-has-problems-with-pdf-library/",
+   "stars": 3,
+   "title": "Does what it should, but has problems with PDF Library",
+   "text": "It does everything like expected. But i have problems generating my PDFs for orders. Using German Market Plugin here. If Packlink is active it doesn’t work with PHP 8. Only if i use PHP 7.4. I had send this issue above one year ago to the support, but nothing changed. Here is what they said: “German Market uses the PHP library “FPDF” to generate PDFs for delivery notes and return slips. If this library already exists in another plugin, German Market will not include it again, but use the files already included. Apparently the FPDF library in the “Packlink Pro Shipping” plugin is deprecated. The plugin should use a current version of FPDF. You would have to contact the support of this plugin.”",
+   "date": "July 18, 2023 at 9:39 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/progresa-adecuadamente/",
+   "stars": 3,
+   "title": "Progresa adecuadamente…",
+   "text": "…pero necesita mejorar. Le quedan detalles por solventar, como su desesperante tardanza en hacerse compatible o haber sido probado con las versiones nuevas que va sacando Woocommerce. Por ejemplo, el 10 de marzo Woocommerce sacó su v4.0 y, a día de hoy, 21 de abril (que ya salió incluso la v4.0.1 hace días), todavía no hay noticias de compatibilidad o haber sido testeado Packlink con Woocommerce 4.x, a pesar de que ya ha sacado Packlink nuevas versiones de su plugin. Por no hablar de no poder acceder directamente desde nuestro backoffice de WordPress al changelog de Packlink para saber qué novedades hay en cada actualización que nos ofrecen. Estos son puntos que irritan mucho a un cliente o a quien lleve el mantenimiento de la web de ese cliente. Sin duda.",
+   "date": "April 21, 2020 at 12:09 pm",
+   "dev_replied": false
+  }
+ ]
+}

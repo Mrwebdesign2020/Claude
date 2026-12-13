@@ -72,3 +72,5 @@ final read, the collected reviews go to Claude for clustering into concrete
 2. Check the support forums (not only reviews) for the same request.
 3. Check whether a newer plugin already fixes it (search for the feature by name).
 4. Check that people would pay: do the paid competitors have a Pro version with real sales signals?
+5. Look outside wordpress.org: is there a SaaS that already solves it through the WooCommerce REST API (for example Pirate Ship for shipping labels)?
+6. Check whether the best-rated alternative already fixes the complaint. Read its code if the complaint is technical.

@@ -1,0 +1,464 @@
+{
+ "ti-woocommerce-wishlist": [
+  {
+   "url": "https://wordpress.org/support/topic/beware-no-support-2/",
+   "stars": 1,
+   "title": "BEWARE: No support",
+   "text": "Apparently my previous review was deleted? I have the premium plugin and support never responds so the plugin is currently broken.",
+   "date": "December 10, 2026 at 7:31 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/beware-of-fraud-unauthorised-debits-after-6-years/",
+   "stars": 1,
+   "title": "Beware of fraud: unauthorised debits after 6 years",
+   "text": "I purchased a lifetime licence in 2020. Over the last two months, I have been charged the original amount four times – over 900 EUR! I have received no response to my enquiry via email or the website form.",
+   "date": "December 4, 2026 at 11:47 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/completely-unusable-i-technical-issues-and-constant-roadbloc/",
+   "stars": 1,
+   "title": "Worked at first – later broke completely and locked behind Pro paywallbloc",
+   "text": "I initially installed this plugin and it worked fine for a while. After one or two months, I suddenly got the “Sorry, you’re not allowed to access this page” error when trying to open the settings – even though I was logged in as an admin. This may have started after installing a caching plugin, but there was no clear explanation or recovery option. The only way to fix it was a complete reinstallation. After the reinstall, the backend settings page worked again, but in the frontend , the wishlist link (which users had already used and bookmarked) returned a “File not found” error. Again, no meaningful support or documentation was available. To make things worse, basic wishlist functionality that was originally part of the free version — like seeing what’s in your wishlists, which wishlists you have, and deleting them — is now hidden behind a Pro overlay. The UI still shows the wishlist content for a split second, but as soon as you try to interact with it (e.g. delete an item), you’re blocked by a Pro upgrade screen. In short: the plugin pretends to offer something for free, but gradually removes or breaks basic features. It’s a bait-and-switch model that wastes your time.",
+   "date": "July 16, 2025 at 5:16 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/include-backdoors/",
+   "stars": 1,
+   "title": "Include backdoors",
+   "text": "CVE-2025-47577 This could allow a malicious actor to upload any type of file to your website. This can include backdoors which are then executed to gain further access to your website.",
+   "date": "May 27, 2025 at 2:03 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/took-money-multiple-times-a-year/",
+   "stars": 1,
+   "title": "Took money multiple times a year",
+   "text": "Template Invaders took payment twice when it was not my renewal date. They admitted it was an error and it says on my TI account that they have refunded the money but we never received it in our account. They don’t respond to emails and then took further payment 6 months later. There is no way to remove your bank details from your account or cancel the payments from your account on their website.",
+   "date": "August 7, 2024 at 8:14 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-functioning-and-complete-lack-of-support/",
+   "stars": 1,
+   "title": "Not functioning and complete lack of support",
+   "text": "Weird plugin behavior where items are suddenly no longer added to wishlists and no response to any support inquiries so you’re completely stuck.",
+   "date": "May 30, 2024 at 7:55 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/scammers-never-refunded-and-rebilled-us-the-next-year/",
+   "stars": 1,
+   "title": "Scammers – never refunded and rebilled us the next year!",
+   "text": "Say far away from this plugin author. They never responded to our request for a refund, never refunded the order, then billed us the next year. These guys are scammers, the plugin is a poorly designed and coded plugin. I would stay far away from this author and their products.",
+   "date": "April 30, 2024 at 7:32 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/will-not-refund-subscription/",
+   "stars": 1,
+   "title": "WILL NOT REFUND SUBSCRIPTION",
+   "text": "AVOID THIS COMPANY – THEY WILL TAKE YOUR MONEY WITHOUT ANY RECOURSE. THERE IS NO WAY TO CANCEL YOUR SUBSCRIPTION FROM YOUR ACCOUNT PAGE. I was shocked when I got an email thanking me for my order ( which I did not authorise nor receive a notification of an upcoming charge with the option to cancel ). I wrote to them immediately asking them to cancel my subscription (this was Jan 16th 2024 – it’s now the 30th of Jan 2024 and it’s STILL pending cancellation) and refund me. Took a days to reply to me – telling me they were within their rights to take my money and sorry that I didn’t get their notification (which they never proved they sent). Fuming! Gross, greedy and dodgy. AVOID. Check out their terms and conditions, very vague. There is NO WAY to cancel your subscriptions from their webs ite!!",
+   "date": "January 30, 2024 at 2:23 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-support-on-premium-plugin/",
+   "stars": 1,
+   "title": "Bad support on premium plugin",
+   "text": "Bad support on premium plugin. I’ve submitted several requests, but don’t get an answer.",
+   "date": "January 16, 2024 at 5:29 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/stay-well-away/",
+   "stars": 1,
+   "title": "STAY WELL AWAY",
+   "text": "When things go wrong, support will run and hide! Stay well away from these people, they are not interested in you! Bad vibes from these muppets!",
+   "date": "January 14, 2024 at 4:40 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/its-not-working-147/",
+   "stars": 1,
+   "title": "It’s not working",
+   "text": "It’s not working",
+   "date": "December 8, 2023 at 7:24 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/what-is-that-awful-banner-ad-for-cyber-monday/",
+   "stars": 1,
+   "title": "What is that awful banner ad for Cyber Monday?",
+   "text": "These intrusive banners create a very bad impression. Have you ever thought about what would happen if all WordPress plugins acted this way? We would have entire pages filled with annoying banner ads. This only contributes to many people not taking WordPress seriously.",
+   "date": "December 1, 2023 at 1:27 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/%d0%bf%d1%80%d0%be%d0%b1%d0%bb%d0%b5%d0%bc%d1%8b-%d0%bf%d1%80%d0%b8-%d0%b4%d0%be%d0%b1%d0%b0%d0%b2%d0%bb%d0%b5%d0%bd%d0%b8%d0%b8-%d0%b2-%d0%ba%d0%be%d1%80%d0%b7%d0%b8%d0%bd%d1%83/",
+   "stars": 2,
+   "title": "Проблемы при добавлении в корзину!",
+   "text": "Проблема с линками при попытке добавить товар из списка желаний в корзину! Я добавил эндпоинтом список желаний в личный кабинет на сайте с такой ссылкой: /my-account/wishlist/ При попытке добавить товар из списка в корзину происходит переход по непонятной ссылке и это ломает мне верстку!Вот что добавляется в конце ссылки: /my-account/wishlist/eeb1bb/ Я проверил и это идет из формы, там в экшене прописано это самое окончание в ссылке! Как мне сделать чтоб при попытке нажатия кнопки в корзину товар просто помещался в корзину без перехода из списка желаний!???",
+   "date": "September 27, 2021 at 12:27 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-had-problems-with-the-plugin-and-they-didnt-answer-me/",
+   "stars": 2,
+   "title": "I had problems with the plugin and they didn’t answer me",
+   "text": "I think that the support they provide is bad because they don’t answer some questions. I asked a question two weeks ago and the support hasn’t answered me.",
+   "date": "June 17, 2020 at 4:49 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-never-got-back-to-me-3/",
+   "stars": 2,
+   "title": "Support never got back to me",
+   "text": "I had some problems with the icon not changing when the user clicked. Tried to contact them within the chat support system in the plugin, but even though it said they’d get back in a couple of hours and I left them my e-mail address, support hasn’t gotten back to me even after two weeks. I’ve now given up and decided to look for a different plugin for Wishlists.",
+   "date": "June 17, 2020 at 1:44 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/long-reply-to-the-problems/",
+   "stars": 2,
+   "title": "Long reply to the problems.",
+   "text": "I didn’t get help with the problem.",
+   "date": "May 8, 2020 at 5:44 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/multilanguage-56/",
+   "stars": 2,
+   "title": "Multilanguage",
+   "text": "Constantly strayed the wish list page. Shortcode doesn’t help. Returned to version 1.10.1 and it all worked",
+   "date": "May 3, 2019 at 9:24 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/vous-etes-des-voleurs/",
+   "stars": 2,
+   "title": "Plugin gratuit bien",
+   "text": "Mais j’ai eu des démêlés difficiles avec le support dans le cadre d’une commande de customisation du plugin premium.",
+   "date": "October 5, 2018 at 2:13 pm",
+   "dev_replied": true
+  }
+ ],
+ "woo-smart-wishlist": [
+  {
+   "url": "https://wordpress.org/support/topic/not-good-at-all-18/",
+   "stars": 3,
+   "title": "Not Good At All",
+   "text": "The heart icon button styling is very ugly and can not be altered easily and the most important feature of them all that it should have and it doesn’t is placing the heart icon on product thumbnail",
+   "date": "January 9, 2024 at 6:17 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-would-have-gotten-5-stars-except-for/",
+   "stars": 3,
+   "title": "It would have gotten 5 stars except for …",
+   "text": "For a free product, this wishlist is practically everything one could hope for. The programmers did a wonderful job with the wishlist page, sharing the list, notifying the user when there’s a price drop–all the basics, and a couple of nice extras, The two things that it needs (and developers, pay attention, because I’d pay for the premium if it includes this, and I believe others would, too) is the ability to use an icon instead of a button, and/or the ability to overlay the button (or hopefully later, the icon) over the product thumbnail in the shop and the image(s) in the carousel on the product page. In the case of overlaying the button, I envision a clever and elegant solution in the shop that could work with other WPC plugins and widgets, where hovering over the shop’s image thumbnail would show a semi-transparent overlay with 3 buttons: one for add to cart, one for quick view (if installed) or go to product page, and one for add/drop from wishlist. By the time the customer is choosing from one of those 3 selections, they are showing interest in the product, and so the need of an image to attract the customer to the product is less needed. The random cursor movements over products while browsing the shop pages will reveal the buttons, making their use intuitive. Less screen real estate is taken up with buttons, allowing the customer to focus on the most important part of the store: the products. As it is, an add to cart button, a quick view button AND a wishlist button on the shop pages is somewhat clunky. Depending on the theme’s CSS, off-product-image buttons are different sizes, different fonts (and different sized fonts), different corner round percentages, some shadow when hovered, some change color when hovered. The buttons for one product are not aligned with the buttons for another product because of the length of product titles. Using the text link option instead of a button helps alleviate some of the button problems, but that also gives the impression that the wishlist was an afterthought, and reduces the professional appearance. The button/textlink issues I’ve mentioned would be eliminated if the developers had an option to use an icon (like a heart or a magic wand) overlaid in one of the corners of the product thumbnail in the shop, and one of the corners in the product page’s carousel, to toggle adding or dropping the product from the wishlist, or adding the product, then a second-click going to the wishlist page. That addition would make this product truly stand out among its competitors (might even make those plugins obsolete), and would be well worth paying a premium for.",
+   "date": "March 4, 2022 at 6:05 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/a-bit-ugly/",
+   "stars": 3,
+   "title": "a bit ugly",
+   "text": "Looks outdated: Shows a rather ugly button with text. No option for showing an Icon. The wishlist is too narrow.",
+   "date": "November 15, 2021 at 1:45 pm",
+   "dev_replied": false
+  }
+ ],
+ "yith-woocommerce-wishlist": [
+  {
+   "url": "https://wordpress.org/support/topic/automated-bots-target-query-string-add_to_wishlist/",
+   "stars": 1,
+   "title": "Automated bots target query string “add_to_wishlist”",
+   "text": "Significantly slowed down my website due to automated bots targeting query string “add_to_wishlist” on this plugin. In just the last 24 hours, these bots have generated 5194 PHP requests to that query string. Two ways to avoid this: Generate server-side ReCAPTCHA for all the requests to the mentioned query string. Disable the plugin",
+   "date": "April 1, 2026 at 9:31 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-harmful-to-website-seo/",
+   "stars": 1,
+   "title": "Plugin harmful to website SEO",
+   "text": "The plugin generated about a thousand indexable URLs with the query parameter ?add_to_wishlist= (and related _wpnonce, rest-nonce). The plugin was removed a long time ago, but these URLs continue to clutter up the site and receive the “Crawled – currently not indexed” mark in Google Search Console. We do not recommend installing this plugin, as it will only harm your site.",
+   "date": "September 23, 2025 at 5:23 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/do-not-work-in-product-page/",
+   "stars": 1,
+   "title": "do not work in product page",
+   "text": "Shortcode, and other options does not work with DIVI theme",
+   "date": "May 21, 2025 at 1:41 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/overpriced-8/",
+   "stars": 1,
+   "title": "Overpriced",
+   "text": "Yith plugins are massively overpriced in my opinion. There are alternative plugins at a much better price. This particular plugin also has no updates of note each year so I see no reason to update it every year. Save yourself $100 a year and find an alternative. I recommend Crocoblock.",
+   "date": "November 11, 2024 at 10:18 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/terrible-actualizacion-lo-dejare-de-usar/",
+   "stars": 1,
+   "title": "Terrible actualización, lo dejaré de usar",
+   "text": "No funciona, que lastima.",
+   "date": "October 30, 2024 at 11:14 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/after-the-last-update-it-became-corrupted/",
+   "stars": 1,
+   "title": "After the last update it became corrupted",
+   "text": "After the last update it became corrupted",
+   "date": "October 25, 2024 at 2:45 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-the-job-1014/",
+   "stars": 1,
+   "title": "WAS great NOT ANYMORE",
+   "text": "This WAS a great plugin. Until they changed it in the last update. (Premium) It causes HUGE Javascript issues with other functionality on the site and Support is lackadaisical. They don’t read your responses, they skim them, and expect LONG wait times for the response in the first place. We’re NOT BETA testers. We need the functionality to be reliable and not pay for premium only to have them make a MAJOR overhaul of their own product and expect their customer base to deal with any fallout. Also expect them to request access to your site to look at issues (we don’t do that here) and Plugin authors are not legally accountable so who in their right mind is going to allow numerous plugin authors access to their site? (seems these days many do) — They may have a lot of installations – but it was when this plugin wasn’t a big problem. Next….",
+   "date": "March 16, 2024 at 2:44 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/terrible-support-lacking-features/",
+   "stars": 1,
+   "title": "Terrible support, lacking features",
+   "text": "Company simply does not respond to support requests. Issues with this plugin: 1. wishlist heart icon is not showing 2. can’t remove product from wishlist on product detail page, must be done via wishlist page 3. loading is slow, showing the loading indicator With this type of customer experience there’s no reason to upgrade to a paid version either.",
+   "date": "March 4, 2024 at 8:52 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/its-not-working-anymore-5/",
+   "stars": 1,
+   "title": "it’s stop working",
+   "text": "it’s working until now not showing anymore",
+   "date": "January 31, 2024 at 5:21 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-mobile-version-does-not-have-a-delete-button-please-fix-it/",
+   "stars": 1,
+   "title": "The mobile version does not have a delete button, please fix it.",
+   "text": "after the last update, the add to wishlist button on my website moved… I have to go back to the previous version….",
+   "date": "January 31, 2024 at 1:07 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/full-of-bugs-38/",
+   "stars": 1,
+   "title": "Full of bugs",
+   "text": "Woocommerce website, Themegrill eStore theme that is supposed to be fully integrated with YITH Woocommerce Wishlist, but the plugin: 1) doesn’t add products from homepage (simply flashed homepage and nothing happens), 2) doesn’t correctly use theme settings for styling, 3) fails to change button context after product added to wishlist, 4) doesn’t actively manage the wishlist counter on header, 5) basically barely functions correctly at all. Find something else…",
+   "date": "March 18, 2023 at 8:14 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/customer-support-was-awful/",
+   "stars": 1,
+   "title": "Customer Support was Awful",
+   "text": "The demo version did not work properly on my site when external affiliate products were added to the Wishlist. Forum support just messed me around and the thread was closed so that I could not ask any further questions to try and fix the problem. Very disappointing experience.",
+   "date": "February 7, 2023 at 5:38 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/anyone-for-spam/",
+   "stars": 2,
+   "title": "Anyone for Spam ?",
+   "text": "Whilst the Wishlist plugin does work and generate a Wishlist it has a major flaw: Constant spam with “add-to-wishlist” is being targeted and wasting / overloading server resources. If you are unlucky enough to be using the free version you have no way of forcing people to register before they can generate a Wishlist. This means you are wide open to bots that love to target this plugin. In the last week we have been bombarded with 6,000 requests to “add-to-wishlist”……. Of course if you feel inclined to pay for the Premium version there is the option of forcing registration before creating a wishlist. This plugin is included in the template we are using so not easy to remove and use a different one, though this is what we currently working on. Either that or will just have to be expedient and “upgrade” to Premium version with more features that am never going to use.",
+   "date": "March 10, 2024 at 1:55 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/free-version-82/",
+   "stars": 2,
+   "title": "Free version",
+   "text": "slow web + duplicate links on google console, too many error on log file.",
+   "date": "October 26, 2022 at 3:05 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/giving-google-search-console-errores-5xx/",
+   "stars": 2,
+   "title": "giving google search console errores 5xx",
+   "text": "The plugin is giving the error 5xx on google search console in every wishlist added by users. Someone knows why?",
+   "date": "March 29, 2022 at 11:24 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/performance-killer-3/",
+   "stars": 2,
+   "title": "Performance killer",
+   "text": "This plugin continue to suffer to some severe performance related issues that affect not only the plugin functionalities but the site as a whole. Taking a customer e-commerce website, a single product page without caching plugins takes 4 seconds to load. Then I activate this plugin, make the test again and the same page takes from 10 to 20 seconds to load… making the e-commerce almost unuseful. Ok, I’m adding a new functionality and I could expect a 100 ms waiting but it’s a product list activated using ajax, it’s not a strong analytics plugin (the order of magnitude of the current delay is seconds and not ms). I hope you will debug the plugin for solve the issue. This happens expecially in single product pages. I can’t pretend, it’s a free plugin so it’s ok to have some missing features but it’s not acceptable to break the site functionalities. I hope you will solve the plugin related problems Regards",
+   "date": "March 20, 2021 at 4:49 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/sorry-not-working-properly/",
+   "stars": 2,
+   "title": "Sorry, not working properly",
+   "text": "“Share wishlist” is ON, but nothing is displayed on the Wishlist page. None of the “Share on social media” options show up either. Custom style, the button “text hover” color has no effect, it displays the theme’s general default link color. Can’t customize the price font size. The product title is tiny and the price is huge.",
+   "date": "April 14, 2020 at 3:07 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-as-expected-16/",
+   "stars": 2,
+   "title": "Not working as expected",
+   "text": "Can’t remove products from the wishlist. Icons do not appear correctly.",
+   "date": "December 28, 2019 at 4:56 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/problem-with-yith-woocommerce-wishlist/",
+   "stars": 2,
+   "title": "Problem with YITH WooCommerce Wishlist",
+   "text": "Not supporting",
+   "date": "November 26, 2018 at 3:01 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-144/",
+   "stars": 2,
+   "title": "Bad",
+   "text": "It’s not working when I add a product in wishlist. It is changing the product status, but not showing in Wishlist Page!",
+   "date": "April 11, 2017 at 3:04 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/product-not-adding-in-wishlist-page/",
+   "stars": 2,
+   "title": "Product not adding in wishlist page",
+   "text": "It’s not working when I add a product in wishlist. It is changing the product status, but not showing in Wishlist Page!",
+   "date": "April 10, 2017 at 5:10 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/configured-product-doesnt-show-up-on-wishlist/",
+   "stars": 2,
+   "title": "configured product doesn't show up on wishlist",
+   "text": "Overall the plugin is ok a nice piece of work. Except that configured products from my ‘konfigurator’ (via WooCommerce attributes) are not showing up in the wishlist. It transfers only the basic-plain unconfigured condition. Please have check: http://www.mathezsoka.com/en/product-category/shop/configuration/ 🙁 M.",
+   "date": "March 6, 2015 at 9:06 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-over-https/",
+   "stars": 2,
+   "title": "Doesn't work over HTTPS",
+   "text": "Dear Sir or Madam, The plugin is incompatible with HTTPS. The previous version of the plugin worked over secure connecntion, now browsers are blocking JavaScript files. Please fix this and or use relative url // instead of http:// Yours Sincerely, Remzi Cavdar",
+   "date": "October 7, 2014 at 7:38 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/products-in-wishlist-displayed-without-tax/",
+   "stars": 2,
+   "title": "Products in wishlist displayed without tax",
+   "text": "My install of WooCommerce is set to display prices inclusive of tax, but prices in the wishlist are being displayed without tax. This is a major flaw which urgently needs rectifying. 🙁 I was going to give this a 5 star review as it otherwise does everything that I need!",
+   "date": "August 1, 2014 at 12:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-with-bad-support/",
+   "stars": 3,
+   "title": "Plugin with bad support",
+   "text": "If you have a lot of variants the plugin has bugs.",
+   "date": "August 30, 2021 at 9:19 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/there-are-some-labels-that-you-are-not-able-to-translate/",
+   "stars": 3,
+   "title": "There are some labels that you are not able to translate.",
+   "text": "There is a fair Panel to set up, but There are some labels that you are not able to translate and the options to set up some other things has a lack of the ideal situation.",
+   "date": "April 13, 2021 at 9:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/helpful-282/",
+   "stars": 3,
+   "title": "Helpful",
+   "text": "This plugin is very nice to use. I use the free version which is useful for a starting entrepreneur. The only drawback, I think, is that you can not insert a button anywhere in your menu and in the accounts of your customers that navigate to the wish list. With the free version, the customer can only find the wish list when they add something. If they then continue shopping, there is no icon in their account or menu to go back to the wish list. I have a Dutch webshop and the widget ensures that everything is translated, so that is also a plus.",
+   "date": "July 7, 2020 at 8:16 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bug-230/",
+   "stars": 3,
+   "title": "Bug",
+   "text": "Wishlist items and product got disappear",
+   "date": "November 26, 2018 at 3:16 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/was-great-when-it-wasnt-messing-with-my-attributes/",
+   "stars": 3,
+   "title": "Was great when it wasn’t messing with my attributes",
+   "text": "I was having a strange problem where my woocommerce attributes and variations wouldn’t save after updating my product. I went out looking for answers and it turned out that this wishlist plug in was the cause of my bug. I turned off all plug ins and slowly turned them on to see which was affecting my woocommerce, this was it. Just leaving a review to hopefully get this plug in with some updates to fix this issue. Was great when it wasn’t messing with my attributes!",
+   "date": "November 11, 2018 at 6:55 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-support-product-variations/",
+   "stars": 3,
+   "title": "Does not support product variations",
+   "text": "– Generally, nice job, BUT: – Does not support product variations – No one answers in the plugin support forum",
+   "date": "January 29, 2018 at 12:29 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-with-woocommerce-3-x/",
+   "stars": 3,
+   "title": "Now compatible with WooCommerce 3.x",
+   "text": "Installed this extension with another theme and it doesn’t display any products added to the Wish List. Fixed installed on 25th April. Moving an item from the wishlist to basket doesn’t decrease the wishlist count icon in the Layer Store theme.",
+   "date": "April 19, 2017 at 9:36 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/wishlist-doesnt-show-the-correct-of-items-added/",
+   "stars": 3,
+   "title": "Wishlist Doesn’t Show The Correct # of Items Added",
+   "text": "Hey there, when i add a product, the number against the wishlist icon doesnt change. however, while i click on it, it does show me all the products added to wishlist.",
+   "date": "January 9, 2016 at 6:41 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-so-far-7/",
+   "stars": 3,
+   "title": "good so far",
+   "text": "Plenty of customisation options, the button appears where it should but once the product is added to my wishlist i then click browse wishlist and it sends me to an error page stating doesn’t exist. Im guessing this page hasn’t been created so i will go check make sure it exists but this should be mandatory or at least give you the option to create a page just as woocommerce does when setting it up.",
+   "date": "August 22, 2015 at 4:12 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/wishlistview/",
+   "stars": 3,
+   "title": "wishlistview",
+   "text": "I make dedicated pages for wishlist name “wishlist” with slug “wishlist”. When i browse after add wishlist, the link always go to /wishlistview. when i change the slug into wishlistview, the link “browse wishlist” became /wishlistviewview. i already resave my permalink. someone can help me on this? thanks in advance.",
+   "date": "March 30, 2015 at 5:55 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/has-potential-12/",
+   "stars": 3,
+   "title": "Has Potential",
+   "text": "Well, after you click “add to wishlist” the link is broken. Yes there is a wishlist page, and it works, but somehow unless you put in the exact url of the wishlist it forwards to a broken link. And there is nowhere for me to change that. This plugin has potential…With some custom icon choices etc…Good luck to the developers. ^^",
+   "date": "March 6, 2015 at 8:39 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-for-simple-product-but-variable-product-not/",
+   "stars": 3,
+   "title": "Good for Simple Product but variable product not",
+   "text": "Normally simple Product its very useful but Variable Product its not work because if you add to wishlist in product page its not display any attribute like image,size,color and also add to cart button",
+   "date": "November 28, 2014 at 6:28 am",
+   "dev_replied": false
+  }
+ ]
+}
