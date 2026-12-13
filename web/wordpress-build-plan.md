@@ -347,3 +347,37 @@ Decided on 13 December 2026:
   - **Write the missing guides,** then link them from the side menu and topics.
   - "Ask on the forum" opens the waitlist until the WordPress.org forum exists.
   - **WordPress's own "Privacy Policy" draft page still exists.** In step 6, point Settings → Privacy at page 71 and remove the draft.
+
+### Step 6: site-wide setup (in progress, draft only)
+
+- **Settings (these apply to the whole site, live one included):**
+  - site title "Simplified Admin", tagline "The WooCommerce admin, made simple"
+  - timezone Europe/Amsterdam
+  - new comments off
+  - permalinks were already `/%postname%/`
+- **Site icon:** media 76, a 512px full-square version of the app icon from the logo kit. WordPress makes the favicon and the home-screen icon from it. The theme also adds the kit's SVG favicon (`assets/favicon.svg`).
+- **Cleanup:**
+  - "Sample Page" (2) is in the trash.
+  - WordPress's own "Privacy Policy" draft (3) is in the trash.
+  - Settings → Privacy now points at the new Privacy page (71).
+- **Form emails:** these forms now email the site's admin address, with reply-to set to the person who filled them in:
+  - Support contact (6), subject "Support: topic from name"
+  - Plugin conflict report (5)
+  - Partner program (4)
+  - The waitlist (3) only stores entries, so it doesn't send an email per signup.
+- **Analytics (GA4) with consent:**
+  - The measurement ID goes in the option `simplified_admin_ga4_id`. Without it, nothing is printed.
+  - With it, a small banner asks first. Google's script is only added after "Accept", and the choice is kept in the browser.
+  - "Cookie settings" in the footer opens the banner again. Declining after accepting stops GA and clears its `_ga` cookies.
+  - Tested with a dummy ID and Google's script blocked: no request before Accept, one after, none after Decline.
+- **SEO:**
+  - Every page has a meta description from its own copy (`rank_math_description`), and the homepage has a custom title.
+  - Rank Math picks these up once it is installed. The install is waiting for approval.
+- **Fixed:** on phones, the hero on Pricing, the homepage and other pages had no side padding. All pages now have 20px side margins at 390px.
+- **Moved to launch (step 8),** because they would change the live site or the cached preview now:
+  - Set the Home page (13) as the static front page, and switch `front-page.html` from the slug block to post-content.
+  - Turn on Speed Optimizer and set it up, then purge the cache.
+- **Still needed from you:**
+  - approve the Rank Math install
+  - the GA4 measurement ID (G-…)
+  - a decision on the "Get updates" newsletter
