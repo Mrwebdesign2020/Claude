@@ -92,7 +92,7 @@ for f in csv redirection rankmath htaccess nginx; do
 done
 if command -v nginx >/dev/null; then
   $W relaunch redirects --format=nginx > "$TMP/r.conf"
-  printf 'pid %s/n.pid; error_log %s/e.log; events {} http { server { listen 127.0.0.1:8099; include %s/r.conf; } }\n' "$TMP" "$TMP" "$TMP" > "$TMP/n.conf"
+  printf 'pid %s/n.pid; error_log %s/e.log; events {} http { access_log off; client_body_temp_path %s/t; server { listen 127.0.0.1:8099; include %s/r.conf; } }\n' "$TMP" "$TMP" "$TMP" "$TMP" > "$TMP/n.conf"
   nginx -t -c "$TMP/n.conf" -p "$TMP" >/dev/null 2>&1 && ok "nginx accepts the rules" || fail "nginx rejects the rules" "$(nginx -t -c "$TMP/n.conf" -p "$TMP" 2>&1)"
 fi
 run $W relaunch pdf "$TMP/report.pdf" >/dev/null
