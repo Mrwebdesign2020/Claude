@@ -111,8 +111,71 @@ class RestSource implements SourceInterface {
 		return array( $this->url . '/wp-json' . $route, array() );
 	}
 
-	private function request( $method, $route, array $query = array(), $auth = true ) {
+	/** At most this many requests to the old store at the same time: a cheap host must cope. */
+	const PARALLEL = 8;
+
+	public function get_many( array $requests ) {
+		$out   = array();
+		$multi = self::multi_class();
+		if ( ! $multi || ( class_exists( 'WP_HTTP_Proxy' ) && ( new \WP_HTTP_Proxy() )->is_enabled() ) ) {
+			foreach ( $requests as $k => $r ) { // no parallel HTTP here: one by one
+				try {
+					$out[ $k ] = $this->get( $r[0], $r[1] ?? array() );
+				} catch ( SourceException $e ) {
+					$out[ $k ] = $e;
+				}
+			}
+			return $out;
+		}
 		self::check_url( $this->url );
+		foreach ( array_chunk( $requests, self::PARALLEL, true ) as $chunk ) {
+			$batch = array();
+			foreach ( $chunk as $k => $r ) {
+				list( $url, $args ) = $this->prepare( 'GET', $r[0], $r[1] ?? array() );
+				$batch[ $k ] = array(
+					'url'     => $url,
+					'headers' => $args['headers'],
+					'type'    => 'GET',
+					'options' => array(
+						'timeout'   => $args['timeout'],
+						'useragent' => $args['user-agent'],
+						'verify'    => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
+					),
+				);
+			}
+			$responses = $multi::request_multiple( $batch );
+			foreach ( $chunk as $k => $r ) {
+				$res = $responses[ $k ] ?? null;
+				try {
+					if ( ! is_object( $res ) || ! isset( $res->status_code ) ) {
+						$msg = is_object( $res ) && method_exists( $res, 'getMessage' ) ? $res->getMessage() : 'no answer';
+						/* translators: %s: error from the HTTP library */
+						throw new SourceException( sprintf( __( 'Could not reach the old store: %s', 'relaunch' ), $msg ), 'http_error' );
+					}
+					$out[ $k ] = $this->parse( 'GET', (int) $res->status_code, (string) $res->body, function ( $name ) use ( $res ) {
+						return (string) ( $res->headers[ $name ] ?? '' );
+					} );
+				} catch ( SourceException $e ) {
+					$out[ $k ] = $e;
+				}
+			}
+		}
+		return $out;
+	}
+
+	/** WordPress 6.2+ ships Requests 2 (namespaced); older versions the global Requests class. */
+	private static function multi_class() {
+		if ( class_exists( '\WpOrg\Requests\Requests' ) ) {
+			return '\WpOrg\Requests\Requests';
+		}
+		if ( class_exists( '\Requests' ) ) {
+			return '\Requests';
+		}
+		return null;
+	}
+
+	/** @return array [url, wp_remote_request args] */
+	private function prepare( $method, $route, array $query = array(), $auth = true ) {
 		list( $base, $extra ) = $this->endpoint( $route );
 		$query = array_merge( $extra, $query );
 		// Make every value a string first, so the signed values and the sent values are the same.
@@ -136,14 +199,27 @@ class RestSource implements SourceInterface {
 			'headers'    => $headers,
 			'user-agent' => 'Relaunch/' . ( defined( 'RELAUNCH_VERSION' ) ? RELAUNCH_VERSION : 'dev' ),
 		);
-		$res  = wp_remote_request( $url, $args );
+		return array( $url, $args );
+	}
 
+	private function request( $method, $route, array $query = array(), $auth = true ) {
+		self::check_url( $this->url );
+		list( $url, $args ) = $this->prepare( $method, $route, $query, $auth );
+		$res = wp_remote_request( $url, $args );
 		if ( is_wp_error( $res ) ) {
 			/* translators: %s: error from the HTTP library */
 			throw new SourceException( sprintf( __( 'Could not reach the old store: %s', 'relaunch' ), $res->get_error_message() ), 'http_error' );
 		}
-		$status = (int) wp_remote_retrieve_response_code( $res );
-		$body   = json_decode( wp_remote_retrieve_body( $res ), true );
+		return $this->parse( $method, (int) wp_remote_retrieve_response_code( $res ), wp_remote_retrieve_body( $res ), function ( $name ) use ( $res ) {
+			return (string) wp_remote_retrieve_header( $res, $name );
+		} );
+	}
+
+	/**
+	 * @param callable $header fn( name ) => header value or ''
+	 */
+	private function parse( $method, $status, $raw, callable $header ) {
+		$body = json_decode( $raw, true );
 
 		if ( $status >= 400 ) {
 			$code = is_array( $body ) && isset( $body['code'] ) ? $body['code'] : 'http_' . $status;
@@ -157,8 +233,8 @@ class RestSource implements SourceInterface {
 			throw new SourceException( __( 'The old store did not answer with JSON. Is this the right address?', 'relaunch' ), 'not_json', $status );
 		}
 
-		$total = wp_remote_retrieve_header( $res, 'x-wp-total' );
-		$pages = wp_remote_retrieve_header( $res, 'x-wp-totalpages' );
+		$total = $header( 'x-wp-total' );
+		$pages = $header( 'x-wp-totalpages' );
 		return array(
 			'body'        => $body,
 			'total'       => '' === $total ? null : (int) $total,

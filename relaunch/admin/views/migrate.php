@@ -79,6 +79,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 				<li><strong><?php echo $n( $trial['categories_new'] ); ?></strong> <?php esc_html_e( 'new categories', 'relaunch' ); ?>, <strong><?php echo $n( $trial['terms_new'] ); ?></strong> <?php esc_html_e( 'new attribute terms', 'relaunch' ); ?></li>
 				<li><strong><?php echo $n( $trial['customers'] ); ?></strong> <?php esc_html_e( 'customers', 'relaunch' ); ?>, <strong><?php echo $n( $trial['orders'] ); ?></strong> <?php esc_html_e( 'orders with their refunds and notes', 'relaunch' ); ?> <span class="relaunch-muted"><?php esc_html_e( '(totals as they were; no stock or emails)', 'relaunch' ); ?></span></li>
 				<li><?php esc_html_e( 'Coupons with how often they were used, and product reviews with their ratings', 'relaunch' ); ?></li>
+				<li><?php esc_html_e( 'The order history in WooCommerce Analytics, so the reports start where the old store left off', 'relaunch' ); ?></li>
 			</ul>
 		<?php endif; ?>
 		<p class="relaunch-actions">
@@ -92,7 +93,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 // Progress per type for the current or last run.
 if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 	$c     = $state['counts'];
-	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'customers', 'orders', 'coupons', 'reviews', 'done' );
+	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'customers', 'orders', 'coupons', 'reviews', 'analytics', 'done' );
 	$at    = array_search( $state['step'], $steps, true );
 	$st    = function ( $step ) use ( $steps, $at, $status ) {
 		$i = array_search( $step, $steps, true );
@@ -118,6 +119,8 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 		array( __( 'Orders', 'relaunch' ), 'orders', sprintf( __( '%1$d of %2$d · %3$d new, %4$d updated · %5$d refunds, %6$d notes', 'relaunch' ), $state['done']['orders'] ?? 0, $state['totals']['orders'] ?? 0, $num( 'order', 'created' ), $num( 'order', 'updated' ), $num( 'refund', 'created' ), $num( 'note', 'created' ) ) ),
 		array( __( 'Coupons', 'relaunch' ), 'coupons', sprintf( __( '%1$d new, %2$d updated, %3$d already here', 'relaunch' ), $num( 'coupon', 'created' ), $num( 'coupon', 'updated' ), $num( 'coupon', 'matched' ) ) ),
 		array( __( 'Reviews', 'relaunch' ), 'reviews', sprintf( __( '%1$d new, %2$d updated', 'relaunch' ), $num( 'review', 'created' ), $num( 'review', 'updated' ) ) ),
+		/* translators: %d: number of orders */
+		array( __( 'Analytics', 'relaunch' ), 'analytics', sprintf( __( '%d orders in the reports', 'relaunch' ), $num( 'analytics', 'imported' ) ) ),
 	);
 	?>
 	<div class="relaunch-columns">

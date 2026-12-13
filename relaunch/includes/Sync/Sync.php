@@ -264,8 +264,9 @@ class Sync {
 			)
 		);
 		$w = new OrderWriter( $this->run_id(), $s['run']['tax_rates'] );
+		$extras = Migrator::order_extras( $this->source, (array) $res['body'] );
 		foreach ( (array) $res['body'] as $o ) {
-			$this->copy_order( $s, $w, $o, false );
+			$this->copy_order( $s, $w, $o, false, $extras[ $o['id'] ] );
 		}
 		$this->merge( $s, $w );
 		$total = (int) $res['total'];
@@ -292,7 +293,8 @@ class Sync {
 		$s['run'] = $s['run'] ?? array( 'stock' => array(), 'counts' => array(), 'log' => array() );
 		$rates    = array();
 		$w        = new OrderWriter( $this->run_id(), $rates );
-		$this->copy_order( $s, $w, $o, true );
+		$this->copy_order( $s, $w, $o, true, Migrator::order_extras( $this->source, array( $o ) )[ $o['id'] ] );
+		\Relaunch\Migrate\Analytics::import( $s['run']['analytics'] ?? array() );
 		if ( 'running' !== $s['status'] ) {
 			unset( $s['run'] );
 		}
@@ -300,7 +302,7 @@ class Sync {
 	}
 
 	/** One order from the old store: conflict check, missing customer, notes, refunds, write. */
-	private function copy_order( array &$s, OrderWriter $w, array $o, $force ) {
+	private function copy_order( array &$s, OrderWriter $w, array $o, $force, array $extras ) {
 		$known = IdMap::get( 'order', $o['id'] );
 		if ( ! $force && $known && $this->changed_here( $known ) ) {
 			$s['conflicts'][ $o['id'] ] = array( 'number' => $o['number'], 'new_id' => $known, 'at' => time() );
@@ -314,14 +316,10 @@ class Sync {
 				$w->customer( $c );
 			}
 		}
-		$notes   = (array) $this->source->get( "wc/v3/orders/{$o['id']}/notes", array( 'type' => 'any' ) )['body'];
-		$refunds = ! empty( $o['refunds'] ) ? (array) $this->source->get( "wc/v3/orders/{$o['id']}/refunds", array( 'per_page' => 100, 'dp' => Migrator::DP ) )['body'] : array();
-		usort( $notes, function ( $a, $b ) {
-			return $a['id'] - $b['id'];
-		} );
-		$id = $w->order( $o, $notes, $refunds );
+		$id = $w->order( $o, $extras['notes'], $extras['refunds'] );
 		if ( $id ) {
 			unset( $s['conflicts'][ $o['id'] ] );
+			$s['run']['analytics'][] = (int) $id;
 		}
 		// What sold changes stock: refresh those products below.
 		foreach ( $o['line_items'] as $li ) {
@@ -406,6 +404,7 @@ class Sync {
 	}
 
 	private function finish( array $s ) {
+		\Relaunch\Migrate\Analytics::import( array_unique( $s['run']['analytics'] ?? array() ) );
 		$run           = $s['run'];
 		$s['since']    = gmdate( 'Y-m-d\TH:i:s', strtotime( $run['until'] . ' UTC' ) - self::OVERLAP );
 		$s['last_at']  = time();

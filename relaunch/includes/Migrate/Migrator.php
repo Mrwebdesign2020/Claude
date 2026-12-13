@@ -392,18 +392,10 @@ class Migrator {
 	private function step_orders( array $s ) {
 		$res = $this->source->get( 'wc/v3/orders', array( 'per_page' => self::ORDER_BATCH, 'page' => $s['page'], 'status' => 'any', 'orderby' => 'id', 'order' => 'asc', 'dp' => self::DP ) );
 		$s['totals']['orders'] = (int) $res['total'];
-		$w = new OrderWriter( $s['run_id'], $s['tax_rates'] );
+		$w      = new OrderWriter( $s['run_id'], $s['tax_rates'] );
+		$extras = self::order_extras( $this->source, (array) $res['body'] );
 		foreach ( (array) $res['body'] as $o ) {
-			$notes   = (array) $this->source->get( "wc/v3/orders/{$o['id']}/notes", array( 'type' => 'any' ) )['body'];
-			$refunds = array();
-			if ( ! empty( $o['refunds'] ) ) {
-				$refunds = (array) $this->source->get( "wc/v3/orders/{$o['id']}/refunds", array( 'per_page' => 100, 'dp' => self::DP ) )['body'];
-			}
-			// Oldest note first, so the new store's note list reads the same.
-			usort( $notes, function ( $a, $b ) {
-				return $a['id'] - $b['id'];
-			} );
-			$w->order( $o, $notes, $refunds );
+			$w->order( $o, $extras[ $o['id'] ]['notes'], $extras[ $o['id'] ]['refunds'] );
 			$s['done']['orders']++;
 		}
 		$this->collect( $w );
@@ -415,6 +407,39 @@ class Migrator {
 			return $s;
 		}
 		return $this->next( $s, 'coupons', __( 'Coupons', 'relaunch' ), 94 );
+	}
+
+	/**
+	 * The notes and refunds of a page of orders, fetched side by side instead of one order
+	 * after the other: a page of 20 orders went from 20–40 requests in a row to a few rounds.
+	 *
+	 * @return array old order id => [notes (oldest first), refunds]
+	 * @throws SourceException When one of them fails: the step is retried as a whole.
+	 */
+	public static function order_extras( SourceInterface $source, array $orders ) {
+		$requests = array();
+		foreach ( $orders as $o ) {
+			$requests[ 'n' . $o['id'] ] = array( "wc/v3/orders/{$o['id']}/notes", array( 'type' => 'any' ) );
+			if ( ! empty( $o['refunds'] ) ) {
+				$requests[ 'r' . $o['id'] ] = array( "wc/v3/orders/{$o['id']}/refunds", array( 'per_page' => 100, 'dp' => self::DP ) );
+			}
+		}
+		$got = $source->get_many( $requests );
+		$out = array();
+		foreach ( $orders as $o ) {
+			foreach ( array( 'n', 'r' ) as $t ) {
+				if ( ( $got[ $t . $o['id'] ] ?? null ) instanceof SourceException ) {
+					throw $got[ $t . $o['id'] ];
+				}
+			}
+			$notes = (array) ( $got[ 'n' . $o['id'] ]['body'] ?? array() );
+			// Oldest note first, so the new store's note list reads the same.
+			usort( $notes, function ( $a, $b ) {
+				return $a['id'] - $b['id'];
+			} );
+			$out[ $o['id'] ] = array( 'notes' => $notes, 'refunds' => (array) ( $got[ 'r' . $o['id'] ]['body'] ?? array() ) );
+		}
+		return $out;
 	}
 
 	private function step_coupons( array $s ) {
@@ -459,6 +484,17 @@ class Migrator {
 		if ( $s['page'] < (int) $res['total_pages'] ) {
 			$s['page']++;
 			$s['progress'] = 96 + (int) ( 3 * $s['done']['reviews'] / max( 1, $s['totals']['reviews'] ) );
+			return $s;
+		}
+		return $this->next( $s, 'analytics', __( 'Order history in Analytics', 'relaunch' ), 99 );
+	}
+
+	private function step_analytics( array $s ) {
+		$ids = Analytics::available() ? Analytics::batch( $s['run_id'], $s['page'] ) : array();
+		$n   = Analytics::import( $ids );
+		$s['counts']['analytics']['imported'] = ( $s['counts']['analytics']['imported'] ?? 0 ) + $n;
+		if ( count( $ids ) === Analytics::BATCH ) {
+			$s['page']++;
 			return $s;
 		}
 		return $this->step_finish( $s );
