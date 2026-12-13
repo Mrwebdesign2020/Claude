@@ -348,7 +348,7 @@ Decided on 13 December 2026:
   - "Ask on the forum" opens the waitlist until the WordPress.org forum exists.
   - **WordPress's own "Privacy Policy" draft page still exists.** In step 6, point Settings → Privacy at page 71 and remove the draft.
 
-### Step 6: site-wide setup (in progress, draft only)
+### Step 6: site-wide setup (done, draft only; GA4 skipped for now)
 
 - **Settings (these apply to the whole site, live one included):**
   - site title "Simplified Admin", tagline "The WooCommerce admin, made simple"
@@ -387,4 +387,49 @@ Decided on 13 December 2026:
 - **Moved to launch (step 8),** because they would change the live site or the cached preview now:
   - Set the Home page (13) as the static front page, and switch `front-page.html` from the slug block to post-content.
   - Turn on Speed Optimizer and set it up, then purge the cache.
-- **Still needed from you:** the GA4 measurement ID (G-…).
+- **GA4: skipped for now.** When the measurement ID is ready, set the option `simplified_admin_ga4_id` and the banner and analytics switch on.
+
+### Step 7: checks before going live (done, draft only)
+
+- **How:**
+  - A Playwright script opened all 13 pages plus a missing URL at 1440, 768 and 390px (42 page views).
+  - It scrolled each page so lazy images load, then measured:
+    - sideways scroll, h1 count and headline lines
+    - broken images, missing alt text
+    - script errors, failed requests
+  - **Accessibility:** axe-core ran on each page at 1440 and 390, using the WCAG 2.1 A/AA rules and the best-practice rules.
+  - **Keyboard:** it tabbed through 60 stops on each page at 1440 and checked that each one shows a focus indicator.
+  - **Links:** every internal link and `#anchor` was opened to confirm it exists.
+  - **Speed:** Lighthouse (mobile) on the homepage, Pricing and a docs article.
+- **Fixed:**
+  - **Keyboard focus** didn't show on Fluent Forms fields and buttons. They now get a teal outline.
+  - **Contrast:**
+    - The starter-card text on Docs went from 4.0:1 to 5.1:1.
+    - The greyed-out menu items went from 2.5:1 to 5.4:1. Menu links are now ink, so unbuilt items still look different.
+  - **Links in body text** on the article and legal pages are underlined, so they don't rely on colour alone.
+  - **Sliders and code blocks** that scroll sideways can now get keyboard focus (`site.js` adds `tabindex` only while they scroll).
+  - **Landmarks:**
+    - The Read template's side columns are now `div`s; their menus are already labelled `nav`s.
+    - The changelog's side columns got labels.
+  - **Pricing:** the plan names were h3 with no h2 above them. They are now h2, with the same look.
+  - **Headlines on phones and tablets:**
+    - The homepage h1 is 34px, down from 46px.
+    - Big section headings are 26px.
+    - A heading written as "Line one.<br><span>Line two.</span>" flows as one sentence below 782px, so everything fits on two lines or fewer.
+    - The homepage intro sentence is now styled as a statement (`.sa-statement`, up to 34px, 880px wide). At 22 words it runs to 3 lines on desktop.
+  - **Footer:** "Agency plans" pointed to a missing anchor and now goes to `/pricing/#plans`.
+- **Result after fixes:**
+  - 0 issues on all 42 page views: no sideways scroll, broken images, script errors, axe violations or missing focus indicators.
+  - Every internal link and anchor resolves.
+  - Every "Get it free" / "Choose" button opens the waitlist (on all 14 pages).
+- **Lighthouse (mobile, preview, before Speed Optimizer):**
+
+  | Page | Performance | Accessibility | Best practices | SEO | LCP | Page weight |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Homepage | 99 | 100 | 100 | 69 | 1.5 s | 632 KiB |
+  | Pricing | 100 | 98 | 100 | 66 | 1.5 s | 500 KiB |
+  | Docs article | 99 | 100 | 100 | 66 | 1.6 s | 563 KiB |
+
+  - TBT is 0 ms and CLS is 0 on all three.
+  - SEO is low only because the pages are still private (`noindex`). Re-run after launch.
+- **Not tested:** sending the forms, because that creates entries and emails. After launch, send one test through Support and check that the email arrives.
