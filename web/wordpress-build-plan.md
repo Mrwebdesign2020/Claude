@@ -147,17 +147,19 @@ Every step ends with a preview link for you to check. I don't move on until you'
    - SiteGround Wizard is deactivated.
    - Ipsum stays installed as a fallback for a few weeks.
 
-## Decisions I need from you
+## Decisions
 
-| # | Decision | Why it matters | My suggestion |
+Decided on 13 December 2026:
+
+| # | Topic | Decision | Notes |
 | --- | --- | --- | --- |
-| 1 | Where do "Choose Store / Studio / Agency" buttons go? Which licensing or checkout provider? | Every plan button needs a real checkout link | Freemius (made for WordPress plugins, handles EU VAT). Lemon Squeezy is the alternative. |
-| 2 | Is the plugin live on WordPress.org yet? | "Get it free" needs its URL | Until it is, the button goes to a "Join the launch list" form |
-| 3 | Contact and conflict-report forms: which form plugin? | Support and Compatibility both have a form | Fluent Forms (free, GDPR-friendly, stores entries in WordPress) |
-| 4 | "Get updates" on Changelog: which newsletter tool? | The signup has to land somewhere | Your current email tool, or MailPoet inside WordPress |
-| 5 | SEO plugin | Titles, descriptions, social images | Slim SEO or Rank Math (free) |
-| 6 | Analytics | Measure installs and plan clicks without a cookie banner | Plausible, or Matomo on your own server |
-| 7 | Docs on the main site or a separate docs tool | Decided once; changing later is work | Main site for phase 1 |
+| 1 | Checkout | Freemius | Not set up yet. Until it is, every "Choose plan" button opens the waitlist popup. |
+| 2 | WordPress.org listing | Waiting for approval | Until it is approved, every "Get it free" button opens the waitlist popup. |
+| 3 | Forms | Fluent Forms | The waitlist, contact and conflict-report forms. Install waiting for approval. |
+| 4 | Newsletter for "Get updates" | Open | Can reuse the Fluent Forms waitlist list at first. |
+| 5 | SEO | Rank Math | Installed in step 6. |
+| 6 | Analytics | GA4 | GA4 sets cookies, so EU visitors need a consent banner (Consent Mode v2) before it loads. Set up in step 6. |
+| 7 | Docs | On the main site | Uses the Read template in step 5. |
 
 ## What I can and can't do through WPVibe
 
@@ -201,3 +203,30 @@ Every step ends with a preview link for you to check. I don't move on until you'
 - "Get it free" points to `/pricing/#free` until the WordPress.org URL exists (decision 2).
 - Checked at 1440 and 390px with a headless browser. The hero headline sits on two lines on desktop.
 - **Still to do for step 1:** install Inter (400, 500, 600) and IBM Plex Mono (400, 500) through the Font Library. The theme then points at those files in `/wp-content/uploads/fonts/`.
+
+### Step 2: homepage (done, draft only)
+- **Content:** the Home page (ID 13, slug `home`) holds every section of the trimmed Homepage v4 as normal blocks, so it can be edited in the block editor:
+  - the hero, with the product screen picture
+  - the 3 feature tabs: Simple view, Variations and White label
+  - pricing: the Free row and the 4 plan cards, with the guarantee line and a link to the compare table
+  - the FAQ (4 questions)
+  - the two-path "Get started" cards
+- **Draft-only setup:** the page stays private for now. `front-page` prints it through a small server block (`simplified-admin/page-content`), so the preview link shows it. At launch the page is published, set as the front page, and the template switches to Post Content.
+- **Pictures:** exported from Figma at 2x and uploaded to the media library (IDs 9–12), with alt text.
+- **Interaction:** `assets/js/site.js`, plain JavaScript, no library.
+  - The tabs have proper roles and arrow-key support.
+  - On phones the plan cards and the CTA cards become swipeable sliders, with dots.
+  - The waitlist popup is a native `<dialog>`. Every link to `#waitlist` opens it, and the plan the visitor clicked is preselected in the form.
+- **Waitlist popup:** a server block (`simplified-admin/waitlist`) in the footer part. It shows the Fluent Forms form whose ID is stored in the `simplified_admin_waitlist_form` option.
+- **Checked** on the preview at 1440 and 390px:
+  - tabs switch
+  - sliders and dots work
+  - the popup opens
+  - the FAQ opens and closes
+  - every image loads
+  - nothing scrolls sideways
+- **Open:**
+  - **Fluent Forms:** waiting for install approval. After that: the waitlist form (email, optional name, plan, consent with a link to the privacy page) and its ID in the option.
+  - **Fonts:** neither font is installed yet. The Font Library has no families and there are no font files in the media library. Until they are installed, visitors who don't have Inter on their own computer see the system font.
+  - **Pattern files:** new pattern files in `patterns/` did not load in the draft, so the dynamic parts are server blocks registered in `functions.php`.
+
