@@ -9,17 +9,24 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 W, H = 500, 512
 
 
-def panel(bg, seed, glow=0.45):
-    s = Scaled(W, H, k=2, seed=seed)
-    s.ui.field(bg, glow=(-200, -260), glow_size=(760, 640), glow_alpha=glow, bokeh=None)
+def panel(bg, seed, glow=0.45, w=W, h=H):
+    s = Scaled(w, h, k=2, seed=seed)
+    s.ui.field(bg, glow=(-200, -260), glow_size=(w + 260, h + 130), glow_alpha=glow, bokeh=None)
     s.ui.tint = '#7a4a3a' if bg == PINK else TEAL
     return s
 
 
+def finish(s, cw, ch, name):
+    """centre the 500 x 512 drawing on a cw x ch canvas, then save"""
+    dx, dy = (cw - W) / 2 * s.k, (ch - H) / 2 * s.k
+    for nm in list(s.ui.layers): s.ui.pose(nm, dx=dx, dy=dy)
+    s.save(f'{OUT}/{name}@2x.png')
+
+
 # ====================================================================== 1. Simple view
-def simple_view():
-    s = panel(PINK, 11)
-    s.ui.tint = '#c46a55'
+def simple_view(cw=W, ch=H, bg=PINK, name='tab-simple-view'):
+    s = panel(bg, 11, w=cw, h=ch)
+    s.ui.tint = '#c46a55' if bg == PINK else TEAL
     # the standard screen behind: 24 fields, faded
     s.layer('ghost', z=5)
     GX0, GY0, GX1, GY1 = 150, 34, 470, 400
@@ -72,12 +79,13 @@ def simple_view():
     s.glyph('arrow', PX + 51, 34, 15, INK, sw=2.4)
     s.text('6 fields', PX + 64, 34, 14, TEAL, 'bold', 'lm')
     s.end()
-    s.save(f'{OUT}/tab-simple-view@2x.png')
+    finish(s, cw, ch, name)
 
 
 # ====================================================================== 2. Variations
-def variations():
-    s = panel('#e3f0f0', 12)
+def variations(cw=W, ch=H, bg='#e3f0f0', fname='tab-variations'):
+    s = panel(bg, 12, w=cw, h=ch)
+    if bg == PINK: s.ui.tint = '#c46a55'
     s.layer('card', z=10)
     X0, Y0, X1, Y1 = 30, 40, 470, 386
     s.card(X0, Y0, X1 - X0, Y1 - Y0, r=16)
@@ -136,7 +144,7 @@ def variations():
     s.layer('cursor', z=30)
     cursor(s, BX1 - 50, BY0 + 34, 0.95)
     s.end()
-    s.save(f'{OUT}/tab-variations@2x.png')
+    finish(s, cw, ch, fname)
 
 
 # ====================================================================== 3. White label
@@ -206,6 +214,7 @@ def white_label():
     s.save(f'{OUT}/tab-white-label@2x.png')
 
 
-os.makedirs(OUT, exist_ok=True)
-simple_view(); variations(); white_label()
-print('saved', OUT)
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    simple_view(); variations(); white_label()
+    print('saved', OUT)

@@ -316,10 +316,10 @@ def step_logo(W=384, suffix=''):
 
 
 # ====================================================================== before / after
-def before_after():
-    W, H = 680, 398
+def before_after(H=398, bg='#e3f0f0', name='agencies-before-after'):
+    W = 680
     s = Scaled(W, H, k=2, seed=34)
-    s.ui.field('#e3f0f0', glow=(-200, -260), glow_size=(900, 700), glow_alpha=0.45, bokeh=None)
+    s.ui.field(bg, glow=(-200, -260), glow_size=(900, 700), glow_alpha=0.45, bokeh=None)
     s.ui.tint = TEAL
 
     def admin(x, y, w, h, title, items, keep, brand, head, logo, label, tag_col):
@@ -361,7 +361,8 @@ def before_after():
     s.chip(28, 370, '4 pages hidden for the client', GREY, size=11.5, pad=10)
     s.chip(652, 370, 'Their logo, their colours', CRIM, size=11.5, pad=10, anchor='r')
     s.end()
-    s.save(f'{OUT}/agencies-before-after@2x.png')
+    for nm in list(s.ui.layers): s.ui.pose(nm, dy=(H - 398) / 2 * s.k)
+    s.save(f'{OUT}/{name}@2x.png')
 
 
 def mobile():
@@ -370,13 +371,16 @@ def mobile():
         Image.open(f'{OUT}/{n}@2x.png').convert('RGB').resize(size, Image.LANCZOS).save(f'{OUT}/{n}-mobile@3x.png')
 
 
-os.makedirs(OUT, exist_ok=True)
-which = sys.argv[2:] or ['hero', 'tickets', 'steps', 'beforeafter']
+if __name__ != '__main__': which = []
+else:
+    os.makedirs(OUT, exist_ok=True)
+    which = sys.argv[2:] or ['hero', 'tickets', 'steps', 'beforeafter']
 if 'hero' in which: hero()
 if 'tickets' in which: tickets()
 if 'steps' in which:
     for W, suf in [(384, ''), (310, '-mobile')]:
         step_save(W, suf); step_apply(W, suf); step_logo(W, suf)
 if 'beforeafter' in which: before_after()
-mobile()
-print('saved', OUT)
+if which:
+    mobile()
+    print('saved', OUT)
