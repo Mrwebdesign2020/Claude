@@ -1,4 +1,4 @@
-# Beta guide: Simplified Admin for WooCommerce 0.11.0
+# Beta guide: Simplified Admin for WooCommerce 0.11.1
 
 Two weeks on 3–5 client stores before 1.0. This guide is for whoever runs the
 beta on a store: what to install, what to try, what to send back and how to
@@ -36,7 +36,7 @@ Avoid stores that are mid-launch or mid-sale.
 4. Usage data: the plugin asks once whether it may send anonymous usage data.
    Agree it with the store owner first (it is their store), then click Allow.
    Settings › Simplified Admin › Usage data shows exactly what is sent. The
-   first report arrives on the Usage page of the receiver site within the hour
+   first report arrives on the Usage page of simplified-admin.com within the hour
    (WP-Cron runs on the next visit to the store).
 
 Updating to a newer beta build: upload the new zip and choose

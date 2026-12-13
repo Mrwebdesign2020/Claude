@@ -2,10 +2,14 @@
 	"core": null,
 	"phpVersion": "8.2",
 	"testsEnvironment": false,
-	"plugins": [ ".", "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip" ],
+	"plugins": [
+		".",
+		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
+	],
 	"config": {
 		"WP_DEBUG": true,
-		"SCRIPT_DEBUG": true
+		"SCRIPT_DEBUG": true,
+		"SAWC_USAGE_ENDPOINT": ""
 	},
 	"port": 8888
 }

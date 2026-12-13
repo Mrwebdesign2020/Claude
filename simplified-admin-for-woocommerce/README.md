@@ -59,7 +59,7 @@ npm run test:e2e           # Playwright against BASE_URL (default http://localho
 
 Opt-in, anonymous, weekly (`includes/Usage`). `Report` builds the payload (pure, unit tested); `Usage` asks for opt-in, counts screen opens, classic switches, failed saves of `sawc/v1` and the setup time of new variable products, and sends the report from WP-Cron with a neutral user agent, so the site URL is not sent. Nothing is counted before opt-in.
 
-Reports go to `SAWC_USAGE_ENDPOINT` (set in the main plugin file, a `wp-config.php` define wins; empty turns the feature off). The receiver is the separate plugin `../sawc-usage-receiver`: install it on a WordPress site you control, copy the endpoint from its Usage page into `SAWC_USAGE_ENDPOINT`.
+Reports go to `SAWC_USAGE_ENDPOINT` (https://simplified-admin.com/wp-json/sawc-usage/v1/report, set in the main plugin file; a `wp-config.php` define wins; empty turns the feature off). The receiver is the separate plugin `../sawc-usage-receiver`: install it on a WordPress site you control, copy the endpoint from its Usage page into `SAWC_USAGE_ENDPOINT`.
 
 Test locally:
 

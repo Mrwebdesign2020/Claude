@@ -4,7 +4,7 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.11.0
+Stable tag: 0.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,7 +74,7 @@ WordPress naming stays the same (Plugins, Appearance, Settings), so developers a
 
 The plugin sends nothing unless an administrator opts in. After activation it asks once, on the Dashboard, Plugins, Products and Orders screens: "Allow" or "No thanks". The choice can be changed at any time in Settings › Simplified Admin › Usage data, which also shows the data exactly as it would be sent.
 
-With opt-in, a report is sent once a week to the plugin author's own server (mrwebdesign, the Netherlands). It contains:
+With opt-in, a report is sent once a week to the plugin author's own server, simplified-admin.com (run by mrwebdesign). It contains:
 
 * which screens of this plugin are opened, and how often;
 * how often people switch to a classic screen or the full WordPress menu, and back, and how many users are on them now;
@@ -162,6 +162,9 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 9. The Home dashboard.
 
 == Changelog ==
+
+= 0.11.1 =
+* Usage reports go to simplified-admin.com, after opt-in.
 
 = 0.11.0 =
 * Anonymous usage data, opt-in: once a week, which screens are used, where people switch back to the classic screens, failed saves and the time to set up a variable product. Nothing is sent without permission; Settings › Simplified Admin › Usage data shows exactly what is sent.
