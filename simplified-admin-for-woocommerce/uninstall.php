@@ -15,7 +15,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  * Deletes the settings of the current site.
  */
 function sawc_uninstall_site(): void {
-	foreach ( array( 'sawc_branding', 'sawc_menu', 'sawc_menu_catalog', 'sawc_swatches', 'sawc_usage', 'sawc_usage_id', 'sawc_usage_data' ) as $option ) {
+	foreach ( array( 'sawc_branding', 'sawc_menu', 'sawc_menu_catalog', 'sawc_setup', 'sawc_swatches', 'sawc_usage', 'sawc_usage_id', 'sawc_usage_data' ) as $option ) {
 		delete_option( $option );
 	}
 	wp_clear_scheduled_hook( 'sawc_usage_send' );
@@ -35,6 +35,6 @@ if ( is_multisite() ) {
 }
 
 // User meta is shared by all sites of a network.
-foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views', 'sawc_classic_orders' ) as $sawc_meta_key ) {
+foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views', 'sawc_classic_orders', 'sawc_setup_notice_dismissed', 'sawc_feedback_dismissed' ) as $sawc_meta_key ) {
 	delete_metadata( 'user', 0, $sawc_meta_key, '', true );
 }

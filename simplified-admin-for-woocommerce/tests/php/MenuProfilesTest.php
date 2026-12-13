@@ -189,6 +189,6 @@ final class MenuProfilesTest extends TestCase {
 		$this->assertSame( 'always', $by_id['dashboard']['group'] );
 		$this->assertSame( 'plugins', $by_id['plugin:wpseo_dashboard']['group'] );
 		$this->assertSame( 'Yoast SEO', $by_id['plugin:wpseo_dashboard']['label'] );
-		$this->assertSame( 'plugins', $by_id['plugin:woocommerce']['group'] );
+		$this->assertSame( 'shop', $by_id['plugin:woocommerce']['group'] );
 	}
 }

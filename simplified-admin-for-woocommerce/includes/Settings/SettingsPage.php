@@ -133,6 +133,7 @@ final class SettingsPage {
 			'emailsUrl'           => admin_url( 'admin.php?page=wc-settings&tab=email' ),
 			'tokens'              => ( new Branding() )->tokens(),
 			'usage'               => self::usage(),
+			'setupUrl'            => \SimplifiedAdmin\Setup\Setup::url(),
 		);
 	}
 

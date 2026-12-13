@@ -10,6 +10,10 @@ export type Branding = {
 	login: boolean;
 	emails: boolean;
 	menu_logo: number;
+	/** Logo on the login screen; 0 uses the Site Logo. */
+	login_logo: number;
+	/** Show only the name in the toolbar instead of "Howdy, name". */
+	howdy: boolean;
 };
 
 export type MenuProfile = {
@@ -24,6 +28,8 @@ export type MenuSettings = {
 	profiles: Record< string, MenuProfile >;
 	/** Roles that keep the "Full WordPress menu" link. */
 	toggle_roles: string[];
+	/** Users who keep the full menu whatever their roles. */
+	exempt_users: number[];
 };
 
 export type SwatchSettings = {
@@ -60,6 +66,8 @@ export type BootData = {
 	tokens: Tokens;
 	/** Null when usage data is off in this build. */
 	usage: UsageData | null;
+	/** The setup screen. */
+	setupUrl: string;
 };
 
 declare global {

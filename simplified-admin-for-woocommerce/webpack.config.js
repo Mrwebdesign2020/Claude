@@ -17,5 +17,6 @@ module.exports = {
 		order: path.resolve( __dirname, 'src/order/index.tsx' ),
 		home: path.resolve( __dirname, 'src/home/index.tsx' ),
 		swatches: path.resolve( __dirname, 'src/swatches/index.ts' ),
+		setup: path.resolve( __dirname, 'src/setup/index.tsx' ),
 	},
 };

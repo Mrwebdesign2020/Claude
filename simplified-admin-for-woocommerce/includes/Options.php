@@ -29,14 +29,16 @@ final class Options {
 	 */
 	public static function branding_defaults(): array {
 		return array(
-			'enabled'   => false,
-			'preset'    => 'wordpress',
-			'primary'   => Palette::DEFAULT_PRIMARY,
-			'sidebar'   => Palette::DEFAULT_SIDEBAR,
-			'scope'     => 'everyone',
-			'login'     => true,
-			'emails'    => false,
-			'menu_logo' => 0,
+			'enabled'    => false,
+			'preset'     => 'wordpress',
+			'primary'    => Palette::DEFAULT_PRIMARY,
+			'sidebar'    => Palette::DEFAULT_SIDEBAR,
+			'scope'      => 'everyone',
+			'login'      => true,
+			'emails'     => false,
+			'menu_logo'  => 0,
+			'login_logo' => 0,
+			'howdy'      => false,
 		);
 	}
 
@@ -89,17 +91,19 @@ final class Options {
 						'type'                 => 'object',
 						'additionalProperties' => false,
 						'properties'           => array(
-							'enabled'   => array( 'type' => 'boolean' ),
-							'preset'    => array( 'type' => 'string' ),
-							'primary'   => array( 'type' => 'string' ),
-							'sidebar'   => array( 'type' => 'string' ),
-							'scope'     => array(
+							'enabled'    => array( 'type' => 'boolean' ),
+							'preset'     => array( 'type' => 'string' ),
+							'primary'    => array( 'type' => 'string' ),
+							'sidebar'    => array( 'type' => 'string' ),
+							'scope'      => array(
 								'type' => 'string',
 								'enum' => array( 'everyone', 'choice' ),
 							),
-							'login'     => array( 'type' => 'boolean' ),
-							'emails'    => array( 'type' => 'boolean' ),
-							'menu_logo' => array( 'type' => 'integer' ),
+							'login'      => array( 'type' => 'boolean' ),
+							'emails'     => array( 'type' => 'boolean' ),
+							'menu_logo'  => array( 'type' => 'integer' ),
+							'login_logo' => array( 'type' => 'integer' ),
+							'howdy'      => array( 'type' => 'boolean' ),
 						),
 					),
 				),
@@ -139,6 +143,10 @@ final class Options {
 							'toggle_roles' => array(
 								'type'  => 'array',
 								'items' => array( 'type' => 'string' ),
+							),
+							'exempt_users' => array(
+								'type'  => 'array',
+								'items' => array( 'type' => 'integer' ),
 							),
 						),
 					),
@@ -238,14 +246,16 @@ final class Options {
 		$presets = array( 'brand', 'wordpress', 'modern', 'midnight', 'ocean', 'coffee' );
 
 		return array(
-			'enabled'   => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
-			'preset'    => in_array( $value['preset'] ?? '', $presets, true ) ? $value['preset'] : $defaults['preset'],
-			'primary'   => Palette::normalize( (string) ( $value['primary'] ?? '' ) ) ?? $defaults['primary'],
-			'sidebar'   => Palette::normalize( (string) ( $value['sidebar'] ?? '' ) ) ?? $defaults['sidebar'],
-			'scope'     => in_array( $value['scope'] ?? '', array( 'everyone', 'choice' ), true ) ? $value['scope'] : $defaults['scope'],
-			'login'     => (bool) ( $value['login'] ?? $defaults['login'] ),
-			'emails'    => (bool) ( $value['emails'] ?? $defaults['emails'] ),
-			'menu_logo' => max( 0, (int) ( $value['menu_logo'] ?? 0 ) ),
+			'enabled'    => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
+			'preset'     => in_array( $value['preset'] ?? '', $presets, true ) ? $value['preset'] : $defaults['preset'],
+			'primary'    => Palette::normalize( (string) ( $value['primary'] ?? '' ) ) ?? $defaults['primary'],
+			'sidebar'    => Palette::normalize( (string) ( $value['sidebar'] ?? '' ) ) ?? $defaults['sidebar'],
+			'scope'      => in_array( $value['scope'] ?? '', array( 'everyone', 'choice' ), true ) ? $value['scope'] : $defaults['scope'],
+			'login'      => (bool) ( $value['login'] ?? $defaults['login'] ),
+			'emails'     => (bool) ( $value['emails'] ?? $defaults['emails'] ),
+			'menu_logo'  => max( 0, (int) ( $value['menu_logo'] ?? 0 ) ),
+			'login_logo' => max( 0, (int) ( $value['login_logo'] ?? 0 ) ),
+			'howdy'      => (bool) ( $value['howdy'] ?? $defaults['howdy'] ),
 		);
 	}
 

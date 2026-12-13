@@ -5,13 +5,14 @@ import type { MenuSettings } from './types';
 type Props = {
 	menu: MenuSettings;
 	roles: { value: string; label: string }[];
+	setupUrl: string;
 	onChange: ( patch: Partial< MenuSettings > ) => void;
 };
 
 /**
  * Settings › Simplified Admin › Menu.
  */
-export function MenuTab( { menu, roles, onChange }: Props ) {
+export function MenuTab( { menu, roles, setupUrl, onChange }: Props ) {
 	const toggleRole = ( role: string, on: boolean ) =>
 		onChange( {
 			roles: on
@@ -20,65 +21,89 @@ export function MenuTab( { menu, roles, onChange }: Props ) {
 		} );
 
 	return (
-		<Card
-			title={ __(
-				'Simplified menu',
-				'simplified-admin-for-woocommerce'
-			) }
-			description={ __(
-				'Groups the admin menu into Store and Site, with WordPress names. Menu items from other plugins stay available under “Full WordPress menu” at the bottom of the menu.',
-				'simplified-admin-for-woocommerce'
-			) }
-		>
-			<Toggle
-				label={ __(
-					'Use the simplified menu',
-					'simplified-admin-for-woocommerce'
-				) }
-				help={ __(
-					'Each user can still switch to the full WordPress menu at any time.',
-					'simplified-admin-for-woocommerce'
-				) }
-				checked={ menu.enabled }
-				onChange={ ( enabled ) => onChange( { enabled } ) }
-			/>
-			<Field
-				label={ __(
-					'Who gets the simplified menu',
-					'simplified-admin-for-woocommerce'
-				) }
-				help={ __(
-					'Other roles keep the standard WordPress menu.',
+		<>
+			<Card
+				title={ __( 'Setup', 'simplified-admin-for-woocommerce' ) }
+				description={ __(
+					'Pick a ready-made menu for your clients or for your own shop, and choose which roles get it.',
 					'simplified-admin-for-woocommerce'
 				) }
 			>
-				<fieldset
-					className="sawc-checklist"
-					disabled={ ! menu.enabled }
+				<a
+					className="sawc-button sawc-button--secondary"
+					href={ setupUrl }
 				>
-					<legend className="screen-reader-text">
-						{ __(
-							'User roles',
-							'simplified-admin-for-woocommerce'
-						) }
-					</legend>
-					{ roles.map( ( role ) => (
-						<label
-							key={ role.value }
-							className="sawc-checklist__item"
-						>
-							<input
-								type="checkbox"
-								checked={ menu.roles.includes( role.value ) }
-								onChange={ ( e ) =>
-									toggleRole( role.value, e.target.checked )
-								}
-							/>
-							{ role.label }
-						</label>
-					) ) }
-				</fieldset>
-			</Field>
-		</Card>
+					{ __(
+						'Run setup again',
+						'simplified-admin-for-woocommerce'
+					) }
+				</a>
+			</Card>
+			<Card
+				title={ __(
+					'Simplified menu',
+					'simplified-admin-for-woocommerce'
+				) }
+				description={ __(
+					'Groups the admin menu into Store and Site, with WordPress names. Menu items from other plugins stay available under “Full WordPress menu” at the bottom of the menu.',
+					'simplified-admin-for-woocommerce'
+				) }
+			>
+				<Toggle
+					label={ __(
+						'Use the simplified menu',
+						'simplified-admin-for-woocommerce'
+					) }
+					help={ __(
+						'Users can switch to the full WordPress menu, unless setup turned that off for their role.',
+						'simplified-admin-for-woocommerce'
+					) }
+					checked={ menu.enabled }
+					onChange={ ( enabled ) => onChange( { enabled } ) }
+				/>
+				<Field
+					label={ __(
+						'Who gets the simplified menu',
+						'simplified-admin-for-woocommerce'
+					) }
+					help={ __(
+						'Other roles keep the standard WordPress menu.',
+						'simplified-admin-for-woocommerce'
+					) }
+				>
+					<fieldset
+						className="sawc-checklist"
+						disabled={ ! menu.enabled }
+					>
+						<legend className="screen-reader-text">
+							{ __(
+								'User roles',
+								'simplified-admin-for-woocommerce'
+							) }
+						</legend>
+						{ roles.map( ( role ) => (
+							<label
+								key={ role.value }
+								className="sawc-checklist__item"
+							>
+								<input
+									type="checkbox"
+									checked={ menu.roles.includes(
+										role.value
+									) }
+									onChange={ ( e ) =>
+										toggleRole(
+											role.value,
+											e.target.checked
+										)
+									}
+								/>
+								{ role.label }
+							</label>
+						) ) }
+					</fieldset>
+				</Field>
+			</Card>
+		</>
 	);
 }

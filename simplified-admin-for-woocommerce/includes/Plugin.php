@@ -15,6 +15,7 @@ use SimplifiedAdmin\Orders\OrderList;
 use SimplifiedAdmin\Products\ProductEditor;
 use SimplifiedAdmin\Products\ProductList;
 use SimplifiedAdmin\Settings\SettingsPage;
+use SimplifiedAdmin\Setup\Setup;
 use SimplifiedAdmin\Storefront\Swatches;
 use SimplifiedAdmin\Usage\Usage;
 use SimplifiedAdmin\Variations\Editor;
@@ -46,6 +47,7 @@ final class Plugin {
 		( new Menu() )->register();
 		( new Branding() )->register();
 		( new SettingsPage() )->register();
+		( new Setup() )->register();
 		( new Editor() )->register();
 		( new ProductEditor() )->register();
 		( new ProductList() )->register();

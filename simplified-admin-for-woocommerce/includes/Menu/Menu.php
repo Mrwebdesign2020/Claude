@@ -100,7 +100,7 @@ final class Menu {
 	private function profile(): ?array {
 		if ( false === $this->profile ) {
 			$user          = wp_get_current_user();
-			$this->profile = $user->exists() ? Profiles::for_roles( Options::menu(), (array) $user->roles ) : null;
+			$this->profile = $user->exists() ? Profiles::for_roles( Options::menu(), (array) $user->roles, (int) $user->ID ) : null;
 		}
 		return $this->profile;
 	}

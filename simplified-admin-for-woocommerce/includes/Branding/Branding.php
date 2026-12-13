@@ -38,6 +38,7 @@ final class Branding {
 		add_action( 'login_enqueue_scripts', array( $this, 'login_styles' ) );
 		add_filter( 'login_headerurl', array( $this, 'login_url' ) );
 		add_filter( 'login_headertext', array( $this, 'login_text' ) );
+		add_action( 'admin_bar_menu', array( $this, 'replace_howdy' ), 9999 );
 
 		add_filter( 'pre_option_woocommerce_email_base_color', array( $this, 'email_base_color' ) );
 		add_filter( 'pre_option_woocommerce_email_header_image', array( $this, 'email_header_image' ) );
@@ -171,7 +172,9 @@ final class Branding {
 			return;
 		}
 		$tokens = $this->tokens();
-		$logo   = self::site_logo_url();
+		$login  = (int) $this->settings()['login_logo'];
+		$logo   = $login ? (string) wp_get_attachment_image_url( $login, 'medium' ) : '';
+		$logo   = '' !== $logo ? $logo : self::site_logo_url();
 
 		$css = self::css_variables( $tokens );
 		if ( '' !== $logo ) {
@@ -189,6 +192,30 @@ final class Branding {
 		wp_register_style( 'sawc-login', false, array(), SAWC_VERSION );
 		wp_enqueue_style( 'sawc-login' );
 		wp_add_inline_style( 'sawc-login', $css );
+	}
+
+	/**
+	 * Shows just the user's name in the toolbar instead of "Howdy, name".
+	 *
+	 * @param \WP_Admin_Bar $bar The toolbar.
+	 */
+	public function replace_howdy( $bar ): void {
+		$settings = $this->settings();
+		if ( ! $settings['enabled'] || ! $settings['howdy'] || ! is_object( $bar ) ) {
+			return;
+		}
+		$node = $bar->get_node( 'my-account' );
+		$user = wp_get_current_user();
+		if ( ! $node || ! $user->exists() ) {
+			return;
+		}
+		$avatar = get_avatar( $user->ID, 26 );
+		$bar->add_node(
+			array(
+				'id'    => 'my-account',
+				'title' => '<span class="display-name">' . esc_html( $user->display_name ) . '</span>' . ( $avatar ? $avatar : '' ),
+			)
+		);
 	}
 
 	/**

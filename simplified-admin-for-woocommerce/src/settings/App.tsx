@@ -228,6 +228,7 @@ export function App( { initial }: { initial: BootData } ) {
 						<MenuTab
 							menu={ state.menu }
 							roles={ initial.roles }
+							setupUrl={ initial.setupUrl }
 							onChange={ setMenu }
 						/>
 					) }

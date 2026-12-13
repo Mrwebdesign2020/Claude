@@ -29,7 +29,13 @@ define( 'SAWC_URL', plugin_dir_url( __FILE__ ) );
 // A define in wp-config.php wins; empty turns usage data off.
 defined( 'SAWC_USAGE_ENDPOINT' ) || define( 'SAWC_USAGE_ENDPOINT', 'https://simplified-admin.com/wp-json/sawc-usage/v1/report' );
 
+// Booking page for the feedback call offered at the end of setup. Empty hides the offer.
+defined( 'SAWC_FEEDBACK_CALL_URL' ) || define( 'SAWC_FEEDBACK_CALL_URL', '' );
+
 require_once SAWC_DIR . 'includes/autoload.php';
+
+// A new site opens the setup screen once after activation.
+register_activation_hook( __FILE__, array( \SimplifiedAdmin\Setup\Setup::class, 'activate' ) );
 
 // Tell WooCommerce which of its features this plugin works with.
 add_action(

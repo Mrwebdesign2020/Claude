@@ -88,7 +88,11 @@ final class Catalog {
 			}
 		}
 
-		$group_of = array( Presets::ALWAYS => 'always' );
+		// WooCommerce's own top-level menu belongs with the shop items.
+		$group_of = array(
+			Presets::ALWAYS                     => 'always',
+			Presets::plugin_id( 'woocommerce' ) => 'shop',
+		);
 		foreach ( Presets::groups() as $group => $ids ) {
 			foreach ( $ids as $id ) {
 				$group_of[ $id ] = $group;

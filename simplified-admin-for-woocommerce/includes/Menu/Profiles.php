@@ -7,6 +7,8 @@
  *   roles        string[]  roles that get the simplified menu (kept for the settings screen and older code)
  *   profiles     role => { preset, items }
  *   toggle_roles string[]  roles that keep the "Full WordPress menu" link
+ *   exempt_users int[]     users who keep the full menu whatever their roles (the
+ *                          administrator who ran setup)
  *
  * Settings saved before profiles existed hold only "enabled" and "roles".
  * Each of those roles gets the "classic" preset and keeps the link, so the
@@ -33,7 +35,7 @@ final class Profiles {
 	 * @param array<string, mixed> $value         Raw option.
 	 * @param string[]             $default_roles Roles used when none are stored.
 	 * @param string[]             $core_ids      Ids from MenuSpec::items().
-	 * @return array{enabled: bool, roles: string[], profiles: array<string, array{preset: string, items: string[]}>, toggle_roles: string[]}
+	 * @return array{enabled: bool, roles: string[], profiles: array<string, array{preset: string, items: string[]}>, toggle_roles: string[], exempt_users: int[]}
 	 */
 	public static function normalize( array $value, array $default_roles, array $core_ids ): array {
 		$roles = self::clean_roles( isset( $value['roles'] ) && is_array( $value['roles'] ) ? $value['roles'] : $default_roles );
@@ -66,6 +68,7 @@ final class Profiles {
 			'roles'        => $roles,
 			'profiles'     => $profiles,
 			'toggle_roles' => $toggle,
+			'exempt_users' => self::clean_users( $value['exempt_users'] ?? array() ),
 		);
 	}
 
@@ -75,9 +78,13 @@ final class Profiles {
 	 *
 	 * @param array<string, mixed> $settings   Normalised option.
 	 * @param string[]             $user_roles The user's roles.
+	 * @param int                  $user_id    The user, for exempt_users; 0 to skip that check.
 	 * @return array{items: string[], toggle: bool}|null Null when no role of the user is simplified.
 	 */
-	public static function for_roles( array $settings, array $user_roles ): ?array {
+	public static function for_roles( array $settings, array $user_roles, int $user_id = 0 ): ?array {
+		if ( $user_id && in_array( $user_id, (array) ( $settings['exempt_users'] ?? array() ), true ) ) {
+			return null;
+		}
 		$items  = array();
 		$found  = false;
 		$toggle = false;
@@ -137,5 +144,22 @@ final class Profiles {
 			}
 		}
 		return $clean;
+	}
+
+	/**
+	 * User ids as positive integers, without duplicates.
+	 *
+	 * @param mixed $users Raw value.
+	 * @return int[]
+	 */
+	private static function clean_users( $users ): array {
+		$clean = array();
+		foreach ( is_array( $users ) ? $users : array() as $user ) {
+			$user = (int) $user;
+			if ( $user > 0 && ! in_array( $user, $clean, true ) ) {
+				$clean[] = $user;
+			}
+		}
+		return array_slice( $clean, 0, 50 );
 	}
 }
