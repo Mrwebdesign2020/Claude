@@ -171,3 +171,33 @@ Every step ends with a preview link for you to check. I don't move on until you'
   - upload font files directly. The Font Library click covers this.
   - take the SiteGround backup. You do this in Site Tools; it takes one click.
 - **Your call:** publishing the theme, installing plugins, and deleting anything.
+
+## Progress
+
+### Step 1: foundation (done, draft only)
+- The draft theme "Simplified Admin" (`simplified-admin-wpvibe-draft`) is a block theme. The live site still runs Ipsum.
+- `theme.json`:
+  - the brand palette (9 colors)
+  - Inter and IBM Plex Mono
+  - a fluid type scale from 12 to 72px
+  - spacing from 4 to 96px
+  - content width 720px and wide width 1376px
+  - pill buttons with a white "outline" style
+  - the Details block styled as the FAQ and accordion card
+- **Header part:**
+  - the logo (from `logo/kit/masters`, in `assets/logo.svg`)
+  - the 4 nav links and Get it free
+  - it stays at the top while scrolling
+  - on mobile it becomes a menu button
+- **Footer part:**
+  - the logo, the line about the plugin, and Get it free
+  - the Product, For agencies, Help and Legal columns
+  - the trademark line
+- **Templates:**
+  - `front-page`: hero only for now
+  - `page`
+  - `404`
+  - `index`
+- "Get it free" points to `/pricing/#free` until the WordPress.org URL exists (decision 2).
+- Checked at 1440 and 390px with a headless browser. The hero headline sits on two lines on desktop.
+- **Still to do for step 1:** install Inter (400, 500, 600) and IBM Plex Mono (400, 500) through the Font Library. The theme then points at those files in `/wp-content/uploads/fonts/`.
