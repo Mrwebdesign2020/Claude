@@ -6,6 +6,8 @@ Working name: **Relaunch**. Status: draft spec, 13 December 2026.
 
 An agency rebuilds a client's WooCommerce store. Version 1 moves products, customers and orders from the old live store into the new store, even when the new design changed the data structure (new custom fields, rebuilt attributes, new categories). It scans the old store, suggests a field mapping, does a trial run, migrates without touching the old store, keeps new orders in sync until go-live, then checks that nothing was lost and produces redirects for changed URLs.
 
+**Version 1.1** extends the same flow to all WordPress content: after the scan, the agency chooses which post types to bring along (posts, pages, custom post types such as vacancies, properties or team members), with their custom fields, taxonomies and media. Version 1.0 prepares for this: the source agent reads any post type, and the scan report already lists them. See "Version 1.1: WordPress content".
+
 ## Who it is for
 
 - **User:** the agency developer or project lead doing the relaunch. Not the store owner.
@@ -26,7 +28,8 @@ An agency rebuilds a client's WooCommerce store. Version 1 moves products, custo
 | Subscriptions, bookings, memberships | Each has its own data model. Detect and warn only. |
 | Product bundles and composite products | Detect and warn only. |
 | Multilingual stores (WPML, Polylang) | Detect and warn. **First addition in v1.1** if pilots need it. |
-| Pages, blog posts, menus, theme settings | Not store data. Other tools do this. |
+| Pages, blog posts, custom post types | **Migration comes in v1.1** (see "Version 1.1: WordPress content"). In 1.0 the scan report lists them with counts and fields. |
+| Menus, widgets, theme and plugin settings | Belong to the new build, not to the content. Not planned. |
 | Saved payment cards (payment tokens) | Can't be moved safely. Customers re-enter cards once. Shown as a warning. |
 | Custom tables from other plugins | Listed in the scan report so nobody is surprised. |
 | Multisite | Too rare for v1. |
@@ -37,6 +40,7 @@ An agency rebuilds a client's WooCommerce store. Version 1 moves products, custo
   - **Source agent** on the old store. Small, **read-only**, no settings, no dependencies. Runs on old setups: PHP 7.0+, WooCommerce 3.x+.
   - **Relaunch** on the new store. All screens, mapping and jobs live here. Needs PHP 7.4+ and WooCommerce 8+.
 - **Connecting:** Relaunch shows a one-time pairing key. Paste it into the source agent. After that, the new store reads from the old store through signed, HTTPS-only REST endpoints, in pages of 50–200 items.
+- **The source agent is content-agnostic from 1.0 on.** Its endpoints read any post type, taxonomy, user and attachment, with all metadata, not only WooCommerce data. Relaunch 1.0 uses only the store data, but 1.1 needs no new agent version, so agencies never have to update the agent on an old live site. See "Source agent endpoints" under "Technical notes".
 - **Fallback when the old store can't take a plugin** (locked hosting, very old WordPress): connect with read-only WooCommerce REST API keys instead. You get products, customers, orders and their custom fields, but not customer passwords or some plugin data. The screen says so.
 - **Background work** runs through Action Scheduler, which ships with WooCommerce, so it survives timeouts on cheap hosting. Big stores can also use WP-CLI: `wp relaunch migrate --run=<id>`.
 
@@ -57,6 +61,7 @@ This is useful on its own as a "store audit", before any migration is sold.
   - which plugin it probably comes from, recognised by known prefixes: Yoast, Rank Math, ACF, Product Feed, WPML and so on
 - **Attributes:** global versus per-product ("local"), with their values and how often each is used. Spots near-duplicates such as "Rood", "rood " and "Red".
 - **Warnings** for everything in "Not in version 1" that it finds, with counts.
+- **Other content on this site:** every public post type (posts, pages, custom post types) with counts per status, its taxonomies and its most used custom fields, and the page builder it was built with (Elementor, Divi, WPBakery, Gutenberg). Shown with the line "Content migration is coming in version 1.1". In the pilot this measures how often relaunches involve content.
 
 ### 3. Mapping
 The heart of the plugin.
@@ -124,6 +129,75 @@ The heart of the plugin.
 
 Works with both order storage types, HPOS and the older posts table, on either side, in any combination.
 
+## Version 1.1: WordPress content
+
+Planned for February–March 2027, after the pilot. Same seven steps, same safety rules, same check report and redirects. Why: the market research (`wp-gap-research/market/RELAUNCH-MARKET-SIZE.md` on branch `claude/eager-feynman-nr8flr`) estimates that agencies do about one WooCommerce relaunch a year but two to three WordPress relaunches with content worth moving. Content makes Relaunch a tool an agency uses every few months instead of once a year.
+
+### The agency chooses what comes along
+
+- After the scan, a **"What to bring along"** list shows every post type with its count: Products, Orders and Customers (ticked by default on a store), Posts, Pages, and each custom post type ("Vacatures: 340", "Projecten: 85").
+- Tick per post type, and per status (published, drafts, private). Post types can also be **merged or renamed**: old "nieuws" into new "posts", old "cases" into new "projecten".
+- Internal post types are never offered: revisions, menu items, templates, Action Scheduler and similar plugin internals.
+- A site without WooCommerce works too: Relaunch then only shows content. The WooCommerce requirement on the new site applies only when store data is selected.
+
+### Data in version 1.1
+
+| Type | Included |
+|---|---|
+| **Posts, pages, custom post types** | Title, content, excerpt, slug, status, dates, author, parent (page hierarchy), menu order, comment status, password protection, sticky posts. |
+| **Custom fields** | Through the same mapping step as product fields: every old field to a new field, with transforms. ACF field groups on the new site are read as targets, including repeaters and groups. |
+| **Taxonomies** | Categories, tags and custom taxonomies, with hierarchy and term meta. Terms can be merged or mapped like attribute values. |
+| **Media** | Featured images, images and files used in fields and content, with alt text and captions. Duplicates skipped by file hash, as for products. |
+| **Authors** | Users who wrote content, matched by email, or assigned to one chosen author. Passwords come over with the source agent. |
+| **SEO** | Yoast or Rank Math titles, descriptions and canonical URLs, as for products. |
+| **Comments** | Optional, per post type. |
+
+### ID references (the hardest part)
+
+Content refers to other content by ID: an ACF relationship field ("related projects"), a gallery, a file field, a featured image, a parent page, a block with an image ID. Those IDs change on the new site.
+
+- Fields with a known type are converted automatically through the ID table: ACF relationship, post object, page link, image, file, gallery, user and taxonomy fields, plus Yoast and Rank Math primary terms.
+- For unknown fields, the scan detects "looks like IDs" (numbers or lists of numbers that match existing items), and the mapping offers **"This field contains IDs of: [post type / media / users / terms]"**.
+- The trial run lists every reference it could not resolve ("12 references to items you didn't select"), with the choice to bring those items along or drop the reference.
+- Items are written in two passes: first all items, then all references, so the order never matters.
+
+### URLs in content
+
+- Links and image URLs inside content and text fields that point to the old domain are rewritten to the new item's URL or the new media file.
+- Gutenberg blocks: image and file IDs inside block attributes are converted too.
+- Shortcodes are copied as text and listed in the trial run, because their plugin may not exist on the new site.
+
+### Page builder layouts: detect and warn, don't convert
+
+Elementor, Divi and WPBakery layouts are stored as builder data that only works with the same builder and its widgets. A rebuild nearly always redesigns those pages. So:
+
+- The scan shows which content was built with a page builder.
+- Per post type, the agency chooses to bring the **plain text content** (the builder's text extracted as HTML), or **title, fields and taxonomies only**.
+- Builder data is never copied as is. It's listed in the trial run so nobody is surprised.
+
+### Check, redirects and sync
+
+- **Check report:** counts per post type and status, old against new; every selected item found on the new site; every reference resolved or listed; a spot check of 10 random items per post type side by side.
+- **Redirects:** every old URL of every selected post type and taxonomy archive → new URL, through the ID table. This matters more for content than for products: most of a site's search traffic lands on posts and pages.
+- **Sync until go-live:** new and changed items since the last run (by modified date), every 15 minutes, as for orders.
+
+### Not in version 1.1
+
+- Converting page builder layouts between builders, or into blocks.
+- Menus, widgets, theme and plugin settings.
+- Forms and their entries (Gravity Forms, WPForms, Contact Form 7). Detect and warn.
+- Multilingual content. Comes with multilingual support for store data.
+- Custom tables, except those of WooCommerce itself.
+
+### Hard cases for 1.1
+
+1. ID references in unknown fields and serialized data.
+2. Content with images that are hotlinked, resized versions (`-300x200.jpg`) or on a CDN.
+3. Old permalinks with dates or category bases that change on the new site (redirects).
+4. Very large blogs: 10,000+ posts with comments. Batches and WP-CLI, as for orders.
+5. Authors that don't exist on the new site.
+6. Duplicate slugs when content is merged into one post type.
+
 ## Safety rules (built in, not settings)
 
 1. **The old store is read-only.** The source agent has no endpoint that writes anything.
@@ -169,6 +243,12 @@ In order of how often they break real migrations:
   - `relaunch_log`: per item what happened and why
 - **Admin screens** in React with `@wordpress/components`, so it looks like WordPress.
 - **Test stores:** built with WooCommerce sample data plus generated edge cases (10k variations, broken images, serialized fields, HPOS and posts tables), run in wp-env or WordPress Playground.
+- **Source agent endpoints** (read-only, signed, paginated, from 1.0 on):
+  - `GET /types`: post types and taxonomies with counts per status, the most used meta keys, the detected page builder
+  - `GET /items?type=&status=&page=&modified_after=`: items of any post type with all metadata (serialized data unpacked), terms, author, parent and attachment URLs
+  - `GET /terms?taxonomy=`, `GET /users?ids=`, `GET /attachments?ids=`
+  - the store endpoints for products, customers (with password hash) and orders, which read HPOS and the posts table alike
+  - Always excluded: revisions, auto-drafts, transients, sessions and options. The agent never returns site settings or other users' data beyond authors and customers.
 - **WordPress.org rules:** the source agent can go on WordPress.org for trust and easy install. Migrations beyond the free tier use credits, checked against our server (see "Pricing and credits").
 
 ## Build order
@@ -181,6 +261,7 @@ In order of how often they break real migrations:
 | 4 | Sync until go-live | Removes the "staging is out of date" problem |
 | 5 | Check report and redirects | The proof that nothing got lost |
 | 6 | AI suggestions in the mapping | Saves time, not required |
+| 7 (v1.1) | WordPress content: post type choice, general writer, ID references, URLs in content, checks and redirects per post type | Yes: Relaunch for every rebuild, not only stores |
 
 ## How we know the pilot worked
 
@@ -299,6 +380,7 @@ Relaunch credits can be added to a Simplified Admin agency plan as a **yearly re
 3. Do agencies pass the migration cost on to their client?
 4. Pay per migration or prepay: which do they choose when shown real prices?
 5. Is the ÷5 weighting for variations fair on real stores, and are the tier boundaries in the right place?
+6. **Content (v1.1):** how do content items count towards store size? Most content sites stay well below 5,000 items, so a blog relaunch would always land in the smallest paid tier. Test whether agencies expect a cheaper content-only option, a higher free limit for content, or the same tiers.
 
 ## Open questions
 
@@ -308,3 +390,4 @@ Relaunch credits can be added to a Simplified Admin agency plan as a **yearly re
 4. AI: agency's own key in v1, or through our server from the start?
 5. Name: "Relaunch" is a working name. Check for conflicts before using it publicly.
 6. Pricing: see "What the pilot must answer" under "Pricing and credits".
+7. Content in v1.1: in the pilot, how many relaunches had content worth moving (from the scan's "Other content" list), which post types, and which page builder? This decides the order of the 1.1 work.
