@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap to 10K MRR</title>
+<meta name="claude:search" content="A 12-month marketing roadmap that takes a WooCommerce admin plugin from launch to 10K monthly recurring revenue, built in public without the founder's face or name. It covers which platforms to use, where to launch, faceless content formats, monthly MRR targets and lessons from interviews with solo SaaS founders. Calm teal-and-paper document with a stepped revenue chart, phase timeline and channel ranking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F2,#111416);--card:light-dark(#fff,#1a1f22);--ink:light-dark(#16181D,#EEF1F1);--mut:light-dark(#5B6670,#A4B0B8);--teal:#0B5C63;--tl:light-dark(#E3F0F0,#16302f);--blush:light-dark(#FFE3DD,#3a2522);--berry:light-dark(#A3123F,#ff7a9c);--line:light-dark(#e4e0da,#2a3135)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+h2{font-size:clamp(26px,3.4vw,38px);max-width:24ch;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.mut{color:var(--mut)}
+.small{font-size:13.5px}
+/* hero */
+.hero{background:var(--teal);color:#fff}
+.hero .mut{color:#cfe3e3}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
+.lede{font-size:18px;margin-top:18px;color:#e6f2f2}
+.do{margin-top:22px;background:#fff;color:#16181D;border-radius:14px;padding:18px 20px}
+.do b{color:var(--teal)}
+.do ol{margin:8px 0 0;padding-left:20px}.do li{margin:4px 0}
+.chart{background:#0a4f55;border-radius:16px;padding:18px 18px 12px}
+#mrr{width:100%;height:300px;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:10px}
+.keys div{font-size:14px;color:#cfe3e3}.keys b{display:block;font-size:26px;color:#fff;letter-spacing:-.01em}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav a{flex:none;text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:999px;color:var(--mut)}
+nav a:hover,nav a:focus-visible{background:var(--tl);color:var(--ink);outline:none}
+@media(max-width:900px){nav{position:static}}
+/* generic */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px}.card li{margin:5px 0}
+.tint{background:var(--tl)}
+.warm{background:var(--blush)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tl);color:var(--ink);margin-bottom:10px}
+.tag.b{background:var(--blush)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+/* phases */
+.phase{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.phase .when{font-weight:600}
+.phase .goal{font-size:34px;font-weight:700;color:var(--teal);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+:root[data-theme=dark] .phase .goal{color:#7fd0d4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phase .goal{color:#7fd0d4}}
+.phase .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.phase ul{margin:6px 0 0;padding-left:18px}.phase li{margin:5px 0}
+@media(max-width:640px){.phase{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* bars */
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:14px;align-items:center}
+.bar .t{height:30px;background:var(--tl);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--teal);border-radius:8px}
+.bar .n{font-weight:600}.bar .n span{display:block;font-weight:400;font-size:13.5px;color:var(--mut)}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-weight:600;background:var(--tl)}
+td b{font-weight:600}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line);padding-inline:14px}}
+/* weekly */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.day b{display:block;color:var(--teal);margin-bottom:4px}
+:root[data-theme=dark] .day b{color:#7fd0d4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .day b{color:#7fd0d4}}
+.accent{color:var(--berry);font-weight:600}
+footer{border-top:1px solid var(--line)}
+html{scroll-padding-top:72px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <p class="mut small" style="margin-bottom:14px">Simplified Admin for WooCommerce · marketing plan, Dec 2026 to Dec 2027</p>
+   <h1>€10K MRR in 12 months, built in public by the brand, not by you</h1>
+   <p class="lede">Win agencies first, use WordPress.org as your free distribution engine, and let the product, its numbers and its changelog be the "founder". 150 agencies plus 300 store owners gets you there.</p>
+   <div class="do">
+    <b>Do these three things this month</b>
+    <ol>
+     <li>Set up the brand identity everywhere (handles, a separate email, a company name you can use in public) and cut every link to your agency.</li>
+     <li>Book 15 calls with agencies on care plans, offering free founding access in exchange for feedback.</li>
+     <li>Get the free plugin into review on WordPress.org. That listing is your launch platform, your SEO and your sales team.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="chart">
+   <svg id="mrr" role="img" aria-label="Target MRR by month, rising from zero in January 2027 to 10,000 euros in December 2027"></svg>
+   <div class="keys">
+    <div><b>€10,000</b>MRR target, Dec 2027</div>
+    <div><b>~450</b>paying customers</div>
+    <div><b>15k</b>active free installs</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#math">The math</a><a href="#anon">Staying anonymous</a><a href="#lessons">Founder lessons</a><a href="#channels">Platforms</a><a href="#content">Faceless content</a><a href="#launch">Where to launch</a><a href="#phases">The 12 months</a><a href="#week">Weekly rhythm</a><a href="#metrics">Metrics</a><a href="#avoid">Avoid</a>
+</div></nav>
+
+<main>
+
+<section class="band" id="math">
+ <div class="wrap">
+  <h2>The numbers: agencies carry two thirds of the revenue</h2>
+  <p class="mut">Your brand kit already says agencies first. The numbers agree: one agency is worth 5 to 10 store owners and churns far less, because it rolls you out to every client.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack">
+   <thead><tr><th>Plan (example pricing)</th><th class="num">Price / month</th><th class="num">Customers</th><th class="num">MRR</th><th>Where they come from</th></tr></thead>
+   <tbody id="mix"></tbody>
+  </table>
+  </div>
+  <p class="small mut" style="margin-top:10px">Example pricing to show the shape; set your own. Annual plans count as one twelfth per month. Offer annual at 2 months free: WordPress buyers expect yearly licences.</p>
+  <div class="grid3" style="margin-top:22px">
+   <div class="card tint"><h3>Free to paid</h3><p>WordPress.org plugins typically convert about 1–3% of active installs to paid. At 2%, 300 store owners need about 15,000 active installs.</p></div>
+   <div class="card tint"><h3>Agency pipeline</h3><p>150 agencies from roughly 1,500 agencies contacted or reached: around a 10% trial rate and a 60–70% trial-to-paid rate when onboarding is hands-on.</p></div>
+   <div class="card warm"><h3>The one number to watch</h3><p>Net new MRR per week. You need about <span class="accent">€200 a week</span> on average, growing from €50 in spring to €400+ in autumn.</p></div>
+  </div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="anon">
+ <div class="wrap">
+  <h2>Staying anonymous: the brand is the narrator</h2>
+  <p>Building in public works because people follow a story with real numbers. The story doesn't need a face. It needs a consistent voice, honest metrics and regular updates. Write as "we, the Simplified Admin team" or as a pseudonymous builder handle tied to the product.</p>
+  <div class="grid2" style="margin-top:18px">
+   <div class="card">
+    <span class="tag">Set up once</span>
+    <ul>
+     <li>Brand handles on X, Bluesky, Threads, LinkedIn (company page), Reddit, YouTube, Indie Hackers and WordPress.org, all registered with a product email address, never your agency one.</li>
+     <li>WordPress.org shows the plugin author's account. Create a brand account for it ("simplifiedadmin") and make it the committer.</li>
+     <li>WHOIS privacy on the domain, a separate Stripe or Paddle account with the brand as statement descriptor, a separate Google Workspace.</li>
+     <li>An open metrics page (MRR, customers, churn) on your site, fed live from Stripe or updated monthly. This is the heart of building in public.</li>
+     <li>No cross-posting from your agency accounts, no shared analytics or pixel IDs, no reused profile photos or bios.</li>
+    </ul>
+   </div>
+   <div class="card warm">
+    <span class="tag b">Know the limits</span>
+    <p>In the Netherlands and the EU, a business that sells online has to show its legal name, address and KVK number on its website and invoices. That means full anonymity isn't possible, but low visibility is.</p>
+    <ul>
+     <li>Sell through a BV with a neutral name, or through a merchant of record such as Paddle or Lemon Squeezy, which shows its own details on the invoice.</li>
+     <li>Use a business address service rather than your home address.</li>
+     <li>Accept that a determined person can find you. Aim for "not obviously connected", which is enough for marketing purposes.</li>
+     <li>Check the setup with your accountant before launch.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="card tint" style="margin-top:16px">
+   <h3>Your agency is still an asset, just a silent one</h3>
+   <p>Your brand kit says "an agency that uses it on real client stores". Keep that line. Use your own client stores as case studies ("a 6-person agency cut admin tickets by…") without naming the agency. Real usage without a name attached is still proof.</p>
+  </div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="lessons">
+ <div class="wrap">
+  <h2>What Starter Story's founders keep repeating, and what it means for you</h2>
+  <p class="mut">These are recurring patterns from Starter Story's interviews with solo founders of SaaS and micro SaaS products, applied to this plugin. They are themes that come up often, not quotes from particular episodes.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack">
+   <thead><tr><th>Pattern</th><th>What it means here</th></tr></thead>
+   <tbody id="lessonrows"></tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="channels">
+ <div class="wrap">
+  <h2>Platforms, ranked by how well they fit a faceless WooCommerce plugin</h2>
+  <p class="mut">Ranked on audience fit, whether it works without a face, and whether the effort compounds. Put 80% of your hours into the top four.</p>
+  <div class="bars" id="chbars" style="margin-top:22px"></div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="content">
+ <div class="wrap">
+  <h2>Faceless content: screens, numbers and words do the talking</h2>
+  <p>Never be on camera. Screen recordings, product UI, charts and text carry everything. If you want a voice on tutorials, use captions only, or a licensed AI voice and say so in the video description.</p>
+  <div class="grid3" style="margin-top:18px" id="formats"></div>
+  <div class="card tint" style="margin-top:16px">
+   <h3>One piece of work, seven posts</h3>
+   <p>Ship a feature, then: changelog entry, then a 30-second before/after screen recording (X, LinkedIn, YouTube Shorts, TikTok), then a 5–8 minute captioned tutorial (YouTube), then a blog post built around the same search phrase, then a WordPress.org readme update, then one line in the monthly build-in-public report, then an email to free users.</p>
+  </div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="launch">
+ <div class="wrap">
+  <h2>Where to launch: one long launch season, not one launch day</h2>
+  <p class="mut">Starter Story founders rarely credit a single launch for their growth. Launch in waves so that every wave sends traffic to a WordPress.org listing that keeps ranking afterwards.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack">
+   <thead><tr><th>Wave</th><th>When</th><th>Where</th><th>Why</th></tr></thead>
+   <tbody id="launchrows"></tbody>
+  </table>
+  </div>
+  <p class="small mut" style="margin-top:10px">Check each community's self-promotion rules before posting, and spend weeks being helpful there first. Newsletters and directories change often, so confirm they're still active.</p>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="phases">
+ <div class="wrap">
+  <h2>The 12 months, in five phases</h2>
+  <div id="phaselist" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="week">
+ <div class="wrap">
+  <h2>A weekly rhythm that fits around client work: about 10 hours</h2>
+  <div class="week" id="days" style="margin-top:18px"></div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="metrics">
+ <div class="wrap">
+  <h2>Measure five things, every Monday</h2>
+  <div class="grid3" id="kpis" style="margin-top:18px"></div>
+ </div>
+</section>
+
+<hr>
+
+<section class="band" id="avoid">
+ <div class="wrap">
+  <h2>What to skip</h2>
+  <div class="grid2" style="margin-top:18px">
+   <div class="card"><ul>
+    <li><b>Lifetime deals on AppSumo-style marketplaces.</b> Quick cash, but they bring support load with no recurring revenue, and they anchor your price low. If you do one, cap it at 100 agency seats.</li>
+    <li><b>Paid ads before €3K MRR.</b> WordPress plugin search ads are expensive and convert poorly until your onboarding is proven.</li>
+    <li><b>Hacker News as a main channel.</b> Wrong audience. A Show HN post is fine but expect little.</li>
+   </ul></div>
+   <div class="card"><ul>
+    <li><b>The words your brand kit bans:</b> "AI-powered", "revolutionary", "Shopify-killer", or "Woo" used as a name. They also break WordPress.org guidelines and Automattic's trademark rules.</li>
+    <li><b>Posting your agency's revenue or client names</b> in build-in-public updates. Those are the threads that lead back to you.</li>
+    <li><b>Five channels at half effort.</b> Two channels done every week beat six done now and then.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="band">
+ <div class="wrap small mut">
+  <p>Targets, pricing and conversion rates are planning assumptions, not forecasts. Review them every month against real numbers and move the plan, not the goal.</p>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s);
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mrr=[0,150,600,1400,2100,3000,3800,4700,5800,6900,8600,10000];
+
+const mix=[
+ ['Agency (25 client stores)',39,120,'Outreach, partners, agency communities'],
+ ['Agency Plus (unlimited, white label)',99,30,'Upgrades from Agency, referrals'],
+ ['Store Pro (1 store)',9,300,'WordPress.org free plugin, search, YouTube']
+];
+let tot=0;
+document.getElementById('mix').innerHTML=mix.map(r=>{const m=r[1]*r[2];tot+=m;return `<tr><td><b>${r[0]}</b></td><td class="num">€${r[1]}</td><td class="num">${r[2]}</td><td class="num">€${m.toLocaleString('en')}</td><td>${r[3]}</td></tr>`}).join('')+`<tr><td><b>Total</b></td><td></td><td class="num"><b>450</b></td><td class="num"><b>€${tot.toLocaleString('en')}</b></td><td></td></tr>`;
+
+const lessons=[
+ ['Pick a boring niche with proven demand','WooCommerce admin pain is old, widespread and people already pay to fix it with three separate plugins. That is good news: the demand exists, and the pitch "replace three plugins with one" is easy to understand.'],
+ ['Distribution matters more than features','Choose your channels before building more features. The plugin directory, YouTube search and agency communities are channels where buyers are already looking.'],
+ ['Ride a marketplace','Successful founders often grow on top of a platform\'s store (the Shopify App Store, the Chrome Web Store). For you that is WordPress.org, plus later the WooCommerce Marketplace. Treat the listing like a landing page: screenshots, a video, a readme with the right keywords, fast support replies, reviews.'],
+ ['Talk to customers before you write code','Do 15–20 agency calls before launch. Ask for the exact support emails their clients send, then use those words in your copy ("how do I add a size?").'],
+ ['Charge from day one, and charge businesses more','Agencies have budgets and pay for saved hours. Don\'t race to the bottom for store owners. The agency tier is your business; the free plugin is your marketing.'],
+ ['Build in public with real numbers','Monthly revenue reports and milestone posts ("first €1K MRR") are the formats that travel. The brand can post them, and the numbers are the hook, not the face.'],
+ ['SEO compounds while you sleep','Many solo founders credit search for most of their signups. Write for problem searches ("WooCommerce add variations in bulk", "simplify WooCommerce admin for clients") and comparison searches ("X alternative").'],
+ ['Do things that don\'t scale','Personally onboard each of the first 50 agencies, preferably by email or chat with a shared screen recording rather than a video call, which also keeps you anonymous.'],
+ ['Keep it small and profitable','No funding, no team. €10K MRR from a single product with almost no costs is the aim, so automate support docs and onboarding early.'],
+ ['Copy what already works','Study how successful WordPress plugin businesses grew: freemium on WordPress.org, YouTube tutorials, affiliates, Black Friday. Use the same playbook rather than inventing a new one.']
+];
+document.getElementById('lessonrows').innerHTML=lessons.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td></tr>`).join('');
+
+const ch=[
+ ['WordPress.org directory',100,'Free plugin, reviews, support forum. Your biggest channel.'],
+ ['SEO blog and docs',88,'Problem and comparison searches. Compounds over time.'],
+ ['YouTube (faceless tutorials)',82,'The second search engine for WordPress users. Captioned screen recordings.'],
+ ['Agency outreach and partners',80,'Cold email to agencies, hosting and agency-tool partners.'],
+ ['Reddit',62,'r/woocommerce, r/Wordpress, r/ProWordPress, r/webdev, r/SaaS, r/microsaas.'],
+ ['Facebook groups',58,'Big WooCommerce and WordPress agency groups. Answer questions, never pitch.'],
+ ['X / Bluesky (brand account)',52,'Where builders and WordPress professionals follow along: build log, metrics, clips.'],
+ ['Indie Hackers',45,'Milestone posts and revenue updates. Strong for the build-in-public story.'],
+ ['LinkedIn company page',40,'Agency owners. Case-study carousels, no face needed.'],
+ ['Email newsletter',70,'Owned list from free users and the waitlist. Converts best of all.']
+].sort((a,b)=>b[1]-a[1]);
+document.getElementById('chbars').innerHTML=ch.map(c=>`<div class="bar"><div class="n">${c[0]}<span>${c[2]}</span></div><div class="t" aria-hidden="true"><i style="width:${c[1]}%"></i></div></div>`).join('');
+
+const fm=[
+ ['Before/after clips','Messy WooCommerce variation screen, then Simplified Admin. 20–40 seconds, captions, no voice. Post on X, LinkedIn, Shorts, TikTok and Instagram Reels.'],
+ ['Monthly open report','"Month 4: €2,140 MRR, 61 customers, 2 churned, what worked." A text post or a simple chart image, on Indie Hackers, X, LinkedIn and your blog.'],
+ ['Captioned tutorials','"How to add a T-shirt in 6 colors and 5 sizes in WooCommerce". A screen recording with on-screen text or an AI voice. Each one targets a search phrase.'],
+ ['Teardown threads','"Why clients email you about WooCommerce, in 5 screenshots". Show the pain in the standard admin calmly, without bashing WooCommerce.'],
+ ['Changelog as content','Every release becomes a short post with a GIF. Shipping consistently is itself a form of building in public.'],
+ ['Agency case studies','Anonymised numbers from real client stores: tickets per month before and after, time to add a product. Turn them into a carousel and a blog post.']
+];
+document.getElementById('formats').innerHTML=fm.map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const ln=[
+ ['0. Soft launch','Feb 2027','WordPress.org free plugin, your waitlist, the 15 agencies you interviewed','Get the first reviews and fix onboarding before strangers arrive.'],
+ ['1. Builders','Mar 2027','Indie Hackers, r/SaaS, r/microsaas, r/SideProject, X/Bluesky build log, BetaList','Builders like the story and share it; this starts your build-in-public audience.'],
+ ['2. Product Hunt','Apr 2027 (Tuesday to Thursday)','Product Hunt with a 60-second faceless demo, brand maker account, a launch offer for agencies','Backlinks, a badge and a traffic spike. Line up your waitlist to visit on the day; don\'t buy upvotes.'],
+ ['3. WordPress world','Apr–May 2027','r/woocommerce, r/Wordpress, r/ProWordPress, WooCommerce and WordPress Facebook groups, the Post Status community, WordPress newsletters and news sites','Where your actual buyers are. Lead with a helpful post or tutorial, not an announcement.'],
+ ['4. Directories','May 2027','SaaSHub, AlternativeTo, G2, Capterra, Slant, WordPress plugin review blogs, "best WooCommerce plugins" listicles','Permanent backlinks and comparison traffic. Pitch listicle authors with a free agency licence.'],
+ ['5. Marketplace','Autumn 2027','The WooCommerce Marketplace (submit once you have reviews and stable releases)','A second marketplace in front of store owners. It takes a revenue share and has a review process.'],
+ ['6. Black Friday','Late Nov 2027','WordPress Black Friday deal roundups, your email list, partners','The biggest sales week of the year in WordPress. Sell annual agency plans at 30–40% off.']
+];
+document.getElementById('launchrows').innerHTML=ln.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const ph=[
+ ['Foundation','Dec 2026 – Jan 2027','€0',
+  ['Brand accounts, separate email, metrics page and waitlist page live','15–20 agency interviews; collect the exact client emails they get','Free plugin submitted to WordPress.org (the review queue can take weeks)'],
+  ['Write 5 cornerstone articles around search phrases','Record 3 captioned tutorials','Start the build log: one post a week about what you\'re building']],
+ ['Soft launch','Feb – Mar 2027','€600',
+  ['Free plugin live; ask every early user for a review','10 founding agencies on a 50%-for-life deal','First monthly open report published'],
+  ['Builder launch (Indie Hackers, Reddit, X)','Readme optimised for 3–4 core keywords','One support reply within 24 hours, always: forum responsiveness affects your ranking']],
+ ['Launch season','Apr – Jun 2027','€3,000',
+  ['Product Hunt plus the WordPress community wave','2 tutorials and 2 articles every week','Cold email: 50 agencies a week, personalised with a screenshot of their client\'s store'],
+  ['Directories and listicle pitches','Onboarding email sequence for free users','Comparison pages: "vs stacking 3 plugins", "Admin Columns alternative" and similar']],
+ ['Agency engine','Jul – Sep 2027','€5,800',
+  ['Affiliate programme: 30% recurring for agencies and WordPress YouTubers','Partnerships with managed WooCommerce hosts and agency tools','Case studies from 5 agencies, anonymised if needed'],
+  ['Free tool: a "WooCommerce admin clutter score" or a variation generator, as a lead magnet','Webinars as slide decks with a voiceover','Push annual plans']],
+ ['Compounding','Oct – Dec 2027','€10,000',
+  ['WooCommerce Marketplace listing','Black Friday campaign aimed at agencies','Year-in-review open report (these tend to travel well)'],
+  ['Prune: double down on the two best channels, drop the rest','Raise prices for new customers; keep earlier customers on their price','Plan year 2: a second product or a higher agency tier']]
+];
+document.getElementById('phaselist').innerHTML=ph.map(p=>`<div class="phase"><div><div class="when">${p[0]}</div><div class="mut small">${p[1]}</div><div class="goal">${p[2]}</div><div class="mut small">MRR at end</div></div><div class="cols"><div><b>Must do</b><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b>Also</b><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('');
+
+const days=[
+ ['Monday · 1h','Metrics review, then write the week\'s build-log post from the numbers.'],
+ ['Tuesday · 2h','Record and edit one captioned tutorial plus two short clips.'],
+ ['Wednesday · 2h','Write one SEO article or comparison page.'],
+ ['Thursday · 2h','Agency outreach: 50 emails, follow-ups, partner conversations.'],
+ ['Friday · 1.5h','Community: answer questions on Reddit, Facebook groups and the WordPress.org forum.'],
+ ['Daily · 15 min','Support replies and one brand post on X or LinkedIn.']
+];
+document.getElementById('days').innerHTML=days.map(d=>`<div class="day"><b>${d[0]}</b>${d[1]}</div>`).join('');
+
+const kp=[
+ ['Net new MRR','New plus expansion, minus churn. Target about €200 a week on average.'],
+ ['Active installs','From the WordPress.org stats. Target 15k by December 2027.'],
+ ['Agency trials started','Target 10 a week from the summer onwards.'],
+ ['Trial to paid','Target 60%+ for agencies. Below 40% means fix onboarding before adding traffic.'],
+ ['Monthly churn','Keep it under 3%. Ask every customer who cancels why, in one question.']
+];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="card"><h3>${k[0]}</h3><p>${k[1]}</p></div>`).join('');
+
+const svg=document.getElementById('mrr');
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight,l=44,r=10,t=14,b=26;
+ const x=i=>l+(W-l-r)*(i+.5)/12, y=v=>t+(H-t-b)*(1-v/10000), bw=Math.max(6,(W-l-r)/12*.62);
+ let s='';
+ [0,2500,5000,7500,10000].forEach(v=>{s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff" stroke-opacity=".14"/><text x="${l-8}" y="${y(v)+4}" fill="#cfe3e3" font-size="12" text-anchor="end">${v?'€'+(v/1000)+'k':'0'}</text>`});
+ mrr.forEach((v,i)=>{const last=i===11;s+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(1,y(0)-y(v))}" rx="3" fill="${last?'#FFE3DD':'#7fc4c8'}"/>`;
+  if(W>420||i%2===0||last)s+=`<text x="${x(i)}" y="${H-8}" fill="#cfe3e3" font-size="12" text-anchor="middle">${months[i]}</text>`});
+ s+=`<text x="${x(11)}" y="${y(10000)-4}" fill="#fff" font-size="12" font-weight="600" text-anchor="end">€10k</text>`;
+ svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
