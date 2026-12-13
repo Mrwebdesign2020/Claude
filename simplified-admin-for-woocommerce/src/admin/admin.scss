@@ -138,3 +138,13 @@ body.sawc-simplified .sawc-store__mark--folded {
 body.sawc-simplified.folded .sawc-store__mark--folded {
 	display: grid;
 }
+
+// Phones: WooCommerce's hidden activity panel and the Screen Options and Help
+// buttons sit past the right edge, which lets iOS Safari scroll the whole
+// screen sideways. Clip them without making #wpwrap a scroll container.
+@media (max-width: 782px) {
+
+	body.sawc-simplified #wpwrap {
+		overflow-x: clip;
+	}
+}
