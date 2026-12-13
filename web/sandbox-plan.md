@@ -149,3 +149,4 @@ Note: the demo plugin zip is v0.11.2 plus this patch. The beta, built from the p
 - `#wpwrap { overflow-x: clip }` on phones: WooCommerce's hidden activity panel and WordPress's Screen Options/Help buttons stick out past the right edge, which let iPhone Safari scroll the page sideways and drag the panel off screen.
 - The "someone else is editing" lock dialog no longer appears when switching from the simple to the standard view.
 - Tested at iPhone 13, iPhone SE and a 480px-tall screen; no sideways scroll on any.
+- Same sideways-scroll fix added to the plugin's simplified view (`body.sawc-simplified #wpwrap { overflow-x: clip }` under 782px), pushed to the plugin branch as e05c8b7; patch in `web/sandbox/plugin-no-sideways-scroll.patch`, built into the demo zip. The WordPress mobile menu still opens normally.

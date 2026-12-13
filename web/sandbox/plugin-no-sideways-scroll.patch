@@ -1,0 +1,37 @@
+From e05c8b70f85739ab5fc79ffb6de5040263da92a5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 15:07:01 +0000
+Subject: [PATCH] Stop sideways scrolling on phones
+
+WooCommerce's hidden activity panel and the Screen Options and Help
+buttons sit past the right edge on small screens, which lets iOS Safari
+scroll the whole admin sideways. Clip #wpwrap horizontally in the
+simplified view (overflow-x: clip, so no new scroll container).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011Qi2HQwXLNwQfi2fSD3Jhy
+---
+ simplified-admin-for-woocommerce/src/admin/admin.scss | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/simplified-admin-for-woocommerce/src/admin/admin.scss b/simplified-admin-for-woocommerce/src/admin/admin.scss
+index b8bedc6..d97338d 100644
+--- a/simplified-admin-for-woocommerce/src/admin/admin.scss
++++ b/simplified-admin-for-woocommerce/src/admin/admin.scss
+@@ -138,3 +138,13 @@ body.sawc-simplified .sawc-store__mark--folded {
+ body.sawc-simplified.folded .sawc-store__mark--folded {
+ 	display: grid;
+ }
++
++// Phones: WooCommerce's hidden activity panel and the Screen Options and Help
++// buttons sit past the right edge, which lets iOS Safari scroll the whole
++// screen sideways. Clip them without making #wpwrap a scroll container.
++@media (max-width: 782px) {
++
++	body.sawc-simplified #wpwrap {
++		overflow-x: clip;
++	}
++}
+-- 
+2.43.0
+
