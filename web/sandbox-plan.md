@@ -110,3 +110,10 @@ Tested in a local Playground: the store builds, the panel starts at 0/4, all fou
 off, the dashboard shows €2,035.60 over 30 days, no JS errors, and the panel works on a phone.
 
 The `/demo/` page (draft, page 97) explains the demo and links to it.
+
+## Live (13 Dec 2026)
+
+- `/demo/` (page 97) published.
+- "Try the demo" (outline button, links to `/demo/`) added to the hero of Home, Features and
+  For agencies (next to "Talk to us"). Speed Optimizer cache purged.
+- Checked on desktop and phone: all four pages load, the buttons show, no JS errors.
