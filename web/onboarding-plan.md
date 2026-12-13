@@ -108,7 +108,7 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 
 ## Progress
 
-- **Phase 1 (menu engine) is done** on the local plugin branch `menu-engine`, commit a0c7841 (not pushed yet).
+- **Phase 1 (menu engine) is done** and pushed to the plugin branch `claude/exciting-lamport-j6xwpb`, commit a0c7841. The sandbox demo zip uses this build.
   - Classes: `Presets`, `Profiles`, `Catalog`.
   - Per-role profiles in `sawc_menu`.
   - `toggle_roles`.
