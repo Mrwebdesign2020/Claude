@@ -86,3 +86,18 @@ The homepage is designed (Figma, Homepage page). This is the map for everything 
 - Swap "FAQ" in the nav for "For agencies"? (recommended; the homepage nav still says FAQ)
 - Is the runbook behind an email field or open?
 - English only at launch, or Dutch too?
+
+## Designed in Figma (13 Dec 2026)
+
+Every Launch page is designed at desktop width (1440) and follows the Nerdstack layout patterns.
+
+| Figma page | Frames |
+|---|---|
+| Homepage | Homepage |
+| How it works | How it works |
+| Pages · Product & pricing | Verified report, Works with, Pricing, Guarantee terms |
+| Pages · Agencies & resources | For agencies, Pilot programme, Docs, Docs article (Mapping fields), Go-live runbook, Changelog |
+| Pages · Company & legal | About, Contact, Security and data, Legal (Terms · Privacy · DPA) |
+| Pages · App & utility | Start a free scan (1 Account, 2 Connect), Sign in, Report check, 404 |
+
+Not designed yet: the Later pages, mobile layouts, and the Dutch version.
