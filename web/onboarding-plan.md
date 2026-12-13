@@ -120,6 +120,22 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
   - tsc, lint and build pass.
   - In WordPress Playground: the old menu is unchanged. Shop preset with no link shows Dashboard, Orders, Products, Customers, Analytics, Pages, and the toggle URL is refused.
 
+- **Phases 2 and 3 (the setup wizard itself) are done**, committed locally in the plugin as ca5abe7 and not pushed yet.
+  - The page is `admin.php?page=sawc-setup`. It opens once after activation on a new site, and from Settings › Simplified Admin › Menu ("Run setup again").
+  - Client path: Who → Preset (live preview from the real menu, or Custom) → Roles → Branding (optional) → Done. Own-shop path: Who → Preset → Done.
+  - The admin running setup always keeps the full menu (`exempt_users`). Client roles lose the "Full WordPress menu" link; own-shop roles keep it.
+  - Branding sets the login logo, the accent colour, the login screen and admin colours, and "Replace Howdy". The Howdy switch only shows on WordPress versions before 6.9, which dropped the greeting.
+  - Done screen: real counts and next steps, plus the feedback-call card. The card shows only when `SAWC_FEEDBACK_CALL_URL` is set (main plugin file, wp-config.php, or the `sawc_feedback_call_url` filter). Its text can be changed with `sawc_feedback_call_text`.
+  - Skip setup leaves a dismissible reminder on the Dashboard and Plugins screens. Sites that used the plugin before this release never see the wizard by itself.
+  - Copy changed from Figma, for honesty:
+    - "1 click to undo" became "0 items deleted".
+    - The Reset hint now points to "Run setup again"; the one-click Reset is phase 5.
+    - The logo field no longer promises SVG, which WordPress blocks by default.
+  - Checks run:
+    - 80 PHPUnit tests, phpcs, tsc, lint and vitest pass.
+    - Both paths were walked through in WordPress Playground on desktop and iPhone 13: the activation redirect, skip with the reminder, Custom, roles, branding (login button colour), the feedback card and "No thanks", and the menus each role ends up with.
+- **Still to do:** phase 4 (preview as a role, the "See it as your client sees it" button) and the rest of phase 5 (setup checklist card, one-click Reset).
+
 ## Order and rough size
 
 | Phase | Size |
