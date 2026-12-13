@@ -369,3 +369,9 @@ Where they are:
 - **Docs home:** the three "Start here" steps, the eight topic cards (one slider) and "Can't find what you need?".
 
 Kept stacked: the Compatibility conflict-report form, the Docs article previous/next links, the FAQ, the Quick answers and the footer.
+
+### Mobile tabs (swipeable)
+- **Compare plans (mobile)** component set `78:2357`: one variant per plan (Store, Studio, Agency, Agency Unlimited). Tapping a plan tab swaps the column (smart animate, 0.25s). Used on Homepage and Pricing mobile.
+- **Feature tabs** `79:2398`, **Audience tabs** `79:2618` and **FAQ topics** `79:2729` (mobile): each tab switches its variant. Instances are placed on Homepage mobile.
+- Every tab row on mobile is a single-line strip. It runs to the screen edge and scrolls sideways, so the next tab peeks in. Page filter rows work the same way: Support (Popular, contact topics), Compatibility (categories) and Changelog (Show).
+- Hover reactions are removed inside the mobile sets because touch screens have no hover.
