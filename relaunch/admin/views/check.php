@@ -1,7 +1,8 @@
 <?php
 /**
- * Step 7: check. 0.9 has the counts part: old store next to new store, per type, per order
- * status and per year (orders, order total, refunds). Redirects and the PDF report come in 0.95.
+ * Step 7: check and redirects. Old store next to new store per type, per order status and per
+ * year (orders, order total, refunds), the links, a 10-order spot check, the redirects with
+ * their downloads, and the PDF report.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -47,6 +48,7 @@ $groups = array(
 	'status' => __( 'Orders per status', 'relaunch' ),
 	'year'   => __( 'Orders per year', 'relaunch' ),
 	'links'  => __( 'Links', 'relaunch' ),
+	'spot'   => __( 'Spot check', 'relaunch' ),
 );
 $ok = ! $report['mismatches'];
 ?>
@@ -121,8 +123,121 @@ $ok = ! $report['mismatches'];
 				</table>
 			</div>
 		<?php endforeach; ?>
+
+		<?php if ( ! empty( $report['spot'] ) ) : ?>
+			<div class="relaunch-card">
+				<h2><?php esc_html_e( 'Spot check: 10 random orders side by side', 'relaunch' ); ?></h2>
+				<p class="relaunch-muted"><?php esc_html_e( 'Picked at random from the moved orders. Open one to see both versions field by field.', 'relaunch' ); ?></p>
+				<?php
+				$fields = array(
+					'number'   => __( 'Number', 'relaunch' ),
+					'date'     => __( 'Date', 'relaunch' ),
+					'status'   => __( 'Status', 'relaunch' ),
+					'customer' => __( 'Customer', 'relaunch' ),
+					'email'    => __( 'Email', 'relaunch' ),
+					'items'    => __( 'Lines', 'relaunch' ),
+					'shipping' => __( 'Shipping', 'relaunch' ),
+					'tax'      => __( 'VAT', 'relaunch' ),
+					'total'    => __( 'Total', 'relaunch' ),
+					'refunded' => __( 'Refunded', 'relaunch' ),
+				);
+				foreach ( $report['spot'] as $sp ) :
+					$o = $sp['old'];
+					?>
+					<details class="relaunch-spot">
+						<summary>
+							<strong>#<?php echo esc_html( $o['number'] ); ?></strong>
+							<span class="relaunch-muted"><?php echo esc_html( $o['date'] . ' · ' . $o['customer'] ); ?></span>
+							<span class="relaunch-spot-total"><?php echo wp_kses_post( wc_price( $o['total'], array( 'currency' => get_woocommerce_currency() ) ) ); ?></span>
+							<?php if ( $sp['diff'] ) : ?>
+								<span class="relaunch-badge is-error"><?php echo esc_html( implode( ', ', array_map( function ( $k ) use ( $fields ) {
+									return $fields[ $k ] ?? $k;
+								}, $sp['diff'] ) ) ); ?></span>
+							<?php else : ?>
+								<span class="relaunch-badge is-ok"><?php esc_html_e( 'the same', 'relaunch' ); ?></span>
+							<?php endif; ?>
+						</summary>
+						<table class="widefat relaunch-table">
+							<thead><tr><th></th><th><?php esc_html_e( 'Old store', 'relaunch' ); ?></th><th><?php esc_html_e( 'This store', 'relaunch' ); ?></th></tr></thead>
+							<tbody>
+							<?php foreach ( $fields as $k => $label ) : ?>
+								<tr class="<?php echo in_array( $k, $sp['diff'], true ) ? 'is-mismatch' : ''; ?>">
+									<td class="col-fill"><?php echo esc_html( $label ); ?></td>
+									<td><?php echo nl2br( esc_html( $o[ $k ] ?? '' ) ); ?></td>
+									<td><?php echo nl2br( esc_html( $sp['new'][ $k ] ?? '—' ) ); ?></td>
+								</tr>
+							<?php endforeach; ?>
+							</tbody>
+						</table>
+						<?php if ( $sp['new_id'] && wc_get_order( $sp['new_id'] ) ) : ?>
+							<p><a href="<?php echo esc_url( wc_get_order( $sp['new_id'] )->get_edit_order_url() ); ?>"><?php esc_html_e( 'Open the order on this store', 'relaunch' ); ?></a></p>
+						<?php endif; ?>
+					</details>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
+		<?php
+		$redirects = \Relaunch\Redirects\Redirects::get();
+		if ( $redirects ) :
+			$by = array( 'product' => 0, 'cat' => 0 );
+			foreach ( $redirects['rows'] as $r ) {
+				$by[ $r['type'] ]++;
+			}
+			$guessed = array_filter( $redirects['rows'], function ( $r ) {
+				return $r['guessed'];
+			} );
+			?>
+			<div class="relaunch-card" id="redirects">
+				<h2><?php esc_html_e( 'Redirects', 'relaunch' ); ?></h2>
+				<p class="relaunch-muted"><?php esc_html_e( 'Old product and category URLs that changed, each sent to its new page with a 301. Matched through the ID table. Put them live when you switch the domain.', 'relaunch' ); ?></p>
+				<div class="relaunch-summary is-3">
+					<div class="relaunch-stat"><span><?php esc_html_e( 'Products', 'relaunch' ); ?></span><strong><?php echo (int) $by['product']; ?></strong><small><?php /* translators: %d: number */ printf( esc_html__( '%d URLs stay the same', 'relaunch' ), (int) $redirects['same']['product'] ); ?></small></div>
+					<div class="relaunch-stat"><span><?php esc_html_e( 'Categories', 'relaunch' ); ?></span><strong><?php echo (int) $by['cat']; ?></strong><small><?php /* translators: %d: number */ printf( esc_html__( '%d URLs stay the same', 'relaunch' ), (int) $redirects['same']['cat'] ); ?></small></div>
+					<div class="relaunch-stat"><span><?php esc_html_e( 'No new page', 'relaunch' ); ?></span><strong><?php echo (int) $redirects['missing']['product']; ?></strong><small><?php esc_html_e( 'Products not on this store', 'relaunch' ); ?></small></div>
+				</div>
+				<?php if ( $guessed ) : ?>
+					<div class="notice notice-warning inline"><p><?php esc_html_e( 'The old store doesn\'t share its category links, so old category URLs were built from WooCommerce\'s default /product-category/ base. Check one before you put them live.', 'relaunch' ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( $redirects['rows'] ) : ?>
+					<table class="widefat relaunch-table relaunch-redirects">
+						<thead><tr><th><?php esc_html_e( 'Old URL', 'relaunch' ); ?></th><th><?php esc_html_e( 'New URL', 'relaunch' ); ?></th></tr></thead>
+						<tbody>
+						<?php foreach ( array_slice( $redirects['rows'], 0, 8 ) as $r ) : ?>
+							<tr><td><code><?php echo esc_html( rawurldecode( $r['from'] ) ); ?></code></td><td><code><?php echo esc_html( rawurldecode( $r['to'] ) ); ?></code></td></tr>
+						<?php endforeach; ?>
+						</tbody>
+					</table>
+					<?php if ( count( $redirects['rows'] ) > 8 ) : ?>
+						<p class="relaunch-muted relaunch-small"><?php /* translators: %d: number */ printf( esc_html__( 'And %d more in the download.', 'relaunch' ), count( $redirects['rows'] ) - 8 ); ?></p>
+					<?php endif; ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="relaunch-actions">
+						<?php wp_nonce_field( 'relaunch_redirects' ); ?>
+						<input type="hidden" name="action" value="relaunch_redirects">
+						<label for="relaunch-redirect-format" class="relaunch-muted"><?php esc_html_e( 'Download as', 'relaunch' ); ?></label>
+						<select name="format" id="relaunch-redirect-format">
+							<?php foreach ( \Relaunch\Redirects\Redirects::FORMATS as $key => $f ) : ?>
+								<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $f[0] ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<button type="submit" class="button button-primary"><?php esc_html_e( 'Download redirects', 'relaunch' ); ?></button>
+					</form>
+				<?php else : ?>
+					<p><?php esc_html_e( 'No URL changed: no redirects needed.', 'relaunch' ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 	<div class="relaunch-side">
+		<div class="relaunch-card">
+			<h2><?php esc_html_e( 'Report for the client', 'relaunch' ); ?></h2>
+			<p class="relaunch-muted"><?php esc_html_e( 'This check as a PDF: the numbers, the spot check, the links and the redirects.', 'relaunch' ); ?></p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<?php wp_nonce_field( 'relaunch_report_pdf' ); ?>
+				<input type="hidden" name="action" value="relaunch_report_pdf">
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Download PDF report', 'relaunch' ); ?></button>
+			</form>
+		</div>
 		<div class="relaunch-card">
 			<h2><?php esc_html_e( 'Emails', 'relaunch' ); ?></h2>
 			<p>
@@ -144,7 +259,6 @@ $ok = ! $report['mismatches'];
 				<li><?php esc_html_e( 'Years go by order date in the store\'s time zone. Totals are compared to the cent.', 'relaunch' ); ?></li>
 			</ul>
 			<p><button type="button" class="button" data-relaunch-job-restart="check"><?php esc_html_e( 'Check again', 'relaunch' ); ?></button></p>
-			<p class="relaunch-muted relaunch-small"><?php esc_html_e( 'Redirects and the PDF report come in the next build.', 'relaunch' ); ?></p>
 		</div>
 	</div>
 </div>

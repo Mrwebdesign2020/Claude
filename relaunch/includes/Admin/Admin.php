@@ -55,6 +55,8 @@ class Admin {
 		add_action( 'admin_post_relaunch_sync_switch', array( $this, 'handle_sync_switch' ) );
 		add_action( 'admin_post_relaunch_sync_check', array( $this, 'handle_sync_check' ) );
 		add_action( 'admin_post_relaunch_sync_take_old', array( $this, 'handle_sync_take_old' ) );
+		add_action( 'admin_post_relaunch_redirects', array( $this, 'handle_redirects' ) );
+		add_action( 'admin_post_relaunch_report_pdf', array( $this, 'handle_report_pdf' ) );
 	}
 
 	public function menu() {
@@ -351,6 +353,39 @@ class Admin {
 			set_transient( 'relaunch_notice', array( 'error', $e->getMessage() ), 60 );
 		}
 		wp_safe_redirect( self::url( 'sync' ) );
+		exit;
+	}
+
+	// ---------- Check: redirects and report ----------
+
+	public function handle_redirects() {
+		$this->guard( 'relaunch_redirects' );
+		$format = sanitize_key( $_POST['format'] ?? 'csv' );
+		$data   = \Relaunch\Redirects\Redirects::get();
+		if ( ! $data || ! isset( \Relaunch\Redirects\Redirects::FORMATS[ $format ] ) ) {
+			wp_safe_redirect( self::url( 'check' ) );
+			exit;
+		}
+		$f = \Relaunch\Redirects\Redirects::FORMATS[ $format ];
+		nocache_headers();
+		header( 'Content-Type: ' . $f[2] . '; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $f[1] . '"' );
+		echo \Relaunch\Redirects\Redirects::export( $format, $data['rows'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- a download, not HTML
+		exit;
+	}
+
+	public function handle_report_pdf() {
+		$this->guard( 'relaunch_report_pdf' );
+		$pdf = \Relaunch\Report\Report::pdf();
+		if ( ! $pdf ) {
+			wp_safe_redirect( self::url( 'check' ) );
+			exit;
+		}
+		nocache_headers();
+		header( 'Content-Type: application/pdf' );
+		header( 'Content-Disposition: attachment; filename="relaunch-report-' . gmdate( 'Y-m-d' ) . '.pdf"' );
+		header( 'Content-Length: ' . strlen( $pdf ) );
+		echo $pdf; // phpcs:ignore WordPress.Security.EscapeOutput
 		exit;
 	}
 

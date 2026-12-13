@@ -465,6 +465,41 @@ class Commands {
 	}
 
 	/**
+	 * Prints the redirects from the last check: old product and category URLs → new.
+	 *
+	 * [--format=<format>]
+	 * : csv, redirection, rankmath, htaccess or nginx.
+	 * ---
+	 * default: csv
+	 * ---
+	 */
+	public function redirects( $args, $assoc ) {
+		$data = \Relaunch\Redirects\Redirects::get();
+		if ( ! $data ) {
+			WP_CLI::error( 'Run wp relaunch check first: it builds the redirects.' );
+		}
+		if ( ! isset( \Relaunch\Redirects\Redirects::FORMATS[ $assoc['format'] ] ) ) {
+			WP_CLI::error( 'Unknown format. Use csv, redirection, rankmath, htaccess or nginx.' );
+		}
+		echo \Relaunch\Redirects\Redirects::export( $assoc['format'], $data['rows'] ); // phpcs:ignore
+	}
+
+	/**
+	 * Writes the check as a PDF report.
+	 *
+	 * <file>
+	 * : Where to write the PDF.
+	 */
+	public function pdf( $args, $assoc ) {
+		$pdf = \Relaunch\Report\Report::pdf();
+		if ( ! $pdf ) {
+			WP_CLI::error( 'Run wp relaunch check first.' );
+		}
+		file_put_contents( $args[0], $pdf ); // phpcs:ignore
+		WP_CLI::success( sprintf( 'Report written to %s (%d KB).', $args[0], ceil( strlen( $pdf ) / 1024 ) ) );
+	}
+
+	/**
 	 * Lists migration runs.
 	 */
 	public function runs( $args, $assoc ) {

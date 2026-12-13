@@ -7,6 +7,13 @@ require __DIR__ . '/../includes/Scan/FieldAnalyzer.php';
 require __DIR__ . '/../includes/Mapping/Transforms.php';
 require __DIR__ . '/../includes/Mapping/Rules.php';
 require __DIR__ . '/../includes/Check/Check.php';
+require __DIR__ . '/../includes/Redirects/Redirects.php';
+function wp_parse_url( $u, $c = -1 ) {
+	return parse_url( $u, $c );
+}
+function trailingslashit( $s ) {
+	return rtrim( $s, '/\\' ) . '/';
+}
 function wc_get_order_status_name( $s ) {
 	return ucfirst( $s );
 }
@@ -143,6 +150,25 @@ check( 'one cent off is caught, as money', array( '2024 order total', true ), ar
 $rows = Relaunch\Check\Check::compare( $side( 2, 1050, 0, array( 'completed' => 2 ) ), $side( 2, 1050, 0, array( 'completed' => 1, 'on-hold' => 1 ) ) );
 $bad  = array_column( array_filter( $rows, function ( $r ) { return ! $r['ok']; } ), 'label' );
 check( 'a status only one side has shows up', array( 'Completed', 'On-hold' ), array_values( $bad ) );
+
+echo "\nredirects\n";
+use Relaunch\Redirects\Redirects as R;
+check( 'path: host dropped, one slash form', '/product/brood/', R::path( 'https://old.nl/product/brood' ) );
+check( 'path: query kept', '/?p=12', R::path( 'https://old.nl/?p=12' ) );
+check( 'path: home', '/', R::path( 'https://old.nl' ) );
+$rows = array(
+	array( 'type' => 'product', 'name' => 'Crème brûlée', 'from' => '/product/cr%C3%A8me-br%C3%BBl%C3%A9e/', 'to' => '/winkel/creme-brulee/', 'guessed' => false ),
+	array( 'type' => 'cat', 'name' => '=Sale', 'from' => '/?product_cat=sale', 'to' => '/shop/', 'guessed' => false ),
+);
+$csv = explode( "\n", R::export( 'csv', $rows ) );
+check( 'csv: header after BOM', "\xEF\xBB\xBFold_path,new_path,code,type,name", $csv[0] );
+check( 'csv: no formula from a name', "/?product_cat=sale,/shop/,301,category,'=Sale", $csv[2] );
+check( 'redirection: source,target,regex,code', '/winkel/creme-brulee/', str_getcsv( explode( "\n", R::export( 'redirection', $rows ) )[0] )[1] );
+check( 'rankmath: source without leading slash', array( 'product/cr%C3%A8me-br%C3%BBl%C3%A9e/', 'exact', '/winkel/creme-brulee/', '301', 'active' ), str_getcsv( explode( "\n", R::export( 'rankmath', $rows ) )[1] ) );
+$ht = R::export( 'htaccess', $rows );
+check( 'htaccess: decoded path, optional slash', true, false !== strpos( $ht, 'RedirectMatch 301 "^/product/crème\-brûlée/?$" "/winkel/creme-brulee/"' ) );
+check( 'htaccess: query-string source left out', false, strpos( $ht, 'product_cat' ) );
+check( 'nginx: rewrite permanent', true, false !== strpos( R::export( 'nginx', $rows ), 'rewrite "^/product/crème\-brûlée/?$" "/winkel/creme-brulee/" permanent;' ) );
 
 echo $fails ? "\n$fails failed\n" : "\nall passed\n";
 exit( $fails ? 1 : 0 );
