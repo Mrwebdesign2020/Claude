@@ -71,12 +71,29 @@ def tag_themes(text):
 
 # --- HTTP -------------------------------------------------------------------
 class Fetcher:
-    def __init__(self, delay):
+    def __init__(self, delay, cache_dir=None):
+        self.cache_dir = cache_dir
+        if cache_dir:
+            os.makedirs(cache_dir, exist_ok=True)
         self.delay = delay
         self.last = 0.0
         self.count = 0
 
     def get(self, url, retries=3):
+        cpath = None
+        if self.cache_dir:
+            import hashlib
+            cpath = os.path.join(self.cache_dir, hashlib.sha1(url.encode()).hexdigest())
+            if os.path.exists(cpath) and time.time() - os.path.getmtime(cpath) < 7 * 86400:
+                with open(cpath, encoding="utf-8") as fh:
+                    return fh.read()
+        body = self._get(url, retries)
+        if cpath and body:
+            with open(cpath, "w", encoding="utf-8") as fh:
+                fh.write(body)
+        return body
+
+    def _get(self, url, retries):
         for attempt in range(retries):
             wait = self.delay - (time.time() - self.last)
             if wait > 0:
@@ -176,7 +193,7 @@ def plugin_metrics(p, wp_major):
     unresolved = (threads - (p.get("support_threads_resolved") or 0)) / threads if threads else 0
     stale_months = months_since(p.get("last_updated", ""))
     tested = ".".join(str(p.get("tested", "")).split(".")[:2])
-    outdated = bool(wp_major and tested and tested != wp_major and _ver(tested) < _ver(wp_major))
+    outdated = bool(wp_major and tested and _minor_index(wp_major) - _minor_index(tested) >= 2)
     flags = []
     installs = p.get("active_installs") or 0
     stars = (p.get("rating") or 0) / 20
@@ -193,6 +210,11 @@ def plugin_metrics(p, wp_major):
         "stale": stale_months >= 12 or outdated, "flags": flags,
         "url": f"https://wordpress.org/plugins/{p['slug']}/",
     }
+
+
+def _minor_index(v):
+    t = _ver(v) + (0, 0)
+    return t[0] * 10 + t[1]
 
 
 def _ver(v):
@@ -284,6 +306,15 @@ def run_niche(f, term, args, wp_major):
     print(f"\n== {term}")
     raw = search_plugins(f, term, args.plugins, by_tag=args.tag)
     raw = [p for p in raw if (p.get("active_installs") or 0) >= args.min_installs]
+    if not args.keep_generic:
+        words = [w.lower().rstrip("s") for w in term.split()]
+        def on_topic(p):
+            hay = (p.get("name", "") + " " + p.get("short_description", "")).lower()
+            return all(w in hay for w in words)
+        dropped = [p["slug"] for p in raw if not on_topic(p) or (p.get("active_installs") or 0) >= args.max_installs]
+        raw = [p for p in raw if p["slug"] not in dropped]
+        if dropped:
+            print(f"  dropped off-topic/generic: {', '.join(dropped)}")
     plugins = [plugin_metrics(p, wp_major) for p in raw]
     print(f"  {len(plugins)} plugins with ≥ {args.min_installs} installs")
     reviews = []
@@ -312,14 +343,19 @@ def main():
     ap.add_argument("--tag", action="store_true", help="treat niches as wordpress.org tags")
     ap.add_argument("--plugins", type=int, default=20, help="plugins per niche (default 20)")
     ap.add_argument("--min-installs", type=int, default=1000, help="ignore smaller plugins (default 1000)")
+    ap.add_argument("--max-installs", type=int, default=1000000,
+                    help="drop generic giants at or above this many installs (default 1M)")
+    ap.add_argument("--keep-generic", action="store_true",
+                    help="keep plugins that don't mention the keyword in name/description")
     ap.add_argument("--deep", type=int, default=5, help="read reviews of the N biggest plugins (default 5)")
     ap.add_argument("--reviews", type=int, default=15, help="low-star reviews per plugin (default 15)")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests (default 1)")
+    ap.add_argument("--no-cache", action="store_true", help="don't cache pages (cache lasts 7 days)")
     ap.add_argument("--out", default="results", help="output folder (default results)")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
-    f = Fetcher(args.delay)
+    f = Fetcher(args.delay, None if args.no_cache else os.path.join(args.out, ".cache"))
     wp_major = latest_wp_major(f)
     print(f"Latest WordPress: {wp_major}")
     results = [run_niche(f, t, args, wp_major) for t in args.niches]
