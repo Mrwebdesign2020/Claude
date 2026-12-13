@@ -357,6 +357,16 @@ final class Setup {
 
 		register_rest_route(
 			'sawc/v1',
+			'/setup/reset',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'reset' ),
+				'permission_callback' => $admin,
+			)
+		);
+
+		register_rest_route(
+			'sawc/v1',
 			'/setup/feedback',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -434,6 +444,30 @@ final class Setup {
 			update_option( self::OPTION, array_merge( $state, array( 'state' => 'skipped' ) ), false );
 		}
 		return rest_ensure_response( array( 'state' => self::state()['state'] ) );
+	}
+
+	/**
+	 * "Reset menus and branding": the menu and branding settings go back to
+	 * how they are on a new install, and setup starts over. Swatches, the
+	 * product and order screens, usage data and each user's own switches
+	 * are left alone.
+	 */
+	public function reset(): \WP_REST_Response {
+		delete_option( Options::MENU );
+		delete_option( Options::BRANDING );
+		update_option( self::OPTION, array( 'state' => 'new' ), false );
+
+		$user_id = get_current_user_id();
+		delete_user_meta( $user_id, self::NOTICE_META );
+		delete_user_meta( $user_id, Preview::META );
+		delete_user_meta( $user_id, Preview::SEEN_META );
+
+		return rest_ensure_response(
+			array(
+				'state'    => 'new',
+				'setupUrl' => self::url(),
+			)
+		);
 	}
 
 	/**

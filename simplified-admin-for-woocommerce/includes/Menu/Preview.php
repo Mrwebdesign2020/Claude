@@ -21,10 +21,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Preview {
 
-	public const META   = 'sawc_preview_role';
-	private const START = 'sawc_preview';
-	private const STOP  = 'sawc_preview_exit';
-	private const TTL   = HOUR_IN_SECONDS;
+	public const META      = 'sawc_preview_role';
+	public const SEEN_META = 'sawc_previewed';
+	private const START    = 'sawc_preview';
+	private const STOP     = 'sawc_preview_exit';
+	private const TTL      = HOUR_IN_SECONDS;
 
 	/**
 	 * The preview of the current user, resolved once per request.
@@ -184,6 +185,7 @@ final class Preview {
 		}
 
 		$back = (string) wp_get_referer();
+		update_user_meta( get_current_user_id(), self::SEEN_META, '1' );
 		update_user_meta(
 			get_current_user_id(),
 			self::META,

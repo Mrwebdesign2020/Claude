@@ -50,6 +50,7 @@ final class Plugin {
 		( new Branding() )->register();
 		( new SettingsPage() )->register();
 		( new Setup() )->register();
+		( new \SimplifiedAdmin\Setup\Checklist() )->register();
 		( new Editor() )->register();
 		( new ProductEditor() )->register();
 		( new ProductList() )->register();

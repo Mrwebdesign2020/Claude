@@ -1,5 +1,7 @@
+import { useState } from 'react';
+import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
-import { Card, Field, Toggle } from '../components';
+import { Button, Card, Field, Notice, Toggle } from '../components';
 import type { MenuSettings } from './types';
 
 type Props = {
@@ -20,6 +22,39 @@ export function MenuTab( {
 	previews,
 	onChange,
 }: Props ) {
+	const [ resetting, setResetting ] = useState( false );
+	const [ resetError, setResetError ] = useState( '' );
+
+	const reset = async () => {
+		// eslint-disable-next-line no-alert -- A plain confirm is enough for this rare action.
+		const sure = window.confirm(
+			__(
+				'Reset the menu and branding to how they were when the plugin was installed? Setup opens next so you can start again.',
+				'simplified-admin-for-woocommerce'
+			)
+		);
+		if ( ! sure ) {
+			return;
+		}
+		setResetting( true );
+		setResetError( '' );
+		try {
+			const result = await apiFetch< { setupUrl: string } >( {
+				path: '/sawc/v1/setup/reset',
+				method: 'POST',
+			} );
+			window.location.assign( result.setupUrl );
+		} catch {
+			setResetting( false );
+			setResetError(
+				__(
+					'The reset did not go through. Reload the page and try again.',
+					'simplified-admin-for-woocommerce'
+				)
+			);
+		}
+	};
+
 	const toggleRole = ( role: string, on: boolean ) =>
 		onChange( {
 			roles: on
@@ -143,6 +178,26 @@ export function MenuTab( {
 					</ul>
 				</Card>
 			) }
+			<Card
+				title={ __(
+					'Reset menus and branding',
+					'simplified-admin-for-woocommerce'
+				) }
+				description={ __(
+					'Puts the menu and branding back to how they were when the plugin was installed, and starts setup again. Swatches, the product and order screens and usage data stay as they are. Nothing in your shop is deleted.',
+					'simplified-admin-for-woocommerce'
+				) }
+			>
+				{ resetError && <Notice tone="error">{ resetError }</Notice> }
+				<Button
+					variant="secondary"
+					busy={ resetting }
+					disabled={ resetting }
+					onClick={ reset }
+				>
+					{ __( 'Reset', 'simplified-admin-for-woocommerce' ) }
+				</Button>
+			</Card>
 		</>
 	);
 }

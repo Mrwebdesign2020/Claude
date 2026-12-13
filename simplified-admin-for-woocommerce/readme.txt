@@ -113,6 +113,10 @@ Yes, at any time. Every user can switch to the full WordPress menu, the classic 
 
 Yes. After setup, or in Settings › Simplified Admin › Menu, click "Preview the Shop manager menu" (or another role). The menu and the Dashboard show what that role gets, with a bar at the top to exit. It previews the menu only: pages you open still use your own permissions. The preview ends by itself after an hour.
 
+= How do I start over? =
+
+Settings › Simplified Admin › Menu › Reset puts the menu and branding back to how they were when the plugin was installed, and opens setup again. Swatches, the product and order screens and the usage data choice stay as they are, and nothing in your shop is deleted.
+
 = What happens when I delete the plugin? =
 
 Its settings and each user's choices are removed. Swatch colours, swatch photos and the "Show as" choices stay with your products, so they are back if you install the plugin again.

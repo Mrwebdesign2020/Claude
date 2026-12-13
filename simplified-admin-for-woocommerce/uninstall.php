@@ -35,6 +35,6 @@ if ( is_multisite() ) {
 }
 
 // User meta is shared by all sites of a network.
-foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views', 'sawc_classic_orders', 'sawc_setup_notice_dismissed', 'sawc_feedback_dismissed', 'sawc_preview_role' ) as $sawc_meta_key ) {
+foreach ( array( 'sawc_full_menu', 'sawc_classic_variations', 'sawc_classic_product_editor', 'sawc_product_views', 'sawc_classic_orders', 'sawc_setup_notice_dismissed', 'sawc_feedback_dismissed', 'sawc_preview_role', 'sawc_previewed' ) as $sawc_meta_key ) {
 	delete_metadata( 'user', 0, $sawc_meta_key, '', true );
 }
