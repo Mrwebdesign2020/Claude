@@ -459,7 +459,7 @@ class Migrator {
 	}
 
 	private function step_reviews( array $s ) {
-		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'all', 'orderby' => 'id', 'order' => 'asc' ) );
+		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'all', 'orderby' => 'id', 'order' => 'asc', '_fields' => ExtrasWriter::REVIEW_FIELDS ) );
 		$w   = new ExtrasWriter( $s['run_id'] );
 		$recount = array();
 		foreach ( (array) $res['body'] as $r ) {

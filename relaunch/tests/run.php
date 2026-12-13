@@ -163,8 +163,8 @@ $rows = array(
 $csv = explode( "\n", R::export( 'csv', $rows ) );
 check( 'csv: header after BOM', "\xEF\xBB\xBFold_path,new_path,code,type,name", $csv[0] );
 check( 'csv: no formula from a name', "/?product_cat=sale,/shop/,301,category,'=Sale", $csv[2] );
-check( 'redirection: source,target,regex,code', '/winkel/creme-brulee/', str_getcsv( explode( "\n", R::export( 'redirection', $rows ) )[0] )[1] );
-check( 'rankmath: source without leading slash', array( 'product/cr%C3%A8me-br%C3%BBl%C3%A9e/', 'exact', '/winkel/creme-brulee/', '301', 'active' ), str_getcsv( explode( "\n", R::export( 'rankmath', $rows ) )[1] ) );
+check( 'redirection: source,target,regex,code', '/winkel/creme-brulee/', str_getcsv( explode( "\n", R::export( 'redirection', $rows ) )[0], ',', '"', '' )[1] );
+check( 'rankmath: source without leading slash', array( 'product/cr%C3%A8me-br%C3%BBl%C3%A9e/', 'exact', '/winkel/creme-brulee/', '301', 'active' ), str_getcsv( explode( "\n", R::export( 'rankmath', $rows ) )[1], ',', '"', '' ) );
 $ht = R::export( 'htaccess', $rows );
 check( 'htaccess: decoded path, optional slash', true, false !== strpos( $ht, 'RedirectMatch 301 "^/product/crème\-brûlée/?$" "/winkel/creme-brulee/"' ) );
 check( 'htaccess: query-string source left out', false, strpos( $ht, 'product_cat' ) );

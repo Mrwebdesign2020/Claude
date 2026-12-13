@@ -7,7 +7,9 @@
  * Requires PHP:      7.4
  * Author:            mrwebdesign
  * Text Domain:       relaunch
+ * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
+ * License:           GPL-2.0-or-later
  *
  * @package Relaunch
  */
@@ -42,3 +44,18 @@ add_action(
 );
 
 add_action( 'plugins_loaded', array( \Relaunch\Plugin::class, 'boot' ) );
+
+// Switched off: no sync runs in the background any more. Turning the plugin back on doesn't
+// restart it either; that is a button on the sync screen.
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		wp_clear_scheduled_hook( 'relaunch_sync_tick' );
+		$sync = get_option( 'relaunch_sync' );
+		if ( is_array( $sync ) && ! empty( $sync['enabled'] ) ) {
+			$sync['enabled']     = false;
+			$sync['disabled_at'] = time();
+			update_option( 'relaunch_sync', $sync, false );
+		}
+	}
+);

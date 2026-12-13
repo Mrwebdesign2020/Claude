@@ -8,6 +8,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class ExtrasWriter {
 
+	/**
+	 * What is read for a review. Not "verified": to answer that, WooCommerce on the old store
+	 * looks up the reviewer's orders and saves the answer on the review, which would be a write
+	 * to the old store. The new store works it out the same way from the moved orders.
+	 */
+	const REVIEW_FIELDS = 'id,date_created_gmt,product_id,status,reviewer,reviewer_email,review,rating';
+
 	/** @var string */
 	private $run_id;
 	public $log    = array();
@@ -149,7 +156,11 @@ class ExtrasWriter {
 			$this->count( 'review', 'created' );
 		}
 		update_comment_meta( $id, 'rating', (int) $r['rating'] );
-		update_comment_meta( $id, 'verified', ! empty( $r['verified'] ) ? 1 : 0 );
+		if ( isset( $r['verified'] ) ) {
+			update_comment_meta( $id, 'verified', $r['verified'] ? 1 : 0 );
+		} else {
+			delete_comment_meta( $id, 'verified' ); // WooCommerce works it out here, from the moved orders
+		}
 		return $pid;
 	}
 

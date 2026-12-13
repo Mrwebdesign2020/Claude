@@ -149,7 +149,7 @@ class Targets {
 				array_unshift( $path, $by_id[ $p ]->name );
 				$p = $by_id[ $p ]->parent;
 			}
-			$out[ $term->term_id ] = html_entity_decode( implode( ' › ', $path ) );
+			$out[ $term->term_id ] = html_entity_decode( implode( ' › ', $path ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		}
 		asort( $out );
 		return $out;

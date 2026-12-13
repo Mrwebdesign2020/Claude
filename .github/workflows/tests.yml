@@ -1,0 +1,92 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Lint and unit tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint every PHP file
+        run: find relaunch dev -name '*.php' -not -path 'dev/sites/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Unit tests
+        run: php relaunch/tests/run.php
+
+  e2e:
+    name: End to end (new store on ${{ matrix.storage }})
+    runs-on: ubuntu-24.04
+    needs: unit
+    strategy:
+      fail-fast: false
+      matrix:
+        storage: [hpos, posts]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, gd, zip
+          tools: wp-cli
+          coverage: none
+      - name: Database, nginx and pdftotext
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q mariadb-server nginx-light poppler-utils
+          sudo systemctl start mariadb
+          sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); FLUSH PRIVILEGES;"
+          mysql -uroot -e 'SELECT VERSION();'
+      - name: Build the two test stores
+        run: NEW_ORDER_STORAGE=${{ matrix.storage }} ./dev/setup.sh
+      - name: Start them
+        run: ./dev/serve.sh && sleep 2
+      - name: End-to-end test
+        run: ./dev/test-e2e.sh
+      - name: Logs on failure
+        if: failure()
+        run: |
+          for f in dev/sites/*.log dev/sites/*/wp-content/debug.log; do [ -f "$f" ] && { echo "== $f"; tail -50 "$f"; }; done
+          true
+
+  zip:
+    name: Build and install the plugin zip
+    runs-on: ubuntu-24.04
+    needs: unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, zip
+          tools: wp-cli
+          coverage: none
+      - name: Database
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q mariadb-server
+          sudo systemctl start mariadb
+          sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD(''); FLUSH PRIVILEGES;"
+      - name: Build
+        run: ./bin/build-zip.sh
+      - name: Install test
+        run: ./dev/test-zip.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relaunch-plugin-zip
+          path: dist/relaunch-*.zip
+          if-no-files-found: error

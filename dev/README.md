@@ -86,11 +86,35 @@ wp --path=dev/sites/old eval-file dev/seed-scale.php        # grows the old stor
 
 On this machine: trial 8 s, migrate 73 s, rerun 38 s, undo 48 s. The copies share EAN codes, so the trial shows "Duplicate GTIN / EAN" (WooCommerce refuses a GTIN twice).
 
-## Unit tests
+## Tests
+
+Unit tests (no WordPress needed):
 
 ```bash
 php relaunch/tests/run.php
 ```
+
+End to end, on the two test stores (run `setup.sh` and `serve.sh` first). It connects, scans, runs the trial, migrates, checks counts and content against the old store, reruns, exports redirects in all five formats (and runs `nginx -t` on the nginx one), makes the PDF, runs sync through WP-Cron with a conflict, tests old-number search and tracking, checks Analytics, then undoes everything. It also dumps 11 tables of the old store before and after, and fails if anything in them changed. 56 checks, about 4 minutes:
+
+```bash
+./dev/test-e2e.sh
+```
+
+The installable zip, and a test that installs it on a clean WordPress + WooCommerce site, activates, uses it, deactivates and uninstalls it (12 checks):
+
+```bash
+./bin/build-zip.sh
+```
+
+```bash
+./dev/test-zip.sh
+```
+
+`build-zip.sh` checks that the version in `relaunch.php`, the `RELAUNCH_VERSION` constant and the readme's Stable tag match, lints every file, and writes `dist/relaunch-<version>.zip` without the tests.
+
+GitHub Actions (`.github/workflows/tests.yml`) runs all three on every push: unit tests on PHP 7.4, 8.1 and 8.3, the end-to-end test with HPOS and with the old order tables, and the zip test. The zip is kept as a download on each run (artifact `relaunch-plugin-zip`).
+
+The end-to-end test found one write to the old store: asking WooCommerce's REST API for a review's `verified` field makes the old store save a `verified` comment meta as a cache. Relaunch now asks for reviews without that field and lets the new store work it out.
 
 ## Gotcha
 

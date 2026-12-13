@@ -514,10 +514,10 @@ class Admin {
 		header( 'Content-Disposition: attachment; filename="relaunch-problems-' . gmdate( 'Y-m-d' ) . '.csv"' );
 		$out = fopen( 'php://output', 'w' );
 		fwrite( $out, "\xEF\xBB\xBF" ); // so Excel reads UTF-8
-		fputcsv( $out, array( 'severity', 'problem', 'what happens', 'item' ) );
+		fputcsv( $out, array( 'severity', 'problem', 'what happens', 'item' ), ',', '"', '' );
 		foreach ( (array) ( $report['problems'] ?? array() ) as $type => $p ) {
 			foreach ( $p['items'] as $item ) {
-				fputcsv( $out, array( $types[ $type ][0], $types[ $type ][1], $types[ $type ][2], self::csv_safe( $item ) ) );
+				fputcsv( $out, array( $types[ $type ][0], $types[ $type ][1], $types[ $type ][2], self::csv_safe( $item ) ), ',', '"', '' );
 			}
 		}
 		fclose( $out );

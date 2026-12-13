@@ -109,7 +109,7 @@ class Check {
 				$s['old']['coupon_uses'] += (int) $c['usage_count'];
 			}
 		} while ( $page <= (int) $res['total_pages'] );
-		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => 1, 'status' => 'all' ) );
+		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => 1, 'status' => 'all', '_fields' => 'id' ) );
 		$s['old']['reviews'] = (int) $res['total'];
 		$s['urls']['cat']    = $this->category_urls();
 		return $this->next( $s, 'orders', __( 'Reading orders on the old store', 'relaunch' ), 20 );
