@@ -78,9 +78,9 @@ def _sc(v, k):
 class Scaled:
     """Call PastelUI methods in 1x units; numbers are multiplied by k (except NOSCALE keywords)."""
 
-    def __init__(self, W, H, k=2, seed=1):
+    def __init__(self, W, H, k=2, seed=1, keep_stages=False):
         self.k = k
-        self.ui = PastelUI(int(W * k), int(H * k), seed=seed, keep_stages=False)
+        self.ui = PastelUI(int(W * k), int(H * k), seed=seed, keep_stages=keep_stages)
 
     def __getattr__(self, name):
         f = getattr(self.ui, name)
