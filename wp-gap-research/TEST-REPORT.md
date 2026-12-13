@@ -10,7 +10,7 @@ directory by analysing reviews?
 - Each review page gives the full text, the date, and whether the developer replied.
 
 One run of 6 niches × 5 plugins × ~15 low-star reviews took 404 requests
-and about 7 minutes at 1 request per second. It collected **310 negative reviews** (plus 435 in the first, unfiltered run).
+and about 7 minutes at 1 request per second. It collected **310 negative reviews** (plus 386 in the first, unfiltered run).
 
 ## What the test changed
 
