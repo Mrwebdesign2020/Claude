@@ -1,0 +1,964 @@
+{
+ "woocommerce": [
+  {
+   "url": "https://wordpress.org/support/topic/everything-is-hard/",
+   "stars": 1,
+   "title": "Everything is hard",
+   "text": "It works… But I dread having to add or change anything. Simple bulk editing like changing tags of more than 5 products leads to gateway timeout, with some being changed and some not. Editing them one-by-one takes about as much time as waiting for the timeout. Setting up shipping categories-zones-costs is a confusing and convoluted nightmare of multiple screens, tabs, and settings. Misleading warning popups like “all of these items will be deleted” instead of “clicking OK will delete this category name”. And too much of what seems like basic functionality requires paid third-party plugins. It’s always like that, these examples are just from the last two hours of struggle.",
+   "date": "September 9, 2026 at 4:52 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/disappointing-latest-woocommerce-release/",
+   "stars": 1,
+   "title": "Disappointing Latest WooCommerce Release",
+   "text": "Unfortunately, the latest WooCommerce update has been one of the worst experiences we’ve had in quite some time. Immediately after updating, our site became almost unusable. Page load times increased dramatically, both the frontend and admin became painfully slow, and overall server load skyrocketed. Tasks that previously completed in seconds were taking an extremely long time, making it impossible to manage orders or provide a good customer experience. After spending considerable time troubleshooting plugins, themes, caching, and server configuration, it became clear that the issues began with the WooCommerce update itself. Rolling back to the previous version immediately restored normal performance. Updates should improve stability and performance, not bring production websites to a standstill. Hopefully the development team investigates these performance regressions quickly, as they have the potential to impact many store owners. For anyone experiencing similar symptoms, rolling back to the previous stable release may be the quickest way to get your store operational again while waiting for a fix.",
+   "date": "August 5, 2026 at 4:20 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/%d1%83%d1%81%d1%82%d0%b0%d1%80%d0%b5%d0%b2%d1%88%d0%b8%d0%b9-%d0%b7%d0%b0%d0%b1%d0%b0%d0%b3%d0%be%d0%b2%d0%b0%d0%bd%d0%bd%d1%8b%d0%b9-%d0%ba%d1%83%d1%81%d0%be%d0%ba-%d1%83%d0%b3/",
+   "stars": 1,
+   "title": "Устаревший забагованный кусок УГ",
+   "text": "Плагин стабильно обновляется каждый месяц, а что в нем меняется – НИЧЕГО! Кроме мусорных функций или обновлений ради обновлений ничего не меняется. Баги не исправляются коих не малое количество, зато с лихвой заносятся новые. Десять раз подумайте прежде чем делать интернет-магазин на WooCommerce. Лучше использовать другой инструмент для создания магазина, благо сейчас их достаточное количество, в том числе open-source.",
+   "date": "June 24, 2026 at 7:50 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-plugin-173/",
+   "stars": 1,
+   "title": "Bad plugin",
+   "text": "Unreliable plugin. Updates break things constantly, forcing you to rely on custom code. Despite its longevity, WooCommerce still lacks a solid, working out-of-the-box system. Avoid this if you want a professional webshop without endless hacky workarounds.",
+   "date": "May 14, 2026 at 10:37 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/slow-development-dated-features-far-behind-shopify/",
+   "stars": 1,
+   "title": "Slow development, dated features, far behind shopify…",
+   "text": "Love the flexibility, but man, how come in 2026 we still cant see rudimentary analytics like add to cart, cart abandonment or conversion rate metrics that is available on any other platform without relying on paid third party or setting up complicated GA4 stuff",
+   "date": "February 23, 2026 at 2:56 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-deleted-my-google-merchant-center-account-without-consent/",
+   "stars": 1,
+   "title": "Support Deleted My Google Merchant Center Account Without Consent",
+   "text": "My experience with WooCommerce support revealed a serious lack of safeguards around high-impact actions. During a live support chat, an agent took an account-level action on an external service without first confirming intent or consequences, despite the request being nuanced and time-sensitive. The action was acknowledged afterward as a misunderstanding. What’s most concerning is not the mistake itself, but the process: no confirmation step, no clear handoff to management, and no transparent record of what actions were taken. For a platform that manages critical commerce integrations, support workflows should prioritize verification and accountability before executing irreversible or high-risk changes.",
+   "date": "January 27, 2026 at 4:28 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/terrible-customer-service-17/",
+   "stars": 1,
+   "title": "Terrible Customer Service",
+   "text": "Avoid WooCommerce like the plague. Absolutely disgusted with WooCommerce and their service is below any standard of acceptance. I am ashamed we are using WooCommerce and will have to rethink our entire platform strategy. WooCommerce is trash.",
+   "date": "November 10, 2025 at 1:39 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/annoying-without-support-use-something-else/",
+   "stars": 1,
+   "title": "Annoying without support: Use something else",
+   "text": "With every woo update there’s new hassle and annoyance. Support doesn’t help but only tries to sell high-priced consultants. If you’re looking for either a stable ecommerce plugin, or one with support, i’d recommend not making the same mistake i did. WordPress/woocommerce is not at all appropriate for a small ecommerce business. So today I discover woo has removed my ability to add/remove product pictures or edit SEO content etc. WTF?!!: “In WooCommerce 10+ , Automattic replaced the long-standing classic product editor with their new block-based “product editing experience.” That new interface is still incomplete — it doesn’t yet expose many essential controls site owners actually use every day, such as: ✅ Product gallery management (multiple images) ✅ Product meta boxes (for SEO, custom fields, shipping classes, etc.) ✅ Integration points for plugins like Elementor, Yoast, Rank Math, ACF, etc. Those pieces simply don’t appear unless plugin developers have explicitly rebuilt their integrations for the block editor. So yes — when WooCommerce silently switched everyone over, it effectively hid normal tools like “Product Image” and “Product Gallery.” That’s why it feels like those features just vanished .”",
+   "date": "October 28, 2025 at 1:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/violates-the-gdpr-and-installs-extra-plugins-without-consent/",
+   "stars": 1,
+   "title": "Violates the GDPR and installs extra plugins without consent",
+   "text": "During the onboarding wizard people often keep the default/recommended settings, but then they automatically “agree” to tracking and sharing data with third parties. That’s a violation of the GDPR. People should actively and willingly agree to things like that. Users also get multiple plugins installed without much information and why they would need them (they don’t, because there are alternatives). These plugins can be recommended, but users would need to choose to install them (opt-in) and not having to remove them. More than a year ago I contacted support because of other violations and 2 of the 4 were handled after multiple emails. The rest was ignored. After that no response…",
+   "date": "October 14, 2025 at 9:45 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-wish-wed-never-started-using-woocommerce/",
+   "stars": 1,
+   "title": "I wish we’d never started using WooCommerce",
+   "text": "Yes the core plugin is free, but that doesn’t absolve the of responsibility for maintaining it and supporting people who use it. They provide the plugin for free to lock you in because they know how hard it is to move to a different system once you’ve set everything up and you realise how basic the plugin is. The fact is, no one uses this plugin on its own so you have to pay for extensions and additional plugins most of which are massively over priced but by the time you realise this it’s a major job switching. Their support is shocking, it’s slow, they repeat themselves and just blame everything apart from their own plugin and when you do find a bug they’re not interested. They constantly release updates that have bugs and issues without thinking about the problems this causes their users, and when this does happen they just remind you that it’s free and their so called “happiness engineers” refuse to help at all. You only need to read the reviews on TrustPilot to see how most people feel. As I said, I wish I’d known this before I started using WooCommerce.",
+   "date": "June 20, 2025 at 5:28 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/errores-con-ultima-actualizacion-9-9-3/",
+   "stars": 1,
+   "title": "Errores con ultima actualización 9.9.3",
+   "text": "Al actualizar plugin 9.9.3 se producen problemas GRAVES. Se ocultan categorías y subcategorías de los productos. Esto provoca un desorden general. Intenté solucionarlo de diferentes maneras pero no lo logré. Mi única solución fue devolver a la versión anterior 9.8.5.",
+   "date": "June 15, 2025 at 9:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/do-not-update-woocommerce/",
+   "stars": 1,
+   "title": "DO NOT UPDATE WOOCOMMERCE",
+   "text": "Last update destroyed my website!!!! Please fix that update.",
+   "date": "June 12, 2025 at 9:57 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/horrible-support-58/",
+   "stars": 1,
+   "title": "Horrible support",
+   "text": "There are almost 10 thousand terms translated to PT-BR in the stable version of the plugin, but they have been waiting for release for months. This is impacting email templates being sent in the wrong language to customers. People from the community have translated them, but everything is at a standstill. Regrettable.",
+   "date": "May 20, 2025 at 9:55 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/just-awful-avoid-if-you-can/",
+   "stars": 1,
+   "title": "Just awful – avoid if you can",
+   "text": "Absolutely terrible, and has been for years. I loathe working with WooCommerce. Outdated, buggy, and bloated. Sure it’s free, but it is very expensive to add plugins and extensions to add the tiniest bit of extra functionality for things that frankly should be built-in. Customizing the templates is a hair-pulling experience by modifying endless filters and actions. Avoid if you can. Use SureCart instead, it is miles ahead.",
+   "date": "May 15, 2025 at 5:02 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/email-not-working-junk/",
+   "stars": 1,
+   "title": "Email not working Junk",
+   "text": "Email not working Junk",
+   "date": "February 21, 2025 at 1:08 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fix-this-please/",
+   "stars": 1,
+   "title": "FIX THIS PLEASE",
+   "text": "the left-aligned settings issue in WooCommerce’s admin panel has been a long-standing design quirk that frustrates many users. The overly left-aligned text and cramped layout in the settings area can make navigating options feel cluttered and less user-friendly—especially when working on smaller screens or with a lot of menu items. concerns about WooCommerce’s integration with WordPress and the checkout page experience, such as the cumbersome country dropdown, are valid and shared by many users.",
+   "date": "February 10, 2025 at 6:53 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-work-after-update/",
+   "stars": 1,
+   "title": "DOES WORK AFTER UPDATE",
+   "text": "WooCommerce decided to release an update, and now nothing works. Emails aren’t being sent, even though everything is set up as usual. I’ve tried fixing it with AI assistance, but without success. Even WS Forms suddenly stopped working, even though everything was fine before. Hope you working on this",
+   "date": "February 6, 2025 at 5:22 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-is-incompetent/",
+   "stars": 1,
+   "title": "Support is incompetent",
+   "text": "On more than 20 sites, language of woocommerce has changed to English. Support is incompetent and cannot help.",
+   "date": "December 3, 2024 at 11:07 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/still-the-same-crappy-format/",
+   "stars": 1,
+   "title": "Still the same crappy format",
+   "text": "It’s honestly such a crappy, outdated and clonky plugin and they’ve done absolutely NOTHING in all these years to try and simplify it and make it more user friendly. They’ve had more than enough time on them to figure out to do a much better plugin.",
+   "date": "November 21, 2024 at 2:28 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-still-cant-believe-there-is-no-option-for-sorting-out-of-stock-products/",
+   "stars": 1,
+   "title": "I still can’t believe there is no option for sorting out of stock products",
+   "text": "I really can’t believe that in 2024 there is still no option to sort the out-of-stock products to the end of each archive category without using additional plugins. This should really be implemented in WooCommerce asap.",
+   "date": "November 8, 2024 at 7:34 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-has-really-gone-down-hill/",
+   "stars": 1,
+   "title": "Support has really gone down hill",
+   "text": "I have used Woo for many years on many sites. I now no longer have access to live chats (which used to fix 100% of the problems quickly) and can’t even type in explanations for problems when submitting a ticket. So I wait and wait for an email response which is generic because I couldn’t add details to the ticket, so I don’t even get to fully describe the problem until after the first response. I can’t imagine why Automattic doesn’t understand that people don’t rate a program when things are working well. They rate it when you need help – and you either get it or you don’t. I have a lot of clients who are going to need better support than this when they have a problem.",
+   "date": "November 7, 2024 at 4:38 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-customer-supported-plugin-in-wp-industry/",
+   "stars": 1,
+   "title": "Bad customer supported plugin In WP Industry",
+   "text": "There is no perfect documentation. Also bad customer support. There is no way to contact them.",
+   "date": "October 26, 2024 at 9:52 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/screwed-up-the-formatting-of-my-entire-website/",
+   "stars": 1,
+   "title": "Screwed up the formatting of my entire website",
+   "text": "So I install and start the customization of this almost universally beloved thing, and the very first step is to either click the button to create a custom look or choose from its preferred list of themes — none of which is OceanWP, the theme I used to build a nearly 100-page website. So I use the search on that page for OceanWP. Not found. That probably didn’t matter because the result likely would have been the same, since I customized the type sizes and paragraph formatting, and for some reason, this almost universally beloved thing decided to change headline sizes erratically on some pages and remove nearly 100 pages of paragraph indents and change line heights — all of which I had designed and tested and tweaked so that my site, which is very text-heavy (It’s a book) would be much more readable than, for example, Kindle. I had a beautifully readable site. And this almost universally beloved thing wrecked all that. I removed this almost universally beloved thing from my website, but I noticed that it had left a lot of junk behind — orphan pages and all the screwed-up formatting. I’m hoping it will all restore from my last backup four days ago. Woocommerce is not beloved here.",
+   "date": "August 21, 2024 at 9:54 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/big-bug-once-activated/",
+   "stars": 1,
+   "title": "Big Bug once activated",
+   "text": "What’s the issue? Using Theme Variations. Just have installed the plugin and activated. And now issue! Can’t use it. Extensions already installed are disactivated. Totaly unstable 🙁",
+   "date": "July 12, 2024 at 1:43 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/woo-sucks-crashed-on-busy-holiday/",
+   "stars": 1,
+   "title": "Woo Sucks, Crashed On Busy Holiday",
+   "text": "Update: 30 Days Later These Boneheads Broke My Cart/Checkout Again – Bad shortcuts – NOT RECOMMENDED – AVOID Tired of plugin conflicts, upgrades that aren’t tested. Woo likes to blame themes and other plugins instead of taking responsibility. I will change my review when they change their upgrade ‘behavior’ and posting a change log for all to see. I wasted 9 hours trying to fix a broken cart that would not allow customers to remove items, change quantities or check out as a guest. Luckily I have other sites with the exact same configuration (call it A/B testing). It turns out Woo changed the short code on my checkout and cart pages. If you have my problem you should look for these codes: Cart: <!– wp:shortcode — >[woocommerce_cart]<!–/wp:shortcode –> Checkout: <!– wp:shortcode –> [woocommerce_checkout]<!– /wp:shortcode –> I had a ton of garbage code on those pages after upgrading plugin to 9.02 that caused the cart to stop working. All on woo for lack of transparency.",
+   "date": "June 30, 2024 at 4:06 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/shipping-fee-calculation-problem-after-version-9-0-1/",
+   "stars": 1,
+   "title": "Shipping fee calculation problem after version 9.0.1",
+   "text": "After the version 9.0.1 update, the formula I entered in the Submission methods started to have problems. 90+[fee percent=”2.5″ max_fee=”2000″] the number that comes out with this formula is 1.770.833.333.333.415,00₺ The formula does not work.",
+   "date": "June 21, 2024 at 8:53 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/keeps-getting-worse-and-now-embedded-upsells-in-wp-admin/",
+   "stars": 1,
+   "title": "Keeps getting worse and now embedded upsells in WP-Admin",
+   "text": "This plugin keeps getting worse and more bloated over time. Last week official WC Stripe plugin crashed the site (and yes it was a bug). This week we find “Woo Payments” fully embedded in the client’s WP Admin dashboard – with NO WAY to switch it off or remove it. How aggressive to start embedding your WC upsell in this way on a client site! And no way to switch it off. That is nasty! This is absolutely the last straw for us, and we will no longer recommend WooCommerce to any future clients or our own sites. Will direct all new clients to Shopify.",
+   "date": "June 4, 2024 at 7:00 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/joke-6/",
+   "stars": 1,
+   "title": "joke",
+   "text": "the fact that you can’t even change the name of your store is laughable. how long was this developed not to have such a basic option… No workaround are even good for this, custom functions, seo plugins, changing shop title in the shop title section – nothing. You don’t decide how to call your store, woocommerce does. And it will be called “Shop” until the end of time. Shopify it is",
+   "date": "May 27, 2024 at 6:13 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/always-redirects-to-its-own-ad/",
+   "stars": 1,
+   "title": "Always redirects to its own ad",
+   "text": "I manage a multisite and have clients migrating from other ecommerce platforms. But with every update, woocommerce sends a notification in the complete installation panel and redirects to the plugins page and tries to sell something to the users. It also always encourages creating a wordpress.com account. This causes confusion for my customers. Don’t you think why this might be a multisite network? They don’t have access to everything, and uninformed users encounter errors all the time. Sponsored add-ons are even suggested in the installation wizard. Please consider users with multisite networks. It’s not too difficult for developers to think of this.",
+   "date": "May 15, 2024 at 5:17 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/massive-bug-found-no-ticket-no-support/",
+   "stars": 1,
+   "title": "Massive Bug Found, No Ticket, No Support",
+   "text": "I found a massive problem assigning WooCommerce custom taxonomies using DEFAULT WordPress functionalities. This means WooCommerce is VIOLATING WordPress’s standards. Support has not filled a ticket, and claims “custom code” isn’t supported. Free plugins offer more support then this. This was an issue with a default install, and they wouldn’t support it. This isn’t custom code, this is a standard in WordPress. Fix the bug!",
+   "date": "May 10, 2024 at 9:48 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-335/",
+   "stars": 1,
+   "title": "Bad",
+   "text": "Making the uninstall so annoying is not very smart",
+   "date": "April 17, 2024 at 3:40 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/always-has-issues-customer-support-sucks/",
+   "stars": 1,
+   "title": "always has issues customer support sucks",
+   "text": "I loved how the layout and everything that came with the plugin but I have had an issue every single time a wholesale client has tried to checkout and customer service is no help what so ever so ive had to hire developers to fix issues. Im switching over to another plugin because im losing money and time trying to fix issues",
+   "date": "April 12, 2024 at 6:37 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/update-8-7-0-customers-unable-to-checkout/",
+   "stars": 1,
+   "title": "Update 8.7.0 Customers Unable to Checkout",
+   "text": "Since the new update – and for the past month none of my customer are able to checkout. Constant messages of invalid or missing payment details. Because I don’t have a paid extension Woo Support is refusing to assist or even entertain that there is an issue. If I cannot resole this tomorrow I’m changing to Shopify.",
+   "date": "March 30, 2024 at 9:55 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/losing-value-fast/",
+   "stars": 1,
+   "title": "Losing value fast",
+   "text": "Woo was once one of my favorites, but it is becoming less and less useful and more and more expensive to use. Hard to run a business like this.",
+   "date": "March 29, 2024 at 11:33 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nothig-swown-after-update-8-7-0/",
+   "stars": 1,
+   "title": "Nothig swown after update 8.7.0",
+   "text": "I tried in dif ways but it is impossible. After the installation of 8.7.0 I cant see the web and I cant access to the administrator of wordpress. My php 7.4 and using Divi.",
+   "date": "March 27, 2024 at 9:19 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-but-it-only-does-that/",
+   "stars": 1,
+   "title": "It works, but it only does that.",
+   "text": "There are things that change in an app that break other functionality, guttenberg blocks have no hooks for devs so plugins don’t work. I am using woocommerce because it’s the best free solution, but that doesn’t mean it’s good.",
+   "date": "March 14, 2024 at 3:33 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/this-plugin-makes-my-site-crash-2/",
+   "stars": 1,
+   "title": "This plugin makes my site crash!",
+   "text": "Worst plugin ever. Don’t know why they keep blocking my review. What they want to hide?? This plugin makes my site crash, I cannot edit pages from backend with the plugin activated. Worthless!!",
+   "date": "February 29, 2024 at 9:29 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-558/",
+   "stars": 1,
+   "title": "Useless",
+   "text": "Worst plugin ever! Not recommended!!! Can’t edit default pages out of box…",
+   "date": "February 27, 2024 at 3:28 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-has-become-so-bad-lately/",
+   "stars": 1,
+   "title": "Support has become so bad lately",
+   "text": "We pay for some of their plugins, so we’re eligible for support. I have good experience with their support 1+ year ago. Lately they seem to use every opportunity to deflect questions. My first message to them was 09.02 (mind you, this case is high urgency for us as I’ve communicated), and today (22.02), the case is still not solved and their last message to me was 17.02. In their last message they tried to deflect my question by saying they don’t provide support for 3rd party systems. Although my question was strictly about their REST API. I just mentioned the 3rd party system as background, to give some context. Anyways, I haven’t heard anything from them after I assured them that this is only a question about their REST API. A bit sad that WooCommerce Support has become so unreliable and unresponsive in recent times. Their implementation of the useless bot to reduce their workload doesn’t help either.",
+   "date": "February 22, 2024 at 8:26 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-switch-to-react-destroyed-an-entire-philosophy/",
+   "stars": 1,
+   "title": "The switch to react destroyed an entire philosophy",
+   "text": "The switch to react destroyed an entire philosophy",
+   "date": "February 20, 2024 at 1:28 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/frustrating-38/",
+   "stars": 2,
+   "title": "Frustrating",
+   "text": "I’ve been trying to update products in my store for 4 days. The site has been “updating” changes from 4 days ago for the entire 4 days, AND IS STILL “UPDATING”. The site also can’t seem to SAVE any changes without reverting to the original information. Want something deleted? This thing will DUPLICATE IT INSTEAD. I don’t have have much faith in this app since it can’t do the basics.",
+   "date": "November 28, 2026 at 3:39 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/every-release-is-a-new-surprise-on-how-it-breaks-my-website/",
+   "stars": 2,
+   "title": "Every release is a new surprise on how it breaks my website.",
+   "text": "WooCommerce update 11.1.0 – Endless scroll of fixes – because of the endless bugs. They have NO concept of Quality! Woo was once pretty good. Now, it is endless bugs and abysmal quality. 4 Stars for function (when it is working). 1 Star for quality releases. 1 Star for Support. The worst experience I have ever had with any WordPress related support. 5 weeks of misdirection! So bad, they even sent me an apology. It’s bad that they rely so heavily on AI for support – worse that humans don’t even look to oversee it – and disastrous that they don’t give the AI current version information. That is totally bone-headed! I should not be surprised because the software too is released without thinking. Just look at the endless scroll of fixes with release 11.1.0 What will break on my site this time?",
+   "date": "September 3, 2026 at 5:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/a-mess-many-bugs-and-many-missing-basics/",
+   "stars": 2,
+   "title": "A mess. Many bugs and many missing basics",
+   "text": "You would think that the number 1 solution for ecommerce just works out of the box. But no. Oh no. It is ridiculous. Woocommerce does NOT include basic features such as : tracking numbers. Invoices. VAT subscriptions Ticket system No instead you have to rely on an infinity of addons. Each trying their best to hinder you putting basic stuff behind paywall. Each adding complexity and maintenance burden. And the bugs… Oh my god the bugs. It just keep coming on and on. Woocommerce + paypal you would think it just work? Oh no it doesn’t. It’s just such a PITA.",
+   "date": "April 21, 2026 at 7:58 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/is-ok-12/",
+   "stars": 2,
+   "title": "IS ok",
+   "text": "iisok but not ok for free :D, old version free is best! now not best for free!",
+   "date": "June 24, 2025 at 10:24 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nao-funcionam-corretamente/",
+   "stars": 2,
+   "title": "não funcionam corretamente",
+   "text": "não funcionam corretamente",
+   "date": "June 18, 2025 at 6:02 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/woo-needs-these-improvements-urgently/",
+   "stars": 2,
+   "title": "Woo needs these improvements urgently",
+   "text": "I don’t understand how WooCommerce still doesn’t include a native invoicing system in its core, and that users are forced to rely on third-party plugins for such a basic feature. Although the checkout process has significantly improved with blocks, the configuration of fields still needs enhancement to avoid the need for custom code. Hiding a field through code isn’t the most intuitive or user-friendly approach.” The backend also needs improvement, how customer information is displayed, their order history, abandoned carts… WooCommerce must include invoicing as a core feature, no exceptions. Without it, users are immediately required to rely on third-party plugins, which not only lack guarantees but are also typically subscription-based. This is the most critical aspect.",
+   "date": "June 2, 2025 at 12:05 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/total-cost-of-ownership-tco-is-high/",
+   "stars": 2,
+   "title": "Total cost of ownership (TCO) is high.",
+   "text": "Even though I have 10 years experience working with WordPress, after trying to build a shop with Woo as a first time user over the last few months, and after a few updates that broke things consequently wasting days of my time, and with Woo ‘support’ basically shrugging their shoulders and offering a half hearted band-aid workaround, I looked into other options. In short, Shopify looks cheaper to run in the long term, in both time and money spent. Out of the box Woo doesn’t actually do much, you need to add seemingly countless other 3rd party paid features to reach the same level of functionality as an entry level Shopify account. But to be clear, I can see how Woo is great if you yourself are or you have a team of experienced coders on hand who really know what they’re doing. Woo offering 100% control and open source flexibility. There are some very big companies using Woo. But, if you are just starting out with your first ever online shop and haven’t got time or money to spend fiddling, go for Shopify who will in turn take care of most of the heavy lifting for you such as hosting and updates, but particularly the handling of payment gateways. All Shopify stores being Level 1 PCI compliant by default. Hosting on Google Cloud Platform, all Shopify accounts also include unlimited products/bandwidth/storage and Fastly CDN. Your 1-stop….shop. So what are the key differences between Woo and Shopify? With Woo being just another WP plugin, you need to find the right hosting, install WordPress then Woo and a bunch of other plugins to make it really work. You then need to take the responsibility of maintaining it all. And when it breaks, and it will, who is accountable? Woo? WordPress? Your web host? With Shopify being a full service platform, you sign up and pay your monthly fees, then you can just concentrate mostly on design, adding products and marketing. If you really need help, they are available 24/7 via live chat. One of the things you pay for. This is what makes them accountable. If they push an update that breaks your shop, they will fix it. You will not be asked, days later, to install yet another plugin to add some extraneous php code to your site. I don’t actually care how many times Woo has been downloaded and how many sites are running it. I would instead be interested to know how many sites currently using Woo are successful. However, unless every Woo and Shopify store publicly and accurately declare their earnings, we will never know. So I take those kinds of stats with quite a big pinch of salt. In summary: While Woo itself is free, it’s for coders who really know what they’re doing and want complete flexibility. The 2 stars is for wasting my time and making it look easy. Shopify is for folks who want to run online shops. Instead of stars, they get paid. Being a snowboarder myself, maybe I relate better to Shopify because it was started by some snowboarders who just wanted to sell snowboards online.",
+   "date": "October 24, 2024 at 7:33 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/horrible-documentation/",
+   "stars": 2,
+   "title": "Horrible Documentation",
+   "text": "Not a designer? Want to know how to work with Woo and its plug-ins? Well, forget it. HORRIBLE documentation. The only place I get any help is from the FB group WPbeginner. Thank goodness for them.",
+   "date": "October 3, 2024 at 1:10 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/longtime-developer-im-out/",
+   "stars": 2,
+   "title": "Longtime Developer: I’m Out",
+   "text": "I’ve been a long-time WordPress and WooCommerce fan, but in recent times, dealing with the constant struggle to scale and address basic issues has become overwhelmingly stressful. The number of GitHub issues I’ve followed—and am still part of—while waiting for simple fixes, like proper inclusive tax calculation on shipping in Australia, is beyond frustrating. Some of these problems have been around for years. After simply trying to connect WooPayments to a client’s store, I was met with a redirection loop and a barrage of errors. That was the last straw for me. I’ve since started exploring Shopify and learning MedusaJS to migrate the rest of my stores away from WooCommerce. For small to medium-scale businesses, the challenges of using WooCommerce might be manageable. However, for serious enterprise or high-volume stores, even a small hiccup can lead to a significant loss in revenue. I’ve followed all best practices: dropped third-party plugins, cleaned up databases, and custom-built functions for peak performance. Despite these efforts, the core WooCommerce plugin still can’t integrate smoothly with its own first-party plugins (Woo Shipping, RMA, etc.). It often feels like their upsells are abandoned, never properly checked for issues. When developers report problems, they’re often left unresolved for months. Support tends to shift the blame to third-party plugins or themes. I even switched to purely WooCommerce plugins and custom-built themes/functions just to get support to take responsibility—and even then, it’s hit-or-miss. I genuinely hope WooCommerce can turn things around and become great again, but right now, it seems to be losing ground to newer, more reliable competitors. Basic features like bulk stock adjustments are still missing, and that’s a dealbreaker for many.",
+   "date": "September 16, 2024 at 12:36 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/horrible-problems-since-version-9-0-0/",
+   "stars": 2,
+   "title": "Horrible problems since version 9.0.0",
+   "text": "I’ve been using Woocommerce for some time now. Used to be a great plugin. Since the last update (9.0.0) my webshop crashed, just like countless other webshops running Woocommerce. Nothing to be found about this issue on the Woocommerce page. Don’t they do any tests before uploading a new version?",
+   "date": "June 20, 2024 at 6:31 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/woocommerce-is-the-worst-ever-needed-tool/",
+   "stars": 2,
+   "title": "Woocommerce is the worst ever needed tool",
+   "text": "It is hard to understand for whatreaso Woocommerce is so lack, blemish, so unmanageble to deal off. I hope that another better tool could poor constructionreplace it.",
+   "date": "June 17, 2024 at 6:50 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/dont-create-a-monster-please/",
+   "stars": 2,
+   "title": "Don’t create a monster please!",
+   "text": "5000 files ~50MB – is this amount of code reasonable?",
+   "date": "May 10, 2024 at 11:40 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/what-happened-to-woo/",
+   "stars": 2,
+   "title": "What happened to Woo?",
+   "text": "I’ve used WooCommerce for some time. It “was” my go to, but now I am looking for other carts. I’m tired of the countless bugs, not being able to just “uninstall”, and oh, they are adding plugins without your permission. Not to mention how many plugins it takes to do the basics. All of which will slow down your site.",
+   "date": "May 9, 2024 at 9:41 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/lacking-in-features-and-needless-complicated/",
+   "stars": 2,
+   "title": "Lacking in features and needless complicated",
+   "text": "WooCommerce once seemed a great e-commerce solution for WordPress. Now it’s burdened by requiring dozens of add-ons to do even the most basic things. Add-ons upon add-ons upon add-ons, many of which don’t integrate well with each other. Add to that the endless daily updates, endless admin messages, endless ads for other add-ons and services. I just want a plugin to sell stuff, not a full time job managing an entire tech ecosystem instead of running my business.",
+   "date": "May 7, 2024 at 3:49 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-very-problematic-ecommerce-product/",
+   "stars": 2,
+   "title": "I very problematic ecommerce product",
+   "text": "This project has been headed in the wrong direction for a long time, I can only assume it is leadership that is the issue at hand. It’s so bad that Automattic has managed to get themselves banned by Facebook for integration. The Jet products are bloated and overbearing in their scope. And with the Automattic hook into Google partnership they really have falling behind the times. While a quick look at Shopify will find a well managed, designed, and controlled platform for ecommerce, with flawless integration capabilities. While Woo and Automattic essential exercise very little oversight for QA and SLA among their 3rd party developers who do more or less whatever they like without consequence. Probably at this point there is no way to steer the ship in another direction, either Shopify will provide a competitive integration direct to WP or WP will simply become lesser and lesser of a choice for ecommerce.",
+   "date": "December 2, 2023 at 7:12 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/greediness-and-downgrading-features/",
+   "stars": 2,
+   "title": "GREEDINESS AND DOWNGRADING FEATURES",
+   "text": "I CAN UNDERSTAND WANTING TO GET PAYED, BUT TURNING ANY FEATURE INTO A PLUGIN – THIRD PARTY SEMI-SUPPORTED\\VERY BASIC PLUGIN IS JUST GREEDINESS, WHY YOU HAVE TO TAKE ANY BASIC FEATURE LIKE EXPORT\\IMPORT THAT WAS BUILT-IN AND MAKE IT A PAYED PLUGIN ?!",
+   "date": "November 20, 2023 at 10:39 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/limited-36/",
+   "stars": 2,
+   "title": "Limited",
+   "text": "Woocommer relies heavily on third-party plugins to perform the basics of many functions that should be native. It’s so simple that everything becomes more complicated to get ready. I’m migrating to PrestaShop, it appears to deliver a better experience for an online store by delivering several features natively.",
+   "date": "October 21, 2023 at 5:17 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bloated-with-messages-and-ads-to-install-staff-i-dont-need-or-want/",
+   "stars": 2,
+   "title": "Bloated with messages and ads to install staff I don’t need or want",
+   "text": "It really makes for a bad user experience when trying to set up the shop and the site. Banners to install jet pack, woopayments and others. They are appearing like they are essential or required addons to be able to use woocommerce.",
+   "date": "October 2, 2023 at 10:38 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-barely-what-a-e-commerce-solution-should-do/",
+   "stars": 2,
+   "title": "Does Barely what a E-Commerce solution should do",
+   "text": "This Plugins calls itself “eCommerce solution”, which is half true. At start it seems simple and like a “solution”, but over time you notice a lot features lacking, which should be there in the first place. We are talking about the standalone Plugin and not “extensions”, which of some should be shipped with it in the first place. Examples: – Some of the most common Payment-Gateways (They even removed “default” Paypal for new installs) – An Invoice System – Easy Data Import/Export (Products/Orders & Users) – Separate Database-Tables for all Orders and not using the messy wp_posts & wp_postmeta Tables (They slows down over time, due to the size, since everything goes in there sadly) – A default theme which is also responsible and not barely working with a lot of tweaks I was once hired for a shop, which should be build with WooCommerce. I didn’t knew it would turn out that bad over time else I had given the client the hint, they should use something else. Problem of the lacking features is, that you have to either program your own plugins which do that kind of stuff or rely on 3rd Party plugins. The more features are missing, the more Plugins you need… All that makes your site more likely to break on updating or plugins are abandoned/bought by other companies which try to sell you stuff then. Not talking about the overall speed they may eat. At some Point you’re forced to hire someone to keep that site updated and look which plugins breaks/revert or fix stuff (or disable unwanted new features). The other thing is that WooCommerce think its cool to squish all its orders into the wp_posts & wp_postmeta tables. This sucks, because its mixed with all other content, like sites, blog entries etc. Over time these tables grew and become slow. Its also fun to exporting the data from them, thanks to the nature of the structure of these tables. You can make it work, but why is there no export and import feature? Isn’t that the most basic feature a eCommerce “Solution” should have? Yes you can use WordPress own import/export feature, but it sucks, it changes IDs of the Orders and doesn’t even exports everything you need, its a mess to do it. So even for export and import you have to rely on 3rd party plugins or do it yourself with SQL. So overall: Yes this Plugin does what it says, but you probably end up with a lot of tinkering to give it basic functionality, which other eCommerce solutions already have. Plus you get all the “benefits” of the WordPress system (the technical debt and vulnerability)",
+   "date": "June 22, 2023 at 4:24 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-takes-too-long-to-help/",
+   "stars": 2,
+   "title": "Support takes too long to help",
+   "text": "We’re waiting for over two days to get support and an answer.",
+   "date": "February 6, 2023 at 12:28 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/management-and-operations-nightmare/",
+   "stars": 2,
+   "title": "Management and operations nightmare",
+   "text": "Only good for a tiny handful of products in a catalog. Crazy design. When I say crazy I mean bat-whatever crazy. Products are blog posts, in the DB. Huge productivity killer. Trivial operations take TONS of clicking and ETERNITY of waiting. Quick edits never have important fields. Full edits take forever. Category management is lacking trivial features like drag-and-drop parent-child relationship management that for example exists in WP menu editor. Attribute and variable product pricing is HILARIOUS: variable products are all permutations of attribute values. Imagine products with several attributes of several values. You get to manage the product of these figures: 3x attributes of 10x values each will produce 1000 variable products, and all of them will have to be manually set up from scratch because nothing on them will be inherited from the main product. Bottom line is that the developer clearly has no experience managing online stores and does not even have a clue of what we need. It’s obvious from the lack of focus on productivity. And did I mention that WC is slow as hell? During my DB migrations I was able to insert 1/2 billion complex records, within the timespan of several hours. WC takes up to 20 seconds to insert 1 puny record, on a crazy overkill of hardware.",
+   "date": "August 15, 2022 at 11:38 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/tough-for-the-non-web-developer/",
+   "stars": 2,
+   "title": "Tough for the non-web developer",
+   "text": "In adding the WooCommerce Plugin to my wordpress.org site the prompt regarding the shop home page is misleading. I am not a web developer and so when my site’s home page was usurped by the WooCommerce shop page it was a huge challenge to find support to resolve the issue. Also, my goal was also to add the WooCommerce for Pinterest plugin (which is one of the prompts offered during the WooCommerce plugin installation). In doing so an error resulted. I ended up uninstalling the plugin to fix my site. Getting support during the process is minimal. The ability to chat with someone would have been very helpful.",
+   "date": "June 5, 2022 at 12:11 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/lacks-customization/",
+   "stars": 2,
+   "title": "Lacks Customization",
+   "text": "There are things I absolutely love about WooCommerce, but every single tutorial video, blogger, reviewer, etc. I see all mention how old-fashioned and hard to customize the shop is.",
+   "date": "April 6, 2022 at 12:30 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/incompatible-with-the-latest-version-of-wp-2/",
+   "stars": 2,
+   "title": "Incompatible with the latest version of WP",
+   "text": "Woocommerce is amazing but I wish it was kept up to date with the latest versions of WordPress.",
+   "date": "February 28, 2022 at 6:57 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/eror-12/",
+   "stars": 2,
+   "title": "eror",
+   "text": "Hello, My website HAS GOT WHITE SCREEN after upgrading to WooCommerce 6.1. It’s so broken that I have to disable WooCommerce to connect to the dashboard. I have reverted to the previous version. for 2 website moveeco.ro and moveeco.hu",
+   "date": "January 20, 2022 at 7:09 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/house-of-cards/",
+   "stars": 2,
+   "title": "House of cards",
+   "text": "Yeah I know you have a massive market share but how about not making changes that throw a variety of third party plugins into an error throwing meltdown. Deprecated: is_ajax is deprecated since version 6.1.0! Use wp_doing_ajax instead. in …/functions.php on line 5211 with multiple plugins from this update. facebook for woocommerce woocommerce checkout addons woocommerce cost of goods WooCommerce Extra Product Sorting Options Woocommerce order status manager WooCommerce Product SKU Generator WooCommerce Square In addition to others reporting the new Paypal Payment gateway that people are being pushed into using. How did you not catch and correct that before pushing this update, isnt that your own plugin / the entire point of you funneling people into using it??",
+   "date": "January 12, 2022 at 7:12 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/problems-with-woocommerce-24/",
+   "stars": 2,
+   "title": "Problems with Woocommerce",
+   "text": "Importing, exporting so slow and so broken, that there need to be made some improvements, or external program, to do all the product adding inside PC and later just upload all files to server and that way remove all the hassle with importing times and crashing. When you want to make something more complex, it’s becomes garbage.",
+   "date": "August 24, 2021 at 12:21 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/upgrading-errors/",
+   "stars": 2,
+   "title": "Upgrading errors",
+   "text": "Since on 18th August to now my Ecommerce is not upgrading I have loss a lot of business",
+   "date": "August 19, 2021 at 3:11 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/stille-no-solution-to-filter-out-out-of-stock-variations-for-variable-products/",
+   "stars": 2,
+   "title": "Stille no solution to filter out out of stock variations for variable products?!",
+   "text": "Guys! All in all the plugin is an amazing solution to transform your wordpress into a shop. But, seriously, you just need to implement this important functionality: filter should not show out of stock variations of variable products. Imagine you have a shoe store. User wants to buy only size 40 and still after filtering woocommerce shows all the items that have that variation even if it’s out of stock. A lot of people with clothing, shoe and actually every store with variable products need this!!",
+   "date": "July 10, 2021 at 9:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/missing-core-functionality/",
+   "stars": 2,
+   "title": "Missing core functionality",
+   "text": "Woocommerce will help you get started in doing business, but there is an over-reliance on plug-ins to do everything. Many functions that I would consider core critical functionality not integrated into the system. For example: -Cost of goods tracking is dependent on third party plug-in. Therefore, many other plug-ins that need this information such as inventory management have compatibility issues because this is not a built-in function. Furthermore, accounting software that synchronizes with woo-commerce has difficulty gracefully handling Cost of goods because it is not core functionality. This also makes built in woo-commerce profitability reports of limited use. -Another example of reliance on third part plug-ins. Inventory management is very weak. The included inventory management barely suffices to get started. In particular, there is no aging stock reports. In fact, my main issue with inventory management is that reporting is very weak and doing quick quantity adjustments is not efficient. Again you have to resort to third party plug-ins. There isn’t even an easy stock taking tool for regular stock check. Inventory management is a core part of any inventory based business. I think WooCommerce team needs to go out and analyze how businesses are run and look at all the critical processes that are missing in the WooCommerce system and integrate them into the core package, plug-ins don’t solve everything.",
+   "date": "July 7, 2021 at 8:43 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-for-small-shops-a-nightmare-for-real-ecommerce/",
+   "stars": 2,
+   "title": "Good for small shops, a nightmare for real ecommerce",
+   "text": "Woocommerce is a Shop Plugin for a Blog Platform. – This alone should raise a flag. I used to love it, when I had a 10 products- shop. – but now, as my product base grew, it becomes really a night mare to take care of. Here are a couple of reasons why: Not natively Search engine friendly – this comes through a dinosaur URL structure which intervenes with all other taxonomies in the WordPress realm like Posts, pages, and Tags, etc. – A real nice shop should have a fully customizable URL structure, – at best one that follows SEO standards that are about as old as WordPress itself. – They should be like domain.tld/product and not have a mandatory category AND Product base. no native fields for e-commerce standards like GTIN, EAN or bas pric calculation (for real, you have to calculate base prices manually in 2020!!!!!) no native product import/export that actually works for a csv product import you need to upload a plugin that makes csv uploads possible no native customer import/export that actually works just paid plugins for everything that is part of every other “real” e-commerce solution, making it much more expensive than every other Woocommerce Users are no native WP Users User Meta Data is bloated – and not even in the same database table as the user itself. – so every Database export wwill be a nightmare, because you have to “crossreference” Customer Meta with customer data – (nightmare) If you want a decent shop, you have to calculate at least 600 USD every year into this but still have to fight with priorly mentioned problems. (count in 160 usd for SEO tools that make your product meta descriptions possible All in all: Woocommerce is great stuff for beginners, but as soon as you want to get really professional, I would recommend to you to look at Prestashop, Shopware, Magento, Shopify, BigCommerce, XT-Commerce, or Gambio. You will have less trouble AND fewer updates (which are always a guessing game, whether or not your page will break after updating every single plugin) with those. I would give it 1 Star after my nightmare in migrating a woocommerce shop, but given that it is free to begin with AND it is great for small sites, I give 2 Stars",
+   "date": "December 17, 2020 at 9:14 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/kein-zugriff-mehr-auf-den-admin-bereich/",
+   "stars": 2,
+   "title": "Kein Zugriff mehr auf den Admin Bereich",
+   "text": "Seit dem letzten Update komme ich nur noch in meinen WP Admin Bereich wenn ich Woocommerce deaktiviere. Wenn es aktive ist bekomme ich gemeldet Schwerwiegender Fehler. Nichts kann mehr hoch geladen werden weil es so lange dauert das der Vorgang abgebrochen wird. Es wäre mal schön wenn sich mal jemand darum kümmert ein Update raus zu lassen was die Fehler behebt.",
+   "date": "July 23, 2020 at 7:36 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/recent-versions-not-fit-for-purpose/",
+   "stars": 2,
+   "title": "Recent Versions Not Fit For Purpose",
+   "text": "We have around 7 sites which all use Woocommerce for various things, from Video onDemand to standard Ecommerce stores. Since the latest version dropped we have had nothing but issues, errors during updates, compatability problems with existing plugins. I’ve had issues with some sites having random 1-2 minute downtime until i update woocommerce (and once manually install as update will fail). Will ammend review once these issues are resolved",
+   "date": "July 19, 2020 at 8:15 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-think-5/",
+   "stars": 2,
+   "title": "I think",
+   "text": "I think version 4.3 not ready to used, I have problem with my site it said header is missing in php, discount not display properly I input sale 120 to 90 but in web display 120 to 77 it’s wrong!! I want to downgrade it to before version 4.2",
+   "date": "July 12, 2020 at 6:28 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/issue-critical/",
+   "stars": 2,
+   "title": "ISSUE CRITICAL",
+   "text": "Unfortunately I am having serious problems installing woocommerce on my wordpress site. It simply does not install and still points out a critical problem, in my php Can anyone tell me how can I solve this?",
+   "date": "June 6, 2020 at 7:35 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/getting-worse-and-worse-4/",
+   "stars": 2,
+   "title": "Getting worse and worse",
+   "text": "Forcing users to install unnecessary things: WooCommerce Admin, Marketing section",
+   "date": "May 6, 2020 at 2:52 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-latest-update-doesnt-work-correctly/",
+   "stars": 2,
+   "title": "The latest update doesn’t work correctly",
+   "text": "My website was broken with the last update. It only works correctly if I disable woocommerce. The latest update does not work.",
+   "date": "March 21, 2020 at 4:39 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/name-the-seller-with-the-add-to-cart/",
+   "stars": 2,
+   "title": "Name the seller with the Add To Cart",
+   "text": "Want to see the seller’s name written with Add to Cart, When you see the name of the multi-vendor, the buyer can know when he is buying the product. I do not know if it is there or not. I need it very fast Please let me know",
+   "date": "November 18, 2019 at 11:27 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-support-62/",
+   "stars": 2,
+   "title": "Bad support",
+   "text": "Slow support. I understand that premium takes priority over free users but waiting 2 days without even an acknowledgement that someone has seen it is pushing it. It is a shame because even the free version is a 4-5 star plugin. If you don’t mind risking being left high and dry when you have an issue then use this plugin as it is very very good, it is only the support letting it down.",
+   "date": "September 25, 2019 at 6:46 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/woocommerce-amazon-fulfillment-plugin/",
+   "stars": 2,
+   "title": "WooCommerce Amazon Fulfillment Plugin",
+   "text": "This review is of the WooCommerce Amazon Fulfillment plugin, since that plugin does not have a review page I will leave it here so perhaps others can find. I give it two stars because its basic functionality of sending the orders from Woocommerce to Amazon works BUT a critical part does not. Tracking numbers are not pulled into Woocommerce until a customer visits their My Account page at which time the plugin pulls the tracking information into Woocommerce BUT instead of putting the information into the tracking field it puts the information into the notes field so no way for customers to click on the tracking information and view the tracking or to alert the customer to tracking events. What makes this really bad is for customer service when a customer calls asking about their order as the admin I have no way to tell the plugin to grab the tracking information so I have to use Woocommerce to find the order information then go over to Amazon to find the tracking information which is a waste of time. What customer support has to say about this is that the tracking module in Woocommerce is not installed by default so they do not support it and as far as getting tracking info as the admin they say I should get an email from Amazon with the tracking info so I can manually input it in Woocommerce. If I wanted to do it manually I would not have purchased the plugin.",
+   "date": "August 8, 2019 at 12:59 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/defunct-mcp-shipped-with-latest-woocommerce-11-0-1-autoloads-and-breaks-site/",
+   "stars": 3,
+   "title": "Defunct MCP shipped with latest WooCommerce (11.0.1) autoloads and breaks site",
+   "text": "I don’t have any idea why you’d ship a defunct MCP adapter (0.1) and have it autoload, even if someone has the feature turned off in settings. However, you’ve broken one of my client’s sites’ ability to utilize Zapier with their Formidable Forms because Formidable ships its own MCP that is REQUIRED for their Formidable API use (they are currently requiring 5.0<=6.0). Who knows what other API needs other sites have that your darned autoloading is breaking.",
+   "date": "August 15, 2026 at 5:04 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/mixed-experience-4/",
+   "stars": 3,
+   "title": "Mixed Experience",
+   "text": "Setup was ok & store features are solid. But tbh some parts felt heavy and needed extra tweaking. Works for me overall, just not always smooth. Thnkz for the free base plugin.",
+   "date": "June 2, 2026 at 10:31 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-but-needs-addons/",
+   "stars": 3,
+   "title": "Good but needs addons",
+   "text": "Gets my store online fast which is great. But tbh u need to buy so many premium plugins cz the basic version lacks a lot. Still, it works fine for my small shop.",
+   "date": "May 11, 2026 at 5:03 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-for-stores/",
+   "stars": 3,
+   "title": "Good For Stores",
+   "text": "It helped me set up my shop and products, which is nice. But some parts feel heavy and need extra plugins. Good plugin, just not always simple.",
+   "date": "April 27, 2026 at 5:20 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/powerful-but-heavy-3/",
+   "stars": 3,
+   "title": "Powerful but Heavy",
+   "text": "WooCommerce is powerful and does many things. Helped me start an online store. But feels a bit heavy and slow sometimes. Needs better optimization. Good but has room to improve.",
+   "date": "April 17, 2026 at 5:27 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/powerful-but-heavy-2/",
+   "stars": 3,
+   "title": "Powerful but Heavy",
+   "text": "Good for setting up a store. Lots of features n flexibility. But feels heavy n slow sometimes. The setup can be tricky for beginners. works well but needs patience 👍",
+   "date": "April 10, 2026 at 4:49 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-but-heavy-4/",
+   "stars": 3,
+   "title": "Good but Heavy",
+   "text": "Works well for online stores n has lots of features. But feels a bit heavy n setup takes time. Once done, it runs fine tho 👍",
+   "date": "April 1, 2026 at 5:24 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-but-heavy-3/",
+   "stars": 3,
+   "title": "Good but Heavy",
+   "text": "Using WooCommerce for my store. It has many features and works fine for selling, but it feels a bit heavy sometimes. Setup and settings take time to understand. Still useful if you need a full shop system.",
+   "date": "March 16, 2026 at 5:42 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/working-frontoffice-fine-but-backofice-is-incredible-slow/",
+   "stars": 3,
+   "title": "Working frontoffice fine, BUT backofice is incredible slow",
+   "text": "Order handling is really a drag, its so slow",
+   "date": "October 27, 2025 at 8:57 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/needs-improvement-29/",
+   "stars": 3,
+   "title": "needs improvement",
+   "text": "pretty good for a free app. needs improvement in speed and appearance. very difficult menu, non-existent PLUGINS. menu in more languages",
+   "date": "October 21, 2025 at 5:48 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/decent-plugin-but-needs-some-improvements/",
+   "stars": 3,
+   "title": "Decent Plugin but Needs Some Improvements",
+   "text": "I’ve been using [WooCommerce] for a few weeks now. The plugin does what it promises — it’s easy to set up and integrates nicely with my store. However, I did face a few minor issues with loading speed and customization options. The basic features work fine, but I think it could be more polished, especially in terms of user experience and flexibility. Overall, it’s a decent plugin for beginners, but it still has room to grow.",
+   "date": "October 13, 2025 at 7:02 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-base-needs-some-improvements/",
+   "stars": 3,
+   "title": "Good Base, Needs Some Improvements",
+   "text": "WooCommerce is quite powerful for setting up an online store without coding. It works well for basic needs, but some advanced features require too many extensions. Still, it’s a solid choice if you’re okay with a bit of tweaking.",
+   "date": "July 21, 2025 at 1:00 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/limited-with-free-features/",
+   "stars": 3,
+   "title": "limited with free features",
+   "text": "Good, but very limited with free features, especially regarding the members area…",
+   "date": "June 15, 2025 at 9:36 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/decent-but-a-bit-complicated/",
+   "stars": 3,
+   "title": "Decent but a Bit Complicated",
+   "text": "WooCommerce does the job, but it’s not as user-friendly as I expected. Setting up products and managing settings can get confusing, especially for beginners. It has a lot of features, which is great, but sometimes it feels too complex for simple tasks. It works fine overall, but it definitely has a learning curve.",
+   "date": "April 21, 2025 at 9:18 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/free-plan-clickbait-to-get-subscribers/",
+   "stars": 3,
+   "title": "Improved performance with theme blocks but…",
+   "text": "The blocks design has improved considerably but the problem with Woocommerce is that it requires too many plugins to add nice ecommerce features to a store.",
+   "date": "July 9, 2024 at 7:32 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/error-1864/",
+   "stars": 3,
+   "title": "Error in WooCommerce after change in XAMPP",
+   "text": "Hello 🙂 Until a month ago, I had a working WooCommerce. But now it crashes my whole site. I’m developing locally on Xampp when I try to access the site dashboard and it gives me a network related error. I did a brand new installation of WordPress and gradually added the plugins. And the moment I installed WooCommerce everything exploded – it kicked me out again and gave me the error I mentioned.",
+   "date": "March 27, 2024 at 2:20 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/basics-lot-to-do/",
+   "stars": 3,
+   "title": "Basics Lot to do",
+   "text": "After many years working with woo commerce, I see a rapid evolution according to the trends but left back a lot of miss coordination, conflicts, and basic functions still pending. For example, for most of the shipping extensions, it´s very hard or impossible to show only 1 shipping when a rule is applied, also to mark free shipping when a rule is 0 cost, also is complicated and turns in conflicts with the standar shipping config. Conversely, the conflict between functions in plugins and extensions is widespread. For example, the min-max quantities are not compatible with the product bundles. and so on…..",
+   "date": "January 16, 2024 at 7:39 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/love-hate/",
+   "stars": 3,
+   "title": "Love/Hate",
+   "text": "I’ve been using woocommerce for around 3 yrs now – I run my own online store. Woocommerce has helped me land a lot of customers and I have a semi complex store with variable products. The point of this review is that every update has the potential to break your site. And by breaking I mean causing an error that might not be apparent at first. Causing a minor error that results in visitors not able to purchase. I am not sure if this is something that someone starting out or someone who has an established business can accept. And there are many updates to woocommerce. I chose woo/wp because I didn’t know better and now I feel it’s the better devil you know. I felt until recently that I know my way around the quirks well enough that I can maintain my store with ease. There have always been updates that messed up the store in ways where shipping countries went missing or somehow the store wasn’t working the way it had been before. A few weeks ago after an update a conflict related to polylang caused the site to throw 404s on every page except the main page. Most recently the Cart, Checkout, etc. page settings were deleted after an update which meant that when users who navigated to these pages were redirected to the main page. It’s a terrible feeling to realize that your store is non-functional because of an update. You scramble to find out what’s wrong and also try to estimate how much sales you’ve lost. I know this feeling well. I average 1-2 large orders a day but there are many days when no orders come in and then I have a sudden rush of orders. So I can never be sure if the orders stopped coming bc of a lull or an update broke the site. I still have my wp store but I don’t know what to do. Should I change my update policy? Is there a mailing list that will tell me that the latest update potentially broke my site? Should I look for a new platform altogether? I feel disheartened and frustrated bc this keeps happening. And even if woocommerce does everything well the other plugin authors can and will make mistakes so they might break your site too. Maybe this is more of a review of the whole ecosytem than woocommerce. I wish there was a way to be on top of these situations and not just find out days later.",
+   "date": "December 12, 2023 at 9:51 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-good-the-bad-and-the-ugly-6/",
+   "stars": 3,
+   "title": "The Good, the Bad and the Ugly!",
+   "text": "Here we have a three star review. Three reasons why WooCommerce is good and three reasons why WooCommerce is bad. The Good It is true. WooCommerce is a good plugin that provides its features very generously and for free so that they can start their online business at almost no cost. This plugin is used whether you want to sell physical products or you want to sell downloadable and digital products and it works better than any other popular plugin in this field. A lot of possibilities is what is possible with WooCommerce. For example, you can easily add this feature to your WooCommerce store by installing a shopping cart reminder plugin. Or a list of favorites, or anything else similar to that found in most major stores around the world. But we should also keep in mind that some of these features can be included in the WooCommerce core itself so that there is no need to pay for them and there is no need for many external plugins because many of them are either discontinued. , or they have high prices, or they have a negative impact on the performance of WooCommerce, or they reduce efficiency and security. However, this is a positive feature that many features can be made available to people with WooCommerce, but it is better that some other new features are removed from the side markets and placed in WooCommerce itself with higher compatibility and for free. So that efficiency and security problems are not created and the cost is reduced. The Bad There is one truth about WooCommerce that cannot be denied or ignored and every WordPress developer and webmaster knows this. The truth is that overall WooCommerce is very slow and has a negative impact on the performance and speed of the site. In general, if you compare a store site built with WordPress + WooCommerce and a store site built with systems It has been created like Shopify, Magento, Open Card, PrestaShop. In any case, with any number of products in the store and with any type of look and any type of shared or dedicated hosting or virtual server or any other platform and conditions you consider; WooCommerce is definitely the loser and at the bottom of the list in this race. And surprisingly, for example, sites built with OpenCard are much faster. Even on a very cheap shared hosting, OpenCard and the other systems I mentioned are much faster than WooCommerce. And this is very sad. The HPOS feature is a good feature, but it requires a few extra steps and a lot of precision to activate it. It is enough to make a little mistake or forget something and everything will be messed up. It would be better if only one click and one button were enough to activate this feature and there is no need to activate and deactivate the tick several times or to go and come back and do some additional tasks. Only one button and one option was enough, and you can put all the other items in it to do things automatically. As another suggestion in this field, it is better that this possibility is not a separate feature,",
+   "date": "December 9, 2023 at 8:49 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/and-i-am-supposed-to-trust-this-plugin/",
+   "stars": 3,
+   "title": "And I am supposed to trust this plugin?",
+   "text": "I just found out that after testing the WooCommerce plugin and installing jetpack, it gave wordpress.com access to the back-end of my site. I deleted jetpack, yet it was still linking wordpress.com to the back-end of my personal WP site. This is a hacker’s haven and never say never. Now come the intrusive large jetpack nagware ads. Wow, just wow. Why would I use WooCommerce and jetpack if it is going to have the Mothership linked to my server? I was actually thinking about using WooCommerce with WooPayments, but got so overwhelmed with all the intrusive ads and the linking of my back-end to WordPress dot com. Now I simply have trust issues and just can’t trust what is being baked into WooCommerce. I also really don’t want all the bloat of jetpack.",
+   "date": "September 21, 2023 at 4:57 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/realistic-price-to-value-ratio/",
+   "stars": 3,
+   "title": "realistic price to value ratio",
+   "text": "Could be a great webshop base, but it is bloated with unnecessary stuff in core and misses a lot of features which should be basic for the time being. After all these years on the market and millions of active users they sill release an update with ridiculos errors in it. Seems like ther was no testing before release. Like in case of version 6.9.0 the messed up timezone handling. The WooCommerce core thinks it is set to UTC even when it is not the case. This makes post date/time messing up with every single edit. Could be great, but this kind of silly bugs makes users feel like this is still an undependable free software.",
+   "date": "September 15, 2022 at 8:07 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fin-pluginmen/",
+   "stars": 3,
+   "title": "Fin plugin,men",
+   "text": "Fin plugin, men ved da ikke, hvilken dansker der staver tilføj som tilføl måske der skulle tjekkes lidt op på den oversættelse generelt. Under import der står tilføl vare til salg.",
+   "date": "September 4, 2022 at 1:55 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/woocommerce-cant-work-with-elementor-anymore/",
+   "stars": 3,
+   "title": "woocommerce can’t work with elementor anymore",
+   "text": "woocommerce can’t work with elementor anymore, whenever woocommerce is active elementor can’t load.",
+   "date": "July 19, 2022 at 4:03 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/molteplici-errori-ma-un-plugin-ancora-molto-valido/",
+   "stars": 3,
+   "title": "Molteplici errori ma un plugin ancora molto valido",
+   "text": "L’ultimo aggiornamento ha portato in errore la homepage della dashboard in errore 503. Sembra impossibile da risolvere e la loro assistenza non strova soluzione.",
+   "date": "June 23, 2022 at 5:24 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-ecommerce-plugin-2/",
+   "stars": 3,
+   "title": "Good eCommerce plugin",
+   "text": "The plugin is great, truly wonderful, but its pro features are much more expensive! Why don’t you bring your addon plugins in a bit more cheaper rate?",
+   "date": "May 17, 2022 at 6:13 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/decent-plugin-for-a-shop-but-has-some-major-downsides/",
+   "stars": 3,
+   "title": "Decent plugin for a shop, but has some major downsides",
+   "text": "Overall, I like woocommerce, it makes it fairly easy to set up a basic shop. However, it has some issues that frustrate me as soon as you go outside the most basic set up: – Very limited customization, for example limiting shipping options on a specific set of items. – No option to disable certain items for international sale/shipping. – No option to show different product images based on the color choice or other variations. – Extra plugins are required for the most basic of customization, and they are extremely expensive. – It’s rather slow to navigate around in the admin panel.",
+   "date": "April 15, 2022 at 5:01 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/basic-is-good-addons-not/",
+   "stars": 3,
+   "title": "Basic is good, addons not",
+   "text": "The WooCommerce basic is very good. However, every offical WooCommerce addon has to be paid for, and yearly. That’s not so good.",
+   "date": "April 9, 2022 at 3:23 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/sku-duplicate-big-problem-polish-sign/",
+   "stars": 3,
+   "title": "SKU duplicate Big Problem Polish sign",
+   "text": "I have products with SKUs containing Polish diacritics : Exactly DDR-_ż_xl = yellow color (pl in Polish : zółty ) and DDR-_z_xl = green color (pl in Polish : zielony) that is for woocommerce codes sku DDR-_ż_xl, DDR-_z_xl are equal! Marian db I have UTF8 encoded set , in php also UTF8, I can’t find a solution, unfortunately I have a lot of such contradictory codes, I can’t change them because the supplier provides them to me and they are used in external systems",
+   "date": "April 4, 2022 at 9:55 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/why-this-sucks/",
+   "stars": 3,
+   "title": "Why this [is bad]",
+   "text": "Woocommerce is fantastic, but there is one little thing, by design, that sucks. Variable Products. A whole new interface is needed. When I use other platforms to add a product with say 20 variables, it might take me under 10 minutes start to finish. On Woo, it takes one hour at least cause you have to first wait for the spinning ball to finish spinning, and the UI lacks intuition completely. It is thoroughly hopeless. How about this: – Allow users to bulk add prices from the get-go, not go block by block. This is just a horrendous waste of time. – Allow bulk removal of variable products. Going one by one, that just sucks. – Bulk add weights if they are the same. – A less clunky more intuitive interface. This one just wastes time. – If a variable aspect is going to be repeated, either make it smart entry or, allow a bulk feed into it. Long story short, make the thing smarter and faster. Thanks",
+   "date": "March 3, 2022 at 8:28 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/can-get-onto-woocommerce-support/",
+   "stars": 3,
+   "title": "Can get onto Woocommerce support",
+   "text": "Cant get onto Woocommerce support. Keeps on saying In order to access this section of your account please verify your email address.”” The email address has been verified have logged out and back in and same issue. Try resend verification email and no email is sent. There is no way to contact support….Stuck with a compatibility issue with DIVI theme after latest woocommerce plugin installed.",
+   "date": "September 28, 2021 at 3:33 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cannot-setup/",
+   "stars": 3,
+   "title": "Cannot setup",
+   "text": "Cannot skip the setup wizard without an error. Cannot refuse tracking without an error. Tried going back in browser history to leave the page and got a connection error.",
+   "date": "September 10, 2021 at 12:39 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/should-be-better-2/",
+   "stars": 3,
+   "title": "Should be Better",
+   "text": "There is a lot of unimaginatively designed and poorly written code still remaining. For example, the Product Import feature is filled with bugs to the rafters. You only have to look at the code in that area to begin picking them out by the handful. I am not surprised a major security vulnerability has recently been found.",
+   "date": "August 14, 2021 at 1:32 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/site-crashes-on-upload/",
+   "stars": 3,
+   "title": "Site crashes on updates",
+   "text": "Every time there is an update, my site crashes. Then I have to upload it manually to restore my site. I got an email today asking for feedback. This is exactly what I wrote. Then there was another update today. I was thinking “oh they probably got my message. But NOPE! Site crashed again. SMH",
+   "date": "June 11, 2021 at 2:53 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/shows-out-of-stock-items-while-it-shouldnt/",
+   "stars": 3,
+   "title": "Not free at all",
+   "text": "Very basic. You need a lot of paid plugins to actually run a webshop.",
+   "date": "December 17, 2020 at 1:07 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-5-points-support-1-point/",
+   "stars": 3,
+   "title": "Plugin – 5 points, support-1 point.",
+   "text": "The plugin is good. Everything was done carefully and competently. But the support is terrible. Questions are answered poorly, just to write something, and not to solve your problem. Plugin – 5 points, support-1 point.",
+   "date": "October 27, 2020 at 2:58 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/importante-2/",
+   "stars": 3,
+   "title": "importante",
+   "text": "I would give it high note, because the plugin is really great, except for one problem. The address number field should be separate and mandatory, because here in Brazil, when making sales, people always forget to put the number of the house or building / apartment, making the process of sending orders VERY difficult and delaying too much. store operation. Please take a look at this.",
+   "date": "September 9, 2020 at 8:58 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/4-4-1-also-crashed-my-front-end-site/",
+   "stars": 3,
+   "title": "4.4.1 also crashed my front end site",
+   "text": "Luckily, admin still worked and I could roll back to v4.3.3 to regain functionality. Anyone else should not have to restore from backup if this happens. I’m not sure if this is due to other plugins though most that I use were updated before I installed 4.4.1 to encourage a smooth upgrade. I’m hoping that 4.4.2 will be released soon so I can try again. Otherwise, the plugin has been great for the few years I’ve been using it.",
+   "date": "August 26, 2020 at 12:46 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/for-free-its-good/",
+   "stars": 3,
+   "title": "For free it’s good",
+   "text": "For free I shouldn’t have complains, but.. I understand the system of plugins, what you need extra, you can install for free or for money, I don’t have a problem with that. Although the settings of woocommerce functions should be more intuitive. Simple clickboxes for functions would be awesome. I can’t simply disable zoom in product pictures, I can’t easily change a lot of things. Thank you for that anyway but I expect more user simply optionable settings in future.",
+   "date": "July 24, 2020 at 7:22 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/great-plugin-mediocre-support-2/",
+   "stars": 3,
+   "title": "Great plugin, mediocre support.",
+   "text": "WooCommerce is still one of the best ecommerce platforms out there. Support since being acquired by Automattic has dwindled and become far less reliable. Extension vendors still have great support.",
+   "date": "June 19, 2020 at 6:01 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/theme-disable/",
+   "stars": 3,
+   "title": "theme disable",
+   "text": "There has been a critical error on your website. Please check your site admin email inbox for instructions.",
+   "date": "June 6, 2020 at 2:09 am",
+   "dev_replied": false
+  }
+ ]
+}

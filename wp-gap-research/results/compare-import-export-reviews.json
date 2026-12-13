@@ -1,0 +1,1078 @@
+{
+ "wp-all-import": [
+  {
+   "url": "https://wordpress.org/support/topic/useless-without-a-premium-account/",
+   "stars": 1,
+   "title": "Useless without a premium account",
+   "text": "No UX/UI, Almost none importable without premium and it doesn’t even show custom taxonomies. Just throw that plugin into the bin.",
+   "date": "March 11, 2026 at 8:56 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-free-version-is-a-complete-waste-of-time/",
+   "stars": 1,
+   "title": "The free version is a complete waste of time",
+   "text": "it’s basically just an ad for the paid version.",
+   "date": "November 18, 2025 at 1:58 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/terrible-support-and-terrible-ux/",
+   "stars": 1,
+   "title": "Terrible Support and Terrible UX",
+   "text": "Paid support is pajnfully slow and unhelpful. You get copy and apdte answers and they seem to tkaep rice only giving the bare minimum help. The plugin UX is painfully bad and user-unfriendly.",
+   "date": "July 26, 2025 at 10:07 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-name-of-the-company-mislead-a-purchase/",
+   "stars": 1,
+   "title": "The name of the company mislead a purchase",
+   "text": "Since I thought, when I bought the product, that ALL IMPORT wouldn’t mean anything in my purchase(since it is the name of the plugin), I was not aware that the product would only give me the ability only to import, not to both import and export – and that would 100 dollars more. Insane move.",
+   "date": "April 8, 2025 at 5:03 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/total-scam-have-to-pay-for-woo/",
+   "stars": 1,
+   "title": "Total scam have to pay for Woo",
+   "text": "They made me go through all the preparations to use this plugin based on their documentation where it is never mentioned that this importing orders is a premium function. Also their instruction video explains how to import Orders without any paid plugin mentioned. Then at the very end of doing an actual import I get blocked with a warning that I can’t import orders to Woo without purchasing their crazy expensive Pro plugin Import for Woocommerce. TOTAL SCAM AND WASTE OF TIME!",
+   "date": "February 26, 2025 at 6:45 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-allowed-to-upload-this-file-type/",
+   "stars": 1,
+   "title": "NOT ALLOWED TO UPLOAD THIS FILE TYPE",
+   "text": "Installed. Tried to install CSV and got “Sorry, you are not allowed to upload this file type.” which is the stupid WordPress block that I was trying to work around to begin with. IMMEDIATE UNINSTALL – don’t waste your time.",
+   "date": "February 20, 2025 at 5:27 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-anybody-write-plug-ins-that-work-anymore/",
+   "stars": 1,
+   "title": "Does anybody write plug-ins that work anymore?",
+   "text": "“Failed to move uploaded file.” That’s the error I’m getting when I try to upload a .csv file and import my WooCommerce products. I know the .csv file is good because it works with other importers.",
+   "date": "February 8, 2025 at 11:32 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-poorly/",
+   "stars": 1,
+   "title": "Very poorly",
+   "text": "To do anything you need to install 100 additional modules.",
+   "date": "November 2, 2024 at 5:49 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/misleading-advertising-6/",
+   "stars": 1,
+   "title": "Misleading Advertising",
+   "text": "“WP All Import is an extremely powerful importer that makes it easy to import any XML or CSV file to WordPress.” This is untrue. You must pay for a different plugin to import most files.",
+   "date": "March 7, 2024 at 4:29 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/misleading-advertising-5/",
+   "stars": 1,
+   "title": "misleading advertising",
+   "text": "You have to pay to use sync, you literally can’t do anything with the free version.",
+   "date": "February 29, 2024 at 3:43 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/wp-all-import-can-not-import-from-bigcommerce/",
+   "stars": 1,
+   "title": "WP ALL Import Can NOT Import from BigCommerce",
+   "text": "After wasting many hours trying to import my BigCommerce product csv file into WooCommerce / WordPress, I now find out from WP All Import that I would have to do a ton of changes on the product export that BigCommerce gives you when you export your products. The first problem with WP All Import is that their instructional pages on their site give either wrong or outdated information. It shows you being able to change from Simple Products to Variable Products and never bothers to mention it will not work unless you buy their pro version. Trying to use this plugin to import my 2700+ apparel products that obviously have variables due to they have sizes and/or color choices to be made by a customer, it does not work. I am going to copy and paste the reply from WP All Import to show you that their plugin does NOT work with BigCommerce variables unless you make a lot of changes or even know how to make these changes and write additional code. The reason for using a plugin is so that you can avoid writing code and save time, but this plugin has been a complete waste of my time. I’m writing this review to hopefully save someone else with BigCommerce variable products their time and effort. I have no problem with a plugin not working with a certain ecommerce platform, but if you are going to claim even in your very name “WP ALL Import” that you can import products into WordPress / WooCommerce from ALL other ecommerce platforms then your plugin fails and cannot work with BigCommerce (not exactly a small unknown company) variable products, then your plugin has not only the wrong name but a misleading name. Even their website is misleading by not advising that you will need to both buy their pro version and write your own code and if I or anyone else knew how or had the time to do all that, we would not need this plugin!",
+   "date": "January 29, 2024 at 10:42 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-user-friendly-40/",
+   "stars": 1,
+   "title": "Not user-friendly",
+   "text": "Apparently I need knowledge of html to use this plugin. Just to import a few messages. Not user friendly to me.",
+   "date": "September 14, 2023 at 10:13 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/moyen-3/",
+   "stars": 2,
+   "title": "Moyen…",
+   "text": "On va dire que le plugin, couplé avec leur version pro marche à moitié. Attention dès que vous voulez travaillé “professionnellement”, ça devient très vite une usine à gaz. Le plugin se perd dans les colonnes, les temps d’export et d’import sont interminable, etc… On va dire que ça fonctionne plutôt bien pour faire des imports / exports simple. Les articles, les pages mais dès qu’on veut faire des imports personnalisé ou de woocommerce, les imports et exports ne sont vraiment pas simple. Avec Woocommerce, par exemple, le numéro de commande est vraiment important et ne devrait être modifié pour aucune raison. L’export et l’import via la fonction bundle, qui laisse WP All Import dédecte automatiquement que les données proviennes de woocommerce, modifie le numéro de commande… Le temps est vraiment horrible, pour l’export de dizaine de millier de ligne, il faut compter plusieurs heures !!! et encore plusieurs heurs à l’import… Vous avez intérêt à bien vérifier la donnée… si vous ne voulez pas perdre plusieurs jours de travaille. Bref, WP All Import et Export non pro ok mais alors la version pro à plusieurs centaines d’euro… bof",
+   "date": "October 26, 2026 at 9:15 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-plugin-but-support-doesnt-respond-for-a-paid-product/",
+   "stars": 2,
+   "title": "Good plugin but support doesn’t respond for a paid product",
+   "text": "I made a bug report a few months ago, they confirmed it was a bug and gave me a work around. Told me it would take more than a few days to fix so I waited around a month and reached back out to get an update. Another 3 weeks nothing so I checked in again. Nothing. Been another few weeks and I’m not going to bother trying to get a hold of them again. Unfortunately this is a bug that makes it very difficult for us to use the plugin based on our ACF structure. We really want to to buy the scheduling subscription to automate our imports monthly, but with this bug I cant justify it.",
+   "date": "March 24, 2026 at 6:22 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nickels-and-dimes/",
+   "stars": 2,
+   "title": "Nickels and Dimes",
+   "text": "A plugin that is functionally good but will nickel and dime you for every little additional feature. You want WooCommerce? Extra plugin pack. You want extended functionality? Different license. It truly annoys me when plugin developers try to squeeze you every possible way for extra functionality. I prefer WP Migrate for that reason.",
+   "date": "February 6, 2026 at 9:02 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-update-unable-to-import-xml/",
+   "stars": 2,
+   "title": "no update unable to import xml",
+   "text": "No update, I uninstalled it because it stopped working under version 5.6 of WordPress. Unable to import xml file 🙁",
+   "date": "February 3, 2021 at 7:08 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/certainly-the-best-but/",
+   "stars": 2,
+   "title": "Certainly the best but…",
+   "text": "It doesn’t take in charge the default WPXML format generated by WordPress. Could be a really great feature since the old importer is really poor and doesn’t work in 90% of the case I worked on :/",
+   "date": "September 28, 2018 at 1:23 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-limited-plugin-2/",
+   "stars": 2,
+   "title": "very limited plugin",
+   "text": "I can understand that they are not going to give you the full functionality of the $100 product they are selling, but there are other free WP plugins that do more than this one.",
+   "date": "June 20, 2017 at 3:48 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-but-has-several-architectural-problems/",
+   "stars": 2,
+   "title": "It works, but has several architectural problems",
+   "text": "Some of the big problems: Everytime an import is started, the plugin uses a $session static var. Because it’s architected as a singleton, you can’t have more than one user creating imports at the same time without everything messing up. This is just awful and one of the reasons you don’t use the singleton pattern just for the sake of it. There’s neither a validation system nor an error notifications system. I had to develop an additional plugin just to implement a lot of validations for several cronjob-configured imports. For example if products with no price appear in the remote source’s data. While you can configure an import so it filters out products with no price, I don’t want that, I want the import to stop and notify me that there’s incorrect data. Poor quality assurance on the code. There’s even an error_reporting(0) in the plugin’s main php importing script. Even with that, your server logs will fill with PHP Warnings from the rest of the plugin. The developers don’t seem to know about WP_DEBUG.",
+   "date": "August 10, 2016 at 12:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/essential-plugin-but-slow-by-big-shops/",
+   "stars": 2,
+   "title": "essential plugin, but slow by big shops",
+   "text": "This plugin is great, and essential for mostly shops. But, it is much to slow for big shops +40k products. I have a big shop with +40k products and using WPallimport + Woocommerce-Add-on. by update the products with price and stock i takes almost 80 hours to do this import. I realy understand that the serverconfiguration is essential to speed up the import so i changed our hostingserver for a new fast one, with a dual cpu, SSD disks and a very fast fiberconnection. The difference is 5 hours faster as the old server. This time import is to slow for us to work with daily changes stock and prices. How can i tuning this plugin so that it is workalbe for us? 24 hours of import is acceptable for us.",
+   "date": "October 22, 2015 at 8:24 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/best-in-his-kind/",
+   "stars": 2,
+   "title": "Looks promising, but disapointing in the end.",
+   "text": "Been testing a few import tools, and I decided to stick with this one. Very convenient and intuitive user interface, and especially the add-on for Woocommerce is awesome. BUT: importing variable products is a joke. It looks real smooth and simple on their demo video, but in reality it’s a drag. Each time I try it I get a different result (but never the one I hope), up to the point that it takes less time to manually create the products myself.",
+   "date": "July 7, 2015 at 2:51 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useful-but-the-free-version-is-limited/",
+   "stars": 2,
+   "title": "Useful, but the free version is limited.",
+   "text": "Fairly intuitive, has some nice features to allow repeated imports. But the free version is rather limited, and that’s not necessarily clear until you install and try to use it.",
+   "date": "June 30, 2015 at 12:06 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/worst-import-plugin-ever/",
+   "stars": 2,
+   "title": "Could be enhanced",
+   "text": "This plugin works but its interface may be difficult to use and quite tricky on certain aspects. The data you import must also not exceed a certain size (less than 10,000 records should be fine).",
+   "date": "January 23, 2013 at 1:25 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-luck-reaching-support/",
+   "stars": 3,
+   "title": "Good luck reaching support",
+   "text": "Their contact support page is meme-worthy. So many questions. They really really really do not want to offer customer support. My import freezes after 500 posts. “Import currently in progress last activity 14 minutes ago” I deleted and retried, same thing. Works great then freezes.",
+   "date": "November 10, 2025 at 9:23 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/have-a-litte-bug/",
+   "stars": 3,
+   "title": "have a litte bug",
+   "text": "Please fix this bug,i have this error in error_log. PHP Warning: Undefined array key “single_product_global_unique_id” in /home/mysite/public_html/wp-content/plugins/wpai-woocommerce-add-on/src/parser/ProductsParserBase.php on line 76",
+   "date": "September 21, 2024 at 12:19 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-plugin-not-perfect-though/",
+   "stars": 3,
+   "title": "Good plugin, not perfect though",
+   "text": "I bought the plugin package to import new posts from production to a staging website, and I preferred this plugin over the others because it lets you choose the dates of the CSV, and it also let’s you update the existing posts unlike the free WordPress Importer. I have a big issue with the media tables transfer (plugin doesn’t let me to separately export this data like WordPress Importer) and now I’m stuck with updated posts but without the images records in the media library. In my company, we don’t attach images to each post, we just put them as HTML tags of the existing images in the media library. This is why I need to move the images manually from server to server, and exporting the media CSV alone would be great for me. I contacted the plugin’s support yesterday but still no reply. Another issue that I have is that posts that are on draft status aren’t copied. Can please someone assist?",
+   "date": "February 24, 2021 at 7:56 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/slow-import-and-export/",
+   "stars": 3,
+   "title": "Slow Import (and export)",
+   "text": "The built-in WordPress Exporter / Importer imports and exports posts much faster than All Exporter and All Importer with manual upload (also). Good plugin, lots of features, but very slow import, so importing a lot of posts is useless to me.",
+   "date": "November 12, 2020 at 2:50 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/amazing-software-slow-support/",
+   "stars": 3,
+   "title": "Amazing software, SLOW SUPPORT!",
+   "text": "This is incredible software and does ANYTHING you want and need for WordPress imports – it’s particularly powerful for WooCommerce imports and syncing of data and I love the fact that it also supports ACF. So why only 3 stars? Well the support although good (when you get it), takes AGES to respond. I am talking 24 hours + between EACH EMAIL! AND they say that if you reply to an email before they have responded, it will go to the back of the queue again! Well guess what guys, I am not submitting a support request and waiting 24+ hours for you to respond, I am WORKING on the problem myself and if I find something I think will assist, I want to be able to update that ticket with pertinent information – it’s a stupid system and you should just allow updates to an existing ticket which will ironically help YOU as well as me in debugging any issues I may have without penalising me for doing something to solve it. I have a live project which I need help on, I submit a ticket and wait 24 hours, I get a reply a day later, I reply to that and wait another 24 hours. Now if I hadn’t just spent $250 on this software (including the export plugin), I would very happily wait a day for support, but you know what guys, when you make that much money from a single sale, you need to support your customers well. I will genuinely change this review to 5 stars if they pick up their speed, but until they respond to live support issues in a timely manner, I will have to leave this SUPERB software at 3 stars.",
+   "date": "December 7, 2017 at 6:52 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/mixed-feelings-because-posts-import-deletes-categories/",
+   "stars": 3,
+   "title": "Mixed feelings because posts import deletes categories :(",
+   "text": "I am not the type giving 1 star reviews just because sth doesn’t work while the rest does. So for now, 3 stars. In case s.o. points out a plugin correction/feature I’d happily change that rating though. So why 3 stars not five or whatever? Because when you export via wp an xml file that includes all your posts with associated categories, and you now use/test/try WP ALL IMPORT… …you assume that ANY import to EXISTING POSTS will never DELETE wp items that you aren’t even importing ie over-writing! But this plugin does/did! And worse, that is NOT even logical based on the plugin’s own design: WP ALL IMPORT everywhere(?) imports only what you “drag & drop” because you WANT it imported. EXCEPT for categories (at a minimum, I haven’t tried tags etc). I had not chosen to import categories because they stayed the same! I ONLY updated post content, which in the xml file is the item <content:encoded>. And yet, I noticed that ALL CATEGORY ASSOCIATIONS GOT DELETED by the plugin when it imported the post content to EXISTING posts! Immensely shocked, I looked through the (great!) help docu the authors provide, here http://www.wpallimport.com/documentation/taxonomies/overview/ because guess what, exactly the import of … CATEGORIES again, yes! … is everything but intuitive: – “Each Post has multiple Categories” – yes, easy – “Separated by” – what?? – Looking at the exported xml file, I give you what “separates” the categories: What, you didn’t see it? A simple RETURN separates the categories, look: <category domain=”category” nicename=”2-inch-heels”><![CDATA[2 Inch Heels]]></category> <category domain=”category” nicename=”3-inch-heels”><![CDATA[3 Inch Heels]]></category> Now tell me, how do you “drag” that RETURN into the provided “drop” field? Prefer typing too? Fine. How do you type that RETURN into the provided “drop” field? I can’t figure out either, and their linked docu sadly doesn’t help there where you need it. Also, do they expect me to “drag & drop” or to type all categories individually? When the xml file so nicely lists them out(!), why can’t an otherwise at first sight excellent plugin like this READ the xml file’s category node without further ado?? I don’t get it! Like I said, not intuitive this part. While everything else is, it seems. Pity! I am left wondering if any of the many 5 star reviewers here have even noticed that their category associations got DELETED from the posts when they too didn’t import all categories because they too thought “why would I? I didn’t change them!”. And get that, you have to import ALL categories (if you can figure out HOW, I can’t!) because else the plugin DELETES the ones you leave out. It’s beyond me! Any plugin so powerful to import into existing posts (or pages) should of course NOT DELETE what you don’t import, what you don’t overwrite. To DELETE existing content deserves a special, its own, tickbox (at the very minimum!), like “Delete any not imported category, tag,… associations?”. That’s plain common sens",
+   "date": "November 14, 2017 at 8:03 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/pro-oriented/",
+   "stars": 3,
+   "title": "Pro Oriented",
+   "text": "You need to activate pro version to import posts, pages, users and product related records.",
+   "date": "June 10, 2017 at 12:29 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/dont-waste-your-time-if-youre-trying-free-version/",
+   "stars": 3,
+   "title": "Don't waste your time if you're trying FREE Version!!",
+   "text": "The Plug is nice with complete import solution for not for free. If you’re using free version, you won’t be able to create: – Variable Product. – Affiliate Product. – Custom Fields are not detected. If you’re ok with spending $200 – This can be the solution for you!!",
+   "date": "June 8, 2016 at 11:31 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-powerful-21/",
+   "stars": 3,
+   "title": "Gets slower",
+   "text": "I just have to add that there are reports that the imports get slower over time because WPAI has to check for existing records. I seem to be running into this problem. Even if I split my CSV chunks of 50 manually, I get timeout errors. My old review is below: “WP All Import is essential for WooCommerce if you don’t want to deal with the REST API for creating large amounts of products. This is pretty much the only way you can do it from my knowledge. It may take a while to figure out all the options, but once it’s set up, you can just import a new CSV and re-run the preconfigured import. There have been a couple of times where I emailed support a feature request and they got back to me 1-2 days later with a RC version with my feature built in! The feature would then be integrated into the next public release of WPAI.”",
+   "date": "April 22, 2015 at 11:53 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nice-import-woo-products/",
+   "stars": 3,
+   "title": "Nice import woo products",
+   "text": "Very nice plugin. But when i want to update some products it duplicates instread of making the update.. 🙁",
+   "date": "September 4, 2014 at 3:51 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-doesnt-work-support-is-slow/",
+   "stars": 3,
+   "title": "Plugin didn't work for me….but they refunded my money",
+   "text": "I decided to update my review after getting a refund processed promptly by the company….the plugin would not work for me….when I contacted the company the response was slow…spanned several days on just a couple of communications back and forth…they did offer to fix but wanted FTP access that I could not give…when I asked for a refund though they did as advertised and returned it promptly.",
+   "date": "March 31, 2013 at 1:58 am",
+   "dev_replied": true
+  }
+ ],
+ "product-import-export-for-woo": [
+  {
+   "url": "https://wordpress.org/support/topic/useles-without-paying/",
+   "stars": 1,
+   "title": "Useles without paying",
+   "text": "Useles without paying. Useles without paying. Useles without paying. Useles without paying. Useles without paying.",
+   "date": "May 24, 2026 at 9:12 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cant-export-variable-products/",
+   "stars": 1,
+   "title": "Can’t export VARIABLE products",
+   "text": "You of course have every right to charge for your plugin how you see fit, but designing a plugin that can’t export ANY variable products in the free version, and by nowhere actually stating this in your documentation is just deliberately wasting people’s time. Is there a woocommerce site anywhere on earth that doesn’t have variable products? So even if I wanted a paid plugin, I would not be buying this one because the creators engage in unethical business practices and have wasted half an hour of my unpaid time now for no reason.",
+   "date": "November 5, 2024 at 8:57 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/you-should-be-ashamed-of-releasing-such-an-incomplete-free-version-of-plugin/",
+   "stars": 1,
+   "title": "You should be ashamed of releasing such an incomplete free version of plugin",
+   "text": "I was almost fired because of using free version of this plugin which doesn’t exported half of the products while I indicated that each product type was set to be exported. Install other product export plugins – it’s a money grab.",
+   "date": "October 1, 2024 at 7:41 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-make-the-import-of-data-any-easier/",
+   "stars": 1,
+   "title": "does not make the import of data any easier",
+   "text": "Difficult to figure out how the CSV-file should be composed for the woo-commerce-plugin. I first tried the free importer in WordPress and thought it would be easier with this plugin. I was wrong. I have to do lots of manual work checking all the imported data since this plugin has mixed the lines in my csv… The helpdesk is there but responds very slowly and answers only partly to questions. I will surely go for the money-back guarantee.",
+   "date": "July 2, 2023 at 7:16 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/broke-our-site-desperate-support/",
+   "stars": 1,
+   "title": "Broke our site, desperate support",
+   "text": "Had used this plugin in the past with success, but was getting lots of timeout errors and patchy behavior on it recently. Had paid for a license so I contacted support. Just useless, cynical support…at first they complained it would take too long to test the file, then claimed there was no issue as importing one single product from the file worked okay (the issue was a timeout towards the 80/90% end of things)..then went down the route of “it’s your theme, it’s your other plugins” etc. The support member spent their energy explaining why there shouldn’t be an issue, which of course was not helpful and a waste of time..and they eventually just seemed annoyed. I recently tried a simple import again and it just doesn’t work. This is with execution time at 0 and batch number at 5. I will not bother contacting support about it though! If you are going to use this plugin, make sure you have hosting that provides backups!!!! You may end up with the import timing out citing a generic error and your products are all missing info or prices.",
+   "date": "May 30, 2023 at 6:05 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-531/",
+   "stars": 1,
+   "title": "Useless",
+   "text": "Yeah.. If you got some features available only when you Upgrade. Include that information here cause its inconvenience installing a plugin that won’t work",
+   "date": "May 14, 2023 at 2:17 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cannot-even-export-all-products-for-free/",
+   "stars": 1,
+   "title": "cannot even export all products for free",
+   "text": "free version cannot even export all products. useless.",
+   "date": "February 23, 2023 at 9:19 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-3956/",
+   "stars": 1,
+   "title": "Not working",
+   "text": "I keep getting an error message when trying to export products.",
+   "date": "September 8, 2022 at 4:57 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/%d0%b8%d0%bc%d0%bf%d0%be%d1%80%d1%82-%d1%82%d0%be%d0%b2%d0%b0%d1%80%d0%be%d0%b2/",
+   "stars": 1,
+   "title": "Импорт товаров",
+   "text": "простая задача поменять цены через excel, при импорте считает все товары новыми и пропускает. Все поля указывал правильно согласно заголовкам. Сам по себе заголовок не всегда выбирается, постоянно не дорисовывает то знак { то ]. Совершенно не дружелюбный плагин, а наворотили то функционала. В общем не работает импорт, работает только експорт.",
+   "date": "July 4, 2022 at 7:31 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-does-not-work-107/",
+   "stars": 1,
+   "title": "it does not work",
+   "text": "I am trying to export products on fresh installation, it exports only 1 product",
+   "date": "September 24, 2021 at 6:10 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-experience-30/",
+   "stars": 1,
+   "title": "Bad experience",
+   "text": "This plugin is totally waste of time .. I exported file which is simple products and only 76 products. Failed to import and display unknown error.",
+   "date": "August 17, 2021 at 9:10 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/waste-of-time-exports-empty-fields/",
+   "stars": 1,
+   "title": "Waste of time – Exports empty fields",
+   "text": "Tried to export woocommerce products and it exports empty fields! It’s literally a waste of time",
+   "date": "August 4, 2021 at 1:15 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/unbrauchbar-16/",
+   "stars": 2,
+   "title": "unbrauchbar",
+   "text": "In der kostenlosen Version unbrauchbar – die wichtigsten Felder gibt es nur in Pro.",
+   "date": "May 6, 2024 at 3:21 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-that-powerful/",
+   "stars": 2,
+   "title": "not that powerful",
+   "text": "lacks some options, well ok for some things hate the nagging screens (many)",
+   "date": "October 17, 2022 at 9:53 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-options-for-custom-meta-fields/",
+   "stars": 2,
+   "title": "No options for Custom meta: fields",
+   "text": "I have Custom meta: in my csv file headers. I didn’t get past step 3 – Import Product: Map import columns. The is NO option to map “Custom Fields” Sorry! cannot recommend if it cannot do a Basic import. Looks like i’ll be going with wp all import.",
+   "date": "July 19, 2022 at 11:54 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-with-woocommerce-products-2/",
+   "stars": 2,
+   "title": "doesn’t work with woocommerce products",
+   "text": "what a shame, you can’t even test it with woocommerce product. Too bad because I would have bought it if it had worked properly.",
+   "date": "October 8, 2021 at 2:57 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/lots-of-errors-with-import-products-after-last-update/",
+   "stars": 2,
+   "title": "Lot’s of errors with import products after last update..",
+   "text": "I loved the plugin, before the last update! Now, after the update, everytime when i try to update my products (6k items) with the same CSV as before – worked perfect before the plugin-update, at least the first 3 shots are resulted with “An unknown error has occurred! Refer to our troubleshooting guide for assistance.” after some minutes. SEMETIMES it works after some extra tries, sometimes not.. Can’t find anything in the Woocommerce logs.. Possible to downgrade to previous version or other suggestions? regards update: restored old version from backup.. workds fine! I’ll use this one, till the problems are solved. Uli",
+   "date": "June 14, 2021 at 8:32 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/csv-does-not-support-utf-8/",
+   "stars": 2,
+   "title": "CSV does not support UTF-8",
+   "text": "The major problem of CSV is not supporting the UTF-8 Unicode.",
+   "date": "January 20, 2021 at 10:21 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/there-is-some-issue-with-arabic-text/",
+   "stars": 2,
+   "title": "there is some issue with arabic text",
+   "text": "when open my exported csv file and with Microsoft excel it is showing some different character in file. can u please give me any solution for that? i wasted much time for this issue",
+   "date": "November 12, 2020 at 5:37 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-link-to-column-names/",
+   "stars": 2,
+   "title": "no link to column names",
+   "text": "Unfortunately not working (link to column names doesn’t exist), as soon as you change anything in the downloaded csv file (e.g. copy row and only change id a.s.o), save and try to upload. It might be MS Excel, but then that must be taken into account.",
+   "date": "June 16, 2020 at 9:52 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nope-not-so-great/",
+   "stars": 2,
+   "title": "Nope not so great",
+   "text": "Pretty useless for a free version as to be expected I guess, and the paid version does not have enough export options, for example it does not export by Brand. Exporting by category can result in hundreds of products that are not of interest because you might just want say T-Shirts for Brand “PageBoy” or whatever, not the other 15 brands on the site.",
+   "date": "June 22, 2019 at 7:02 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-but-it-ignores-acf-inputs/",
+   "stars": 2,
+   "title": "It works, but it ignores ACF inputs.",
+   "text": "Anything on that? Thanks",
+   "date": "April 25, 2019 at 9:10 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/limited-23/",
+   "stars": 2,
+   "title": "Limited?",
+   "text": "Seems to import and export, but might be limited? I have almost 2000 products in Woo, but can only export 700 or so. Maximum or offset fields are at defaults, so it should export everything, right? Nope. Flaw or limitation?",
+   "date": "February 20, 2019 at 10:09 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/stop-cluttering-the-wordpress-dashboard-with-review-requests/",
+   "stars": 3,
+   "title": "Stop cluttering the WordPress dashboard with review requests.",
+   "text": "Solid plugin overall, but the repeated review requests really detract from the user experience. It would be great if developers trusted users to share feedback organically rather than pushing for it through constant reminders. The dashboard should stay focused on functionality—not promotions. A little less noise would go a long way.",
+   "date": "April 22, 2025 at 2:07 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cant-export-variable-products-wasting-my-time/",
+   "stars": 3,
+   "title": "Can’t export Variable Products – Wasting my time.",
+   "text": "What the… I downloaded the plug-in. I installed it. I even exported my products only to find out that one one product out of 1,000+ was exported. Such a waste of time.",
+   "date": "February 7, 2025 at 7:59 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/great-for-none-variations-products-sucks-for-var-products/",
+   "stars": 3,
+   "title": "Great for none variations products, sucks for var products",
+   "text": "Good, simple and works great for regular products. When it comes to variations I did not find it quality plugin at all, the mapping process is misleading and eventually as a developer I could not succeed with variation products.",
+   "date": "October 16, 2021 at 1:20 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/worse-after-update/",
+   "stars": 3,
+   "title": "Worse after update",
+   "text": "Been using this plugin for a while, really satisfied with the plugin. After updating to the new version today it really got worse. Importing is way slower, exporting is super slow. Export in old version: Click export, within 1 minute i’ve got my full stock with SKU in a csv file. (around 14k products) Export in new version: It’s been going for 10 minutes now, still not done. Please, let me revert back to the old plugin, can i please get a zip file. Thought updates should be improvements, not the other way around. Edit: I can’t even export anymore, it times out now.",
+   "date": "June 1, 2021 at 9:29 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/deleted-the-default-import/",
+   "stars": 3,
+   "title": "Deleted the default import",
+   "text": "After upgrading this plugin it deleted the default WooCommerce plugin which has features that this free plugin doesn’t have.",
+   "date": "December 13, 2019 at 8:53 am",
+   "dev_replied": false
+  }
+ ],
+ "order-import-export-for-woocommerce": [
+  {
+   "url": "https://wordpress.org/support/topic/error-on-export-over-90-orders/",
+   "stars": 1,
+   "title": "error on export over 90 orders",
+   "text": "using the most basic csv order export, error on export over 90 orders, and I have a standard build, all up to date. no issues. except this plugin, uninstalling it now. finding something better.",
+   "date": "April 4, 2024 at 11:11 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/buggy-176/",
+   "stars": 1,
+   "title": "buggy",
+   "text": "no support and buggy",
+   "date": "June 14, 2023 at 7:32 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/be-prepared-for-problems/",
+   "stars": 1,
+   "title": "Be prepared for problems",
+   "text": "I’ve been trying to use this plugin for over a week with nothing but trouble especially as I was trying to use the rest of their plugins for customer/ user, coupon, and product import/export. I’ve got more users in my new dB than I exported from my old one…over 1k to be precise, and when the orders are imported they don’t match up with the customers either. I was going to buy the suite but I won’t because it’s not a good plugin which surprises me as it appears this is all they do so I would have thought it would work but it doesn’t.",
+   "date": "May 15, 2023 at 9:24 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/zeitverschwendung/",
+   "stars": 1,
+   "title": "Zeitverschwendung",
+   "text": "Funktioniert nicht, generiert leere Bestellungen. Zeitverschwendung",
+   "date": "September 10, 2022 at 2:15 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-plugin-83/",
+   "stars": 1,
+   "title": "Useless Plugin",
+   "text": "Uninstall, because Basic version supports only ‘,’ as delimiter.",
+   "date": "December 24, 2020 at 1:50 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-support-utf-8-unicode/",
+   "stars": 1,
+   "title": "Does not support utf-8 unicode :(",
+   "text": "Thank you for the plugin… but Exporting Gibberish CSV with no option to convert back",
+   "date": "May 14, 2020 at 7:48 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/exported-low-volume-of-orders-ok-but-failed-to-import-them/",
+   "stars": 1,
+   "title": "Exported low volume of orders ok, but failed to import them.",
+   "text": "Tried a bulk export/import from my production site to a development copy site. On import to development copy site, as expected, it skipped the existing orders. However, for the new orders, it failed to insert them with warnings for each that there was a conflicting order ID from new blog posts added on the importing (development) site. So I exported again from production, and before importing to development, I manually deleted all existing records from the csv file to leave just the 3 new records. When I tried importing 3 new order records, they were all skipped due to ‘invalid file format’. I think the plugin has promise, but needs more testing, and proper guidance on any data format requirements. So I went searching through the review comments to see if anyone had encountered the same issues… The first 2-star reviewer (review titled “misleading”) wrote something I wish I had read before installing: “No information about the fact that you can’t retain the order ID when you import with the free version. It would have save me time if this was written somewhere..” The reply was: “Apart from that if the plugin helped to save your time, you can re-think about your review. It will encourage us to enhance more.” I searched in the plugin’s description page and found nothing about the fact you can’t retain the order ID. That review was 2 years and 11 months ago – enough time to add a one line heads-up about it in the plugin description. Therefore, I’m leaving a 1-star review.",
+   "date": "April 25, 2020 at 7:54 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/on-multisite-it-didnt-even-turn-on/",
+   "stars": 1,
+   "title": "On multisite it didn’t even TURN ON!",
+   "text": "Alas, I had high expectations for this plugin but was not even able to try it out. I installed it, then went on to activate it on one site but it would simply not activate! I tried to active it in the network but no luck. Too bad!",
+   "date": "April 11, 2020 at 5:20 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/coupon-import-hangs/",
+   "stars": 1,
+   "title": "Coupon Import Hangs",
+   "text": "I did a simple test: export the coupons as a CSV, then merge the file back WITH NO CHANGES. What could be simpler? Repeated testing with the plugin fails to import anything–just hangs on the operation. No errors, no hints. No progress bar, either. NOTE that I am attempting a simple merge of an UNCHANGED file, produced by this plugin. Other tries with changed and added data had the same result: the operation just hangs. It just doesn’t work for coupons at all.",
+   "date": "April 8, 2019 at 7:38 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/breaks-woocommerce-subscriptions/",
+   "stars": 1,
+   "title": "Breaks WooCommerce Subscriptions",
+   "text": "I’m leaving a low star review as a warning to folks who are interested in using this plugin to bulk update their subscriptions created with WooCommerce Subscriptions. We’ve seen a couple of sites with sitewide issues after bulk exporting/importing for the purpose of bulk changing the products on their subscriptions, so I tested locally. I discovered that if you bulk export, and then immediately import your subscriptions, even with no changes, you will have (at least) two side effects: Your subscriptions will all be set to pending status after import. Each renewal order will have a creation date identical to the subscription parent order’s creation date . This means that if the initial parent order was from 2 years ago, each new renewal order will have that same date (from 2 years ago). There may be other side effects, but I would warn anyone to test any export/import with subscriptions very carefully on a staging site before deploying to live, and be aware of what you’re getting into.",
+   "date": "April 3, 2019 at 4:21 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/import-17-orders-via-csv-lmfao/",
+   "stars": 1,
+   "title": "Import 17 orders via CSV LMFAO",
+   "text": "just kept loading and creating 1300+ blank orders in my system I had to go in and remove awesome plugin!",
+   "date": "February 16, 2019 at 11:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/created-thousands-of-empty-orders-thanks/",
+   "stars": 1,
+   "title": "Created THOUSANDS of empty orders. Thanks….",
+   "text": "Horrible plugin, export worked well, but the import created about 50,000 empty orders. THANKS. Now i have to delete all of these.",
+   "date": "January 13, 2019 at 8:03 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-kind-of-works-3/",
+   "stars": 2,
+   "title": "It kind of works",
+   "text": "The XML import/export doesn’t really work. I exported my orders from my live site, and then imported them into my staging site and had over 300 errors. I tried it again using CSV, and it worked perfectly. I’m not able to import reviews or subscriptions. Reviews only import 50 out of hundreds for some reason, and subscriptions error out before it even gets started.",
+   "date": "August 7, 2023 at 11:21 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-for-shopify-and-support-team-admits-it/",
+   "stars": 2,
+   "title": "Useless for Shopify and support team admits it",
+   "text": "If you’re importing orders from shopify (and presumably other items) then this plugin will be completely useless. That is because the developers had the genius idea of requiring a very specific product line format: columns within cells. For example, this format is required or you’re simply SOL: “name:Red Hat|product_id:|sku:003|quantity:1|total:100” and if you’re export is from Shopify, your CSV will NOT have columns within cells, and the support team will suggest to literally go line by line and re-type the entire 3,000 row spreadsheet. You can just forget about it.",
+   "date": "July 14, 2021 at 7:57 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/conflict-with-the-other-plugings/",
+   "stars": 2,
+   "title": "Conflict with the other plugings",
+   "text": "The plugin is ok for the exports. But after installation, our delivery plugin stopped and it was traced only after 1 day 🙁 uninstalled",
+   "date": "November 16, 2020 at 11:42 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-what-im-looking-for-2/",
+   "stars": 2,
+   "title": "Not what im looking for..",
+   "text": "So.. Much data isn’t even imported, like WooCommerce PDF Invoices & Packing Slips data is not in the CSV file when exported. Also, there is no possible way to split export files so you don’t get a server error in case you have too many orders to export. Further more, the offset function works quite the opposite of what is described. I have 9000 orders, and i wanted to export everything FROM 7604 and up to 9000 – so i put in 7604 in the offset field – in this plugin, offset means that it exported everything up to 7604 and not everything FROM 7604. Possibly fine for some non-professional work. But it just isn’t the plugin a professional WC user is looking for.",
+   "date": "June 11, 2019 at 10:49 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/poor-ux-functionality/",
+   "stars": 2,
+   "title": "Poor UX + Functionality",
+   "text": "I paid for the premium version of this plugin. Here are a few issues that might make you reconsider using the basic version then upgrading. 1. I was given promises from support that it could handle custom field importing. After 5-6 emails, I finally established that this actually requires snippets in functions.php, which is a bit of a pain. 2. Export is ONLY one row per order. It can’t handle line-by-line for different SKUs. This is annoying if you use this plugin with an order management system that works on a line-by-line basis. 3. The import screen does not always show error messages so if your orders don’t import correctly, it’s a very time-consuming process to figure out why. 4. The mapping screen only shows some of the column headers (no idea why…) so it’s a pain to map correctly or spot mistakes. Support was great at pre-sales, very slow once I had purchased. Overall, if you use this plugin as a very basic solution (i.e. just uploading/downloading standard WC order files with no custom headers/requirements) then this plugin might work. There are however better versions out there for this…",
+   "date": "August 3, 2017 at 12:14 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/misleading-32/",
+   "stars": 2,
+   "title": "Misleading",
+   "text": "No information about the fact that you can’t retain the order ID when you import with the free version. It would have save me time if this was written somewhere..",
+   "date": "May 7, 2017 at 8:03 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/couldnt-find-the-interface-moved-on-to-another-solution/",
+   "stars": 3,
+   "title": "Couldn’t find the interface, moved on to another solution",
+   "text": "Added it. Then went to use it and could not find the interface. Checked the description and faq. Still couldnt find where to start so I moved on to another solution. Super annoying. If this does work really well, add a clear description of where to find it on admin menu.",
+   "date": "June 5, 2024 at 7:41 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/wont-read-its-own-files/",
+   "stars": 3,
+   "title": "Won’t read its own files",
+   "text": "1. Used the plugin to export orders to a csv file 2. Used the plugin to import orders by reading that same csv file 3. Error Basic version supports only ',' as delimiter. Your file's delimiter seems to be unsupported. Why can’t the plugin accept its own files? **Edit**: I tried again and the error is gone. But now another error shows: “Invalid date format”. Apparently you can’t use dd/mm/yyyy. Eventually I was able to work it out using regex. But I’ll keep the low rating aggravated by the fact that it was the plugin itself that exported and generated the csv.",
+   "date": "November 5, 2020 at 12:32 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/helpful-but-resourse-hog/",
+   "stars": 3,
+   "title": "Helpful but resourse hog",
+   "text": "Does what it says but it does take a lot of resources and cause the website and server to be taxed with work. I have very few orders, less than 50,000 yet it is almost impossible to run an export of all orders (47,000) at one–have to do it by breaking exports into more than 1 export.",
+   "date": "October 21, 2020 at 12:04 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/orders-imported-without-any-data-and-blank-felids/",
+   "stars": 3,
+   "title": "orders imported without any data and blank felids",
+   "text": "Hello dears, i tried your plugin and try to import my orders but unfortunately it doesn’t work for me also i tired to import your sample.cvs file to make sure the problem not in my file hope to help me asap thanks",
+   "date": "July 10, 2016 at 5:44 am",
+   "dev_replied": false
+  }
+ ],
+ "users-customers-import-export-for-wp-woocommerce": [
+  {
+   "url": "https://wordpress.org/support/topic/spam-295/",
+   "stars": 1,
+   "title": "Spam!",
+   "text": "This plugin abuses the admin notification system for big banner ads for other plugins made by this developer. Avoid!",
+   "date": "July 2, 2026 at 2:58 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-with-basic-csv-file/",
+   "stars": 1,
+   "title": "Not working with basic CSV file",
+   "text": "It does not work with basic CSV file using semicolon as separator. Useless plugin.",
+   "date": "November 19, 2025 at 3:37 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/basic-version-of-this-plugin-does-not-work-anymore/",
+   "stars": 1,
+   "title": "Basic version of this plugin does not work anymore",
+   "text": "The basic version of this plugin does not work anymore. An error message appears when you try to export users with basic version of this plugin. You have to update to the Premium version in order for this plugin to work. Error message – An unknown error has occurred! Refer to our troubleshooting guide for assistance.",
+   "date": "November 20, 2024 at 3:26 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-work-1543/",
+   "stars": 1,
+   "title": "Does not work",
+   "text": "Exports works well but the plugin fails to successfully import users",
+   "date": "November 9, 2023 at 10:31 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fails-to-import-users-correctly/",
+   "stars": 1,
+   "title": "Fails to import users correctly",
+   "text": "Terrible plugin. All the users that were exported and then imported don’t show up in the post-author drop-down field. Don’t waste your time with this plugin.",
+   "date": "October 21, 2023 at 11:20 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/review-request-wont-go-away/",
+   "stars": 1,
+   "title": "Review Request won’t go away",
+   "text": "Only issue with the plugin is the big banner that pops up every refresh requesting review. Doesn’t go away after leaving a review either.",
+   "date": "June 14, 2023 at 7:29 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/solo-funciona-para-usuarios-no-woocommerce/",
+   "stars": 1,
+   "title": "Solo funciona para Usuarios – no woocommerce",
+   "text": "Después de diversas pruebas, el plugin no importa clientes directamente a Woocommerce. por lo que si tienes una tienda online no te será útil al menos hasta que solucionen este problema. Por ahora hay que hacerlo a la antigua usanza, desde la base de datos y exportando/importando la tabla correspondiente.",
+   "date": "May 27, 2022 at 4:22 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/user-import-failed-drastically/",
+   "stars": 1,
+   "title": "user import failed drastically",
+   "text": "When importing users from another site the users name and password were imported ok but 4500+ accounts have to be reset because billing information imported to the wrong user.",
+   "date": "May 18, 2022 at 4:21 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/guests-export-doesnt-work/",
+   "stars": 1,
+   "title": "Guests export doesn’t work!",
+   "text": "Guests export doesn’t work!",
+   "date": "April 23, 2022 at 4:47 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-supporting-woocommerce/",
+   "stars": 1,
+   "title": "Not supporting WooCommerce",
+   "text": "Plugin not exporting WooCommerce customers.",
+   "date": "March 7, 2021 at 8:55 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-functional-15/",
+   "stars": 1,
+   "title": "not functional",
+   "text": "Import custommerce not to woocommerce only to wordpress",
+   "date": "December 18, 2020 at 7:08 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/all-users-passwords-become-wrong/",
+   "stars": 1,
+   "title": "all users’ passwords become wrong",
+   "text": "after export and imports in the new site, all password are wrong. i verify with others exporter plugins and this change the encrypted value.",
+   "date": "November 6, 2020 at 5:20 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/rejects-a-lot-of-valid-emails/",
+   "stars": 2,
+   "title": "rejects a lot of valid emails",
+   "text": "When you import it rejects about 10% of valid emails and there is no way to make it accept them. Not sure why…",
+   "date": "October 16, 2025 at 10:10 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/painfully-slow-3/",
+   "stars": 2,
+   "title": "Painfully slow",
+   "text": "Why is it so painfully slow to export users? I have over 9000 users and it is exporting around 10-15 users per minute. At this rate it will take around 10 hours to export all users. And the site is on a high end server so there is no shortage of processing power.",
+   "date": "August 17, 2023 at 10:57 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/basic-version-supports-only-wordpress-user-details/",
+   "stars": 2,
+   "title": "Basic version supports only WordPress User details",
+   "text": "This free version does not import/export any Woocommerce customer data (address etc), only the standard WordPress user details. It does import and export normal users pretty well. But you must buy the premium version to get anything WooCommerce related. I don’t mind offering basic functionality and updgrading for more, but the name and description gives the impression that it will import Woocommerce details. So my review is based more on what it seems to promise, but doesn’t deliver.",
+   "date": "June 8, 2018 at 9:17 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/usefull-181/",
+   "stars": 3,
+   "title": "usefull",
+   "text": "good plugin",
+   "date": "September 3, 2021 at 5:43 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/import-users-password/",
+   "stars": 3,
+   "title": "Import users password",
+   "text": "The import process works but when tried to login with the password set on an impoerted user de password was not encrypted, therefore user was not able to login. WordPress uses md5 encryption and saves this to the DB. had to edit users-customers-import-export-for-wp-woocommerce/includes/importer/class-wf-csv-parser.php and added this: if ($key === ‘user_pass’ && !empty($user_details[$key])) { $user_details[$key] = md5($user_details[$key]); } in the foreach loop under the parse_users function. Please correct it so next update this fix is not overwritten. I took one star since there’s no reply on this message.",
+   "date": "July 19, 2020 at 9:07 pm",
+   "dev_replied": false
+  }
+ ],
+ "wp-import-export-lite": [
+  {
+   "url": "https://wordpress.org/support/topic/worst-plugin-89/",
+   "stars": 1,
+   "title": "Worst plugin",
+   "text": "Time wasting",
+   "date": "October 10, 2025 at 11:55 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/by-far-the-worst-plugin-ive-used/",
+   "stars": 1,
+   "title": "By far the worst plugin I’ve used",
+   "text": "I simply wanted to export posts with their media and import to a new site. There is no default setting to get everything you need for posts like author, categories, tags, etc. so you have to manually add all of that stuff. The UI for that is terrible. I finally get to the point of importing after getting through all of those extremely confusing settings. I chose to have it run in the background. I’m monitoring posts and media pages to see what’s happening. It begins adding triples, quadruples, etc. of posts and media. It placed over 4,000 images in my media folders. I quickly hit stop before it went further, and that didn’t work. I deactivated and uninstalled the plugin. It continued running whatever background script runs even after the plugin was deactivated and removed somehow. WHY is it SO hard to just find a plugin to simply move your posts and everything that comes with them to a new server?!?!",
+   "date": "July 10, 2025 at 9:37 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/worst-support-ever-59/",
+   "stars": 1,
+   "title": "WORST SUPPORT EVER",
+   "text": "Do NOT pay this company any money or use any of their plugins. If I could give them 0 stars I would. We purchased the pro version of the plugin and it did not work properly from day 1. I have contacted support multiple times. They were responding but it took them several weeks in between each message I sent them. And they were not providing any help or werent lookingo the issue. I finally have now asked for a refund and they have gone silent and wont respond at all. I think they now have even removed the plugin from the plugin store.",
+   "date": "November 20, 2024 at 10:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-3137/",
+   "stars": 1,
+   "title": "Doesn’t work",
+   "text": "Tried to migrate from one site to another per the instructions. On the receiving side, I get the error: “incompatible file.” So it doesn’t work.",
+   "date": "July 26, 2024 at 7:58 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/false-advertising-25/",
+   "stars": 1,
+   "title": "False Advertising",
+   "text": "Falsely states in plugin search results: “Complete Import & Export solution for Posts, Pages, Custom Post, Users, Taxonomies, Comments, Products, Orders, Coupons, Customers.” I then tried to use this to import WC orders from another website and it says I need the premium version. Waste of my time with false advertising and yet another plugin that is just an advertisement to buy a paid version.",
+   "date": "July 16, 2024 at 9:00 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/error-after-error-after-error-2/",
+   "stars": 1,
+   "title": "Error after error after error",
+   "text": "Doesn’t work, try something else.",
+   "date": "July 15, 2024 at 3:40 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-recommended-at-all-3/",
+   "stars": 1,
+   "title": "Not recommended at all!",
+   "text": "MAN, I’ve been dealing with hundreds of WP plugins, but this.. I mean I can’t even find the words for it. This is the worst plugin I’ve ever used. All I was trying to do is update WordPress posts dates, and I’ve wasted hours trying to do that using this stupid plugin. To whoever developed this piece of crap, get a different career man, thanks.",
+   "date": "June 7, 2024 at 3:49 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-for-import/",
+   "stars": 1,
+   "title": "Not working for import",
+   "text": "Export everyhting but not working on import. bad plugin",
+   "date": "March 29, 2024 at 10:36 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/export-anything-but-import-of-most-things-is-locked-behind-pro/",
+   "stars": 1,
+   "title": "Export anything, but import of most things is locked behind PRO.",
+   "text": "Seems like a decent plugin, but it will make you waste time because you’ll find that you cannot import your data unless you pay. There are only few types of WordPress data (posts, pages, etc) that you can import, and you don’t need this plugin to do that – WordPress already allows you to import/export these without a plugin… The description says “Complete Import & Export solution for Posts, Pages, Custom Post, Users, Taxonomies, Comments, Products, Orders, Coupons, Customers.” but most of the options are locked behind paying for PRO version. I deleted the plugin after wasting time preparing to import coupons. This is not the correct way to inspire users to pay for your plugin.",
+   "date": "March 7, 2024 at 4:08 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/%d0%ba%d0%b0%d1%81%d1%82%d0%be%d0%bc%d0%bd%d1%8b%d0%b5-%d0%bf%d0%be%d0%bb%d1%8f-%d0%bd%d1%83%d0%b6%d0%bd%d0%be-%d0%b2%d0%bf%d0%b8%d1%81%d1%8b%d0%b2%d0%b0%d1%82%d1%8c-%d1%81%d0%b0%d0%bc%d0%be%d0%bc/",
+   "stars": 1,
+   "title": "Кастомные поля нужно вписывать самому",
+   "text": "Гениально не подтягивать кастомные поля, а просить вписать самому название кастомного поля. Такое ощущение, что тот, кто делает плагин никогда его не использовал.",
+   "date": "February 6, 2024 at 6:46 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/did-not-work-for-me-60/",
+   "stars": 1,
+   "title": "Did not work for me",
+   "text": "Maybe it works, but not for me. Imported 600 empty records. Not intuitive. Pretty useless.",
+   "date": "May 1, 2023 at 12:01 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-526/",
+   "stars": 1,
+   "title": "Useless",
+   "text": "Totally useless until you pay for it…",
+   "date": "April 16, 2023 at 5:07 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/import-variables-not-working/",
+   "stars": 2,
+   "title": "import variables not working",
+   "text": "import variables not working",
+   "date": "February 15, 2021 at 6:11 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/16860445/",
+   "stars": 3,
+   "title": ":)",
+   "text": "Working really great with small imports. But very slow with bigger xml files (over 5k records) ;/",
+   "date": "June 30, 2023 at 3:09 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/disqus-import-to-wp-comments/",
+   "stars": 3,
+   "title": "Disqus Import to WP Comments",
+   "text": "Hello, I have tried to have Disqus comments import to WP Comments: New Import Import each record as: Comments Import new items only & Skip Existing Items File Data Preview: disqus Save Setting: Test01 Search Existing Item: Content Update Existing items Fields: Update all data Confirm & Run Import but it is only with error: [10:30:09] Record #1 [10:30:09] ERROR : Post not found How can I have Disqus send over to WP comments?",
+   "date": "February 28, 2022 at 5:35 pm",
+   "dev_replied": true
+  }
+ ],
+ "woocommerce-exporter": [
+  {
+   "url": "https://wordpress.org/support/topic/dont-touch-dont-buy/",
+   "stars": 1,
+   "title": "DONT TOUCH DONT BUY!!!!",
+   "text": "The Functions are damn bad, not working and the Support is literally NOT existent. There are many Plugins like this out there. Don’t buy this one. We only had trouble over months, pissed clients and costs!",
+   "date": "December 4, 2025 at 11:57 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-suddenly-stopped-working-correctly-support-non-existent/",
+   "stars": 1,
+   "title": "Plugin suddenly stopped working correctly, support non-existent",
+   "text": "This plugin stopped working correctly (custom meta not exporting, filtering, order by date not working, among other things. I contacted support over 3 times when the plugin stopped working correctly for me. Still haven’t heard anything from them. That was almost 1 month ago. This massively impacted my workflow and I had to look for an older plugin version to revert back to. Eventually that worked, but still no word from them. Even with the fix, I’ll be looking for an alternative to this exporter from now on. I have zero faith in their support. It’s too bad, because for years it was reliable and extremely useful. Don’t know why support can’t respond to a simple issue like this.",
+   "date": "November 6, 2024 at 3:54 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/do-not-buy-this-plugin-14/",
+   "stars": 1,
+   "title": "DO NOT BUY THIS PLUGIN!",
+   "text": "The “Pro” version has many bugs, it crashes the website, they don’t give proper support, and when you request refund they disappear from Earth. Shameful that a plugin costing 200 dollars has a customer support system like this.",
+   "date": "April 26, 2024 at 12:02 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/dont-buy-the-pro-version-10/",
+   "stars": 1,
+   "title": "Don´t buy The Pro Version!!",
+   "text": "My review is: ZERO star. Don’t buy the Pro Version. You won´t get any support. They take your money, and if there are any issues, they f**k you off. We used SED for many years and since the new owner it´s embarrassing.",
+   "date": "December 9, 2023 at 8:08 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/pro-paid-version-doesnt-work-silence-from-support/",
+   "stars": 1,
+   "title": "Pro Paid Version Doesn’t Work + Silence From Support",
+   "text": "We have had the free version, upgraded to the paid version when our license was due for a renewal. The plugin does not export subscription data, only empty reports. We have attempted to contact support multiple times, with no notification that we have been even been heard and they will get back to us. Just silence. Would not recommend purchasing or using!",
+   "date": "October 3, 2023 at 5:17 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/we-have-the-free-version-and-pro-version/",
+   "stars": 1,
+   "title": "We have the free version and pro version",
+   "text": "We used this specifically for use with WooCommerce subscriptions. It worked for while, then stopped working a year or so ago and despite having renewed our support licence annually we have never had a response from pro support. They just mark the ticket as closed after a month or so and that it. Specially, it crashes the site on export, or it will fail to export the info and provide an error message. For context, we build 5-8 wordpress/WooCommerce websites per month and have never given a 1 star review. DO NOT BUY!",
+   "date": "September 25, 2023 at 7:56 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/terrible-support-and-non-functioning-product/",
+   "stars": 1,
+   "title": "Terrible support and non-functioning product",
+   "text": "Product doesn’t work in my solutions. I want to export woocommerce subscriptions, but I get no data in my export file. Opened up a premium ticket (yes, I was stupid enough to buy the deluxe-version) but haven’t received a response after close to a week now. I have also asked for a refund, but have received no response",
+   "date": "March 23, 2023 at 10:52 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-plugin-but-very-bad-support/",
+   "stars": 1,
+   "title": "Good plugin, but very bad support",
+   "text": "The plugin does its job, but I have had to contact the “Premium Support” advertised on the developer’s site a couple of times and it takes weeks to get a response. Also you open a ticket from his portal, but then this ticket does not show up in the private area. I currently have a ticket opened 11 days ago and after even a reminder no one has responded yet. Too bad, without customer support, even a good product loses value…",
+   "date": "November 16, 2022 at 4:38 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/do-not-buy-the-visser-labs-import-export-products-bundle/",
+   "stars": 1,
+   "title": "Do not buy the Visser Labs Import + Export products bundle",
+   "text": "If you buy Store Exporter Deluxe, VIsser Labs offers you to buy the bundle with the product import plugin. It costs about $180/year and it doesn’t work! Worse, if you install the import plugin, your website will crash. The technical service does not answer any questions. It is simply NON-EXISTING despite numerous reminders. A wordless shame…",
+   "date": "October 23, 2022 at 8:19 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-plugin-68/",
+   "stars": 1,
+   "title": "Useless plugin",
+   "text": "This extension is practically useless..",
+   "date": "May 24, 2020 at 11:28 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/unless-for-free/",
+   "stars": 1,
+   "title": "Unless for free",
+   "text": "Free version allow only CSV and TSV export.",
+   "date": "November 13, 2019 at 5:35 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-job-visser-labs/",
+   "stars": 1,
+   "title": "NOT Good Job Visser Labs",
+   "text": "<!– wp:paragraph –> <p class=””>Prend beaucoup de ressources et fait planter mon site Web. Visser me demande d’augmenter les ressources de mon site…. c’est changer de plugin.. plus de problème. J’ai demandé un remboursement, j’attends toujours</p> <!– /wp:paragraph –> <!– wp:paragraph –> <p class=””></p> <!– /wp:paragraph –>",
+   "date": "October 25, 2019 at 7:04 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-import-option/",
+   "stars": 2,
+   "title": "NO IMPORT Option",
+   "text": "It’s Good For Export but no options are available for the free version.",
+   "date": "April 29, 2020 at 11:54 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bad-229/",
+   "stars": 2,
+   "title": "Bad",
+   "text": "When unloading, it does not save categories and links are not additional pictures, there is no sense in the plugin",
+   "date": "December 18, 2019 at 4:59 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/no-value-1/",
+   "stars": 2,
+   "title": "No Value",
+   "text": "Anything of real value means you have to pay for deluxe version? Everything this allows for export, one can do with just Woocommerce!",
+   "date": "December 25, 2015 at 10:06 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/exports-arent-working-as-expected/",
+   "stars": 3,
+   "title": "Exports aren’t working as expected *updated – working now",
+   "text": "It’s been over 6 days with barely any response, I’m having a number of issues I need addressed ASAP. We have some automated exports that are working, we have some that aren’t. We can’t even trigger a manual export, the settings have been duplicated from existing working reports with just a category change so not sure why they aren’t working. It is causing us a lot of grief. *update – Finally heard back from support after a week, the developer has applied a fix (that did not take long at all). There was a conflict with WooCommerce Product Add-Ons, all seems to be working fine now. Would have been 4 or 5 stars if support was quicker (way longer than quoted 24-48 hours).",
+   "date": "October 25, 2024 at 4:07 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/category-exprt-bug/",
+   "stars": 3,
+   "title": "Category Exprt Bug",
+   "text": "Exports quickly but why wouldn’t category keep the file path – i have 193 categories and tons are subcategories – csv export gives me list of all but no order …makes no sense",
+   "date": "June 17, 2013 at 5:05 pm",
+   "dev_replied": false
+  }
+ ]
+}
