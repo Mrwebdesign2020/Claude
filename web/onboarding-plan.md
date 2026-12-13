@@ -137,7 +137,13 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 - **Feedback call link is set**, pushed to the plugin branch as d7f258b. The sandbox demo zip uses this build.
   - The default `SAWC_FEEDBACK_CALL_URL` is now the TidyCal page https://tidycal.com/mrwebdesign/simplified-admin-feedback (free, 15 minutes, private, Monday to Friday 17:00–21:00 Amsterdam time).
   - The readme has an answer that explains the link and how to remove it.
-- **Still to do:** phase 4 (preview as a role, the "See it as your client sees it" button) and the rest of phase 5 (setup checklist card, one-click Reset).
+- **Phase 4 (preview as a role) is built**, commit e662149 on the local plugin branch, not pushed yet.
+  - Entry points: "Preview the Shop manager menu" on the Done screen (first client role) and a Preview card in Settings › Menu with one button per simplified role.
+  - A teal bar above the toolbar: "Previewing the Shop manager menu. Pages you open still use your own permissions." with Exit preview. Exit returns to Settings › Menu, or to the page the preview started from.
+  - Stored as user meta `sawc_preview_role`; ends after an hour, or when the role no longer has a simplified menu. Removed on uninstall.
+  - The printed menu is trimmed to what the role could open, the way WordPress does for that role. It happens on `admin_head`, after WordPress's page checks: trimming earlier made Products and Orders return 404.
+  - Checks run: 82 PHPUnit tests, phpcs, tsc, lint, vitest. In WordPress Playground, the Shop manager and Editor previews match the menus of real Shop manager and Editor logins exactly (the Editor keeps "Products" for Reviews). Orders and Products still open during a preview, links without a valid nonce are refused, and the bar works on iPhone 13 without sideways scroll.
+- **Still to do:** the rest of phase 5 (setup checklist card, one-click Reset).
 
 ## Order and rough size
 
