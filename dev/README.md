@@ -5,7 +5,7 @@ Two WooCommerce stores on your machine, no Docker needed:
 | Store | URL | What |
 |---|---|---|
 | old | http://localhost:8081/wp-admin | WordPress 6.2 + WooCommerce 7.9, legacy order storage, seeded with the messy Bakkerij van Dam data from the design |
-| new | http://localhost:8082/wp-admin | Latest WordPress + WooCommerce (HPOS), Relaunch active (symlinked from `../relaunch`) |
+| new | http://localhost:8082/wp-admin | Latest WordPress + WooCommerce (HPOS), ACF and Rank Math, the redesign's fields (`dev/new-store-fields.php`), attributes and categories (`dev/seed-new.php`); Relaunch active (symlinked from `../relaunch`) |
 
 Login on both: `admin` / `admin`.
 
@@ -28,6 +28,8 @@ Connect and scan from the terminal:
 source <(sed 's/^/export /' dev/sites/old-store-keys.txt)
 wp --path=dev/sites/new relaunch connect --store=http://localhost:8081 --key=$consumer_key --secret=$consumer_secret
 wp --path=dev/sites/new relaunch scan
+wp --path=dev/sites/new relaunch mapping     # the suggested mapping
+wp --path=dev/sites/new relaunch trial       # runs everything through the mapping, writes nothing
 ```
 
 Or in the browser: new store → Relaunch → paste the URL and keys → Start scan.
@@ -37,8 +39,11 @@ Or in the browser: new store → Relaunch → paste the URL and keys → Start s
 62 products (simple, variable, grouped, external), 120 customers, 360 orders over 2022–2026 (35% guests, refunds, notes), 5 coupons, 40 reviews, and the cases the scan and mapping must handle:
 
 - custom fields of every type: `_old_dimensions` (30x40 cm), `allergenen` (ACF pair), `_houdbaarheid` (3 dagen), Yoast SEO, serialized `_wc_gpf_data`, URL, yes/no, date, HTML, EAN, `combineer_met` (ID of another product)
-- local attribute "Kleur" with Rood / rood / ROOD / Red
-- a duplicate SKU, an image file that is missing
+- local attribute "Kleur" with Rood / rood / ROOD / Red, plus "Zwart" on Olijvenbrood (no Color term on the new store)
+- allergen "lupine" on Paasbrood (no choice for it in the new store's Allergens field, and the scan's samples don't see it, so it first shows up in the trial)
+- a duplicate SKU, an image file that is missing (Kerststol)
+
+A fresh trial lists exactly these: duplicate SKU (blocks), "12 cm" that can't split into width × height, lupine, Zwart, the Kerststol image, and the unmapped fields.
 - a custom table `wp_bvd_bezorgslots` and a stub "WooCommerce Subscriptions" plugin, for the warnings
 
 ## Unit tests
@@ -46,3 +51,7 @@ Or in the browser: new store → Relaunch → paste the URL and keys → Start s
 ```bash
 php relaunch/tests/run.php
 ```
+
+## Gotcha
+
+WooCommerce and Rank Math redirect to their setup wizards on the first plugin activation after install, which makes WP-CLI exit silently with status 0. `setup.sh` retries the Relaunch activation until `wp plugin list` shows it active.

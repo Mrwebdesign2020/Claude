@@ -5,7 +5,8 @@
  *
  * What it creates on purpose:
  * - categories with hierarchy, tags, 2 global attributes (Gewicht, Formaat)
- * - a per-product ("local") attribute "Kleur" with messy values: Rood / "rood " / ROOD / Red
+ * - a per-product ("local") attribute "Kleur" with messy values: Rood / "rood " / ROOD / Red, and Zwart (no match on the new store)
+ * - allergen "lupine" on Paasbrood (no choice for it in the new store's field)
  * - custom fields with different fill rates and types: number with unit, text list, ACF pair,
  *   Yoast SEO, serialized Product Feed data, URL, yes/no, date, HTML, ID pointing to a product
  * - simple, variable (with variations), grouped and external products
@@ -217,7 +218,8 @@ foreach ( $names as $i => $name ) {
 		$a = new WC_Product_Attribute();
 		$a->set_id( 0 );
 		$a->set_name( 'Kleur' );
-		$a->set_options( array( seed_pick( $kleur_values ) ) );
+		$kleur = seed_pick( $kleur_values );
+		$a->set_options( array( 'Olijvenbrood' === $name ? 'Zwart' : $kleur ) ); // a colour the new store has no term for
 		$a->set_visible( true );
 		$attributes[] = $a;
 	}
@@ -237,6 +239,10 @@ foreach ( $names as $i => $name ) {
 		WC_Product_Variable::sync( $id );
 	}
 	$seed_meta( $id, $name, $i );
+	if ( 'Paasbrood' === $name ) { // an allergen the new store's field has no choice for
+		update_post_meta( $id, 'allergenen', 'gluten, ei, lupine' );
+		update_post_meta( $id, '_allergenen', 'field_5f2a9c1e7b3d1' );
+	}
 	$product_ids[]   = $id;
 	$created_names[] = $name;
 }

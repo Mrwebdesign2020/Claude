@@ -2,8 +2,12 @@
 namespace Relaunch\Admin;
 
 use Relaunch\Connection;
+use Relaunch\Mapping\Mapper;
+use Relaunch\Mapping\Mapping;
+use Relaunch\Mapping\Targets;
 use Relaunch\Plugin;
 use Relaunch\Scan\Scanner;
+use Relaunch\Trial\TrialRun;
 use Relaunch\Source\RestSource;
 use Relaunch\Source\SourceException;
 
@@ -17,7 +21,7 @@ class Admin {
 	const CAP  = 'manage_woocommerce';
 	const SLUG = 'relaunch';
 
-	/** Screens in order. 0.1 builds the first two; the rest show what's coming. */
+	/** Screens in order. 0.2 builds the first four; the rest show what's coming. */
 	const STEPS = array(
 		'connect'  => 'Connect',
 		'scan'     => 'Scan report',
@@ -34,8 +38,14 @@ class Admin {
 		add_action( 'admin_post_relaunch_connect', array( $this, 'handle_connect' ) );
 		add_action( 'admin_post_relaunch_disconnect', array( $this, 'handle_disconnect' ) );
 		add_action( 'admin_post_relaunch_scan_download', array( $this, 'handle_scan_download' ) );
-		add_action( 'wp_ajax_relaunch_scan_start', array( $this, 'ajax_scan_start' ) );
-		add_action( 'wp_ajax_relaunch_scan_step', array( $this, 'ajax_scan_step' ) );
+		add_action( 'wp_ajax_relaunch_job_start', array( $this, 'ajax_job_start' ) );
+		add_action( 'wp_ajax_relaunch_job_step', array( $this, 'ajax_job_step' ) );
+		add_action( 'wp_ajax_relaunch_mapping_preview', array( $this, 'ajax_mapping_preview' ) );
+		add_action( 'admin_post_relaunch_mapping_save', array( $this, 'handle_mapping_save' ) );
+		add_action( 'admin_post_relaunch_mapping_download', array( $this, 'handle_mapping_download' ) );
+		add_action( 'admin_post_relaunch_mapping_upload', array( $this, 'handle_mapping_upload' ) );
+		add_action( 'admin_post_relaunch_mapping_reset', array( $this, 'handle_mapping_reset' ) );
+		add_action( 'admin_post_relaunch_trial_csv', array( $this, 'handle_trial_csv' ) );
 	}
 
 	public function menu() {
@@ -47,16 +57,19 @@ class Admin {
 			return;
 		}
 		wp_enqueue_style( 'relaunch-admin', RELAUNCH_URL . 'admin/css/admin.css', array(), RELAUNCH_VERSION );
-		wp_enqueue_script( 'relaunch-scan', RELAUNCH_URL . 'admin/js/scan.js', array(), RELAUNCH_VERSION, true );
+		wp_enqueue_script( 'relaunch-job', RELAUNCH_URL . 'admin/js/job.js', array(), RELAUNCH_VERSION, true );
 		wp_localize_script(
-			'relaunch-scan',
-			'relaunchScan',
+			'relaunch-job',
+			'relaunchAdmin',
 			array(
-				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-				'nonce'     => wp_create_nonce( 'relaunch_scan' ),
-				'reportUrl' => self::url( 'scan' ),
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( 'relaunch_ajax' ),
+				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ) ),
 			)
 		);
+		if ( 'mapping' === ( $_GET['step'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wp_enqueue_script( 'relaunch-mapping', RELAUNCH_URL . 'admin/js/mapping.js', array( 'relaunch-job' ), RELAUNCH_VERSION, true );
+		}
 	}
 
 	public static function url( $step, array $args = array() ) {
@@ -69,9 +82,12 @@ class Admin {
 	public static function step_states( $current ) {
 		$connected = (bool) Connection::get();
 		$scanned   = (bool) Scanner::report();
+		$mapped    = $scanned && is_array( get_option( Mapping::OPTION ) );
+		$trial     = TrialRun::report();
+		$tried     = $mapped && $trial && ! $trial['errors'];
 		$states    = array();
 		foreach ( self::STEPS as $key => $label ) {
-			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned );
+			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried );
 			if ( $key === $current ) {
 				$states[ $key ] = 'current';
 			} elseif ( $done ) {
@@ -91,8 +107,11 @@ class Admin {
 		if ( ! isset( self::STEPS[ $step ] ) ) {
 			$step = Connection::get() ? 'scan' : 'connect';
 		}
-		if ( 'scan' === $step && ! Connection::get() ) {
+		if ( in_array( $step, array( 'scan', 'mapping', 'trial' ), true ) && ! Connection::get() ) {
 			$step = 'connect';
+		}
+		if ( in_array( $step, array( 'mapping', 'trial' ), true ) && ! Scanner::report() ) {
+			$step = 'scan';
 		}
 		$connection = Connection::get();
 		include RELAUNCH_DIR . 'admin/views/layout.php';
@@ -189,32 +208,43 @@ class Admin {
 		return $labels[ Scanner::order_storage( $sys ) ];
 	}
 
-	// ---------- Scan ----------
+	// ---------- Background jobs (scan, trial), one step per request ----------
 
-	private function ajax_guard() {
-		if ( ! current_user_can( self::CAP ) || ! check_ajax_referer( 'relaunch_scan', 'nonce', false ) ) {
+	/**
+	 * @return Scanner|TrialRun
+	 */
+	private function job_from_request() {
+		if ( ! current_user_can( self::CAP ) || ! check_ajax_referer( 'relaunch_ajax', 'nonce', false ) ) {
 			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
 		}
 		$source = Plugin::source();
 		if ( ! $source ) {
 			wp_send_json_error( array( 'message' => __( 'Not connected to an old store.', 'relaunch' ) ), 400 );
 		}
-		return $source;
-	}
-
-	public function ajax_scan_start() {
-		$state = ( new Scanner( $this->ajax_guard() ) )->start();
-		wp_send_json_success( self::public_state( $state ) );
-	}
-
-	public function ajax_scan_step() {
-		$source = $this->ajax_guard();
-		if ( get_transient( 'relaunch_scan_lock' ) ) {
-			wp_send_json_success( self::public_state( Scanner::state() ) );
+		$job = sanitize_key( $_POST['job'] ?? '' );
+		if ( 'scan' === $job ) {
+			return new Scanner( $source );
 		}
-		set_transient( 'relaunch_scan_lock', 1, 120 );
-		$state = ( new Scanner( $source ) )->step();
-		delete_transient( 'relaunch_scan_lock' );
+		if ( 'trial' === $job && Scanner::report() ) {
+			return new TrialRun( $source );
+		}
+		wp_send_json_error( array( 'message' => 'unknown job' ), 400 );
+	}
+
+	public function ajax_job_start() {
+		$job = $this->job_from_request();
+		wp_send_json_success( self::public_state( $job->start() ) );
+	}
+
+	public function ajax_job_step() {
+		$job  = $this->job_from_request();
+		$lock = 'relaunch_lock_' . sanitize_key( $_POST['job'] ?? '' );
+		if ( get_transient( $lock ) ) {
+			wp_send_json_success( self::public_state( $job::state() ) );
+		}
+		set_transient( $lock, 1, 120 );
+		$state = $job->step();
+		delete_transient( $lock );
 		wp_send_json_success( self::public_state( $state ) );
 	}
 
@@ -225,6 +255,149 @@ class Admin {
 			'progress' => $state['progress'] ?? 0,
 			'error'    => $state['error'] ?? '',
 		);
+	}
+
+	// ---------- Mapping ----------
+
+	private function guard( $nonce_action ) {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( 'forbidden' );
+		}
+		check_admin_referer( $nonce_action );
+	}
+
+	public function handle_mapping_save() {
+		$this->guard( 'relaunch_mapping' );
+		$current = Mapping::get();
+		$in      = json_decode( wp_unslash( $_POST['mapping_json'] ?? '' ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( ! $current || ! is_array( $in ) ) {
+			set_transient( 'relaunch_notice', array( 'error', __( 'The mapping could not be read. Try again.', 'relaunch' ) ), 60 );
+			wp_safe_redirect( self::url( 'mapping' ) );
+			exit;
+		}
+		Mapping::save( Mapping::sanitize( $in, $current ) );
+		if ( 'trial' === ( $_POST['intent'] ?? '' ) ) {
+			wp_safe_redirect( self::url( 'trial', array( 'autostart' => 1 ) ) );
+			exit;
+		}
+		set_transient( 'relaunch_notice', array( 'success', __( 'Mapping saved.', 'relaunch' ) ), 60 );
+		wp_safe_redirect( self::url( 'mapping' ) );
+		exit;
+	}
+
+	public function handle_mapping_download() {
+		$this->guard( 'relaunch_mapping_download' );
+		$m = Mapping::get();
+		unset( $m['saved_at'] );
+		$m = array( 'relaunch_mapping' => Mapping::VERSION, 'exported_at' => gmdate( 'c' ) ) + $m;
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="relaunch-mapping-' . gmdate( 'Y-m-d' ) . '.json"' );
+		echo wp_json_encode( $m, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+		exit;
+	}
+
+	public function handle_mapping_upload() {
+		$this->guard( 'relaunch_mapping_upload' );
+		$file = $_FILES['template'] ?? null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$in   = $file && empty( $file['error'] ) && $file['size'] < 2 * MB_IN_BYTES ? json_decode( (string) file_get_contents( $file['tmp_name'] ), true ) : null;
+		if ( ! is_array( $in ) || empty( $in['relaunch_mapping'] ) ) {
+			set_transient( 'relaunch_notice', array( 'error', __( 'That file is not a Relaunch mapping.', 'relaunch' ) ), 60 );
+		} else {
+			$current = Mapping::get();
+			$clean   = Mapping::sanitize( $in, $current );
+			Mapping::save( $clean );
+			/* translators: %d: number of fields */
+			set_transient( 'relaunch_notice', array( 'success', sprintf( __( 'Template loaded: %d fields matched this store. Check the rows before you run the trial.', 'relaunch' ), count( $clean['fields'] ) ) ), 60 );
+		}
+		wp_safe_redirect( self::url( 'mapping' ) );
+		exit;
+	}
+
+	public function handle_mapping_reset() {
+		$this->guard( 'relaunch_mapping_reset' );
+		Mapping::reset();
+		set_transient( 'relaunch_notice', array( 'success', __( 'Mapping reset to the suggestions.', 'relaunch' ) ), 60 );
+		wp_safe_redirect( self::url( 'mapping' ) );
+		exit;
+	}
+
+	/**
+	 * Five real products from the old store for the preview, cached for an hour.
+	 */
+	public static function preview_products() {
+		$cached = get_transient( 'relaunch_preview_products' );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$source = Plugin::source();
+		if ( ! $source ) {
+			return array();
+		}
+		try {
+			$list = (array) $source->get( 'wc/v3/products', array( 'per_page' => 40, 'status' => 'publish' ) )['body'];
+		} catch ( SourceException $e ) {
+			return array();
+		}
+		usort( $list, function ( $a, $b ) {
+			return count( $b['meta_data'] ) + count( $b['attributes'] ) - count( $a['meta_data'] ) - count( $a['attributes'] );
+		} );
+		$keep = array_slice( $list, 0, 5 );
+		set_transient( 'relaunch_preview_products', $keep, HOUR_IN_SECONDS );
+		return $keep;
+	}
+
+	public function ajax_mapping_preview() {
+		if ( ! current_user_can( self::CAP ) || ! check_ajax_referer( 'relaunch_ajax', 'nonce', false ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$current = Mapping::get();
+		$in      = json_decode( wp_unslash( $_POST['mapping_json'] ?? '' ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$mapping = is_array( $in ) ? array_replace( $current, array_filter( Mapping::sanitize( $in, $current ) ) ) : $current;
+		foreach ( array( 'fields', 'attributes' ) as $part ) { // keep names and counts the browser doesn't send back
+			foreach ( $mapping[ $part ] as $k => $row ) {
+				$mapping[ $part ][ $k ] = array_merge( $current[ $part ][ $k ] ?? array(), $row );
+			}
+		}
+		$products = self::preview_products();
+		$index    = min( max( 0, (int) ( $_POST['index'] ?? 0 ) ), max( 0, count( $products ) - 1 ) );
+		if ( ! $products ) {
+			wp_send_json_success( array( 'html' => '<p class="relaunch-muted">' . esc_html__( 'No products to preview.', 'relaunch' ) . '</p>' ) );
+		}
+		$report = Scanner::report();
+		$mapper = new Mapper( $mapping, Targets::attributes(), Targets::categories(), $report['category_list'] ?? array() );
+		$p      = $products[ $index ];
+		$plan   = $mapper->product( $p );
+		ob_start();
+		include RELAUNCH_DIR . 'admin/views/preview.php';
+		wp_send_json_success( array( 'html' => ob_get_clean(), 'index' => $index, 'count' => count( $products ) ) );
+	}
+
+	public function handle_trial_csv() {
+		$this->guard( 'relaunch_trial_csv' );
+		$report = TrialRun::report();
+		$types  = TrialRun::problem_types( $report['settings'] ?? array() );
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="relaunch-problems-' . gmdate( 'Y-m-d' ) . '.csv"' );
+		$out = fopen( 'php://output', 'w' );
+		fwrite( $out, "\xEF\xBB\xBF" ); // so Excel reads UTF-8
+		fputcsv( $out, array( 'severity', 'problem', 'what happens', 'item' ) );
+		foreach ( (array) ( $report['problems'] ?? array() ) as $type => $p ) {
+			foreach ( $p['items'] as $item ) {
+				fputcsv( $out, array( $types[ $type ][0], $types[ $type ][1], $types[ $type ][2], self::csv_safe( $item ) ) );
+			}
+		}
+		fclose( $out );
+		exit;
+	}
+
+	/**
+	 * Stops spreadsheet apps from running a cell as a formula.
+	 */
+	private static function csv_safe( $v ) {
+		$v = (string) $v;
+		return preg_match( '/^[=+\-@\t\r]/', $v ) ? "'" . $v : $v;
 	}
 
 	public function handle_scan_download() {

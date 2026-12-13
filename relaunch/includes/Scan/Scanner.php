@@ -61,6 +61,7 @@ class Scanner {
 				'variations'    => 0,
 				'images'        => array(),
 				'local_attrs'   => array(),
+				'global_usage'  => array(),
 				'products_seen' => 0,
 			),
 			'report'     => array(),
@@ -160,6 +161,19 @@ class Scanner {
 			$global[] = array( 'id' => $a['id'], 'name' => $a['name'], 'slug' => $a['slug'], 'terms' => $terms );
 		}
 		$s['report']['global_attributes'] = $global;
+
+		// Full category list, for the category mapping.
+		$cats = array();
+		$page = 1;
+		do {
+			$res = $this->source->get( 'wc/v3/products/categories', array( 'per_page' => 100, 'page' => $page ) );
+			foreach ( (array) $res['body'] as $c ) {
+				$cats[] = array( 'id' => (int) $c['id'], 'name' => wp_specialchars_decode( $c['name'] ), 'slug' => $c['slug'], 'parent' => (int) $c['parent'], 'count' => (int) $c['count'] );
+			}
+			$page++;
+		} while ( $res['total_pages'] && $page <= $res['total_pages'] && $page <= 50 );
+		$s['report']['category_list'] = $cats;
+
 		return $this->next( $s, 'products', __( 'Reading products', 'relaunch' ), 15 );
 	}
 
@@ -179,9 +193,11 @@ class Scanner {
 				$acc['images'][ (int) $img['id'] ] = 1;
 			}
 			foreach ( isset( $p['attributes'] ) ? $p['attributes'] : array() as $attr ) {
-				if ( empty( $attr['id'] ) ) { // id 0 = per-product ("local") attribute
-					foreach ( $attr['options'] as $opt ) {
+				foreach ( $attr['options'] as $opt ) {
+					if ( empty( $attr['id'] ) ) { // id 0 = per-product ("local") attribute
 						$acc['local_attrs'][ $attr['name'] ][ $opt ] = ( $acc['local_attrs'][ $attr['name'] ][ $opt ] ?? 0 ) + 1;
+					} else {
+						$acc['global_usage'][ $attr['id'] ][ $opt ] = ( $acc['global_usage'][ $attr['id'] ][ $opt ] ?? 0 ) + 1;
 					}
 				}
 			}
@@ -230,6 +246,10 @@ class Scanner {
 		$r['images']            = count( $acc['images'] );
 		$r['fields']            = FieldAnalyzer::from_state( $acc['fields'] )->report( $acc['product_ids'] );
 		$r['local_attributes']  = self::local_attribute_report( $acc['local_attrs'] );
+		foreach ( $r['global_attributes'] as &$ga ) {
+			$ga['usage'] = isset( $acc['global_usage'][ $ga['id'] ] ) ? $acc['global_usage'][ $ga['id'] ] : array();
+		}
+		unset( $ga );
 		$r['warnings']          = $this->warnings( $r );
 		$r['finished_at']       = time();
 

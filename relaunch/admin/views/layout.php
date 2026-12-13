@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 use Relaunch\Admin\Admin;
 
-$states = Admin::step_states( $step );
+$states  = Admin::step_states( $step );
+$scanned = (bool) \Relaunch\Scan\Scanner::report();
 $titles = array(
 	'connect' => __( 'Connect with API keys', 'relaunch' ),
 	'scan'    => __( 'Scan report', 'relaunch' ),
@@ -44,7 +45,9 @@ $new_host = $host( home_url() );
 		foreach ( Admin::STEPS as $key => $label ) :
 			$n++;
 			$state     = $states[ $key ];
-			$available = in_array( $key, array( 'connect', 'scan' ), true ) && ( 'connect' === $key || $connection );
+			$available = 'connect' === $key
+				|| ( 'scan' === $key && $connection )
+				|| ( in_array( $key, array( 'mapping', 'trial' ), true ) && $connection && $scanned );
 			?>
 			<li class="relaunch-step is-<?php echo esc_attr( $state ); ?>">
 				<?php if ( $available && 'current' !== $state ) : ?>

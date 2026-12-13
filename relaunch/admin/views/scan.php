@@ -29,16 +29,16 @@ $sum = function ( $rows ) {
 };
 ?>
 
-<div class="relaunch-card relaunch-scan-run" id="relaunch-scan-run" <?php echo $show_run ? '' : 'hidden'; ?> data-autostart="<?php echo esc_attr( $mode ); ?>">
+<div class="relaunch-card" data-relaunch-job="scan" <?php echo $show_run ? '' : 'hidden'; ?> data-autostart="<?php echo esc_attr( $mode ); ?>">
 	<h2><?php esc_html_e( 'Scanning the old store', 'relaunch' ); ?></h2>
 	<p class="relaunch-muted"><?php esc_html_e( 'Read-only. Keep this page open; you can come back to it if it stops.', 'relaunch' ); ?></p>
 	<div class="relaunch-bar is-large"><span style="width:0%"></span></div>
-	<p class="relaunch-scan-label"><?php esc_html_e( 'Starting…', 'relaunch' ); ?></p>
+	<p class="relaunch-job-label"><?php esc_html_e( 'Starting…', 'relaunch' ); ?></p>
 	<?php if ( $failed && ! $autostart ) : ?>
 		<div class="notice notice-error inline"><p><?php echo esc_html( $state['error'] ); ?></p></div>
 	<?php endif; ?>
-	<p class="relaunch-scan-error notice notice-error inline" hidden></p>
-	<p><button type="button" class="button" id="relaunch-scan-start" <?php echo $failed && ! $autostart ? '' : 'hidden'; ?>><?php esc_html_e( 'Start the scan', 'relaunch' ); ?></button></p>
+	<p class="relaunch-job-error notice notice-error inline" hidden></p>
+	<p><button type="button" class="button relaunch-job-start" <?php echo $failed && ! $autostart ? '' : 'hidden'; ?>><?php esc_html_e( 'Start the scan', 'relaunch' ); ?></button></p>
 </div>
 
 <?php
@@ -197,7 +197,7 @@ foreach ( $types as $type => $count ) {
 		printf( esc_html__( 'Scanned %s ago.', 'relaunch' ), esc_html( human_time_diff( $report['finished_at'] ) ) );
 		?>
 	</span>
-	<button type="button" class="button" id="relaunch-scan-again"><?php esc_html_e( 'Scan again', 'relaunch' ); ?></button>
+	<button type="button" class="button" data-relaunch-job-restart><?php esc_html_e( 'Scan again', 'relaunch' ); ?></button>
 	<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=relaunch_scan_download' ), 'relaunch_scan_download' ) ); ?>"><?php esc_html_e( 'Download scan (JSON)', 'relaunch' ); ?></a>
-	<a class="button button-primary disabled" aria-disabled="true" title="<?php esc_attr_e( 'Mapping comes in the next build', 'relaunch' ); ?>"><?php esc_html_e( 'Continue to mapping', 'relaunch' ); ?></a>
+	<a class="button button-primary" href="<?php echo esc_url( Admin::url( 'mapping' ) ); ?>"><?php esc_html_e( 'Continue to mapping', 'relaunch' ); ?></a>
 </p>

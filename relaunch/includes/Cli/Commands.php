@@ -3,7 +3,9 @@ namespace Relaunch\Cli;
 
 use Relaunch\Connection;
 use Relaunch\Plugin;
+use Relaunch\Mapping\Mapping;
 use Relaunch\Scan\Scanner;
+use Relaunch\Trial\TrialRun;
 use Relaunch\Source\RestSource;
 use Relaunch\Source\SourceException;
 use WP_CLI;
@@ -146,6 +148,117 @@ class Commands {
 			if ( true === $w['found'] ) {
 				WP_CLI::warning( 'Not moved in version 1: ' . $w['label'] . ( $w['detail'] ? " ({$w['detail']})" : '' ) );
 			}
+		}
+	}
+
+	/**
+	 * Shows the current mapping: suggestions plus anything you changed.
+	 *
+	 * [--format=<format>]
+	 * : table (default) or json.
+	 * ---
+	 * default: table
+	 * ---
+	 */
+	public function mapping( $args, $assoc ) {
+		if ( ! Scanner::report() ) {
+			WP_CLI::error( 'No scan yet. Run: wp relaunch scan' );
+		}
+		$m = Mapping::get();
+		if ( 'json' === $assoc['format'] ) {
+			WP_CLI::line( wp_json_encode( $m, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+			return;
+		}
+		$rows = array();
+		foreach ( $m['fields'] as $key => $f ) {
+			$params = $f['params'];
+			if ( isset( $params['values'] ) ) {
+				$params = array_map( function ( $o, $n ) {
+					return "$o→" . ( '' === $n ? '?' : $n );
+				}, array_keys( $params['values'] ), $params['values'] );
+			} elseif ( isset( $params['parts'] ) ) {
+				$params = array_filter( $params['parts'] );
+			}
+			$rows[] = array(
+				'field'      => $key,
+				'target'     => $f['target'] ?: '(choose)',
+				'transform'  => $f['transform'],
+				'confidence' => $f['confidence'],
+				'params'     => mb_strimwidth( is_array( $params ) ? implode( ', ', $params ) : '', 0, 70, '…' ),
+			);
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'field', 'target', 'transform', 'confidence', 'params' ) );
+		$rows = array();
+		foreach ( $m['attributes'] as $id => $a ) {
+			$rows[] = array(
+				'attribute' => $id,
+				'target'    => $a['target'],
+				'values'    => mb_strimwidth( implode( ', ', array_map( function ( $o, $n ) {
+					return "$o→" . ( '' === $n ? '?' : $n );
+				}, array_keys( $a['values'] ), $a['values'] ) ), 0, 90, '…' ),
+			);
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'attribute', 'target', 'values' ) );
+		$cats = array_count_values( array_map( function ( $t ) {
+			return ctype_digit( (string) $t ) ? 'matched' : $t;
+		}, $m['categories'] ) );
+		WP_CLI::log( 'Categories: ' . implode( ', ', array_map( function ( $k, $v ) {
+			return "$v $k";
+		}, array_keys( $cats ), $cats ) ) );
+	}
+
+	/**
+	 * Runs the trial: every product, customer and order through the mapping. Writes nothing.
+	 *
+	 * [--format=<format>]
+	 * : table (default) or json.
+	 * ---
+	 * default: table
+	 * ---
+	 */
+	public function trial( $args, $assoc ) {
+		$source = Plugin::source();
+		if ( ! $source || ! Scanner::report() ) {
+			WP_CLI::error( 'Connect and scan first.' );
+		}
+		$trial = new TrialRun( $source );
+		$state = $trial->start();
+		$label = '';
+		while ( 'running' === $state['status'] ) {
+			$state = $trial->step();
+			if ( $state['label'] !== $label ) {
+				$label = $state['label'];
+				WP_CLI::log( sprintf( '[%3d%%] %s', $state['progress'], $label ) );
+			}
+		}
+		if ( 'error' === $state['status'] ) {
+			WP_CLI::error( $state['error'] );
+		}
+		$r = TrialRun::report();
+		if ( 'json' === $assoc['format'] ) {
+			WP_CLI::line( wp_json_encode( $r, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+			return;
+		}
+		WP_CLI::log( sprintf( '%d products, %d variations, %d customers, %d orders, %d images. %ds.', $r['products'], $r['variations'], $r['customers'], $r['orders'], $r['images'], $r['seconds'] ) );
+		$types = TrialRun::problem_types( $r['settings'] );
+		$rows  = array();
+		foreach ( $r['problems'] as $type => $p ) {
+			$rows[] = array(
+				'severity' => $types[ $type ][0],
+				'problem'  => $types[ $type ][1],
+				'count'    => $p['count'],
+				'examples' => mb_strimwidth( implode( ' | ', $p['examples'] ), 0, 90, '…' ),
+			);
+		}
+		usort( $rows, function ( $a, $b ) {
+			$o = array( 'error' => 0, 'warn' => 1, 'info' => 2 );
+			return $o[ $a['severity'] ] - $o[ $b['severity'] ];
+		} );
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'severity', 'problem', 'count', 'examples' ) );
+		if ( $r['errors'] ) {
+			WP_CLI::warning( sprintf( '%d blocking problems.', $r['errors'] ) );
+		} else {
+			WP_CLI::success( 'No blocking problems.' );
 		}
 	}
 }

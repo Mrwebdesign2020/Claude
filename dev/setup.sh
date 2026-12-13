@@ -4,6 +4,7 @@
 #   new  http://localhost:8082  latest WordPress + WooCommerce (HPOS), Relaunch plugin active
 # Needs: PHP 8.x with mysqli, a running MySQL/MariaDB (root without password), WP-CLI.
 set -euo pipefail
+trap 'echo "setup failed at line $LINENO: $BASH_COMMAND" >&2' ERR
 DEV="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$DEV")"
 SITES="$DEV/sites"
@@ -36,12 +37,19 @@ $WP eval-file "$DEV/seed-old.php" --path="$SITES/old"
 
 echo "== new store"
 make_site new 8082 latest "Bakkerij van Dam (new)"
-$WP plugin install woocommerce --activate --path="$SITES/new"
-ln -sfn "$ROOT/relaunch" "$SITES/new/wp-content/plugins/relaunch"
-$WP plugin activate relaunch --path="$SITES/new"
+$WP plugin install woocommerce advanced-custom-fields seo-by-rank-math --activate --path="$SITES/new"
+mkdir -p "$SITES/new/wp-content/mu-plugins"
+ln -sfn "$DEV/new-store-fields.php" "$SITES/new/wp-content/mu-plugins/new-store-fields.php"
+$WP eval-file "$DEV/seed-new.php" --path="$SITES/new"
 $WP option update blog_public 0 --path="$SITES/new"
-# WooCommerce's first load can skip the activation above, so check again.
-$WP plugin is-active relaunch --path="$SITES/new" || $WP plugin activate relaunch --path="$SITES/new"
-$WP plugin is-active relaunch --path="$SITES/new"
+ln -sfn "$ROOT/relaunch" "$SITES/new/wp-content/plugins/relaunch"
+# WooCommerce and Rank Math redirect to their setup wizards (and exit) on the first plugin activation
+# after install. WP-CLI then ends silently with status 0, so retry until the plugin list says active.
+relaunch_active () { wp --allow-root plugin list --path="$SITES/new" --fields=name,status --format=csv | grep -q '^relaunch,active'; }
+for _ in 1 2 3 4; do
+  relaunch_active && break
+  $WP plugin activate relaunch --path="$SITES/new" || true
+done
+relaunch_active || { echo "Relaunch did not activate" >&2; exit 1; }
 
 echo "Done. Start the servers with: $DEV/serve.sh"
