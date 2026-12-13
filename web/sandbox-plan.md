@@ -141,4 +141,4 @@ Note: the demo plugin zip is v0.11.2 plus this patch. The beta, built from the p
 - One group, or "Group by: Nothing", always shows its rows.
 - Demo step 1 now reads "Open a colour in the Variations card, change the stock of one size, then Update."
 - Tested: desktop open/close/search, and the phone walkthrough 0/4 to 4/4 with no errors.
-- Plugin change saved as `web/sandbox/plugin-groups-closed.patch` and built into the demo zip.
+- Plugin change saved as `web/sandbox/plugin-groups-closed.patch`, built into the demo zip, and pushed to the plugin branch `claude/exciting-lamport-j6xwpb` as 23ac8f0.
