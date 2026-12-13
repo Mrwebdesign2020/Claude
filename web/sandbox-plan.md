@@ -133,3 +133,12 @@ Demo changes:
 - Seed: past orders no longer leave a variation with negative stock.
 
 Note: the demo plugin zip is v0.11.2 plus this patch. The beta, built from the plugin branch, will include it.
+
+## Variation groups start closed (13 Dec 2026)
+
+- In the Variations card each colour group starts closed and opens on click; Open all / Close all sits in the toolbar.
+- Searching or filtering opens the matching groups; clearing it closes them again.
+- One group, or "Group by: Nothing", always shows its rows.
+- Demo step 1 now reads "Open a colour in the Variations card, change the stock of one size, then Update."
+- Tested: desktop open/close/search, and the phone walkthrough 0/4 to 4/4 with no errors.
+- Plugin change saved as `web/sandbox/plugin-groups-closed.patch` and built into the demo zip.

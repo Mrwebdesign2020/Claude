@@ -1,0 +1,348 @@
+From 23ac8f04b67025476c23145d98b740ba12ace0e0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 14:39:11 +0000
+Subject: [PATCH] Variation groups start closed
+
+Groups open on click, with Open all / Close all in the toolbar. A search
+or filter opens the matching groups; clearing it closes them again. A
+single group, or grouping by nothing, always shows its rows. Also fixes
+style and formatting lint in the phone layout.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011Qi2HQwXLNwQfi2fSD3Jhy
+---
+ .../src/order/order.scss                      | 20 +++-
+ .../src/styles/_list-table.scss               | 31 +++---
+ .../src/variations/VariationsTable.tsx        | 95 ++++++++++++++++---
+ .../src/variations/variations.scss            | 49 ++++++++--
+ 4 files changed, 157 insertions(+), 38 deletions(-)
+
+diff --git a/simplified-admin-for-woocommerce/src/order/order.scss b/simplified-admin-for-woocommerce/src/order/order.scss
+index 5e6af14..bb643dc 100644
+--- a/simplified-admin-for-woocommerce/src/order/order.scss
++++ b/simplified-admin-for-woocommerce/src/order/order.scss
+@@ -715,9 +715,21 @@
+ 		gap: 6px 12px;
+ 		align-items: start;
+ 
+-		> .sawc-oitem__image { grid-area: image; }
+-		> .sawc-oitem__body { grid-area: body; }
+-		> .sawc-oitem__price { grid-area: price; }
+-		> .sawc-oitem__total { grid-area: total; text-align: right; }
++		> .sawc-oitem__image {
++			grid-area: image;
++		}
++
++		> .sawc-oitem__body {
++			grid-area: body;
++		}
++
++		> .sawc-oitem__price {
++			grid-area: price;
++		}
++
++		> .sawc-oitem__total {
++			grid-area: total;
++			text-align: right;
++		}
+ 	}
+ }
+diff --git a/simplified-admin-for-woocommerce/src/styles/_list-table.scss b/simplified-admin-for-woocommerce/src/styles/_list-table.scss
+index 8c005cf..9c95813 100644
+--- a/simplified-admin-for-woocommerce/src/styles/_list-table.scss
++++ b/simplified-admin-for-woocommerce/src/styles/_list-table.scss
+@@ -368,20 +368,23 @@
+ 			flex: 1 0 100%;
+ 		}
+ 
+-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_status,
+-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_stock,
+-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-price,
+-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_total,
+-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_actions {
+-			display: block;
+-			// Line up under the title: checkbox column (63px) + title padding (10px).
+-			padding: 0 10px 8px 73px;
+-			border-top: 0;
+-			width: auto;
+-			text-align: left;
+-
+-			&::before {
+-				display: none;
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td {
++
++			&.column-sawc_status,
++			&.column-sawc_stock,
++			&.column-price,
++			&.column-sawc_total,
++			&.column-sawc_actions {
++				display: block;
++				// Under the title: checkbox column 63px + title padding 10px.
++				padding: 0 10px 8px 73px;
++				border-top: 0;
++				width: auto;
++				text-align: left;
++
++				&::before {
++					display: none;
++				}
+ 			}
+ 		}
+ 
+diff --git a/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx b/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
+index 91f2375..860cd1a 100644
+--- a/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
++++ b/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
+@@ -99,10 +99,15 @@ export function VariationsTable( {
+ 	const [ groupBy, setGroupBy ] = useState< string >(
+ 		active[ 0 ]?.uid ?? ''
+ 	);
+-	const [ collapsed, setCollapsed ] = useState< Record< string, boolean > >(
++	// Groups start closed; a group the person opens or closes keeps that choice.
++	const [ expanded, setExpanded ] = useState< Record< string, boolean > >(
+ 		{}
+ 	);
+ 
++	// A new search or filter starts fresh: matching groups open, and
++	// clearing it closes them again.
++	useEffect( () => setExpanded( {} ), [ search, filters, stock ] );
++
+ 	const groupAttribute =
+ 		active.find( ( a ) => a.uid === groupBy ) ??
+ 		( groupBy === '' ? undefined : active[ 0 ] );
+@@ -166,6 +171,24 @@ export function VariationsTable( {
+ 				.filter( ( g ) => g.rows.length )
+ 		: [ { value: null, rows: visible, all: variations } ];
+ 
++	// While searching or filtering, open the groups so the matches show.
++	const filtering =
++		search.trim() !== '' ||
++		stock !== '' ||
++		Object.values( filters ).some( Boolean );
++	const groupIsOpen = ( id: string, hasHeader: boolean ) => {
++		if ( ! hasHeader || groups.length === 1 ) {
++			return true;
++		}
++		return id in expanded ? expanded[ id ] : filtering;
++	};
++	const groupIds = groups.map( ( g ) => g.value?.key ?? '__all' );
++	const allOpen = groupIds.every( ( id ) => groupIsOpen( id, true ) );
++	const setAllOpen = ( open: boolean ) =>
++		setExpanded(
++			Object.fromEntries( groupIds.map( ( id ) => [ id, open ] ) )
++		);
++
+ 	const setGroupImage = ( rows: Variation[], label: string ) =>
+ 		openMediaPicker(
+ 			sprintf(
+@@ -346,6 +369,23 @@ export function VariationsTable( {
+ 							</select>
+ 						</label>
+ 					) }
++					{ groupAttribute && groups.length > 1 && (
++						<button
++							type="button"
++							className="sawc-link-button sawc-groups-toggle"
++							onClick={ () => setAllOpen( ! allOpen ) }
++						>
++							{ allOpen
++								? __(
++										'Close all',
++										'simplified-admin-for-woocommerce'
++									)
++								: __(
++										'Open all',
++										'simplified-admin-for-woocommerce'
++									) }
++						</button>
++					) }
+ 				</div>
+ 			) }
+ 
+@@ -409,7 +449,7 @@ export function VariationsTable( {
+ 
+ 				{ groups.map( ( group ) => {
+ 					const id = group.value?.key ?? '__all';
+-					const isCollapsed = !! collapsed[ id ];
++					const isCollapsed = ! groupIsOpen( id, !! group.value );
+ 					const stockTotal = group.all.reduce(
+ 						( sum, v ) =>
+ 							sum + ( v.stock && v.stock > 0 ? v.stock : 0 ),
+@@ -450,9 +490,9 @@ export function VariationsTable( {
+ 											className={ `sawc-group__toggle${ isCollapsed ? ' is-collapsed' : '' }` }
+ 											aria-expanded={ ! isCollapsed }
+ 											onClick={ () =>
+-												setCollapsed( {
+-													...collapsed,
+-													[ id ]: ! isCollapsed,
++												setExpanded( {
++													...expanded,
++													[ id ]: isCollapsed,
+ 												} )
+ 											}
+ 										>
+@@ -680,7 +720,13 @@ export function VariationsTable( {
+ 													</span>
+ 												</span>
+ 											</span>
+-											<span role="cell" data-label={ __( 'Price', 'simplified-admin-for-woocommerce' ) }>
++											<span
++												role="cell"
++												data-label={ __(
++													'Price',
++													'simplified-admin-for-woocommerce'
++												) }
++											>
+ 												<MoneyInput
+ 													value={ v.regular_price }
+ 													currency={ currency }
+@@ -700,7 +746,13 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell" data-label={ __( 'Sale price', 'simplified-admin-for-woocommerce' ) }>
++											<span
++												role="cell"
++												data-label={ __(
++													'Sale price',
++													'simplified-admin-for-woocommerce'
++												) }
++											>
+ 												<MoneyInput
+ 													value={ v.sale_price }
+ 													currency={ currency }
+@@ -720,7 +772,13 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell" data-label={ __( 'SKU', 'simplified-admin-for-woocommerce' ) }>
++											<span
++												role="cell"
++												data-label={ __(
++													'SKU',
++													'simplified-admin-for-woocommerce'
++												) }
++											>
+ 												<input
+ 													className="sawc-cell-input"
+ 													value={ v.sku }
+@@ -739,7 +797,13 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell" data-label={ __( 'Stock', 'simplified-admin-for-woocommerce' ) }>
++											<span
++												role="cell"
++												data-label={ __(
++													'Stock',
++													'simplified-admin-for-woocommerce'
++												) }
++											>
+ 												<StockInput
+ 													value={ v.stock }
+ 													label={ sprintf(
+@@ -757,7 +821,13 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell" data-label={ __( 'Status', 'simplified-admin-for-woocommerce' ) }>
++											<span
++												role="cell"
++												data-label={ __(
++													'Status',
++													'simplified-admin-for-woocommerce'
++												) }
++											>
+ 												{ v.enabled ? (
+ 													<span
+ 														className={ `sawc-badge sawc-badge--${ STATUS[ state ].tone }` }
+@@ -778,7 +848,10 @@ export function VariationsTable( {
+ 													</span>
+ 												) }
+ 											</span>
+-											<span role="cell" className="sawc-row__menu">
++											<span
++												role="cell"
++												className="sawc-row__menu"
++											>
+ 												<RowMenu
+ 													variation={ v }
+ 													title={ title }
+diff --git a/simplified-admin-for-woocommerce/src/variations/variations.scss b/simplified-admin-for-woocommerce/src/variations/variations.scss
+index c3d2208..e53b515 100644
+--- a/simplified-admin-for-woocommerce/src/variations/variations.scss
++++ b/simplified-admin-for-woocommerce/src/variations/variations.scss
+@@ -560,6 +560,11 @@
+ 	}
+ }
+ 
++.sawc-groups-toggle {
++	font-size: 13px;
++	white-space: nowrap;
++}
++
+ // Table.
+ 
+ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(90px, 1.1fr) 56px minmax(92px, auto) 28px;
+@@ -1395,14 +1400,39 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
+ 		padding-top: 12px;
+ 		padding-bottom: 14px;
+ 
+-		> :nth-child(1) { grid-area: check; align-self: center; }
+-		> :nth-child(2) { grid-area: variation; }
+-		> :nth-child(3) { grid-area: price; }
+-		> :nth-child(4) { grid-area: sale; }
+-		> :nth-child(5) { grid-area: sku; }
+-		> :nth-child(6) { grid-area: stock; }
+-		> :nth-child(7) { grid-area: status; }
+-		> :nth-child(8) { grid-area: menu; align-self: center; }
++		> :nth-child(1) {
++			grid-area: check;
++			align-self: center;
++		}
++
++		> :nth-child(2) {
++			grid-area: variation;
++		}
++
++		> :nth-child(3) {
++			grid-area: price;
++		}
++
++		> :nth-child(4) {
++			grid-area: sale;
++		}
++
++		> :nth-child(5) {
++			grid-area: sku;
++		}
++
++		> :nth-child(6) {
++			grid-area: stock;
++		}
++
++		> :nth-child(7) {
++			grid-area: status;
++		}
++
++		> :nth-child(8) {
++			grid-area: menu;
++			align-self: center;
++		}
+ 
+ 		> [data-label]::before {
+ 			content: attr(data-label);
+@@ -1442,8 +1472,9 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
+ 	}
+ }
+ 
+-// Phone: bulk-edit popovers open as a bottom sheet so they never run off the card.
++// Phone: bulk-edit popovers open as a bottom sheet, never off the card.
+ @media (max-width: 640px) {
++
+ 	.sawc-popover,
+ 	.sawc-popover--start,
+ 	.sawc-popover--end {
+-- 
+2.43.0
+

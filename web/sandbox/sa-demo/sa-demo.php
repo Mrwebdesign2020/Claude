@@ -110,7 +110,7 @@ function sa_demo_steps(): array {
 
 	return array(
 		'stock'  => array(
-			'label' => __( 'Change the stock of one size in the Variations card, then Update.', 'sa-demo' ),
+			'label' => __( 'Open a colour in the Variations card, change the stock of one size, then Update.', 'sa-demo' ),
 			'done'  => $stock,
 		),
 		'bulk'   => array(
