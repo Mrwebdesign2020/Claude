@@ -9,9 +9,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 W, H = 500, 512
 
 
-def panel(bg, seed):
+def panel(bg, seed, glow=0.45):
     s = Scaled(W, H, k=2, seed=seed)
-    s.ui.field(bg, glow=(-200, -260), glow_size=(760, 640), glow_alpha=0.45, bokeh=None)
+    s.ui.field(bg, glow=(-200, -260), glow_size=(760, 640), glow_alpha=glow, bokeh=None)
     s.ui.tint = '#7a4a3a' if bg == PINK else TEAL
     return s
 
@@ -77,7 +77,7 @@ def simple_view():
 
 # ====================================================================== 2. Variations
 def variations():
-    s = panel('#dcecea', 12)
+    s = panel('#e3f0f0', 12)
     s.layer('card', z=10)
     X0, Y0, X1, Y1 = 30, 40, 470, 386
     s.card(X0, Y0, X1 - X0, Y1 - Y0, r=16)
@@ -141,8 +141,8 @@ def variations():
 
 # ====================================================================== 3. White label
 def white_label():
-    s = panel('#f4ead6', 13)
-    s.ui.tint = '#8a6a30'
+    s = panel(TEAL, 13, glow=0.10)
+    s.ui.tint = '#021a1d'
     BRAND = '#5b3f8c'
     # client admin, branded
     s.layer('window', z=10)
@@ -183,7 +183,7 @@ def white_label():
     SX0, SY0, SW, SH = 22, 226, 272, 248
     s.card(SX0, SY0, SW, SH, r=16)
     s.text('WHITE LABEL', SX0 + 20, SY0 + 26, 10, MUTED, 'medium', 'lm', spacing=1.4, family='mono')
-    s.chip(SX0 + SW - 18, SY0 + 26, 'Agency', '#8a6a30', size=10.5, anchor='r', pad=8)
+    s.chip(SX0 + SW - 18, SY0 + 26, 'Agency', TEAL, size=10.5, anchor='r', pad=8)
     s.text('Logo', SX0 + 20, SY0 + 56, 12, GREY, 'medium', 'lm')
     s.rrect(SX0 + 20, SY0 + 68, SX0 + SW - 20, SY0 + 108, 10, '#faf8f4')
     s.rrect(SX0 + 20, SY0 + 68, SX0 + SW - 20, SY0 + 108, 10, '#ddd6c8', ring=1.2)
