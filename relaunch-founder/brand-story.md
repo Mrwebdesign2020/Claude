@@ -41,7 +41,7 @@ Headline form: **Verified WooCommerce relaunches.**
 
 ## Part 2: The brand story
 
-### Version 1: the long story (About page, about 780 words)
+### Version 1: the long story (About page, about 740 words)
 
 **Why Relaunch exists**
 
@@ -83,7 +83,7 @@ Verified, or you don't pay.
 
 ---
 
-### Version 2: the short story (homepage or pitch, about 180 words)
+### Version 2: the short story (homepage or pitch, about 150 words)
 
 We run a WooCommerce agency. On every relaunch, the new store was ready long before the data was. We lost days mapping CSVs into a new structure, re-running imports, checking orders by hand and catching the last orders on go-live day. When a client asked how we knew nothing was lost, the honest answer was "we checked a sample".
 
