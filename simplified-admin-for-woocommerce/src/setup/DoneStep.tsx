@@ -205,7 +205,22 @@ export function DoneStep( {
 			) }
 
 			<div className="sawc-setup__actions is-end">
-				{ ! own && (
+				{ ! own && summary.preview && (
+					<a
+						className="sawc-setup__btn is-outline"
+						href={ summary.preview.url }
+					>
+						{ sprintf(
+							/* translators: %s: role name, such as Shop manager. */
+							__(
+								'Preview the %s menu',
+								'simplified-admin-for-woocommerce'
+							),
+							summary.preview.label
+						) }
+					</a>
+				) }
+				{ ! own && ! summary.preview && (
 					<a className="sawc-setup__btn is-outline" href={ menuUrl }>
 						{ __(
 							'Fine-tune per role',

@@ -109,6 +109,10 @@ Where WooCommerce keeps it. The product editor and the variations editor save th
 
 Yes, at any time. Every user can switch to the full WordPress menu, the classic product screen, WooCommerce's own variations panel and WooCommerce's order screens ("Classic order screen" on an order). Deactivating the plugin brings back the standard admin with all products as they were.
 
+= Can I see the menu a role gets? =
+
+Yes. After setup, or in Settings › Simplified Admin › Menu, click "Preview the Shop manager menu" (or another role). The menu and the Dashboard show what that role gets, with a bar at the top to exit. It previews the menu only: pages you open still use your own permissions. The preview ends by itself after an hour.
+
 = What happens when I delete the plugin? =
 
 Its settings and each user's choices are removed. Swatch colours, swatch photos and the "Show as" choices stay with your products, so they are back if you install the plugin again.

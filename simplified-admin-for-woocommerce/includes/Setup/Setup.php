@@ -17,6 +17,7 @@ namespace SimplifiedAdmin\Setup;
 
 use SimplifiedAdmin\Menu\MenuSpec;
 use SimplifiedAdmin\Menu\Presets;
+use SimplifiedAdmin\Menu\Preview;
 use SimplifiedAdmin\Options;
 use SimplifiedAdmin\Plugin;
 use SimplifiedAdmin\Settings\SettingsPage;
@@ -398,10 +399,29 @@ final class Setup {
 			array_merge(
 				$summary,
 				array(
-					'roles' => Plan::CLIENT === $input['audience'] ? count( $input['roles'] ) : 0,
+					'roles'   => Plan::CLIENT === $input['audience'] ? count( $input['roles'] ) : 0,
+					'preview' => Plan::CLIENT === $input['audience'] ? self::preview_link( $input['roles'] ) : null,
 				)
 			)
 		);
+	}
+
+	/**
+	 * Link to preview the first client role that was simplified.
+	 *
+	 * @param string[] $roles Roles from the answers.
+	 * @return array{url: string, label: string}|null
+	 */
+	private static function preview_link( array $roles ): ?array {
+		foreach ( Preview::roles() as $option ) {
+			if ( 'administrator' !== $option['role'] && in_array( $option['role'], $roles, true ) ) {
+				return array(
+					'url'   => $option['url'],
+					'label' => $option['label'],
+				);
+			}
+		}
+		return null;
 	}
 
 	/**

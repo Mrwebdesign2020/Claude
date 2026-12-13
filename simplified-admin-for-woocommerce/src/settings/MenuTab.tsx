@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Card, Field, Toggle } from '../components';
 import type { MenuSettings } from './types';
 
@@ -6,13 +6,20 @@ type Props = {
 	menu: MenuSettings;
 	roles: { value: string; label: string }[];
 	setupUrl: string;
+	previews: { role: string; label: string; url: string }[];
 	onChange: ( patch: Partial< MenuSettings > ) => void;
 };
 
 /**
  * Settings › Simplified Admin › Menu.
  */
-export function MenuTab( { menu, roles, setupUrl, onChange }: Props ) {
+export function MenuTab( {
+	menu,
+	roles,
+	setupUrl,
+	previews,
+	onChange,
+}: Props ) {
 	const toggleRole = ( role: string, on: boolean ) =>
 		onChange( {
 			roles: on
@@ -104,6 +111,38 @@ export function MenuTab( { menu, roles, setupUrl, onChange }: Props ) {
 					</fieldset>
 				</Field>
 			</Card>
+			{ previews.length > 0 && (
+				<Card
+					title={ __(
+						'Preview',
+						'simplified-admin-for-woocommerce'
+					) }
+					description={ __(
+						'See the menu a role gets, as last saved. Pages you open still use your own permissions.',
+						'simplified-admin-for-woocommerce'
+					) }
+				>
+					<ul className="sawc-preview-links">
+						{ previews.map( ( preview ) => (
+							<li key={ preview.role }>
+								<a
+									className="sawc-button sawc-button--secondary"
+									href={ preview.url }
+								>
+									{ sprintf(
+										/* translators: %s: role name, such as Shop manager. */
+										__(
+											'Preview the %s menu',
+											'simplified-admin-for-woocommerce'
+										),
+										preview.label
+									) }
+								</a>
+							</li>
+						) ) }
+					</ul>
+				</Card>
+			) }
 		</>
 	);
 }

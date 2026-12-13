@@ -42,7 +42,14 @@ final class Home {
 	 * Whether the current user gets the store overview.
 	 */
 	public static function wanted(): bool {
-		$wanted = current_user_can( 'view_woocommerce_reports' );
+		$preview = \SimplifiedAdmin\Menu\Preview::role();
+		if ( null !== $preview ) {
+			// While previewing a role, show the overview only if that role gets it.
+			$role   = get_role( $preview );
+			$wanted = null !== $role && $role->has_cap( 'view_woocommerce_reports' );
+		} else {
+			$wanted = current_user_can( 'view_woocommerce_reports' );
+		}
 
 		/**
 		 * Filters whether the Dashboard shows the store overview above the widgets.

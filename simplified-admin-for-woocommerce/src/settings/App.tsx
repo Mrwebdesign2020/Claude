@@ -229,6 +229,7 @@ export function App( { initial }: { initial: BootData } ) {
 							menu={ state.menu }
 							roles={ initial.roles }
 							setupUrl={ initial.setupUrl }
+							previews={ initial.previews }
 							onChange={ setMenu }
 						/>
 					) }

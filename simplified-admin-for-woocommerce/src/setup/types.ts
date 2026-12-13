@@ -23,6 +23,8 @@ export type Summary = {
 	after: number;
 	hidden: number;
 	roles: number;
+	/** Preview of the first simplified client role, if any. */
+	preview?: { url: string; label: string } | null;
 };
 
 export type BootData = {

@@ -282,4 +282,58 @@ final class MenuBuilder {
 	private static function strip_label( string $label ): string {
 		return trim( (string) preg_replace( '/<span[^>]*>.*?<\/span>|<[^>]*>/s', '', $label ) );
 	}
+
+	/**
+	 * The menu as WordPress prints it for a user with other capabilities:
+	 * without the submenu entries they cannot open, and without top-level
+	 * items they cannot open that have no submenu left. WordPress links
+	 * the remaining ones to their first submenu entry by itself.
+	 *
+	 * @param array                  $menu    Menu after the simplified build.
+	 * @param array                  $submenu Submenu after the simplified build.
+	 * @param callable(string): bool $can     Whether the capability is granted.
+	 * @return array{menu: array, submenu: array}
+	 */
+	public static function restrict_top_level( array $menu, array $submenu, callable $can ): array {
+		$submenu = self::drop_subitems( $submenu, $can );
+
+		foreach ( $menu as $id => $entry ) {
+			$cap  = (string) ( $entry[1] ?? '' );
+			$slug = (string) ( $entry[2] ?? '' );
+			if ( '' === $cap || $can( $cap ) ) {
+				continue;
+			}
+			if ( empty( $submenu[ $slug ] ) ) {
+				unset( $menu[ $id ] );
+			}
+		}
+		return array(
+			'menu'    => $menu,
+			'submenu' => $submenu,
+		);
+	}
+
+	/**
+	 * Drops submenu entries whose capability fails, and empty submenus.
+	 *
+	 * @param array                  $submenu Submenu.
+	 * @param callable(string): bool $can     Whether the capability is granted.
+	 */
+	private static function drop_subitems( array $submenu, callable $can ): array {
+		foreach ( $submenu as $parent => $children ) {
+			$kept = array_filter(
+				(array) $children,
+				static function ( $entry ) use ( $can ): bool {
+					$cap = is_array( $entry ) ? (string) ( $entry[1] ?? '' ) : '';
+					return '' === $cap || (bool) $can( $cap );
+				}
+			);
+			if ( $kept ) {
+				$submenu[ $parent ] = $kept;
+			} else {
+				unset( $submenu[ $parent ] );
+			}
+		}
+		return $submenu;
+	}
 }

@@ -54,6 +54,7 @@ final class Menu {
 		add_filter( 'parent_file', array( $this, 'parent_file' ), PHP_INT_MAX );
 		add_filter( 'submenu_file', array( $this, 'submenu_file' ), PHP_INT_MAX );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_action( 'admin_head', array( $this, 'restrict_preview' ), 0 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'toggle' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 	}
@@ -86,21 +87,33 @@ final class Menu {
 			return false;
 		}
 		// Only roles that keep the "Full WordPress menu" link can switch it off.
-		return ! $this->can_toggle() || '1' !== get_user_meta( get_current_user_id(), self::USER_META, true );
+		if ( ! $this->can_toggle() ) {
+			return true;
+		}
+		if ( null !== Preview::role() ) {
+			return ! Preview::full_menu();
+		}
+		return '1' !== get_user_meta( get_current_user_id(), self::USER_META, true );
 	}
 
 	/**
 	 * The current user's menu profile: the items of their simplified roles.
 	 *
 	 * Users whose roles have no profile get the "classic" items when a
-	 * sawc_menu_user_eligible filter lets them in anyway.
+	 * sawc_menu_user_eligible filter lets them in anyway. While an
+	 * administrator previews a role, that role's profile is used instead.
 	 *
 	 * @return array{items: string[], toggle: bool}|null
 	 */
 	private function profile(): ?array {
 		if ( false === $this->profile ) {
-			$user          = wp_get_current_user();
-			$this->profile = $user->exists() ? Profiles::for_roles( Options::menu(), (array) $user->roles, (int) $user->ID ) : null;
+			$user    = wp_get_current_user();
+			$preview = Preview::role();
+			if ( null !== $preview ) {
+				$this->profile = Profiles::for_roles( Options::menu(), array( $preview ) );
+			} else {
+				$this->profile = $user->exists() ? Profiles::for_roles( Options::menu(), (array) $user->roles, (int) $user->ID ) : null;
+			}
 		}
 		return $this->profile;
 	}
@@ -181,6 +194,39 @@ final class Menu {
 		$submenu = $result['submenu'];
 		// phpcs:enable
 		$this->map = $result['map'];
+	}
+
+	/**
+	 * While previewing, trims the printed menu to what the role could open.
+	 *
+	 * Runs on admin_head, after WordPress checked that the page exists and
+	 * that the administrator may open it: both checks read the menu, so
+	 * trimming it earlier would turn pages into "does not exist".
+	 */
+	public function restrict_preview(): void {
+		global $menu, $submenu;
+
+		$role = Preview::role();
+		if ( null === $role || ! is_array( $menu ) || ! $this->user_eligible() ) {
+			return;
+		}
+
+		$restricted = MenuBuilder::restrict_top_level( $menu, is_array( $submenu ) ? $submenu : array(), self::role_can( $role ) );
+		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Same reason as in apply().
+		$menu    = $restricted['menu'];
+		$submenu = $restricted['submenu'];
+		// phpcs:enable
+	}
+
+	/**
+	 * Capability check for a role, as WordPress would run it for its users.
+	 *
+	 * @param string $role Role slug.
+	 * @return callable(string): bool
+	 */
+	private static function role_can( string $role ): callable {
+		$object = get_role( $role );
+		return static fn( string $cap ): bool => null !== $object && $object->has_cap( $cap );
 	}
 
 	/**
@@ -327,6 +373,12 @@ final class Menu {
 
 		if ( ! $this->user_eligible() || ! $this->can_toggle() ) {
 			wp_die( esc_html__( 'Your menu is set up by the site administrator.', 'simplified-admin-for-woocommerce' ), '', array( 'response' => 403 ) );
+		}
+
+		if ( null !== Preview::role() ) {
+			Preview::toggle_full_menu();
+			wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+			exit;
 		}
 
 		$user_id = get_current_user_id();

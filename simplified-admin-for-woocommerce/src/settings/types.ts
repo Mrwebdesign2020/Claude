@@ -68,6 +68,8 @@ export type BootData = {
 	usage: UsageData | null;
 	/** The setup screen. */
 	setupUrl: string;
+	/** Roles with a simplified menu, as saved, with a link to preview each. */
+	previews: { role: string; label: string; url: string }[];
 };
 
 declare global {

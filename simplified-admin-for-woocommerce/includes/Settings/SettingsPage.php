@@ -134,6 +134,7 @@ final class SettingsPage {
 			'tokens'              => ( new Branding() )->tokens(),
 			'usage'               => self::usage(),
 			'setupUrl'            => \SimplifiedAdmin\Setup\Setup::url(),
+			'previews'            => \SimplifiedAdmin\Menu\Preview::roles(),
 		);
 	}
 

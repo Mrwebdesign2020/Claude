@@ -10,6 +10,7 @@ namespace SimplifiedAdmin;
 use SimplifiedAdmin\Branding\Branding;
 use SimplifiedAdmin\Dashboard\Home;
 use SimplifiedAdmin\Menu\Menu;
+use SimplifiedAdmin\Menu\Preview;
 use SimplifiedAdmin\Orders\OrderEditor;
 use SimplifiedAdmin\Orders\OrderList;
 use SimplifiedAdmin\Products\ProductEditor;
@@ -45,6 +46,7 @@ final class Plugin {
 
 		Options::register();
 		( new Menu() )->register();
+		( new Preview() )->register();
 		( new Branding() )->register();
 		( new SettingsPage() )->register();
 		( new Setup() )->register();

@@ -98,6 +98,20 @@
 	min-width: 0;
 }
 
+// Preview links, one per simplified role.
+.sawc-preview-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sawc-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+}
+
 // Role checklist.
 .sawc-checklist {
 	display: grid;
