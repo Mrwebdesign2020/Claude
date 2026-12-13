@@ -48,6 +48,7 @@ $groups = array(
 	'status' => __( 'Orders per status', 'relaunch' ),
 	'year'   => __( 'Orders per year', 'relaunch' ),
 	'links'  => __( 'Links', 'relaunch' ),
+	'fields' => __( 'Field-level check', 'relaunch' ),
 	'spot'   => __( 'Spot check', 'relaunch' ),
 );
 $ok = ! $report['mismatches'];
@@ -123,6 +124,62 @@ $ok = ! $report['mismatches'];
 				</table>
 			</div>
 		<?php endforeach; ?>
+
+		<?php if ( ! empty( $report['fields'] ) ) : ?>
+			<div class="relaunch-card" id="fields">
+				<h2><?php esc_html_e( 'Field-level check', 'relaunch' ); ?></h2>
+				<p class="relaunch-muted">
+					<?php
+					if ( 'all' === ( $report['sample'] ?? '' ) ) {
+						esc_html_e( 'Every moved product, customer and order was read again from the old store and compared field by field, after the mapping.', 'relaunch' );
+					} else {
+						/* translators: %d: number per type */
+						printf( esc_html__( 'Up to %d random products, customers and orders were read again from the old store and compared field by field, after the mapping: names, prices, stock, mapped custom fields, every billing and shipping field, payment details and every order line. This catches data in the wrong field while the counts still match.', 'relaunch' ), (int) ( $report['sample'] ?? \Relaunch\Check\FieldCheck::SAMPLE ) );
+					}
+					?>
+				</p>
+				<?php if ( empty( $report['field_diffs'] ) ) : ?>
+					<p><span class="relaunch-badge is-ok">&#10003;</span> <?php esc_html_e( 'Every compared field has the same value on both stores.', 'relaunch' ); ?></p>
+				<?php else : ?>
+					<table class="widefat relaunch-table">
+						<thead><tr>
+							<th><?php esc_html_e( 'Item', 'relaunch' ); ?></th>
+							<th><?php esc_html_e( 'Field', 'relaunch' ); ?></th>
+							<th><?php esc_html_e( 'Old store', 'relaunch' ); ?></th>
+							<th><?php esc_html_e( 'This store', 'relaunch' ); ?></th>
+						</tr></thead>
+						<tbody>
+						<?php
+						$type_names = array( 'product' => __( 'Product', 'relaunch' ), 'customer' => __( 'Customer', 'relaunch' ), 'order' => __( 'Order', 'relaunch' ) );
+						foreach ( $report['field_diffs'] as $d ) :
+							$edit = 'customer' === $d['type'] ? get_edit_user_link( $d['new_id'] ) : ( 'order' === $d['type'] && wc_get_order( $d['new_id'] ) ? wc_get_order( $d['new_id'] )->get_edit_order_url() : get_edit_post_link( $d['new_id'] ) );
+							?>
+							<tr class="is-mismatch">
+								<td><?php echo esc_html( $type_names[ $d['type'] ] ?? $d['type'] ); ?>: <a href="<?php echo esc_url( (string) $edit ); ?>"><?php echo esc_html( 'customer' === $d['type'] ? sprintf( /* translators: 1: id on the old store, 2: id on this store */ __( '%1$s on the old store, #%2$d here', 'relaunch' ), $d['ref'], $d['new_id'] ) : $d['ref'] ); ?></a></td>
+								<td>
+									<?php echo esc_html( $d['label'] ); ?>
+									<?php if ( $d['found_label'] ) : ?>
+										<br><span class="relaunch-small relaunch-error-text">
+										<?php
+										/* translators: %s: field name */
+										printf( esc_html__( 'This value is in "%s" on this store: data in the wrong field.', 'relaunch' ), esc_html( $d['found_label'] ) );
+										?>
+										</span>
+									<?php endif; ?>
+								</td>
+								<td><?php echo '' === $d['old'] ? '<span class="relaunch-muted">' . esc_html__( '(empty)', 'relaunch' ) . '</span>' : esc_html( mb_strimwidth( $d['old'], 0, 120, '…' ) ); ?></td>
+								<td><?php echo '' === $d['new'] ? '<span class="relaunch-muted">' . esc_html__( '(empty)', 'relaunch' ) . '</span>' : esc_html( mb_strimwidth( $d['new'], 0, 120, '…' ) ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+						</tbody>
+					</table>
+					<?php if ( ! empty( $report['field_diffs_more'] ) ) : ?>
+						<p class="relaunch-muted relaunch-small"><?php /* translators: %d: number */ printf( esc_html__( 'And %d more. Fix these first, then check again.', 'relaunch' ), (int) $report['field_diffs_more'] ); ?></p>
+					<?php endif; ?>
+					<p class="relaunch-muted relaunch-small"><?php esc_html_e( 'Values are shown the way they are compared: spaces tidied, numbers without trailing zeros. Fix the mapping and run the migration again (it updates what it moved), or correct the item by hand, then check again.', 'relaunch' ); ?></p>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 
 		<?php if ( ! empty( $report['spot'] ) ) : ?>
 			<div class="relaunch-card">
@@ -257,6 +314,7 @@ $ok = ! $report['mismatches'];
 				<li><?php esc_html_e( 'Old store: everything the API returns, trash left out.', 'relaunch' ); ?></li>
 				<li><?php esc_html_e( 'This store: only what Relaunch moved and is still here.', 'relaunch' ); ?></li>
 				<li><?php esc_html_e( 'Years go by order date in the store\'s time zone. Totals are compared to the cent.', 'relaunch' ); ?></li>
+				<li><?php esc_html_e( 'Field-level check: a sample per type, picked again at every check. On the command line, wp relaunch check --sample=all compares everything.', 'relaunch' ); ?></li>
 			</ul>
 			<p><button type="button" class="button" data-relaunch-job-restart="check"><?php esc_html_e( 'Check again', 'relaunch' ); ?></button></p>
 		</div>

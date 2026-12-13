@@ -7,6 +7,7 @@ require __DIR__ . '/../includes/Scan/FieldAnalyzer.php';
 require __DIR__ . '/../includes/Mapping/Transforms.php';
 require __DIR__ . '/../includes/Mapping/Rules.php';
 require __DIR__ . '/../includes/Check/Check.php';
+require __DIR__ . '/../includes/Check/FieldCheck.php';
 require __DIR__ . '/../includes/Redirects/Redirects.php';
 function wp_parse_url( $u, $c = -1 ) {
 	return parse_url( $u, $c );
@@ -150,6 +151,64 @@ check( 'one cent off is caught, as money', array( '2024 order total', true ), ar
 $rows = Relaunch\Check\Check::compare( $side( 2, 1050, 0, array( 'completed' => 2 ) ), $side( 2, 1050, 0, array( 'completed' => 1, 'on-hold' => 1 ) ) );
 $bad  = array_column( array_filter( $rows, function ( $r ) { return ! $r['ok']; } ), 'label' );
 check( 'a status only one side has shows up', array( 'Completed', 'On-hold' ), array_values( $bad ) );
+
+echo "field-level check\n";
+use Relaunch\Check\FieldCheck as FC;
+check( 'number: 4.50 is 4.5', FC::normalize( '4.5', 'number' ), FC::normalize( '4.50', 'number' ) );
+check( 'number: comma decimal', '1.5', FC::normalize( '1,5', 'number' ) );
+check( 'money: two decimals', '12.00', FC::normalize( 12, 'money' ) );
+check( 'text: spaces and entities', 'Brood & banket', FC::normalize( "  Brood &amp;\n banket ", 'text' ) );
+check( 'html: tags tidied away', FC::normalize( 'Vers gebakken. Elke dag.', 'html' ), FC::normalize( '<p>Vers <strong>gebakken</strong>.</p><p>Elke dag.</p>', 'html' ) );
+check( 'email: case', 'jan@example.nl', FC::normalize( 'Jan@Example.NL', 'email' ) );
+check( 'bool: 1, "1", true agree', array( '1', '1', '1' ), array( FC::normalize( 1, 'bool' ), FC::normalize( '1', 'bool' ), FC::normalize( true, 'bool' ) ) );
+check( 'bool: 0, "", false agree', array( '0', '0', '0' ), array( FC::normalize( 0, 'bool' ), FC::normalize( '', 'bool' ), FC::normalize( false, 'bool' ) ) );
+check( 'set: order and case ignored', FC::normalize( array( 'Egg', 'gluten' ), 'set' ), FC::normalize( array( 'gluten', 'egg' ), 'set' ) );
+check( 'null and empty agree', '', FC::normalize( null ) );
+$old_c = array(
+	'email'      => 'an@example.nl',
+	'first_name' => 'An',
+	'last_name'  => 'de Vries',
+	'billing'    => array( 'first_name' => 'An', 'last_name' => 'de Vries', 'address_1' => 'Hoofdstraat 1', 'city' => 'Utrecht', 'postcode' => '3511 AA', 'country' => 'NL', 'email' => 'an@example.nl', 'phone' => '0612345678' ),
+	'shipping'   => array( 'first_name' => 'An', 'last_name' => 'de Vries', 'address_1' => '', 'city' => '', 'postcode' => '', 'country' => '' ),
+);
+$exp = FC::expected_customer( $old_c );
+check( 'customer: only the fields the old store sends', false, isset( $exp['shipping_phone'] ) );
+$same = array( 'email' => 'AN@example.nl', 'first_name' => 'An', 'last_name' => 'de Vries' );
+foreach ( $old_c['billing'] as $k => $v ) {
+	$same[ "billing_$k" ] = $v;
+}
+foreach ( $old_c['shipping'] as $k => $v ) {
+	$same[ "shipping_$k" ] = $v;
+}
+check( 'customer moved correctly: no differences', array(), FC::diff( $exp, $same ) );
+// The failure the counts can't see: billing data written into the shipping fields.
+$swapped = $same;
+foreach ( array( 'address_1', 'city', 'postcode', 'country' ) as $k ) {
+	$swapped[ "shipping_$k" ] = $same[ "billing_$k" ];
+	$swapped[ "billing_$k" ]  = '';
+}
+$d = array_column( FC::diff( $exp, $swapped ), null, 'field' );
+check( 'billing in shipping: 8 differences', 8, count( $d ) );
+check( 'billing city is found in shipping city', 'shipping_city', $d['billing_city']['found_in'] );
+check( 'with a readable label', 'Shipping city', $d['billing_city']['found_label'] );
+check( 'shipping city that should be empty has no "found in"', '', $d['shipping_city']['found_in'] );
+check( 'one-letter values are never "found" elsewhere', '', FC::diff( array( 'a' => array( 'x', 'text', 'A' ), 'b' => array( 'y', 'text', 'B' ) ), array( 'a' => 'y', 'b' => 'x' ) )[0]['found_in'] );
+check( 'sku renamed by the -2 rule still matches', array(), FC::diff( array( 'sku' => array( 'BVD-1003', 'sku', 'SKU' ) ), array( 'sku' => 'BVD-1003-2' ) ) );
+check( 'other sku changes do not', 1, count( FC::diff( array( 'sku' => array( 'BVD-1003', 'sku', 'SKU' ) ), array( 'sku' => 'BVD-1004' ) ) ) );
+$old_o = array( 'currency' => 'EUR', 'payment_method' => 'ideal', 'payment_method_title' => 'iDEAL', 'transaction_id' => 'tr_1', 'customer_note' => '', 'discount_total' => '0.00', 'shipping_total' => '4.95', 'total_tax' => '2.10', 'total' => '27.45', 'billing' => array( 'city' => 'Utrecht' ), 'shipping' => array( 'city' => 'Utrecht' ), 'line_items' => array( array( 'name' => 'Desem &amp; spelt', 'quantity' => 2, 'total' => '20.40' ), array( 'name' => 'Oud product', 'quantity' => 1, 'total' => '0.00' ) ) );
+$exp = FC::expected_order( $old_o, 77, array( 501, 0 ) );
+check( 'order: lines counted', 2, $exp['lines'][0] );
+check( 'order: line name decoded', 'Desem & spelt', $exp['line_1_name'][0] );
+$new_o = array( 'currency' => 'EUR', 'customer' => 77, 'payment_method' => 'ideal', 'payment_method_title' => 'iDEAL', 'transaction_id' => 'tr_1', 'customer_note' => '', 'discount_total' => '0', 'shipping_total' => '4.95', 'total_tax' => '2.1', 'total' => '27.45', 'billing_city' => 'Utrecht', 'shipping_city' => 'Utrecht', 'lines' => 2, 'line_1_name' => 'Desem & spelt', 'line_1_qty' => 2, 'line_1_total' => '20.4', 'line_1_product' => 501, 'line_2_name' => 'Oud product', 'line_2_qty' => 1, 'line_2_total' => '0', 'line_2_product' => 0 );
+check( 'order moved correctly: no differences', array(), FC::diff( $exp, $new_o ) );
+$new_o['line_1_product'] = 502;
+check( 'a line linked to the wrong product is caught', array( 'line_1_product' ), array_column( FC::diff( $exp, $new_o ), 'field' ) );
+$state = array( 'fields' => array(), 'field_diffs' => array() );
+FC::tally( $state, 'order', array( 5, 9, '#1001' ), $exp, FC::diff( $exp, $new_o ) );
+FC::tally( $state, 'order', array( 6, 10, '#1002' ), $exp, array() );
+check( 'tally: items, fields, ok', array( 2, 2 * count( $exp ), 2 * count( $exp ) - 1, 1 ), array( $state['fields']['order']['items'], $state['fields']['order']['fields'], $state['fields']['order']['ok'], $state['fields']['order']['items_ok'] ) );
+$rows = FC::rows( $state['fields'] );
+check( 'rows: one per type with items, not ok', array( 1, false, 'Order fields compared (2 orders)' ), array( count( $rows ), $rows[0]['ok'], $rows[0]['label'] ) );
 
 echo "\nredirects\n";
 use Relaunch\Redirects\Redirects as R;

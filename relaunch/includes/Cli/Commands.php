@@ -361,7 +361,15 @@ class Commands {
 
 	/**
 	 * Compares the old store with this one: counts per type and order status, and per year the
-	 * orders, order total and refunds. Exits with an error when anything differs.
+	 * orders, order total and refunds; the links; a 10-order spot check; and the field-level
+	 * check, which compares a sample of products, customers and orders value by value. Exits
+	 * with an error when anything differs.
+	 *
+	 * [--sample=<sample>]
+	 * : Items per type for the field-level check, or "all".
+	 * ---
+	 * default: 20
+	 * ---
 	 *
 	 * [--format=<format>]
 	 * : table or json.
@@ -374,8 +382,9 @@ class Commands {
 		if ( ! $source ) {
 			WP_CLI::error( 'Not connected.' );
 		}
-		$c = new \Relaunch\Check\Check( $source );
-		$s = $c->start();
+		$sample = 'all' === $assoc['sample'] ? 'all' : max( 1, (int) $assoc['sample'] );
+		$c      = new \Relaunch\Check\Check( $source );
+		$s      = $c->start( $sample );
 		while ( 'running' === $s['status'] ) {
 			$s = $c->step();
 		}
@@ -392,6 +401,22 @@ class Commands {
 				return array( 'what' => $r['label'], 'old' => $f( $r['old'] ), 'new' => $f( $r['new'] ), 'ok' => $r['ok'] ? 'yes' : 'NO' );
 			}, $s['rows'] );
 			WP_CLI\Utils\format_items( 'table', $rows, array( 'what', 'old', 'new', 'ok' ) );
+		}
+		if ( ! empty( $s['field_diffs'] ) && 'json' !== $assoc['format'] ) {
+			WP_CLI::log( 'Field-level differences:' );
+			$diffs = array_map( function ( $d ) {
+				return array(
+					'item'      => $d['type'] . ' ' . $d['ref'],
+					'field'     => $d['label'],
+					'old store' => mb_strimwidth( $d['old'], 0, 40, '…' ),
+					'this store' => mb_strimwidth( $d['new'], 0, 40, '…' ),
+					'found in'  => $d['found_label'],
+				);
+			}, $s['field_diffs'] );
+			WP_CLI\Utils\format_items( 'table', $diffs, array( 'item', 'field', 'old store', 'this store', 'found in' ) );
+			if ( ! empty( $s['field_diffs_more'] ) ) {
+				WP_CLI::log( sprintf( 'And %d more.', $s['field_diffs_more'] ) );
+			}
 		}
 		WP_CLI::log( sprintf( 'Emails held back during runs: %d', $s['mail_blocked'] ) );
 		if ( $s['mismatches'] ) {
@@ -412,9 +437,29 @@ class Commands {
 	 *
 	 * [--status]
 	 * : Show where sync stands and the go-live checklist.
+	 *
+	 * [--done=<item>]
+	 * : Tick a go-live step you did by hand: maintenance, redirects, domain or test_order.
+	 *
+	 * [--not-done=<item>]
+	 * : Untick one of those steps.
 	 */
 	public function sync( $args, $assoc ) {
 		$sync = \Relaunch\Sync\Sync::class;
+		foreach ( array( 'done' => true, 'not-done' => false ) as $flag => $done ) {
+			if ( isset( $assoc[ $flag ] ) ) {
+				$item = sanitize_key( $assoc[ $flag ] );
+				$list = $sync::checklist();
+				if ( ! isset( $list[ $item ] ) || ! $list[ $item ][3] ) {
+					WP_CLI::error( sprintf( 'Not a step you tick by hand. Those are: %s.', implode( ', ', array_keys( array_filter( $list, function ( $i ) {
+						return $i[3];
+					} ) ) ) ) );
+				}
+				$sync::set_check( $item, $done );
+				WP_CLI::success( sprintf( '%s: %s.', $list[ $item ][0], $done ? 'done' : 'not done' ) );
+				return;
+			}
+		}
 		if ( ! empty( $assoc['disable'] ) ) {
 			$sync::disable();
 			WP_CLI::success( 'Sync is off. Emails are back on.' );
@@ -424,10 +469,10 @@ class Commands {
 			$s = $sync::state();
 			WP_CLI::log( sprintf( 'Sync: %s. Last synced: %s. Since: %s UTC. Conflicts: %d.', $s['enabled'] ? 'on' : 'off', $s['last_at'] ? wp_date( 'Y-m-d H:i', $s['last_at'] ) : 'never', $s['since'] ?: '-', count( $s['conflicts'] ) ) );
 			$rows = array();
-			foreach ( $sync::checklist() as $item ) {
-				$rows[] = array( 'step' => $item[0], 'done' => $item[2] ? wp_date( 'Y-m-d H:i', $item[2] ) : '' );
+			foreach ( $sync::checklist() as $key => $item ) {
+				$rows[] = array( 'key' => $key, 'step' => $item[0], 'done' => $item[2] ? wp_date( 'Y-m-d H:i', $item[2] ) : '', 'how' => $item[3] ? 'by hand' : 'ticks itself' );
 			}
-			WP_CLI\Utils\format_items( 'table', $rows, array( 'step', 'done' ) );
+			WP_CLI\Utils\format_items( 'table', $rows, array( 'key', 'step', 'done', 'how' ) );
 			return;
 		}
 		$source = Plugin::source();

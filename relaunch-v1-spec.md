@@ -101,12 +101,15 @@ The heart of the plugin.
 ### 6. Sync until go-live
 - Every 15 minutes, or at the click of a button, it brings over orders, customers and stock levels that are new or changed on the old store since the last run.
 - Shows "last synced at" and what came across.
-- **Go-live checklist:**
-  1. put the old store in maintenance mode
-  2. final sync
-  3. check report (step 7)
-  4. switch the domain
-  5. switch off sync
+- **Go-live checklist** (the short version of `docs/go-live-runbook.md`, which adds roles, timings, the steps outside Relaunch and the roll-back). Steps marked *auto* tick themselves:
+  1. close the old store with the freeze snippet (`docs/old-store-freeze.php`), not WordPress's own maintenance mode, which also blocks the API the final sync reads
+  2. final sync (*auto*)
+  3. check report, including the field-level check (step 7) (*auto*)
+  4. put the redirects live
+  5. switch the domain
+  6. switch off sync (*auto*)
+  7. let search engines in (*auto*, once the domain is switched)
+  8. a real test order with a real payment
 
 ### 7. Check and redirects
 - **Counts compared** per type and per order status, old against new.
