@@ -256,6 +256,47 @@ Decided on 13 December 2026:
   - headlines sit on two lines or fewer
 - **Open:**
   - The "More about …" links point to `/docs/` until the docs pages exist (step 5).
-  - "See agency plans" points to `/agencies/`, which is built in step 4.
   - The waitlist consent text must be reviewed by a lawyer, together with the privacy policy.
   - The site title is still "My WordPress"; it gets set in step 6.
+
+### Step 4: For agencies, Compatibility and Support (done, draft only)
+- **For agencies (page 65, slug `agencies`, private):**
+  - hero with "Choose Agency" (opens the popup with Agency preselected) and "Talk to us" (goes to the Support form)
+  - the client-admin picture (media 59)
+  - the support-tickets problem section (media 60)
+  - three setup steps with pictures (media 61–63), a slider on phones
+  - white label before and after (media 64)
+  - Studio, Agency and Agency Unlimited cards (a slider on phones), with a link to the Store plan
+  - the partner program card with a "Notify me" form (Fluent Forms form 4)
+  - 6 questions and the two-path CTA
+- **Compatibility (page 66, slug `compatibility`, private):**
+  - hero with plugin search and category filters. Both work without a reload; when nothing matches, a note points to the report form.
+  - the results list by category. On phones each row becomes a small card.
+  - the "Using a plugin that isn't listed?" form (form 5) and "How we test"
+  - the two-path CTA
+- **Support (page 67, slug `support`, private):**
+  - hero with a docs search (it uses the normal WordPress search) and popular topics
+  - three ways to get help (docs, forum, email), a slider on phones
+  - 4 quick answers
+  - the "Write to us" form (form 6), next to "What to include" and the response times
+- **Forms:**
+  - 4 Partner program: email and consent
+  - 5 Plugin conflict report: plugin, what happened, email
+  - 6 Support contact: name, email, optional license key, topic, message
+  - Entries are only stored in Fluent Forms. No email notification is sent yet; that is set up in step 6.
+- **Templates:** `page-agencies.html`, `page-compatibility.html` and `page-support.html`, like step 3.
+- **Checked** on the preview at 1440 and 390px:
+  - the search and filters work, including the "no match" note
+  - the popup opens with the right plan
+  - all three forms render
+  - sliders and dots work
+  - every image loads
+  - nothing scrolls sideways
+  - no script errors
+  - headlines sit on two lines or fewer
+- **Open, before launch:**
+  - **The compatibility results are samples.** The page says so in red. Replace them with real test results; none may be invented.
+  - **Response times are placeholders**, labelled on the page. Confirm them.
+  - "Go to the forum" opens the waitlist until the plugin is approved on WordPress.org. Then it points to the plugin's support forum.
+  - Docs links (popular topics, guides, "Read the guide") point to `/docs/` until step 5.
+  - The consent text on the partner form needs the same legal review as the waitlist.
