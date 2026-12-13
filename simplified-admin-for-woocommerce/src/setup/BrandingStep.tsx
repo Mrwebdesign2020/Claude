@@ -222,7 +222,7 @@ export function BrandingStep( {
 									}
 								>
 									{ sprintf(
-										/* translators: %s: hex colour. */
+										/* translators: %s: hex colour, for example #1F5A8C. */
 										__(
 											'Use %s instead',
 											'simplified-admin-for-woocommerce'

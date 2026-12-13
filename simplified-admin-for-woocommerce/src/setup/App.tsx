@@ -65,7 +65,7 @@ export function App( { boot }: { boot: BootData } ) {
 	);
 
 	// Move focus to the new step's heading, so screen readers follow along.
-	const main = useRef< HTMLElement >( null );
+	const main = useRef< HTMLDivElement >( null );
 	useEffect( () => {
 		main.current?.querySelector< HTMLElement >( 'h1' )?.focus();
 		window.scrollTo( 0, 0 );
@@ -153,7 +153,8 @@ export function App( { boot }: { boot: BootData } ) {
 				onLeave={ leave }
 				busy={ busy }
 			/>
-			<main className="sawc-setup__main" ref={ main }>
+			{ /* A div: WordPress already marks #wpbody as the main landmark. */ }
+			<div className="sawc-setup__main" ref={ main }>
 				{ error && (
 					<div className="sawc-setup__error" role="alert">
 						{ error }
@@ -383,7 +384,7 @@ export function App( { boot }: { boot: BootData } ) {
 						brandingSkipped={ brandingSkipped }
 					/>
 				) }
-			</main>
+			</div>
 		</div>
 	);
 }

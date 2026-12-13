@@ -66,7 +66,7 @@ export function Header( {
 		current >= 0 && ( audience === 'client' || screen === 'who' );
 
 	return (
-		<header className="sawc-setup__header">
+		<div className="sawc-setup__header">
 			<div className="sawc-setup__brand">
 				<Mark size={ 34 } />
 				<span className="sawc-setup__brand-text">
@@ -154,6 +154,6 @@ export function Header( {
 			) : (
 				<span className="sawc-setup__leave" />
 			) }
-		</header>
+		</div>
 	);
 }

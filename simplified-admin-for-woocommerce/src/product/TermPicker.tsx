@@ -86,7 +86,7 @@ export function TermPicker( {
 						<button
 							type="button"
 							aria-label={ sprintf(
-								/* translators: %s: term name. */
+								/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 								__(
 									'Remove %s',
 									'simplified-admin-for-woocommerce'

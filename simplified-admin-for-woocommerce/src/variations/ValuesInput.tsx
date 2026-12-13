@@ -138,7 +138,7 @@ export function ValuesInput( {
 								}
 							} }
 							aria-label={ sprintf(
-								/* translators: %s: value, for example "Sand". */
+								/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 								__(
 									'%s: swatch and photos. Alt and arrow keys move it.',
 									'simplified-admin-for-woocommerce'
@@ -160,7 +160,7 @@ export function ValuesInput( {
 								)
 							}
 							aria-label={ sprintf(
-								/* translators: %s: value, for example "Sand". */
+								/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 								__(
 									'Remove %s',
 									'simplified-admin-for-woocommerce'
@@ -223,7 +223,7 @@ export function ValuesInput( {
 			{ editingValue && (
 				<Popover
 					label={ sprintf(
-						/* translators: %s: value, for example "Sand". */
+						/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 						__(
 							'Swatch for “%s”',
 							'simplified-admin-for-woocommerce'
@@ -334,7 +334,7 @@ function ValueEditor( {
 			<div className="sawc-swatch-editor">
 				<p className="sawc-popover__title">
 					{ sprintf(
-						/* translators: %s: value, for example "Sand". */
+						/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 						__(
 							'Pick the colour of “%s”',
 							'simplified-admin-for-woocommerce'
@@ -359,7 +359,7 @@ function ValueEditor( {
 			<p className="sawc-popover__title">
 				{ isColor
 					? sprintf(
-							/* translators: %s: value, for example "Sand". */
+							/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 							__(
 								'Swatch for “%s”',
 								'simplified-admin-for-woocommerce'
@@ -367,7 +367,7 @@ function ValueEditor( {
 							value.label
 						)
 					: sprintf(
-							/* translators: %s: value, for example "Sand". */
+							/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 							__(
 								'Photos for “%s”',
 								'simplified-admin-for-woocommerce'
@@ -491,7 +491,7 @@ function ValueEditor( {
 								onClick={ () =>
 									openMediaPicker(
 										sprintf(
-											/* translators: %s: value, for example "Sand". */
+											/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 											__(
 												'Swatch photo for %s',
 												'simplified-admin-for-woocommerce'
@@ -529,7 +529,7 @@ function ValueEditor( {
 
 			<p className="sawc-swatch-editor__label">
 				{ sprintf(
-					/* translators: %s: value, for example "Sand". */
+					/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 					__(
 						'Photos for %s · shown in the gallery',
 						'simplified-admin-for-woocommerce'
@@ -581,7 +581,7 @@ function ValueEditor( {
 					onClick={ () =>
 						openMediaPickerMultiple(
 							sprintf(
-								/* translators: %s: value, for example "Sand". */
+								/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 								__(
 									'Photos for %s',
 									'simplified-admin-for-woocommerce'

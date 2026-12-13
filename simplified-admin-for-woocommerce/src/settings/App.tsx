@@ -137,7 +137,7 @@ export function App( { initial }: { initial: BootData } ) {
 
 	return (
 		<div className="sawc-settings">
-			<header className="sawc-settings__header">
+			<div className="sawc-settings__header">
 				<h1 className="sawc-settings__title">
 					{ __(
 						'Simplified Admin',
@@ -206,7 +206,7 @@ export function App( { initial }: { initial: BootData } ) {
 							</a>
 						) ) }
 				</nav>
-			</header>
+			</div>
 
 			{ error && <Notice tone="error">{ error }</Notice> }
 

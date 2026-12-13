@@ -2,60 +2,59 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T00:08:57+00:00\n"
-"Project-Id-Version: Simplified Admin for WooCommerce 0.11.0\n"
+"Project-Id-Version: Simplified Admin for WooCommerce 0.11.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simplified-admin-for-woocommerce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T19:09:48+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: simplified-admin-for-woocommerce\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: simplified-admin-for-woocommerce.php:3
+#: simplified-admin-for-woocommerce.php
 msgid "Simplified Admin for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: simplified-admin-for-woocommerce.php:4
-#: simplified-admin-for-woocommerce.php:10
+#: simplified-admin-for-woocommerce.php
 msgid "https://mrwebdesign.nl/"
 msgstr ""
 
 #. Description of the plugin
-#: simplified-admin-for-woocommerce.php:5
+#: simplified-admin-for-woocommerce.php
 msgid "A cleaner, simpler WordPress admin for WooCommerce stores: a focused menu, your own branding and an easier variations editor. Keeps WordPress names and data."
 msgstr ""
 
 #. Author of the plugin
-#: simplified-admin-for-woocommerce.php:9
+#: simplified-admin-for-woocommerce.php
 msgid "mrwebdesign"
 msgstr ""
 
-#: includes/Branding/Branding.php:78
+#: includes/Branding/Branding.php:79
 #: build/settings.js:3
 msgid "Your brand"
 msgstr ""
 
-#: includes/Dashboard/Home.php:124
+#: includes/Dashboard/Home.php:131
 msgid "Good morning"
 msgstr ""
 
-#: includes/Dashboard/Home.php:127
-#: build/settings.js:3
+#: includes/Dashboard/Home.php:134
+#: build/settings.js:4
 msgid "Good afternoon"
 msgstr ""
 
-#: includes/Dashboard/Home.php:129
+#: includes/Dashboard/Home.php:136
 msgid "Good evening"
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/Dashboard/Home.php:168
+#: includes/Dashboard/Home.php:175
 #, php-format
 msgid "%d order to ship"
 msgid_plural "%d orders to ship"
@@ -63,26 +62,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: when the oldest order came in, for example "Today, 09:41".
-#: includes/Dashboard/Home.php:170
+#: includes/Dashboard/Home.php:177
 #, php-format
 msgid "Oldest: %s"
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/Dashboard/Home.php:181
+#: includes/Dashboard/Home.php:188
 #, php-format
 msgid "%d order on hold"
 msgid_plural "%d orders on hold"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Dashboard/Home.php:182
+#: includes/Dashboard/Home.php:189
 #: build/order-list.js:3
 msgid "Waiting for payment"
 msgstr ""
 
 #. translators: %d: number of products.
-#: includes/Dashboard/Home.php:193
+#: includes/Dashboard/Home.php:200
 #, php-format
 msgid "%d product out of stock"
 msgid_plural "%d products out of stock"
@@ -90,21 +89,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of plugin updates.
-#: includes/Dashboard/Home.php:218
+#: includes/Dashboard/Home.php:225
 #, php-format
 msgid "%d plugin update"
 msgid_plural "%d plugin updates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Dashboard/Home.php:333
+#. translators: %d: number of variations.
+#: includes/Dashboard/Home.php:340
 #, php-format
 msgid "%d variation out of stock"
 msgid_plural "%d variations out of stock"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Dashboard/Home.php:334
+#: includes/Dashboard/Home.php:341
 #: includes/Products/ProductList.php:223
 #: includes/Products/ProductList.php:299
 #: build/product.js:5
@@ -113,79 +113,87 @@ msgstr[1] ""
 msgid "Out of stock"
 msgstr ""
 
-#: includes/Dashboard/Home.php:339
+#. translators: %d: number of variations.
+#: includes/Dashboard/Home.php:346
 #, php-format
 msgid "%d variation low on stock"
 msgid_plural "%d variations low on stock"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Dashboard/Home.php:341
+#. translators: %d: number in stock.
+#: includes/Dashboard/Home.php:348
 #, php-format
 msgid "Low stock: %d left"
 msgstr ""
 
-#: includes/Dashboard/Home.php:346
+#. translators: %d: number of variations.
+#: includes/Dashboard/Home.php:353
 #, php-format
 msgid "%d variation on backorder"
 msgid_plural "%d variations on backorder"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Dashboard/Home.php:347
+#: includes/Dashboard/Home.php:354
 #: includes/Products/ProductList.php:224
 #: build/product.js:5
 #: build/variations.js:33
 msgid "On backorder"
 msgstr ""
 
-#: includes/Dashboard/Home.php:409
+#: includes/Dashboard/Home.php:416
 msgid "Yesterday"
 msgstr ""
 
-#: includes/Dashboard/Home.php:462
+#: includes/Dashboard/Home.php:469
 #: build/home.js:2
 msgid "Total sales"
 msgstr ""
 
-#: includes/Dashboard/Home.php:470
+#: includes/Dashboard/Home.php:477
 #: includes/Menu/MenuSpec.php:38
 #: build/order-list.js:3
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Orders"
 msgstr ""
 
-#: includes/Dashboard/Home.php:478
+#: includes/Dashboard/Home.php:485
 msgid "Average order value"
 msgstr ""
 
-#: includes/Dashboard/Home.php:486
+#: includes/Dashboard/Home.php:493
 msgid "Items sold"
 msgstr ""
 
-#: includes/Dashboard/Home.php:537
+#: includes/Dashboard/Home.php:544
 msgid "Other"
 msgstr ""
 
-#: includes/Menu/Menu.php:122
+#: includes/Menu/Menu.php:241
 msgid "Full WordPress menu"
 msgstr ""
 
-#: includes/Menu/Menu.php:123
+#: includes/Menu/Menu.php:242
 #: build/settings.js:3
 msgid "Simplified menu"
 msgstr ""
 
-#: includes/Menu/Menu.php:291
+#: includes/Menu/Menu.php:375
+msgid "Your menu is set up by the site administrator."
+msgstr ""
+
+#: includes/Menu/Menu.php:420
+#: build/setup.js:6
 msgid "Site"
 msgstr ""
 
-#: includes/Menu/Menu.php:292
+#: includes/Menu/Menu.php:421
 msgid "Visit store"
 msgstr ""
 
 #: includes/Menu/MenuSpec.php:49
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Customers"
 msgstr ""
 
@@ -193,8 +201,38 @@ msgstr ""
 msgid "Coupons"
 msgstr ""
 
-#: includes/Menu/MenuSpec.php:120
+#: includes/Menu/MenuSpec.php:69
+msgid "Payments"
+msgstr ""
+
+#: includes/Menu/MenuSpec.php:137
 msgid "WooCommerce"
+msgstr ""
+
+#: includes/Menu/Preview.php:179
+msgid "Sorry, you are not allowed to preview menus."
+msgstr ""
+
+#: includes/Menu/Preview.php:184
+msgid "This role has no simplified menu to preview."
+msgstr ""
+
+#: includes/Menu/Preview.php:275
+msgid "Menu preview"
+msgstr ""
+
+#. translators: %s: role name, such as Shop manager.
+#: includes/Menu/Preview.php:281
+#, php-format
+msgid "Previewing the %s menu."
+msgstr ""
+
+#: includes/Menu/Preview.php:284
+msgid "Pages you open still use your own permissions."
+msgstr ""
+
+#: includes/Menu/Preview.php:286
+msgid "Exit preview"
 msgstr ""
 
 #: includes/Orders/OrderEditor.php:95
@@ -210,7 +248,7 @@ msgid "Partially refunded"
 msgstr ""
 
 #: includes/Orders/OrderEditor.php:218
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Paid"
 msgstr ""
 
@@ -342,6 +380,7 @@ msgstr ""
 #: build/order.js:6
 #: build/product.js:13
 #: build/variations.js:35
+#: build/variations.js:46
 msgid "Status"
 msgstr ""
 
@@ -373,6 +412,7 @@ msgstr[1] ""
 
 #: includes/Orders/OrderList.php:253
 #: build/product.js:3
+#: build/settings.js:3
 #: build/variations.js:23
 msgid "Preview"
 msgstr ""
@@ -440,11 +480,13 @@ msgstr ""
 #: includes/Products/ProductList.php:116
 #: build/variations.js:20
 #: build/variations.js:35
+#: build/variations.js:45
 msgid "Stock"
 msgstr ""
 
 #: includes/Products/ProductList.php:117
 #: build/variations.js:35
+#: build/variations.js:42
 msgid "Price"
 msgstr ""
 
@@ -460,7 +502,7 @@ msgstr ""
 #: includes/Products/ProductList.php:169
 #: build/variations.js:13
 #: build/variations.js:37
-#, js-format,php-format
+#, php-format,js-format
 msgid "%d variation"
 msgid_plural "%d variations"
 msgstr[0] ""
@@ -564,17 +606,117 @@ msgstr ""
 
 #: includes/Settings/SettingsPage.php:49
 #: includes/Settings/SettingsPage.php:50
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Simplified Admin"
 msgstr ""
 
 #: includes/Settings/SettingsPage.php:66
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Settings"
 msgstr ""
 
 #: includes/Settings/SettingsPage.php:74
+#: includes/Setup/Setup.php:182
 msgid "Loading…"
+msgstr ""
+
+#: includes/Setup/Checklist.php:59
+#: build/setup.js:14
+msgid "Pick a preset"
+msgstr ""
+
+#: includes/Setup/Checklist.php:64
+msgid "Choose which roles get it"
+msgstr ""
+
+#: includes/Setup/Checklist.php:69
+msgid "Add your branding (optional)"
+msgstr ""
+
+#: includes/Setup/Checklist.php:74
+msgid "Preview as your client"
+msgstr ""
+
+#: includes/Setup/Checklist.php:96
+msgid "Simplified Admin setup"
+msgstr ""
+
+#: includes/Setup/Checklist.php:135
+msgid "Choose what each role sees in wp-admin."
+msgstr ""
+
+#. translators: 1: steps done, 2: all steps.
+#: includes/Setup/Checklist.php:139
+#, php-format
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: includes/Setup/Checklist.php:154
+msgid "(after setup)"
+msgstr ""
+
+#: includes/Setup/Checklist.php:157
+#: build/setup.js:1
+msgid "(done)"
+msgstr ""
+
+#: includes/Setup/Checklist.php:157
+msgid "(to do)"
+msgstr ""
+
+#: includes/Setup/Checklist.php:165
+msgid "Resume setup"
+msgstr ""
+
+#: includes/Setup/Checklist.php:165
+#: includes/Setup/Setup.php:499
+msgid "Start setup"
+msgstr ""
+
+#: includes/Setup/Checklist.php:173
+#: build/setup.js:14
+msgid "Book a call"
+msgstr ""
+
+#: includes/Setup/Checklist.php:174
+#: build/setup.js:14
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Setup/Checklist.php:176
+#: includes/Usage/Usage.php:509
+#: build/setup.js:14
+msgid "No thanks"
+msgstr ""
+
+#: includes/Setup/Setup.php:113
+#: includes/Setup/Setup.php:131
+msgid "Set up Simplified Admin"
+msgstr ""
+
+#: includes/Setup/Setup.php:300
+msgid "Book a 15-minute call, tell us what you think, and get 50% off the lifetime deal."
+msgstr ""
+
+#: includes/Setup/Setup.php:390
+msgid "These answers could not be applied. Reload the page and try again."
+msgstr ""
+
+#: includes/Setup/Setup.php:496
+msgid "Simplified Admin is active."
+msgstr ""
+
+#: includes/Setup/Setup.php:497
+msgid "Take 2 minutes to choose what each role sees in wp-admin."
+msgstr ""
+
+#: includes/Setup/Setup.php:501
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Setup/Setup.php:511
+#: includes/Usage/Usage.php:522
+msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #. translators: %s: value, for example "Black".
@@ -643,28 +785,20 @@ msgstr ""
 msgid "Add to cart"
 msgstr ""
 
-#: includes/Usage/Usage.php:499
+#: includes/Usage/Usage.php:505
 msgid "Help improve Simplified Admin"
 msgstr ""
 
-#: includes/Usage/Usage.php:500
+#: includes/Usage/Usage.php:506
 msgid "Send anonymous usage data once a week: which screens are used, where people switch back to the classic screens and which saves fail. No store name, web address, personal data or orders are sent."
 msgstr ""
 
-#: includes/Usage/Usage.php:502
+#: includes/Usage/Usage.php:508
 msgid "Allow"
 msgstr ""
 
-#: includes/Usage/Usage.php:503
-msgid "No thanks"
-msgstr ""
-
-#: includes/Usage/Usage.php:504
+#: includes/Usage/Usage.php:510
 msgid "See what is sent"
-msgstr ""
-
-#: includes/Usage/Usage.php:516
-msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: includes/Variations/Editor.php:95
@@ -771,7 +905,7 @@ msgid "Recent orders"
 msgstr ""
 
 #: build/home.js:3
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "View all orders"
 msgstr ""
 
@@ -1071,7 +1205,7 @@ msgstr ""
 
 #: build/order.js:6
 #: build/product.js:9
-#: build/settings.js:6
+#: build/settings.js:7
 #: build/variations.js:49
 msgid "Saving…"
 msgstr ""
@@ -1368,6 +1502,7 @@ msgstr ""
 
 #: build/product.js:5
 #: build/variations.js:35
+#: build/variations.js:44
 msgid "SKU"
 msgstr ""
 
@@ -1401,10 +1536,7 @@ msgstr ""
 msgid "Cross-sell"
 msgstr ""
 
-#. translators: %s: product name.
-#. translators: %s: term name.
-#. translators: %s: value, for example "Sand".
-#. translators: %s: attribute name.
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/product.js:6
 #: build/product.js:14
 #: build/variations.js:3
@@ -1447,6 +1579,7 @@ msgstr ""
 #: build/variations.js:20
 #: build/variations.js:26
 #: build/variations.js:35
+#: build/variations.js:43
 msgid "Sale price"
 msgstr ""
 
@@ -1510,6 +1643,7 @@ msgstr ""
 
 #: build/product.js:9
 #: build/product.js:13
+#: build/setup.js:1
 #: build/variations.js:12
 #: build/variations.js:30
 msgid "Done"
@@ -1641,7 +1775,8 @@ msgid "Password protected"
 msgstr ""
 
 #: build/product.js:13
-#: build/settings.js:3
+#: build/settings.js:4
+#: build/setup.js:12
 msgid "Password"
 msgstr ""
 
@@ -1783,6 +1918,7 @@ msgstr ""
 
 #. translators: %s: hex colour, for example #1F5A8C.
 #: build/settings.js:3
+#: build/setup.js:12
 #, js-format
 msgid "Use %s instead"
 msgstr ""
@@ -1792,6 +1928,7 @@ msgid "No image"
 msgstr ""
 
 #: build/settings.js:3
+#: build/setup.js:11
 #: build/variations.js:1
 msgid "Use this image"
 msgstr ""
@@ -1805,6 +1942,7 @@ msgid "Choose image"
 msgstr ""
 
 #: build/settings.js:3
+#: build/setup.js:11
 msgid "Remove"
 msgstr ""
 
@@ -1942,6 +2080,7 @@ msgid "Your brand becomes an extra option under Users › Profile › Admin Colo
 msgstr ""
 
 #: build/settings.js:3
+#: build/settings.js:4
 msgid "Login page"
 msgstr ""
 
@@ -1962,6 +2101,18 @@ msgid "Available when WooCommerce is active."
 msgstr ""
 
 #: build/settings.js:3
+msgid "Setup"
+msgstr ""
+
+#: build/settings.js:3
+msgid "Pick a ready-made menu for your clients or for your own shop, and choose which roles get it."
+msgstr ""
+
+#: build/settings.js:3
+msgid "Run setup again"
+msgstr ""
+
+#: build/settings.js:3
 msgid "Groups the admin menu into Store and Site, with WordPress names. Menu items from other plugins stay available under “Full WordPress menu” at the bottom of the menu."
 msgstr ""
 
@@ -1970,7 +2121,7 @@ msgid "Use the simplified menu"
 msgstr ""
 
 #: build/settings.js:3
-msgid "Each user can still switch to the full WordPress menu at any time."
+msgid "Users can switch to the full WordPress menu, unless setup turned that off for their role."
 msgstr ""
 
 #: build/settings.js:3
@@ -1986,198 +2137,701 @@ msgid "User roles"
 msgstr ""
 
 #: build/settings.js:3
+msgid "See the menu a role gets, as last saved. Pages you open still use your own permissions."
+msgstr ""
+
+#. translators: %s: role name, such as Shop manager.
+#: build/settings.js:4
+#: build/setup.js:15
+#, js-format
+msgid "Preview the %s menu"
+msgstr ""
+
+#: build/settings.js:4
+msgid "Reset menus and branding"
+msgstr ""
+
+#: build/settings.js:4
+msgid "Puts the menu and branding back to how they were when the plugin was installed, and starts setup again. Swatches, the product and order screens and usage data stay as they are. Nothing in your shop is deleted."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Reset the menu and branding to how they were when the plugin was installed? Setup opens next so you can start again."
+msgstr ""
+
+#: build/settings.js:4
+msgid "The reset did not go through. Reload the page and try again."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Reset"
+msgstr ""
+
+#: build/settings.js:4
 msgid "Dashboard"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Products"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Analytics"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
+#: build/setup.js:3
 msgid "Live preview"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Unsaved"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "3 orders to ship"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "View orders"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Returning"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Username or Email Address"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Log In"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "The preview updates as you change the logo or colours. Nothing changes for other users until you save."
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Swatches on the product page"
 msgstr ""
 
-#: build/settings.js:3
+#: build/settings.js:4
 msgid "Shows colour dots and buttons instead of dropdowns, in classic and block themes. Choose per option how it shows in the variations editor of a product."
 msgstr ""
 
 #. translators: %s: name of another plugin.
-#: build/settings.js:4
+#: build/settings.js:5
 #, js-format
 msgid "%s also shows swatches, so your product pages use its swatches and these settings are paused. Deactivate it in Plugins to use the swatches from Simplified Admin."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Show swatches"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "When off, every option shows as a dropdown, as in WooCommerce."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Long lists become a dropdown"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Options with more values than this show as a dropdown."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Add to cart bar on phones"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Keeps the choice, the price and the button at the bottom of the screen once the form scrolls away."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Which screens of this plugin are opened, and how often."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "How often people switch to a classic screen or the full WordPress menu, and back."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Saves that fail, as an error code."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "How many minutes it takes to set up a new variable product."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Versions of WordPress, WooCommerce, PHP and this plugin; the language; whether the theme is a block theme and orders use HPOS."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "The number of products and of orders in the last 30 days, as a range such as 51–200."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Which settings of this plugin are on, and the folder names of the other active plugins."
 msgstr ""
 
-#: build/settings.js:4
-#: build/settings.js:6
+#: build/settings.js:5
+#: build/settings.js:7
 msgid "Usage data"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Anonymous figures, sent once a week, show which parts of the plugin help and which get in the way. Nothing is collected until you turn this on."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Send anonymous usage data"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:5
 msgid "Turning it off stops sending and deletes what was collected on this site."
 msgstr ""
 
 #. translators: %s: date and time.
-#: build/settings.js:5
+#: build/settings.js:6
 #, js-format
 msgid "Last sent on %s."
 msgstr ""
 
 #. translators: %s: date and time.
-#: build/settings.js:6
+#: build/settings.js:7
 #, js-format
 msgid "Sending failed on %s. It is tried again next week, with the figures kept."
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "What is sent"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "What is never sent"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "The store name or web address, names, e-mail addresses, customers, orders, products, prices or your IP address. The site is identified only by a random number made when you turn this on."
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Hide the data"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Show the data as it would be sent now"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Usage data as it would be sent now"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Make the admin feel like your own: logo, colours and menu, plus the swatches on your product pages."
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Simplified Admin settings"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
+#: build/setup.js:1
 msgid "Branding"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Menu"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Swatches"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Reset to WordPress default"
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "The settings could not be saved. Please try again."
 msgstr ""
 
-#: build/settings.js:6
+#: build/settings.js:7
 msgid "Save changes"
+msgstr ""
+
+#: build/setup.js:1
+msgid "Who it's for"
+msgstr ""
+
+#: build/setup.js:1
+#: build/setup.js:3
+msgid "Preset"
+msgstr ""
+
+#: build/setup.js:1
+#: build/setup.js:10
+msgid "Roles"
+msgstr ""
+
+#: build/setup.js:1
+msgid "for WooCommerce"
+msgstr ""
+
+#: build/setup.js:1
+msgid "Setup steps"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps, 3: step name.
+#: build/setup.js:2
+#, js-format
+msgid "Step %1$d of %2$d · %3$s"
+msgstr ""
+
+#: build/setup.js:2
+msgid "Orders, products, customers and analytics. Everything else hidden."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Pages, posts and media for clients who mainly edit content."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Just orders and pages. For clients who only check sales."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Tick the menu items yourself."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Choose what your client should see. The preview updates as you pick."
+msgstr ""
+
+#: build/setup.js:2
+msgid "This only changes your own admin. You can adjust every menu item later."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Tick the menu items your client should see. Everything else is hidden for the roles you pick next."
+msgstr ""
+
+#: build/setup.js:2
+msgid "Your own shop"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: build/setup.js:3
+#: build/setup.js:9
+#: build/setup.js:16
+#, js-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: build/setup.js:3
+msgid "Pick a starting point"
+msgstr ""
+
+#: build/setup.js:3
+msgid "WooCommerce detected"
+msgstr ""
+
+#: build/setup.js:3
+#: build/setup.js:10
+#: build/setup.js:12
+#: build/setup.js:16
+#: build/variations.js:1
+msgid "Back"
+msgstr ""
+
+#: build/setup.js:3
+msgid "Apply"
+msgstr ""
+
+#: build/setup.js:3
+#: build/setup.js:10
+#: build/setup.js:16
+msgid "Continue"
+msgstr ""
+
+#. translators: %d: number of menu items.
+#: build/setup.js:4
+#, js-format
+msgid "%d item hidden"
+msgid_plural "%d items hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of menu items.
+#: build/setup.js:5
+#, js-format
+msgid "Before · %d items"
+msgstr ""
+
+#. translators: %d: number of menu items.
+#: build/setup.js:6
+#, js-format
+msgid "After · %d items"
+msgstr ""
+
+#: build/setup.js:6
+#: build/setup.js:7
+msgid "Hidden items stay one click away under “Full WordPress menu”."
+msgstr ""
+
+#: build/setup.js:6
+msgid "You still see everything."
+msgstr ""
+
+#: build/setup.js:6
+msgid "Always visible"
+msgstr ""
+
+#: build/setup.js:6
+msgid "Shop"
+msgstr ""
+
+#: build/setup.js:6
+msgid "Content"
+msgstr ""
+
+#: build/setup.js:6
+msgid "Other plugins"
+msgstr ""
+
+#: build/setup.js:6
+msgid "Menu items"
+msgstr ""
+
+#. translators: 1: visible items, 2: all items.
+#: build/setup.js:7
+#, js-format
+msgid "%1$d of %2$d visible"
+msgstr ""
+
+#: build/setup.js:7
+msgid "You still see everything. This only applies to the roles you pick."
+msgstr ""
+
+#. translators: %d: number of users.
+#: build/setup.js:8
+#, js-format
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/setup.js:9
+msgid "Who gets the simplified admin?"
+msgstr ""
+
+#. translators: %s: preset name, for example "Shop manager".
+#: build/setup.js:10
+#, js-format
+msgid "These roles get the %s preset. You can fine-tune each role later."
+msgstr ""
+
+#: build/setup.js:10
+msgid "Handles orders, products and customers"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Edits pages and blog posts"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Writes and publishes their own posts"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Writes posts but can't publish them"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Other administrators"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Full access unless you tick this"
+msgstr ""
+
+#: build/setup.js:10
+msgid "You (Administrator)"
+msgstr ""
+
+#: build/setup.js:10
+msgid "You always keep full access, so you can't lock yourself out."
+msgstr ""
+
+#: build/setup.js:10
+msgid "Always"
+msgstr ""
+
+#: build/setup.js:10
+msgid "Changed your mind? Run this setup again any time from Settings › Simplified Admin › Menu."
+msgstr ""
+
+#: build/setup.js:10
+msgid "Tick at least one role."
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: build/setup.js:11
+#, js-format
+msgid "Step %1$d of %2$d · Optional"
+msgstr ""
+
+#: build/setup.js:11
+msgid "Make it feel like your product"
+msgstr ""
+
+#: build/setup.js:11
+msgid "Your client sees your logo and colours instead of WordPress."
+msgstr ""
+
+#: build/setup.js:11
+msgid "Agency logo"
+msgstr ""
+
+#: build/setup.js:11
+msgid "Replace logo"
+msgstr ""
+
+#: build/setup.js:11
+msgid "Choose your logo"
+msgstr ""
+
+#: build/setup.js:11
+msgid "From the Media Library, or upload one. Shown on the login screen."
+msgstr ""
+
+#: build/setup.js:11
+msgid "Accent colour"
+msgstr ""
+
+#: build/setup.js:11
+msgid "Used for buttons, the active menu item and links."
+msgstr ""
+
+#: build/setup.js:11
+#: build/variations.js:8
+msgid "Hex colour"
+msgstr ""
+
+#: build/setup.js:11
+msgid "White text on this colour is hard to read."
+msgstr ""
+
+#: build/setup.js:12
+msgid "Where to show it"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Login screen"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Admin sidebar & top bar"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Replace “Howdy” greeting"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Shows just the name in the top bar."
+msgstr ""
+
+#: build/setup.js:12
+msgid "Preview: login screen"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Username or email"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Log in"
+msgstr ""
+
+#: build/setup.js:12
+msgid "The login screen stays as WordPress shows it."
+msgstr ""
+
+#: build/setup.js:12
+msgid "Do this later"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Applying…"
+msgstr ""
+
+#: build/setup.js:12
+msgid "Apply & finish"
+msgstr ""
+
+#. translators: 1: items now, 2: items before.
+#: build/setup.js:13
+#, js-format
+msgid "Your admin now shows %1$d menu items instead of %2$d. Nothing was deleted, only hidden."
+msgstr ""
+
+#. translators: 1: items now, 2: items before.
+#: build/setup.js:14
+#, js-format
+msgid "The roles you picked now see %1$d menu items instead of %2$d. Nothing was deleted, only hidden."
+msgstr ""
+
+#: build/setup.js:14
+msgid "role simplified"
+msgstr ""
+
+#: build/setup.js:14
+msgid "roles simplified"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Your admin is simplified"
+msgstr ""
+
+#: build/setup.js:14
+msgid "menu item hidden"
+msgstr ""
+
+#: build/setup.js:14
+msgid "menu items hidden"
+msgstr ""
+
+#: build/setup.js:14
+msgid "menu items"
+msgstr ""
+
+#: build/setup.js:14
+msgid "items deleted"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Next steps"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Choose roles"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Add your branding"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Fine-tune menus per role"
+msgstr ""
+
+#: build/setup.js:14
+msgid "Building a client site? Run setup again in client mode"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Fine-tune per role"
+msgstr ""
+
+#: build/setup.js:15
+msgid "See your new admin"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Go to dashboard"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Shop manager"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Content editor"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Minimal"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Custom"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Something went wrong. Nothing was changed. Try again."
+msgstr ""
+
+#: build/setup.js:15
+msgid "Exit setup"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Skip setup"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Simplified Admin is active"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Let's make wp-admin feel simple again"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Answer three quick questions and we'll hide the clutter your clients don't need. It takes about 2 minutes, and you can run it again any time."
+msgstr ""
+
+#: build/setup.js:15
+msgid "Hide menu items per role"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Ready-made presets for WooCommerce shops"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Your own account always keeps full access"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Nothing changes until you click Apply."
+msgstr ""
+
+#: build/setup.js:15
+msgid "I'll set it up myself"
+msgstr ""
+
+#: build/setup.js:15
+msgid "Get started"
+msgstr ""
+
+#: build/setup.js:16
+msgid "Who will use this admin?"
+msgstr ""
+
+#: build/setup.js:16
+msgid "We'll tailor the next steps to your answer."
+msgstr ""
+
+#: build/setup.js:16
+msgid "I'm building it for a client"
+msgstr ""
+
+#: build/setup.js:16
+msgid "Limit what roles like Shop manager and Editor see, and add your agency branding."
+msgstr ""
+
+#: build/setup.js:16
+msgid "It's my own shop"
+msgstr ""
+
+#: build/setup.js:16
+msgid "Simplify your own view. We'll skip the roles and branding steps."
 msgstr ""
 
 #: build/variations.js:1
@@ -2192,11 +2846,7 @@ msgstr ""
 msgid "This photo cannot be read. Type the colour code instead."
 msgstr ""
 
-#: build/variations.js:1
-msgid "Back"
-msgstr ""
-
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:2
 #, js-format
 msgid "%s: swatch and photos. Alt and arrow keys move it."
@@ -2220,20 +2870,20 @@ msgstr ""
 msgid "This order applies to all products that use these values."
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:5
 #: build/variations.js:7
 #, js-format
 msgid "Swatch for “%s”"
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:6
 #, js-format
 msgid "Pick the colour of “%s”"
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:8
 #, js-format
 msgid "Photos for “%s”"
@@ -2257,14 +2907,10 @@ msgid "Pick a colour"
 msgstr ""
 
 #: build/variations.js:8
-msgid "Hex colour"
-msgstr ""
-
-#: build/variations.js:8
 msgid "Pick from photo"
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:9
 #, js-format
 msgid "Swatch photo for %s"
@@ -2282,7 +2928,7 @@ msgstr ""
 msgid "A close-up of the fabric or pattern."
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:10
 #, js-format
 msgid "Photos for %s · shown in the gallery"
@@ -2296,7 +2942,7 @@ msgstr ""
 msgid "Make first"
 msgstr ""
 
-#. translators: %s: value, for example "Sand".
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:11
 #, js-format
 msgid "Photos for %s"
@@ -2336,7 +2982,7 @@ msgstr ""
 msgid "Add attributes like size or color. Variations are created for you."
 msgstr ""
 
-#. translators: %s: attribute name.
+#. translators: %s: name of the item to remove, such as a product, category, attribute or value.
 #: build/variations.js:15
 #, js-format
 msgid "Move %s. Drag, or use the up and down arrow keys."
@@ -2764,6 +3410,14 @@ msgstr ""
 
 #: build/variations.js:35
 msgid "Nothing"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Close all"
+msgstr ""
+
+#: build/variations.js:35
+msgid "Open all"
 msgstr ""
 
 #: build/variations.js:35

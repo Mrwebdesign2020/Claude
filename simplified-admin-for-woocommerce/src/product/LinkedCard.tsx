@@ -114,7 +114,7 @@ export function LinkedCard( { productId, initial }: Props ) {
 								type="button"
 								className="sawc-icon-button"
 								aria-label={ sprintf(
-									/* translators: %s: product name. */
+									/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 									__(
 										'Remove %s',
 										'simplified-admin-for-woocommerce'

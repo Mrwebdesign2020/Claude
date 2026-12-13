@@ -165,7 +165,7 @@ export function AttributesCard( {
 									}
 								} }
 								aria-label={ sprintf(
-									/* translators: %s: attribute name. */
+									/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 									__(
 										'Move %s. Drag, or use the up and down arrow keys.',
 										'simplified-admin-for-woocommerce'
@@ -282,7 +282,7 @@ export function AttributesCard( {
 									)
 								}
 								aria-label={ sprintf(
-									/* translators: %s: attribute name. */
+									/* translators: %s: name of the item to remove, such as a product, category, attribute or value. */
 									__(
 										'Remove %s',
 										'simplified-admin-for-woocommerce'
