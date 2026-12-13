@@ -169,7 +169,7 @@ In order of how often they break real migrations:
   - `relaunch_log`: per item what happened and why
 - **Admin screens** in React with `@wordpress/components`, so it looks like WordPress.
 - **Test stores:** built with WooCommerce sample data plus generated edge cases (10k variations, broken images, serialized fields, HPOS and posts tables), run in wp-env or WordPress Playground.
-- **WordPress.org rules:** the source agent can go on WordPress.org for trust and easy install. The paid parts (orders, customers, sync) are unlocked with a licence key.
+- **WordPress.org rules:** the source agent can go on WordPress.org for trust and easy install. Migrations beyond the free tier use credits, checked against our server (see "Pricing and credits").
 
 ## Build order
 
@@ -191,11 +191,114 @@ On 2 real client relaunches:
 - **Redirects:** 100% of changed product and category URLs covered.
 - **No incidents:** no customer emails sent, no changes on the old store.
 
-## Pricing (to test, not decided)
+## Pricing and credits
 
-- **Free:** source agent, scan report, products up to 100.
-- **Per migration:** about €49–149 depending on size, like LitExtension.
-- **Or included:** a number of migrations per year in the Agency and Unlimited tiers of the agency kit.
+Status: proposal, 13 December 2026. Based on `wp-gap-research/pricing/RELAUNCH-PRICING.md` (branch `claude/eager-feynman-nr8flr`). All prices are to be tested in the January pilot.
+
+### Principles
+
+- **The scan sets the price.** Relaunch counts the old store exactly, so the price is a fact, not an estimate. Cart2Cart and LitExtension price by entity count too, so agencies know the model.
+- **Pay for the migration, not for safety.** Reruns, sync, undo and the check report never cost extra within a project. Otherwise the pricing would punish the features we sell.
+- **Tiers, not a formula.** An agency needs one number to put on the client's quote ("Store migration: €179").
+- **No unlimited plans.** Heavy users and large stores would pay least for the most work.
+
+### Store size
+
+**Entities** = products + (variations ÷ 5, rounded up) + customers + orders.
+
+Variations count for a fifth: they share the parent's mapping, but a store with 2,000 products × 20 variations is still more work than 2,000 simple products. Coupons, reviews, categories and images are not counted.
+
+| Tier | Entities | Price for one migration | Credits |
+|---|---|---|---|
+| **Free** | Up to 100 products, no customers or orders | €0 | 0 |
+| **S** | Up to 5,000 | €79 | 1 |
+| **M** | 5,001 – 50,000 | €179 | 2 |
+| **L** | 50,001 – 250,000 | €399 | 4 |
+| **XL** | Over 250,000 | Price on request, from €699 | 8+ |
+
+The free tier stays fully usable without an account: connect, scan report, mapping, trial run, and a real migration of up to 100 products.
+
+### What one migration (a "project") includes
+
+A project is one pairing of an old store with a new store.
+
+- **The price is locked at the first trial run** and stays valid for 30 days. If the old store grows past a tier boundary while you work (new orders during sync), the price doesn't change.
+- **Charged once, when the first real migration run starts.** Scanning, mapping and trial runs are always free.
+- **Free for 60 days after the charge:** reruns, undo and redo, mapping changes, sync until go-live, the final sync, the check report, the PDF and the redirect exports.
+- **After 60 days:** the check report and exports stay available. Sync and new runs need an extension of **1 credit per extra 60 days** (any tier), because a relaunch that slips is still the same project.
+
+### Credits
+
+One credit is one unit of migration work: S uses 1, M uses 2, L uses 4.
+
+| Pack | Price | Per credit | Valid for |
+|---|---|---|---|
+| 5 credits | €349 | €70 | 24 months |
+| 15 credits | €899 | €60 | 24 months |
+| 40 credits | €1,999 | €50 | 24 months |
+
+- **Single migrations** without a pack: pay the tier price (S €79, M €179, L €399). This is a one-off checkout for that project.
+- Credits are used **oldest first**. Each credit has its own expiry date.
+- A **project charge** is all or nothing: if the balance is too low, the screen offers a top-up or a single-migration checkout for the difference.
+- Credits belong to the **agency account**, not a site. Any developer on the account can use them on any store.
+
+### Credits in the agency kit (with Simplified Admin)
+
+Relaunch credits can be added to a Simplified Admin agency plan as a **yearly refill**:
+
+| Simplified Admin plan | Relaunch add-on | Credits per year | Per credit |
+|---|---|---|---|
+| Studio | +€299 a year | 6 | €50 |
+| Agency | +€899 a year | 20 | €45 |
+| Agency Unlimited | +€1,699 a year | 40 | €42.50 |
+
+- Refill credits arrive at each renewal and **expire after 12 months**. Unused refill credits roll over once, up to one year's refill.
+- Top-ups for kit customers cost the kit's per-credit rate.
+- These prices are a proposal: check them against the final Simplified Admin prices before the landing page goes up. The add-on must stay cheaper per credit than packs, but never so cheap that it undercuts single migrations by more than about 50%.
+
+### Refunds and fairness
+
+- **Unused credits:** refundable within 30 days of purchase.
+- **Our fault:** if a migration fails the check report because of a Relaunch bug and we can't fix it within 5 working days, the credits for that project come back.
+- **Undo** does not return credits automatically (the data was moved). Support can return them case by case, for example when a run was started on the wrong store.
+- **Founding customers** (first 25 agencies): 40% off their first credit pack, and the first migration free in exchange for a case study. Align this with the Simplified Admin founding offer.
+
+### Screens
+
+- **Scan report:** a price line: "This store: 2,340 products, 3,100 variations (counts as 620), 9,100 customers, 18,200 orders = **30,260 entities, size M: 2 credits or €179**."
+- **Trial run report:** "Price locked: 2 credits, valid until 12 Jan." Also shows the balance.
+- **Migrate button:** "Start migration (uses 2 credits)". A confirm dialog repeats what's included and the 60-day window.
+- **Account screen:** credit balance with expiry dates, history per project (store names, tier, credits, date, free-until date), and a "Buy credits" button to the checkout.
+- **Project header:** "Included until 11 Mar" or "Extend sync: 1 credit for 60 days".
+
+### How it is enforced
+
+- **The credit ledger lives on our server,** not only in the plugin, because the plugin is GPL and can be edited. The same server will later run AI mapping and sign the check report PDF. Those server features are the real reason to pay; the credit check only has to stop casual misuse.
+- **API** (signed with the licence key):
+  - `POST /quote` with the entity counts, returns tier and credits
+  - `POST /charge` with the project ID; idempotent, so a retry never charges twice
+  - `GET /balance`, returns credits with expiry dates and project history
+  - `POST /extend` with the project ID, for the 60-day extension
+- **If our server can't be reached:** a new paid run can't start (the screen says why and offers a retry). Runs and syncs that were already paid for keep working. The free tier never needs the server.
+- **Billing:** Freemius, as for Simplified Admin. Packs and single migrations are one-time purchases with a pricing ID per product; a webhook adds the credits to the ledger. Kit refills come with the subscription renewal. Enable "limit refunds to unused credits".
+- **Plugin tables:** `relaunch_runs` gets `project_id`, `entity_count`, `tier`, `credits_charged`, `charged_at` and `included_until`.
+- **Server tables:** `credit_lots` (account, credits left, source: pack, kit, refund or manual; expires_at) and `charges` (account, project_id, tier, credits, lots used, created_at).
+
+### Rollout
+
+| When | What |
+|---|---|
+| January pilot | No licensing in the plugin. Pilot agencies migrate free or through a manual payment link. Log entity counts, tier and hours saved per project to test the tiers. |
+| After the pilot (February) | Server ledger and the `/quote` and `/charge` API. Credits added manually after a payment link. |
+| Version 1.1 | Freemius checkout, the account screen, kit refills, and an automatic price line in the scan report. |
+
+### What the pilot must answer
+
+1. Migrations per agency per year, by tier: this sets the pack sizes.
+2. Hours saved per migration against the old way: this sets the price headroom.
+3. Do agencies pass the migration cost on to their client?
+4. Pay per migration or prepay: which do they choose when shown real prices?
+5. Is the ÷5 weighting for variations fair on real stores, and are the tier boundaries in the right place?
 
 ## Open questions
 
@@ -204,3 +307,4 @@ On 2 real client relaunches:
 3. Typical size of our clients' stores: products, variations, orders?
 4. AI: agency's own key in v1, or through our server from the start?
 5. Name: "Relaunch" is a working name. Check for conflicts before using it publicly.
+6. Pricing: see "What the pilot must answer" under "Pricing and credits".

@@ -126,5 +126,5 @@ Christmas: 24–27 Dec off.
 ## Decisions for you
 
 1. **Which client store do we copy for the real test on 18 Dec?** Ideally a recent relaunch where you know what went wrong with WP All Import.
-2. **Payment for the founding offer:** a manual payment link for January, or a proper licence system (Freemius, Lemon Squeezy) from the start?
+2. **Payment for the founding offer:** proposed in the spec ("Pricing and credits" → Rollout): no licensing during the January pilot, a manual payment link with credits on our server in February, Freemius in 1.1. Confirm or change.
 3. **Name:** "Relaunch" is still a working name. Check it before the landing page goes up.
