@@ -20,6 +20,7 @@ final class Options {
 	public const BRANDING = 'sawc_branding';
 	public const MENU     = 'sawc_menu';
 	public const SWATCHES = 'sawc_swatches';
+	public const CATALOG  = 'sawc_menu_catalog';
 
 	/**
 	 * Default branding settings: WordPress default colours, branding off.
@@ -117,8 +118,25 @@ final class Options {
 						'type'                 => 'object',
 						'additionalProperties' => false,
 						'properties'           => array(
-							'enabled' => array( 'type' => 'boolean' ),
-							'roles'   => array(
+							'enabled'      => array( 'type' => 'boolean' ),
+							'roles'        => array(
+								'type'  => 'array',
+								'items' => array( 'type' => 'string' ),
+							),
+							'profiles'     => array(
+								'type'                 => 'object',
+								'additionalProperties' => array(
+									'type'       => 'object',
+									'properties' => array(
+										'preset' => array( 'type' => 'string' ),
+										'items'  => array(
+											'type'  => 'array',
+											'items' => array( 'type' => 'string' ),
+										),
+									),
+								),
+							),
+							'toggle_roles' => array(
 								'type'  => 'array',
 								'items' => array( 'type' => 'string' ),
 							),
@@ -238,13 +256,21 @@ final class Options {
 	 * @return array<string, mixed>
 	 */
 	public static function sanitize_menu( $value ): array {
-		$defaults = self::menu_defaults();
-		$value    = is_array( $value ) ? $value : array();
-		$roles    = isset( $value['roles'] ) && is_array( $value['roles'] ) ? $value['roles'] : $defaults['roles'];
-
-		return array(
-			'enabled' => (bool) ( $value['enabled'] ?? $defaults['enabled'] ),
-			'roles'   => array_values( array_unique( array_map( 'sanitize_key', $roles ) ) ),
+		return Menu\Profiles::normalize(
+			is_array( $value ) ? $value : array(),
+			self::menu_defaults()['roles'],
+			array_column( Menu\MenuSpec::items(), 'id' )
 		);
+	}
+
+	/**
+	 * The menu catalog stored by Menu::record_catalog(), or null before an
+	 * administrator has loaded wp-admin.
+	 *
+	 * @return array{top: array, items: array, updated: int}|null
+	 */
+	public static function catalog(): ?array {
+		$saved = get_option( self::CATALOG );
+		return is_array( $saved ) && isset( $saved['top'], $saved['items'] ) ? $saved : null;
 	}
 }

@@ -35,10 +35,18 @@ final class Menu {
 	private ?string $matched_submenu = null;
 
 	/**
+	 * The current user's profile, resolved once per request.
+	 *
+	 * @var array{items: string[], toggle: bool}|null|false False until resolved.
+	 */
+	private $profile = false;
+
+	/**
 	 * Hooks into WordPress.
 	 */
 	public function register(): void {
 		// Run after WooCommerce and other plugins registered their pages.
+		add_action( 'admin_menu', array( $this, 'record_catalog' ), PHP_INT_MAX - 1 );
 		add_action( 'admin_menu', array( $this, 'apply' ), PHP_INT_MAX );
 		// WooCommerce reorders the menu through menu_order; ours has the last word.
 		add_filter( 'custom_menu_order', array( $this, 'custom_menu_order' ), PHP_INT_MAX );
@@ -59,7 +67,7 @@ final class Menu {
 		}
 		$settings = Options::menu();
 		$user     = wp_get_current_user();
-		$eligible = $settings['enabled'] && $user->exists() && array_intersect( (array) $user->roles, $settings['roles'] );
+		$eligible = $settings['enabled'] && $user->exists() && null !== $this->profile();
 
 		/**
 		 * Filters whether a user gets the simplified menu.
@@ -74,7 +82,66 @@ final class Menu {
 	 * Whether the simplified menu is shown for the current user right now.
 	 */
 	public function active(): bool {
-		return $this->user_eligible() && '1' !== get_user_meta( get_current_user_id(), self::USER_META, true );
+		if ( ! $this->user_eligible() ) {
+			return false;
+		}
+		// Only roles that keep the "Full WordPress menu" link can switch it off.
+		return ! $this->can_toggle() || '1' !== get_user_meta( get_current_user_id(), self::USER_META, true );
+	}
+
+	/**
+	 * The current user's menu profile: the items of their simplified roles.
+	 *
+	 * Users whose roles have no profile get the "classic" items when a
+	 * sawc_menu_user_eligible filter lets them in anyway.
+	 *
+	 * @return array{items: string[], toggle: bool}|null
+	 */
+	private function profile(): ?array {
+		if ( false === $this->profile ) {
+			$user          = wp_get_current_user();
+			$this->profile = $user->exists() ? Profiles::for_roles( Options::menu(), (array) $user->roles ) : null;
+		}
+		return $this->profile;
+	}
+
+	/**
+	 * Whether the current user keeps the "Full WordPress menu" link.
+	 */
+	private function can_toggle(): bool {
+		$profile = $this->profile();
+		return null === $profile || $profile['toggle'];
+	}
+
+	/**
+	 * Stores the menu catalog while an administrator loads wp-admin, before
+	 * the menu is simplified. Written only when it changed.
+	 */
+	public function record_catalog(): void {
+		global $menu, $submenu;
+
+		if ( ! is_array( $menu ) || ! current_user_can( 'manage_options' ) || is_network_admin() || is_user_admin() || wp_doing_ajax() ) {
+			return;
+		}
+
+		$catalog = Catalog::scan( $menu, is_array( $submenu ) ? $submenu : array(), MenuSpec::items() );
+		$hash    = md5( (string) wp_json_encode( $catalog ) );
+		$saved   = Options::catalog();
+		if ( $saved && ( $saved['hash'] ?? '' ) === $hash ) {
+			return;
+		}
+
+		update_option(
+			Options::CATALOG,
+			array_merge(
+				$catalog,
+				array(
+					'hash'    => $hash,
+					'updated' => time(),
+				)
+			),
+			false
+		);
 	}
 
 	/**
@@ -93,14 +160,20 @@ final class Menu {
 			return;
 		}
 
+		$profile = $this->profile();
+		$items   = null === $profile ? (array) Presets::items( Presets::CLASSIC ) : $profile['items'];
+		$extra   = array(
+			'settings_children' => Plugin::woocommerce_active() ? MenuSpec::settings_children() : array(),
+		);
+		if ( $this->can_toggle() ) {
+			$extra['toggle'] = $this->toggle_entry( true );
+		}
+
 		$result = MenuBuilder::build(
 			$menu,
 			is_array( $submenu ) ? $submenu : array(),
-			MenuSpec::items(),
-			array(
-				'toggle'            => $this->toggle_entry( true ),
-				'settings_children' => Plugin::woocommerce_active() ? MenuSpec::settings_children() : array(),
-			)
+			Presets::spec_for( $items, MenuSpec::items() ),
+			$extra
 		);
 
 		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Regrouping the menu is the point of this module.
@@ -251,6 +324,10 @@ final class Menu {
 	 */
 	public function toggle(): void {
 		check_admin_referer( self::ACTION );
+
+		if ( ! $this->user_eligible() || ! $this->can_toggle() ) {
+			wp_die( esc_html__( 'Your menu is set up by the site administrator.', 'simplified-admin-for-woocommerce' ), '', array( 'response' => 403 ) );
+		}
 
 		$user_id = get_current_user_id();
 		if ( '1' === get_user_meta( $user_id, self::USER_META, true ) ) {

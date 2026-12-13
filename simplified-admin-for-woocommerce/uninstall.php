@@ -15,7 +15,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  * Deletes the settings of the current site.
  */
 function sawc_uninstall_site(): void {
-	foreach ( array( 'sawc_branding', 'sawc_menu', 'sawc_swatches', 'sawc_usage', 'sawc_usage_id', 'sawc_usage_data' ) as $option ) {
+	foreach ( array( 'sawc_branding', 'sawc_menu', 'sawc_menu_catalog', 'sawc_swatches', 'sawc_usage', 'sawc_usage_id', 'sawc_usage_data' ) as $option ) {
 		delete_option( $option );
 	}
 	wp_clear_scheduled_hook( 'sawc_usage_send' );

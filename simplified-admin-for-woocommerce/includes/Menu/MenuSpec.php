@@ -65,6 +65,13 @@ final class MenuSpec {
 				'match' => array( 'admin.php?page=wc-admin&path=/analytics/overview' ),
 			),
 			array(
+				'id'    => 'payments',
+				'label' => __( 'Payments', 'simplified-admin-for-woocommerce' ),
+				'icon'  => 'dashicons-money-alt',
+				// WooCommerce's own top-level Payments item, then its settings tab.
+				'match' => array( 'admin.php?page=wc-settings&tab=checkout&from=PAYMENTS_MENU_ITEM', 'admin.php?page=wc-settings&tab=checkout' ),
+			),
+			array(
 				'id'      => 'posts',
 				'section' => 'site',
 				'match'   => array( 'edit.php' ),
@@ -78,6 +85,11 @@ final class MenuSpec {
 				'id'      => 'pages',
 				'section' => 'site',
 				'match'   => array( 'edit.php?post_type=page' ),
+			),
+			array(
+				'id'      => 'comments',
+				'section' => 'site',
+				'match'   => array( 'edit-comments.php' ),
 			),
 			array(
 				'id'      => 'appearance',
@@ -94,6 +106,11 @@ final class MenuSpec {
 				'section' => 'site',
 				// Users without list_users get "Profile" at the same spot.
 				'match'   => array( 'users.php', 'profile.php' ),
+			),
+			array(
+				'id'      => 'tools',
+				'section' => 'site',
+				'match'   => array( 'tools.php' ),
 			),
 			array(
 				'id'      => 'settings',

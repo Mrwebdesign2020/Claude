@@ -12,9 +12,18 @@ export type Branding = {
 	menu_logo: number;
 };
 
+export type MenuProfile = {
+	preset: 'classic' | 'shop' | 'content' | 'minimal' | 'custom';
+	items: string[];
+};
+
 export type MenuSettings = {
 	enabled: boolean;
 	roles: string[];
+	/** One profile per simplified role. */
+	profiles: Record< string, MenuProfile >;
+	/** Roles that keep the "Full WordPress menu" link. */
+	toggle_roles: string[];
 };
 
 export type SwatchSettings = {
