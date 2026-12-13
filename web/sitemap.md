@@ -375,3 +375,26 @@ Kept stacked: the Compatibility conflict-report form, the Docs article previous/
 - **Feature tabs** `79:2398`, **Audience tabs** `79:2618` and **FAQ topics** `79:2729` (mobile): each tab switches its variant. Instances are placed on Homepage mobile.
 - Every tab row on mobile is a single-line strip. It runs to the screen edge and scrolls sideways, so the next tab peeks in. Page filter rows work the same way: Support (Popular, contact topics), Compatibility (categories) and Changelog (Show).
 - Hover reactions are removed inside the mobile sets because touch screens have no hover.
+
+## Homepage v4: focused on two actions
+The homepage now has two jobs: install the free plugin, or choose a Pro plan. Every section leads to one of those two buttons.
+
+| Order | Section | Job |
+| --- | --- | --- |
+| 1 | Hero | "Get it free" plus "See Pro plans", with the line "Free on WordPress.org · Pro from €79 a year · 14-day money-back" |
+| 2 | Feature tabs | Shows what the product does |
+| 3 | Pricing: "Start free. Go Pro later." | A Free row (€0, Get it free) above the four Pro plans, then a link to the full comparison on the pricing page |
+| 4 | Short FAQ | Four questions people ask before buying: data, switching back, stopping Pro, refund |
+| 5 | Get started | Two cards: "Install the free plugin" and "Get more with Pro" |
+
+- Length: desktop went from 10,555px to about 5,000px, and mobile from 11,987px to about 6,000px.
+- Removed from the homepage:
+  - three pillars
+  - testimonial and stats
+  - case studies
+  - audience tabs (the For agencies page covers this)
+  - metrics
+  - plugin logos (the Compatibility page covers this)
+  - the comparison table (the Pricing page covers this)
+  - FAQ topic tabs
+- The long versions are kept as "Homepage v3 (archive: long version)" (`83:2412`) and its mobile version (`83:3448`). The proof sections can return once real quotes, case studies and numbers exist.
