@@ -149,7 +149,8 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
   - Settings › Menu › Reset: deletes the menu and branding settings (back to how a new install starts), sets setup to "new" and opens it. Swatches, product and order screens, usage data and users' own switches stay.
   - Checks run: 82 PHPUnit tests, phpcs, tsc, lint, vitest. In WordPress Playground: new site, Skip, client setup, "No thanks", preview, Reset (back to 0 of 4 with the notice) and own-shop setup (no card).
 - **Phase 6, accessibility and RTL (04e20be, pushed):** axe-core (WCAG 2.1 A/AA plus best practice) reports 0 issues on every wizard step, the settings Menu tab, the dashboard checklist card and the preview bar, in both LTR and RTL. The fix was removing nested banner and main landmarks, since WordPress already marks #wpbody as main. Keyboard-only run: focus moves to the step heading on each step change, arrow keys move between radio cards, and every control shows a focus ring. RTL mirrors correctly, including the inline-styled checklist card and preview bar, with no horizontal overflow on a phone. i18n: every JS bundle with strings loads its translations, translator comments for shared strings are unified, and the POT was regenerated (765 strings) with no make-pot warnings.
-- **Still to do:** decide how the website demo shows the wizard. Then the next feature: dashboard widgets and the agency help card.
+- **Website demo:** decided not to show the wizard; the demo is for trying the simplified screens. The demo seed marks setup as done for an own shop, so the demo has no activation redirect, setup notice or checklist card.
+- **Next feature:** dashboard widgets and the agency help card.
 
 ## Order and rough size
 

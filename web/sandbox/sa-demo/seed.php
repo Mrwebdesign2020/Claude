@@ -400,6 +400,10 @@ update_option( 'sa_demo_start_stock', $start, false );
 $newest = wc_get_orders( array( 'status' => 'processing', 'limit' => 1, 'orderby' => 'date', 'order' => 'DESC', 'return' => 'ids' ) );
 update_option( 'sa_demo_order', $newest ? (int) $newest[0] : 0, false );
 
+// The demo skips the setup wizard: no redirect, setup notice or checklist card.
+update_option( 'sawc_setup', array( 'state' => 'done', 'audience' => 'own', 'completed_at' => time() ), false );
+delete_transient( 'sawc_setup_redirect' );
+
 // The standard view: the admin user sees WordPress and WooCommerce's own screens.
 $admin = get_user_by( 'login', 'admin' );
 if ( $admin ) {
