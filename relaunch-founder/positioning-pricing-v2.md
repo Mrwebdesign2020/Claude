@@ -1,6 +1,6 @@
 # Relaunch: positioning and pricing, v2 (draft)
 
-13 December 2026. Rewritten to follow the board's verdict (`board.md`). It replaces the "Pricing and credits" proposal in `relaunch-v1-spec.md` once you approve it. **Every price is a hypothesis for the January pilot.**
+13 December 2026. Rewritten to follow the board's verdict (`board.md`). Approved and copied into `relaunch-v1-spec.md` ("Pricing") on branch `claude/great-tesla-9iczxm`, 13 December 2026. **Every price is a hypothesis for the January pilot.**
 
 What changed, in one line: **Relaunch is no longer sold as a migration plugin with credits. It is sold as a verified relaunch: one price per store, with proof nothing was lost, or you don't pay.**
 
