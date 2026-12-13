@@ -1,0 +1,48 @@
+# Relaunch: local test stores
+
+Two WooCommerce stores on your machine, no Docker needed:
+
+| Store | URL | What |
+|---|---|---|
+| old | http://localhost:8081/wp-admin | WordPress 6.2 + WooCommerce 7.9, legacy order storage, seeded with the messy Bakkerij van Dam data from the design |
+| new | http://localhost:8082/wp-admin | Latest WordPress + WooCommerce (HPOS), Relaunch active (symlinked from `../relaunch`) |
+
+Login on both: `admin` / `admin`.
+
+## Needs
+
+PHP 8.x with mysqli and gd, MySQL or MariaDB running with a passwordless `root`, WP-CLI.
+
+## Use
+
+```bash
+./dev/setup.sh      # builds both stores from scratch (about 1 minute), seeds the old one
+./dev/serve.sh      # starts both on PHP's built-in server
+```
+
+The setup writes a read-only REST key for the old store to `dev/sites/old-store-keys.txt`.
+
+Connect and scan from the terminal:
+
+```bash
+source <(sed 's/^/export /' dev/sites/old-store-keys.txt)
+wp --path=dev/sites/new relaunch connect --store=http://localhost:8081 --key=$consumer_key --secret=$consumer_secret
+wp --path=dev/sites/new relaunch scan
+```
+
+Or in the browser: new store → Relaunch → paste the URL and keys → Start scan.
+
+## What the seed plants on purpose
+
+62 products (simple, variable, grouped, external), 120 customers, 360 orders over 2022–2026 (35% guests, refunds, notes), 5 coupons, 40 reviews, and the cases the scan and mapping must handle:
+
+- custom fields of every type: `_old_dimensions` (30x40 cm), `allergenen` (ACF pair), `_houdbaarheid` (3 dagen), Yoast SEO, serialized `_wc_gpf_data`, URL, yes/no, date, HTML, EAN, `combineer_met` (ID of another product)
+- local attribute "Kleur" with Rood / rood / ROOD / Red
+- a duplicate SKU, an image file that is missing
+- a custom table `wp_bvd_bezorgslots` and a stub "WooCommerce Subscriptions" plugin, for the warnings
+
+## Unit tests
+
+```bash
+php relaunch/tests/run.php
+```
