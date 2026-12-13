@@ -142,3 +142,10 @@ Note: the demo plugin zip is v0.11.2 plus this patch. The beta, built from the p
 - Demo step 1 now reads "Open a colour in the Variations card, change the stock of one size, then Update."
 - Tested: desktop open/close/search, and the phone walkthrough 0/4 to 4/4 with no errors.
 - Plugin change saved as `web/sandbox/plugin-groups-closed.patch`, built into the demo zip, and pushed to the plugin branch `claude/exciting-lamport-j6xwpb` as 23ac8f0.
+
+## Panel fits phone screens (13 Dec 2026)
+
+- The demo panel spans the screen width minus 10px each side and scrolls inside itself when the screen is short.
+- `#wpwrap { overflow-x: clip }` on phones: WooCommerce's hidden activity panel and WordPress's Screen Options/Help buttons stick out past the right edge, which let iPhone Safari scroll the page sideways and drag the panel off screen.
+- The "someone else is editing" lock dialog no longer appears when switching from the simple to the standard view.
+- Tested at iPhone 13, iPhone SE and a 480px-tall screen; no sideways scroll on any.

@@ -129,6 +129,13 @@ function sa_demo_steps(): array {
 }
 
 /**
+ * Both demo users edit the same products, so switching views must not trip
+ * WordPress's "someone else is editing this" lock.
+ */
+add_filter( 'show_post_locked_dialog', '__return_false' );
+add_filter( 'wp_check_post_lock_window', static fn() => 1 );
+
+/**
  * The demo panel, bottom right on every admin screen.
  */
 add_action(
@@ -201,7 +208,7 @@ add_action(
 			.sa-demo__cta { display: block; padding: 12px; border-radius: 999px; background: #16181d; color: #fff !important; text-align: center; font-weight: 600; text-decoration: none; }
 			.sa-demo__cta:hover { background: #2c3038; }
 			.sa-demo__back { display: block; margin-top: 10px; text-align: center; font-size: 13px; color: #50575e; }
-			@media (max-width: 782px) { .sa-demo { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); } #wpbody-content { padding-bottom: 96px; } body:has(.sawc-popover) .sa-demo { display: none; } }
+			@media (max-width: 782px) { #wpwrap { overflow-x: clip; } .sa-demo { left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none; max-height: calc(100dvh - 20px); overflow-y: auto; } .sa-demo.is-collapsed { left: auto; } #wpbody-content { padding-bottom: 96px; } body:has(.sawc-popover) .sa-demo { display: none; } }
 		</style>
 		<script>
 			( function () {
