@@ -471,3 +471,4 @@ Still to do before real launch traffic:
 - **Hero illustrations on phones**: `.sa-stage img` now shows the whole picture instead of a 180% crop.
 - Checked 11 pages at 390px and 1440px: no JS errors, no sideways scroll, all animated content ends up visible, the header stays at the top, and the menu and waitlist both work.
 - Rollback: `theme restore-backup simplified-admin`.
+- Fix (live): on phones the Features slider stacked its cards vertically, because the desktop rule `.sa-features { flex-direction: column }` overrode the slider. Added `.sa-features.sa-slider { flex-direction: row }` in the mobile block. The cards swipe again and the dots follow.
