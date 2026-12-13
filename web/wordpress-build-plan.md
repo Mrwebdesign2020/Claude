@@ -225,8 +225,37 @@ Decided on 13 December 2026:
   - the FAQ opens and closes
   - every image loads
   - nothing scrolls sideways
-- **Open:**
-  - **Fluent Forms:** waiting for install approval. After that: the waitlist form (email, optional name, plan, consent with a link to the privacy page) and its ID in the option.
-  - **Fonts:** neither font is installed yet. The Font Library has no families and there are no font files in the media library. Until they are installed, visitors who don't have Inter on their own computer see the system font.
-  - **Pattern files:** new pattern files in `patterns/` did not load in the draft, so the dynamic parts are server blocks registered in `functions.php`.
+- **Resolved since:**
+  - **Fluent Forms:** installed. The waitlist form is form 3 ("Launch waitlist"). Its fields: email (required), name (optional), plan, and a consent box that links to the privacy page. Its ID is stored in the `simplified_admin_waitlist_form` option.
+  - **Fonts:** installed. Inter (400, 500, 600, 400 italic) and IBM Plex Mono (400, 500) are in the Font Library, and `theme.json` points at their files in `/wp-content/uploads/fonts/`. The browser check shows both fonts loading.
+  - **Pattern files:** new pattern files in `patterns/` don't load in the draft, so the dynamic parts are server blocks registered in `functions.php`.
 
+### Step 3: Pricing and Features (done, draft only)
+- **Pricing (page 57, slug `pricing`, private):**
+  - hero
+  - the Free row and the 4 plan cards (a slider on phones) and the assurance line
+  - "Compare every feature", closed by default: a table with a "Choose" link per plan
+  - 6 billing questions
+  - the two-path CTA cards
+- **Features (page 58, slug `features`, private):**
+  - hero
+  - 4 feature rows (Simple view, Variations, Views per role, White label), with the Figma panels as pictures (media IDs 53–56). On phones the rows become slider cards with the picture first.
+  - the dark "What it never changes" band (a slider on phones)
+  - "Free to start, Pro when you grow" with a Free card and a Pro card
+- **Templates:** WordPress checks a page's `template` against the live theme (Ipsum), so a draft-only custom template can't be assigned yet. Slug templates (`page-pricing.html`, `page-features.html`) are used instead. They need no setting and keep working after launch.
+- **Draft-only preview of private pages:** a `pre_get_posts` rule lets the preview link show the private pages. It only runs while the active stylesheet ends in `-wpvibe-draft`, so it switches itself off once the theme is published.
+- **Waitlist:** every "Get it free", "Choose …" and "Choose →" link opens the popup with that plan preselected. Checked with the compare table's Agency link.
+- **Checked** on the preview at 1440 and 390px:
+  - both web fonts load
+  - sliders and their dots work
+  - the compare table opens
+  - the popup and the form render
+  - every image loads
+  - nothing scrolls sideways
+  - no script errors
+  - headlines sit on two lines or fewer
+- **Open:**
+  - The "More about …" links point to `/docs/` until the docs pages exist (step 5).
+  - "See agency plans" points to `/agencies/`, which is built in step 4.
+  - The waitlist consent text must be reviewed by a lawyer, together with the privacy policy.
+  - The site title is still "My WordPress"; it gets set in step 6.
