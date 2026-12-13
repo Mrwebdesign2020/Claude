@@ -12,3 +12,4 @@ require_once dirname( __DIR__, 2 ) . '/includes/Variations/Payload.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Products/StockSummary.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Storefront/SwatchModel.php';
 require_once dirname( __DIR__, 2 ) . '/includes/Orders/OrderFormat.php';
+require_once dirname( __DIR__, 2 ) . '/includes/Usage/Report.php';

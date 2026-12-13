@@ -4,7 +4,7 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,9 +70,22 @@ Simplified Admin for WooCommerce makes wp-admin feel calmer for store owners, wi
 
 WordPress naming stays the same (Plugins, Appearance, Settings), so developers and agencies find everything where they expect it.
 
-**Privacy**
+**Privacy and usage data**
 
-This version does not collect or send any data. A future version will ask for opt-in permission before sending anonymous usage statistics, and will describe exactly what is sent.
+The plugin sends nothing unless an administrator opts in. After activation it asks once, on the Dashboard, Plugins, Products and Orders screens: "Allow" or "No thanks". The choice can be changed at any time in Settings › Simplified Admin › Usage data, which also shows the data exactly as it would be sent.
+
+With opt-in, a report is sent once a week to the plugin author's own server (mrwebdesign, the Netherlands). It contains:
+
+* which screens of this plugin are opened, and how often;
+* how often people switch to a classic screen or the full WordPress menu, and back, and how many users are on them now;
+* saves of this plugin that fail, as an endpoint name and HTTP status code;
+* how many minutes it takes to set up a new variable product;
+* the versions of WordPress, WooCommerce, PHP and this plugin, the site language, whether it is a multisite, uses a block theme and HPOS;
+* the number of products, variable products and orders in the last 30 days, as ranges such as 51–200;
+* which settings of this plugin are on;
+* the folder names of the other active plugins, such as "woocommerce-pdf-invoices-packing-slips".
+
+It never contains the store name or web address, names, e-mail addresses, customers, orders, products, prices or IP addresses; the receiving server does not store IP addresses. The site is identified only by a random number made at opt-in. Reports are kept for a year. Turning usage data off stops sending and deletes what was collected on the site.
 
 == Installation ==
 
@@ -124,6 +137,10 @@ No. The order screen saves through WooCommerce's own order form, and refunds, it
 
 From WooCommerce Analytics, the same numbers as Analytics › Revenue: sales after refunds, without the order statuses you excluded in Analytics settings. Origin comes from WooCommerce order attribution. Conversion rate and visitors are not shown, because WooCommerce does not record visits.
 
+= Does the plugin send any data? =
+
+Only after an administrator opts in, and then only anonymous usage figures, once a week. See Privacy and usage data above for exactly what is sent, or Settings › Simplified Admin › Usage data for the report as it would be sent now. Developers can turn it off completely with the `sawc_usage_endpoint` filter (return an empty string).
+
 = Does it work with my theme? =
 
 The swatches work with block themes and classic themes. They take the theme's font and colours, and WooCommerce's own variation form stays in the page, so themes and plugins that change it keep working.
@@ -145,6 +162,10 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 9. The Home dashboard.
 
 == Changelog ==
+
+= 0.11.0 =
+* Anonymous usage data, opt-in: once a week, which screens are used, where people switch back to the classic screens, failed saves and the time to set up a variable product. Nothing is sent without permission; Settings › Simplified Admin › Usage data shows exactly what is sent.
+* Notices on the Home dashboard no longer sit under the Screen Options and Help tabs.
 
 = 0.10.0 =
 * Orders list: summary of today, 7 or 30 days; clearer columns with origin; preview and Complete in each row; selection bar with the common actions. For HPOS and orders stored as posts.

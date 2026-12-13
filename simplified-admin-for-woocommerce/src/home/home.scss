@@ -16,6 +16,13 @@
 	.wrap > h1:first-child {
 		display: none;
 	}
+
+	// With the heading hidden, notices would sit under the Screen Options and Help tabs.
+	.wrap > .notice,
+	.wrap > .error,
+	.wrap > .updated {
+		clear: both;
+	}
 }
 
 .sawc-home-root {

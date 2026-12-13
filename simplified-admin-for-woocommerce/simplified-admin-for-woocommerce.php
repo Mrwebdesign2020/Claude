@@ -3,7 +3,7 @@
  * Plugin Name:       Simplified Admin for WooCommerce
  * Plugin URI:        https://mrwebdesign.nl/
  * Description:       A cleaner, simpler WordPress admin for WooCommerce stores: a focused menu, your own branding and an easier variations editor. Keeps WordPress names and data.
- * Version:           0.10.0
+ * Version:           0.11.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            mrwebdesign
@@ -20,10 +20,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAWC_VERSION', '0.10.0' );
+define( 'SAWC_VERSION', '0.11.0' );
 define( 'SAWC_FILE', __FILE__ );
 define( 'SAWC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAWC_URL', plugin_dir_url( __FILE__ ) );
+
+// Where anonymous usage reports go, only after an administrator opts in.
+// A define in wp-config.php wins; empty turns usage data off.
+defined( 'SAWC_USAGE_ENDPOINT' ) || define( 'SAWC_USAGE_ENDPOINT', '' );
 
 require_once SAWC_DIR . 'includes/autoload.php';
 
@@ -39,6 +43,14 @@ add_action(
 			// The product editor builds on the classic product screen, not on WooCommerce's block-based one.
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'product_block_editor', __FILE__, false );
 		}
+	}
+);
+
+// Stop the weekly usage report while the plugin is off; it is scheduled again on the next admin visit.
+register_deactivation_hook(
+	__FILE__,
+	static function () {
+		wp_clear_scheduled_hook( 'sawc_usage_send' );
 	}
 );
 

@@ -29,6 +29,13 @@ export type MediaSet = {
 	siteIcon: Media | null;
 };
 
+export type UsageData = {
+	choice: '' | 'yes' | 'no';
+	/** The report as it would be sent now, as pretty JSON. */
+	payload: string;
+	last: { when: string; ok: boolean } | null;
+};
+
 export type BootData = {
 	branding: Branding;
 	menu: MenuSettings;
@@ -42,6 +49,8 @@ export type BootData = {
 	loginUrl: string;
 	emailsUrl: string;
 	tokens: Tokens;
+	/** Null when usage data is off in this build. */
+	usage: UsageData | null;
 };
 
 declare global {

@@ -14,6 +14,7 @@ use SimplifiedAdmin\Branding\Branding;
 use SimplifiedAdmin\Options;
 use SimplifiedAdmin\Plugin;
 use SimplifiedAdmin\Storefront\Swatches;
+use SimplifiedAdmin\Usage\Usage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -131,6 +132,27 @@ final class SettingsPage {
 			'loginUrl'            => wp_login_url(),
 			'emailsUrl'           => admin_url( 'admin.php?page=wc-settings&tab=email' ),
 			'tokens'              => ( new Branding() )->tokens(),
+			'usage'               => self::usage(),
+		);
+	}
+
+	/**
+	 * The Usage data tab: the choice, the report as it would be sent now and the last report.
+	 *
+	 * @return array<string, mixed>|null Null when usage data is off in this build.
+	 */
+	private static function usage(): ?array {
+		if ( '' === Usage::endpoint() ) {
+			return null;
+		}
+		$last = Usage::last();
+		return array(
+			'choice'  => (string) get_option( Usage::OPTION, '' ),
+			'payload' => (string) wp_json_encode( Usage::payload(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ),
+			'last'    => empty( $last['time'] ) ? null : array(
+				'when' => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $last['time'] ),
+				'ok'   => (bool) $last['ok'],
+			),
 		);
 	}
 

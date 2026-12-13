@@ -7,6 +7,7 @@ import { BrandingTab } from './BrandingTab';
 import { MenuTab } from './MenuTab';
 import { Preview } from './Preview';
 import { SwatchesTab } from './SwatchesTab';
+import { UsageTab } from './UsageTab';
 import type {
 	BootData,
 	Branding,
@@ -15,15 +16,16 @@ import type {
 	SwatchSettings,
 } from './types';
 
-type Tab = 'branding' | 'menu' | 'swatches';
+type Tab = 'branding' | 'menu' | 'swatches' | 'usage';
 
-const TABS: Tab[] = [ 'branding', 'menu', 'swatches' ];
+const TABS: Tab[] = [ 'branding', 'menu', 'swatches', 'usage' ];
 
 type State = {
 	branding: Branding;
 	menu: MenuSettings;
 	swatches: SwatchSettings;
 	media: MediaSet;
+	usage: '' | 'yes' | 'no';
 };
 
 export function App( { initial }: { initial: BootData } ) {
@@ -33,12 +35,16 @@ export function App( { initial }: { initial: BootData } ) {
 			menu: initial.menu,
 			swatches: initial.swatches,
 			media: initial.media,
+			usage: initial.usage?.choice ?? '',
 		} ),
 		[ initial ]
 	);
 	const [ state, setState ] = useState< State >( saved );
 	const [ tab, setTab ] = useState< Tab >( () => {
 		const hash = window.location.hash.slice( 1 ) as Tab;
+		if ( hash === 'usage' && ! initial.usage ) {
+			return 'branding';
+		}
 		return TABS.includes( hash ) ? hash : 'branding';
 	} );
 	const [ saving, setSaving ] = useState( false );
@@ -92,6 +98,9 @@ export function App( { initial }: { initial: BootData } ) {
 					},
 					sawc_menu: next.menu,
 					sawc_swatches: next.swatches,
+					...( initial.usage && next.usage !== saved.usage
+						? { sawc_usage: next.usage }
+						: {} ),
 					site_logo: next.media.siteLogo?.id ?? 0,
 					site_icon: next.media.siteIcon?.id ?? 0,
 				},
@@ -171,18 +180,31 @@ export function App( { initial }: { initial: BootData } ) {
 									'simplified-admin-for-woocommerce'
 								),
 							],
+							[
+								'usage',
+								__(
+									'Usage data',
+									'simplified-admin-for-woocommerce'
+								),
+							],
 						] as [ Tab, string ][]
-					 ).map( ( [ key, label ] ) => (
-						<a
-							key={ key }
-							href={ `#${ key }` }
-							className={ `sawc-tabs__tab ${ tab === key ? 'is-active' : '' }` }
-							aria-current={ tab === key ? 'page' : undefined }
-							onClick={ () => setTab( key ) }
-						>
-							{ label }
-						</a>
-					) ) }
+					 )
+						.filter(
+							( [ key ] ) => key !== 'usage' || initial.usage
+						)
+						.map( ( [ key, label ] ) => (
+							<a
+								key={ key }
+								href={ `#${ key }` }
+								className={ `sawc-tabs__tab ${ tab === key ? 'is-active' : '' }` }
+								aria-current={
+									tab === key ? 'page' : undefined
+								}
+								onClick={ () => setTab( key ) }
+							>
+								{ label }
+							</a>
+						) ) }
 				</nav>
 			</header>
 
@@ -207,6 +229,18 @@ export function App( { initial }: { initial: BootData } ) {
 							menu={ state.menu }
 							roles={ initial.roles }
 							onChange={ setMenu }
+						/>
+					) }
+					{ tab === 'usage' && initial.usage && (
+						<UsageTab
+							usage={ initial.usage }
+							enabled={ state.usage === 'yes' }
+							onChange={ ( on ) =>
+								setState( ( s ) => ( {
+									...s,
+									usage: on ? 'yes' : 'no',
+								} ) )
+							}
 						/>
 					) }
 					{ tab === 'swatches' && (

@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'simplified-admin-for-woocommerce/**'
+      - 'sawc-usage-receiver/**'
       - '.github/workflows/simplified-admin.yml'
   pull_request:
     paths:
       - 'simplified-admin-for-woocommerce/**'
+      - 'sawc-usage-receiver/**'
       - '.github/workflows/simplified-admin.yml'
 
 defaults:
@@ -29,6 +31,11 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: vendor/bin/phpcs -q
       - run: vendor/bin/phpunit
+      - name: Usage receiver
+        working-directory: sawc-usage-receiver
+        run: |
+          ../simplified-admin-for-woocommerce/vendor/bin/phpcs -q --standard=phpcs.xml.dist .
+          ../simplified-admin-for-woocommerce/vendor/bin/phpunit
 
   js:
     runs-on: ubuntu-latest

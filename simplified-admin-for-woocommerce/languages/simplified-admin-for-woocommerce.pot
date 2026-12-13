@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T22:56:50+00:00\n"
-"Project-Id-Version: Simplified Admin for WooCommerce 0.10.0\n"
+"POT-Creation-Date: 2026-12-13T00:08:57+00:00\n"
+"Project-Id-Version: Simplified Admin for WooCommerce 0.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/simplified-admin-for-woocommerce\n"
 "X-Domain: simplified-admin-for-woocommerce\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -562,18 +562,18 @@ msgstr ""
 msgid "The price must be higher than the sale price."
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:48
 #: includes/Settings/SettingsPage.php:49
-#: build/settings.js:4
+#: includes/Settings/SettingsPage.php:50
+#: build/settings.js:6
 msgid "Simplified Admin"
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:65
+#: includes/Settings/SettingsPage.php:66
 #: build/settings.js:3
 msgid "Settings"
 msgstr ""
 
-#: includes/Settings/SettingsPage.php:73
+#: includes/Settings/SettingsPage.php:74
 msgid "Loading…"
 msgstr ""
 
@@ -641,6 +641,30 @@ msgstr ""
 
 #: includes/Storefront/Swatches.php:397
 msgid "Add to cart"
+msgstr ""
+
+#: includes/Usage/Usage.php:499
+msgid "Help improve Simplified Admin"
+msgstr ""
+
+#: includes/Usage/Usage.php:500
+msgid "Send anonymous usage data once a week: which screens are used, where people switch back to the classic screens and which saves fail. No store name, web address, personal data or orders are sent."
+msgstr ""
+
+#: includes/Usage/Usage.php:502
+msgid "Allow"
+msgstr ""
+
+#: includes/Usage/Usage.php:503
+msgid "No thanks"
+msgstr ""
+
+#: includes/Usage/Usage.php:504
+msgid "See what is sent"
+msgstr ""
+
+#: includes/Usage/Usage.php:516
+msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: includes/Variations/Editor.php:95
@@ -1047,7 +1071,7 @@ msgstr ""
 
 #: build/order.js:6
 #: build/product.js:9
-#: build/settings.js:4
+#: build/settings.js:6
 #: build/variations.js:49
 msgid "Saving…"
 msgstr ""
@@ -2044,34 +2068,115 @@ msgid "Keeps the choice, the price and the button at the bottom of the screen on
 msgstr ""
 
 #: build/settings.js:4
+msgid "Which screens of this plugin are opened, and how often."
+msgstr ""
+
+#: build/settings.js:4
+msgid "How often people switch to a classic screen or the full WordPress menu, and back."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Saves that fail, as an error code."
+msgstr ""
+
+#: build/settings.js:4
+msgid "How many minutes it takes to set up a new variable product."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Versions of WordPress, WooCommerce, PHP and this plugin; the language; whether the theme is a block theme and orders use HPOS."
+msgstr ""
+
+#: build/settings.js:4
+msgid "The number of products and of orders in the last 30 days, as a range such as 51–200."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Which settings of this plugin are on, and the folder names of the other active plugins."
+msgstr ""
+
+#: build/settings.js:4
+#: build/settings.js:6
+msgid "Usage data"
+msgstr ""
+
+#: build/settings.js:4
+msgid "Anonymous figures, sent once a week, show which parts of the plugin help and which get in the way. Nothing is collected until you turn this on."
+msgstr ""
+
+#: build/settings.js:4
+msgid "Send anonymous usage data"
+msgstr ""
+
+#: build/settings.js:4
+msgid "Turning it off stops sending and deletes what was collected on this site."
+msgstr ""
+
+#. translators: %s: date and time.
+#: build/settings.js:5
+#, js-format
+msgid "Last sent on %s."
+msgstr ""
+
+#. translators: %s: date and time.
+#: build/settings.js:6
+#, js-format
+msgid "Sending failed on %s. It is tried again next week, with the figures kept."
+msgstr ""
+
+#: build/settings.js:6
+msgid "What is sent"
+msgstr ""
+
+#: build/settings.js:6
+msgid "What is never sent"
+msgstr ""
+
+#: build/settings.js:6
+msgid "The store name or web address, names, e-mail addresses, customers, orders, products, prices or your IP address. The site is identified only by a random number made when you turn this on."
+msgstr ""
+
+#: build/settings.js:6
+msgid "Hide the data"
+msgstr ""
+
+#: build/settings.js:6
+msgid "Show the data as it would be sent now"
+msgstr ""
+
+#: build/settings.js:6
+msgid "Usage data as it would be sent now"
+msgstr ""
+
+#: build/settings.js:6
 msgid "Make the admin feel like your own: logo, colours and menu, plus the swatches on your product pages."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Simplified Admin settings"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Branding"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Menu"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Swatches"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Reset to WordPress default"
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "The settings could not be saved. Please try again."
 msgstr ""
 
-#: build/settings.js:4
+#: build/settings.js:6
 msgid "Save changes"
 msgstr ""
 

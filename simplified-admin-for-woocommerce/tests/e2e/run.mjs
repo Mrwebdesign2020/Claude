@@ -600,6 +600,34 @@ await step( 'Settings › Swatches turns the swatches off and on', async () => {
 	assert.equal( await page.locator( '.sawc-swatches' ).count(), 2 );
 } );
 
+// Usage data: only in builds with an endpoint (SAWC_USAGE_ENDPOINT); skipped otherwise.
+await step( 'Settings › Usage data shows what is sent and saves the choice', async () => {
+	await page.goto( `${ BASE }/wp-admin/options-general.php?page=simplified-admin`, { waitUntil: 'load' } );
+	const tab = page.locator( '.sawc-tabs__tab[href="#usage"]' );
+	if ( ! ( await tab.count() ) ) {
+		return;
+	}
+	await tab.click();
+	const toggle = page.locator( '.sawc-toggle:has-text("Send anonymous usage data") button' );
+	const was = await toggle.getAttribute( 'aria-checked' );
+	await page.click( 'text=Show the data as it would be sent now' );
+	const data = JSON.parse( await page.locator( '.sawc-usage__data' ).innerText() );
+	assert.equal( data.schema, 1 );
+	assert.ok( data.env.wp && data.env.plugin );
+	// Nothing that identifies the store.
+	const text = JSON.stringify( data );
+	assert.ok( ! text.includes( '127.0.0.1' ) && ! text.includes( 'localhost' ) && ! text.includes( 'Studio Basics' ) );
+
+	const save = async () =>
+		Promise.all( [ page.waitForEvent( 'load' ), page.click( '.sawc-savebar .sawc-button--primary' ) ] );
+	for ( let i = 0; i < 2; i++ ) {
+		await toggle.click();
+		await save();
+		await page.locator( '.sawc-tabs__tab[href="#usage"]' ).click();
+	}
+	assert.equal( await toggle.getAttribute( 'aria-checked' ), was );
+} );
+
 // Simplified product editor (screens 08 and 09) and the Products list (screen 11).
 
 await step( 'Switching back to the simplified product editor', async () => {
@@ -881,6 +909,9 @@ await step( 'No accessibility problems in our screens (axe, WCAG 2.1 AA)', async
 	await check( 'Settings › Branding', settings, '#wpbody-content' );
 	await check( 'Settings › Menu', `${ settings }#menu`, '#wpbody-content' );
 	await check( 'Settings › Swatches', `${ settings }#swatches`, '#wpbody-content' );
+	if ( await page.locator( '.sawc-tabs__tab[href="#usage"]' ).count() ) {
+		await check( 'Settings › Usage data', `${ settings }#usage`, '#wpbody-content' );
+	}
 	await check( 'Admin menu', `${ BASE }/wp-admin/index.php`, '#adminmenuwrap' );
 	await check( 'Products list', `${ BASE }/wp-admin/edit.php?post_type=product`, '#wpbody-content' );
 	const tote = await productId( 'Canvas Tote Bag' );

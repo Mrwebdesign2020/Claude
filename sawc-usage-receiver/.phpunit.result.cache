@@ -1,0 +1,1 @@
+{"version":2,"defects":{"ReceiverTest::test_free_text_is_dropped":7,"ReceiverTest::test_aggregate":7},"times":{"ReceiverTest::test_valid_report":0.002,"ReceiverTest::test_invalid_reports":0,"ReceiverTest::test_free_text_is_dropped":0,"ReceiverTest::test_aggregate":0}}
