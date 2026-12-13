@@ -18,7 +18,7 @@ $titles = array(
 	'trial'   => __( 'Trial run', 'relaunch' ),
 	'migrate' => __( 'Migrate', 'relaunch' ),
 	'sync'    => __( 'Sync until go-live', 'relaunch' ),
-	'check'   => __( 'Check and redirects', 'relaunch' ),
+	'check'   => __( 'Check', 'relaunch' ),
 );
 $notice = get_transient( 'relaunch_notice' );
 delete_transient( 'relaunch_notice' );
@@ -48,7 +48,8 @@ $new_host = $host( home_url() );
 			$available = 'connect' === $key
 				|| ( 'scan' === $key && $connection )
 				|| ( in_array( $key, array( 'mapping', 'trial' ), true ) && $connection && $scanned )
-				|| ( 'migrate' === $key && $connection && $scanned && ( \Relaunch\Trial\TrialRun::report() || \Relaunch\Migrate\Migrator::runs() ) );
+				|| ( 'migrate' === $key && $connection && $scanned && ( \Relaunch\Trial\TrialRun::report() || \Relaunch\Migrate\Migrator::runs() ) )
+				|| ( 'check' === $key && $connection && \Relaunch\Migrate\Migrator::runs() );
 			?>
 			<li class="relaunch-step is-<?php echo esc_attr( $state ); ?>">
 				<?php if ( $available && 'current' !== $state ) : ?>

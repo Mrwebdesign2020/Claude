@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Relaunch – store migration for redesigns
  * Description:       Moves products, customers and orders from an old WooCommerce store into a newly built one, even when the data structure changed.
- * Version:           0.3.0
+ * Version:           0.9.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            mrwebdesign
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RELAUNCH_VERSION', '0.3.0' );
+define( 'RELAUNCH_VERSION', '0.9.0' );
 define( 'RELAUNCH_FILE', __FILE__ );
 define( 'RELAUNCH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RELAUNCH_URL', plugin_dir_url( __FILE__ ) );

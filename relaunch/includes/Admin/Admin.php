@@ -1,6 +1,7 @@
 <?php
 namespace Relaunch\Admin;
 
+use Relaunch\Check\Check;
 use Relaunch\Connection;
 use Relaunch\Mapping\Mapper;
 use Relaunch\Mapping\Mapping;
@@ -68,7 +69,7 @@ class Admin {
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'relaunch_ajax' ),
-				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ), 'migrate' => self::url( 'migrate' ), 'undo' => self::url( 'migrate', array( 'undone' => 1 ) ) ),
+				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ), 'migrate' => self::url( 'migrate' ), 'check' => self::url( 'check' ), 'undo' => self::url( 'migrate', array( 'undone' => 1 ) ) ),
 			)
 		);
 		if ( 'mapping' === ( $_GET['step'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -90,9 +91,11 @@ class Admin {
 		$trial     = TrialRun::report();
 		$tried     = $mapped && $trial && ! $trial['errors'];
 		$migrated  = (bool) Migrator::report();
+		$check     = Check::report();
+		$checked   = $check && ! $check['mismatches'];
 		$states    = array();
 		foreach ( self::STEPS as $key => $label ) {
-			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried ) || ( 'migrate' === $key && $migrated );
+			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried ) || ( 'migrate' === $key && $migrated ) || ( 'check' === $key && $checked );
 			if ( $key === $current ) {
 				$states[ $key ] = 'current';
 			} elseif ( $done ) {
@@ -112,7 +115,7 @@ class Admin {
 		if ( ! isset( self::STEPS[ $step ] ) ) {
 			$step = Connection::get() ? 'scan' : 'connect';
 		}
-		if ( in_array( $step, array( 'scan', 'mapping', 'trial', 'migrate' ), true ) && ! Connection::get() ) {
+		if ( in_array( $step, array( 'scan', 'mapping', 'trial', 'migrate', 'check' ), true ) && ! Connection::get() ) {
 			$step = 'connect';
 		}
 		if ( in_array( $step, array( 'mapping', 'trial', 'migrate' ), true ) && ! Scanner::report() ) {
@@ -238,6 +241,9 @@ class Admin {
 		}
 		if ( 'undo' === $job ) {
 			return new Undo();
+		}
+		if ( 'check' === $job ) {
+			return new Check( $source );
 		}
 		wp_send_json_error( array( 'message' => 'unknown job' ), 400 );
 	}

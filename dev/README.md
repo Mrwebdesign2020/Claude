@@ -31,18 +31,25 @@ wp --path=dev/sites/new relaunch scan
 wp --path=dev/sites/new relaunch mapping     # the suggested mapping
 wp --path=dev/sites/new relaunch trial       # runs everything through the mapping, writes nothing
 wp --path=dev/sites/new relaunch mapping --set=duplicate_sku=suffix   # the seed's duplicate SKU blocks until you pick this
-wp --path=dev/sites/new relaunch migrate     # products, variations, categories, attributes, images
+wp --path=dev/sites/new relaunch migrate     # products, variations, images, customers, orders (refunds, notes)
+wp --path=dev/sites/new relaunch check       # old vs new: counts, orders per status, per year count/total/refunds
 wp --path=dev/sites/new relaunch runs
 wp --path=dev/sites/new relaunch undo last --yes
 ```
 
-A migration starts only after a clean trial on the current mapping. Run it twice and the second run updates the same 62 products (the ID map in `wp_relaunch_map` remembers what became what). Undo deletes exactly what a run created and leaves the new store as `setup.sh` made it.
+A migration starts only after a clean trial on the current mapping. Run it twice and the second run updates the same 62 products, 121 customers and 360 orders (the ID map in `wp_relaunch_map` remembers what became what). Undo deletes exactly what a run created and leaves the new store as `setup.sh` made it. `migrate` also picks up a run whose last request died.
+
+On this machine the full run takes about 60 s: products 5 s, then orders at roughly 150 ms each (one extra request per order for its notes).
+
+Emails: `dev/mail-log.php` (mu-plugin on the new store) writes every `wp_mail()` call to `dev/sites/new-mail.log`: `attempt` when it is called, `SENT` when no filter stopped it. A migration must leave no `SENT` lines; so far it leaves no lines at all.
 
 Or in the browser: new store → Relaunch → paste the URL and keys → Start scan.
 
 ## What the seed plants on purpose
 
 62 products (simple, variable, grouped, external), 120 customers, 360 orders over 2022–2026 (35% guests, refunds, notes), 5 coupons, 40 reviews, and the cases the scan and mapping must handle:
+
+- prices include VAT: BTW 9% (standard) and a "BTW hoog" 21% class used by a Sunday-delivery fee on about 10% of orders. The new store has only the 9% rate, so the run notes that 21% isn't set up and the orders keep its label and amounts
 
 - custom fields of every type: `_old_dimensions` (30x40 cm), `allergenen` (ACF pair), `_houdbaarheid` (3 dagen), Yoast SEO, serialized `_wc_gpf_data`, URL, yes/no, date, HTML, EAN, `combineer_met` (ID of another product)
 - local attribute "Kleur" with Rood / rood / ROOD / Red, plus "Zwart" on Olijvenbrood (no Color term on the new store)

@@ -132,3 +132,9 @@
 .relaunch-right { text-align: right; }
 .relaunch-runs code, .relaunch-card h2 code { font-size: 12px; background: #f0f0f1; padding: 1px 6px; border-radius: 3px; }
 .relaunch .button-link.relaunch-link-danger { color: #b32d2e; margin: 0; }
+
+/* Check (screen 7) */
+.relaunch-check tr.is-mismatch td { background: #fcf0f1; }
+.relaunch-check td.num, .relaunch-check th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.relaunch-small { font-size: 12px; }
+.relaunch-side ul.relaunch-small { margin-left: 1.2em; list-style: disc; }

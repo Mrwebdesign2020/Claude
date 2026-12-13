@@ -281,7 +281,7 @@ class Commands {
 	}
 
 	/**
-	 * Migrates the products (categories, attributes, products, variations, images) to this store.
+	 * Migrates products, customers and orders (with refunds and notes) to this store.
 	 * Needs a clean trial on the current mapping. Safe to run again: it updates what it moved before.
 	 */
 	public function migrate( $args, $assoc ) {
@@ -294,6 +294,9 @@ class Commands {
 		if ( $s && 'paused' === $s['status'] ) {
 			WP_CLI::log( "Resuming paused run {$s['run_id']}." );
 			$s = $m->resume();
+		} elseif ( $s && 'running' === $s['status'] ) {
+			// A run whose last request died (closed terminal, PHP fatal): pick it up where it stopped.
+			WP_CLI::log( "Continuing run {$s['run_id']}." );
 		} else {
 			try {
 				$s = $m->start();
@@ -357,6 +360,47 @@ class Commands {
 	}
 
 	/**
+	 * Compares the old store with this one: counts per type and order status, and per year the
+	 * orders, order total and refunds. Exits with an error when anything differs.
+	 *
+	 * [--format=<format>]
+	 * : table or json.
+	 * ---
+	 * default: table
+	 * ---
+	 */
+	public function check( $args, $assoc ) {
+		$source = Plugin::source();
+		if ( ! $source ) {
+			WP_CLI::error( 'Not connected.' );
+		}
+		$c = new \Relaunch\Check\Check( $source );
+		$s = $c->start();
+		while ( 'running' === $s['status'] ) {
+			$s = $c->step();
+		}
+		if ( 'error' === $s['status'] ) {
+			WP_CLI::error( $s['error'] );
+		}
+		if ( 'json' === $assoc['format'] ) {
+			WP_CLI::line( wp_json_encode( $s['rows'] ) );
+		} else {
+			$rows = array_map( function ( $r ) {
+				$f = function ( $v ) use ( $r ) {
+					return $r['money'] ? number_format( $v / 100, 2, '.', '' ) : $v;
+				};
+				return array( 'what' => $r['label'], 'old' => $f( $r['old'] ), 'new' => $f( $r['new'] ), 'ok' => $r['ok'] ? 'yes' : 'NO' );
+			}, $s['rows'] );
+			WP_CLI\Utils\format_items( 'table', $rows, array( 'what', 'old', 'new', 'ok' ) );
+		}
+		WP_CLI::log( sprintf( 'Emails held back during runs: %d', $s['mail_blocked'] ) );
+		if ( $s['mismatches'] ) {
+			WP_CLI::error( sprintf( '%d numbers differ.', $s['mismatches'] ) );
+		}
+		WP_CLI::success( 'Everything matches.' );
+	}
+
+	/**
 	 * Lists migration runs.
 	 */
 	public function runs( $args, $assoc ) {
@@ -370,18 +414,20 @@ class Commands {
 				'products'   => ( $c['product']['created'] ?? 0 ) . ' new, ' . ( $c['product']['updated'] ?? 0 ) . ' updated',
 				'variations' => ( $c['variation']['created'] ?? 0 ) + ( $c['variation']['updated'] ?? 0 ),
 				'images'     => ( $c['image']['created'] ?? 0 ) . ' new, ' . ( $c['image']['reused'] ?? 0 ) . ' reused',
+				'customers'  => ( $c['customer']['created'] ?? 0 ) . ' new, ' . ( $c['customer']['matched'] ?? 0 ) . ' matched',
+				'orders'     => ( $c['order']['created'] ?? 0 ) . ' new, ' . ( $c['order']['updated'] ?? 0 ) . ' updated',
 				'in map'     => IdMap::count_run( $r['id'] ),
 			);
 		}
-		WP_CLI\Utils\format_items( 'table', $rows, array( 'run', 'started', 'status', 'products', 'variations', 'images', 'in map' ) );
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'run', 'started', 'status', 'products', 'variations', 'images', 'customers', 'orders', 'in map' ) );
 	}
 
 	private function print_run( array $s ) {
 		$rows = array();
 		foreach ( $s['counts'] as $type => $c ) {
-			$rows[] = array( 'type' => $type ) + array_merge( array( 'created' => 0, 'updated' => 0, 'reused' => 0 ), $c );
+			$rows[] = array( 'type' => $type ) + array_merge( array( 'created' => 0, 'updated' => 0, 'reused' => 0, 'matched' => 0 ), $c );
 		}
-		WP_CLI\Utils\format_items( 'table', $rows, array( 'type', 'created', 'updated', 'reused' ) );
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'type', 'created', 'updated', 'reused', 'matched' ) );
 		$types = $s['log_counts'] ?? array_count_values( array_column( $s['log'], 0 ) );
 		foreach ( $types as $t => $n ) {
 			$ex = array_values( array_filter( $s['log'], function ( $l ) use ( $t ) {

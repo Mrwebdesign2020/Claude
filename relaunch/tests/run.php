@@ -6,6 +6,10 @@ define( 'ABSPATH', __DIR__ );
 require __DIR__ . '/../includes/Scan/FieldAnalyzer.php';
 require __DIR__ . '/../includes/Mapping/Transforms.php';
 require __DIR__ . '/../includes/Mapping/Rules.php';
+require __DIR__ . '/../includes/Check/Check.php';
+function wc_get_order_status_name( $s ) {
+	return ucfirst( $s );
+}
 
 use Relaunch\Scan\FieldAnalyzer as FA;
 use Relaunch\Mapping\Transforms as T;
@@ -110,6 +114,20 @@ $r = Rules::suggest_field( $f( '_yoast_wpseo_title', 'text', array( '%%title%% %
 check( 'Yoast title → Rank Math', array( 'meta:rank_math_title', 'seo_vars', 'high' ), array( $r['target'], $r['transform'], $r['confidence'] ) );
 $r = Rules::suggest_field( $f( 'zzz_unknown', 'text', array( 'abc' ) ), $targets );
 check( 'unknown field asks you', array( '', 'choose' ), array( $r['target'], $r['confidence'] ) );
+
+echo "check compare\n";
+$side = function ( $orders, $total_cents, $refunded_cents, $status = array( 'completed' => 2 ) ) {
+	return array( 'products' => 3, 'variations' => 1, 'customers' => 2, 'orders' => $orders, 'status' => $status, 'years' => array( '2024' => array( 'orders' => $orders, 'total' => $total_cents, 'refunded' => $refunded_cents, 'refunds' => $refunded_cents ? 1 : 0 ) ) );
+};
+$rows = Relaunch\Check\Check::compare( $side( 2, 1050, 0 ), $side( 2, 1050, 0 ) );
+check( 'identical stores: every row ok', 0, count( array_filter( $rows, function ( $r ) { return ! $r['ok']; } ) ) );
+check( 'rows: 4 totals + 1 status + 4 per year', 9, count( $rows ) );
+$rows = Relaunch\Check\Check::compare( $side( 2, 1050, 250 ), $side( 2, 1049, 250 ) );
+$bad  = array_values( array_filter( $rows, function ( $r ) { return ! $r['ok']; } ) );
+check( 'one cent off is caught, as money', array( '2024 order total', true ), array( $bad[0]['label'] ?? '', $bad[0]['money'] ?? false ) );
+$rows = Relaunch\Check\Check::compare( $side( 2, 1050, 0, array( 'completed' => 2 ) ), $side( 2, 1050, 0, array( 'completed' => 1, 'on-hold' => 1 ) ) );
+$bad  = array_column( array_filter( $rows, function ( $r ) { return ! $r['ok']; } ), 'label' );
+check( 'a status only one side has shows up', array( 'Completed', 'On-hold' ), array_values( $bad ) );
 
 echo $fails ? "\n$fails failed\n" : "\nall passed\n";
 exit( $fails ? 1 : 0 );

@@ -24,7 +24,12 @@ wp_set_current_user( 1 );
 update_option( 'woocommerce_currency', 'EUR' );
 update_option( 'woocommerce_default_country', 'NL' );
 update_option( 'woocommerce_calc_taxes', 'yes' );
+update_option( 'woocommerce_prices_include_tax', 'yes' );
 update_option( 'timezone_string', 'Europe/Amsterdam' );
+// Dutch VAT: 9% on food (the standard class here), 21% in its own class for fees and non-food.
+WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'NL', 'tax_rate' => '9.0000', 'tax_rate_name' => 'BTW 9%', 'tax_rate_priority' => 1, 'tax_rate_shipping' => 1, 'tax_rate_class' => '' ) );
+WC_Tax::create_tax_class( 'BTW hoog' );
+WC_Tax::_insert_tax_rate( array( 'tax_rate_country' => 'NL', 'tax_rate' => '21.0000', 'tax_rate_name' => 'BTW 21%', 'tax_rate_priority' => 1, 'tax_rate_shipping' => 0, 'tax_rate_class' => 'btw-hoog' ) );
 
 // Never send mail while seeding.
 add_filter( 'pre_wp_mail', '__return_false' );
@@ -343,6 +348,15 @@ foreach ( range( 1, 360 ) as $n ) {
 	$ship->set_method_title( 'Bezorgen' );
 	$ship->set_total( '4.95' );
 	$order->add_item( $ship );
+	if ( seed_chance( 10 ) ) { // a fee line, taxed at 21%
+		$fee = new WC_Order_Item_Fee();
+		$fee->set_name( 'Toeslag zondagbezorging' );
+		$fee->set_tax_class( 'btw-hoog' );
+		$fee->set_tax_status( 'taxable' );
+		$fee->set_amount( '2.50' );
+		$fee->set_total( '2.50' );
+		$order->add_item( $fee );
+	}
 	if ( seed_chance( 12 ) ) {
 		$order->apply_coupon( seed_pick( array( 'WELKOM10', 'VASTEKLANT' ) ) );
 	}

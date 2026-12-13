@@ -13,7 +13,8 @@ use Relaunch\Trial\TrialRun;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Moves the products: categories → global attributes → products → variations → images → links.
+ * Moves the store: categories → global attributes → products → variations → images → links →
+ * customers → orders (with their refunds and notes).
  * One batch per step() call, driven by the browser (AJAX) or WP-CLI, like the scan and the trial.
  * Every new thing goes into the ID map with the run's id, so it can be undone.
  */
@@ -24,10 +25,15 @@ class Migrator {
 	const PER_PAGE = 25;
 	const VAR_BATCH = 5;
 	const IMG_BATCH = 8;
+	const ORDER_BATCH = 20;
+	/** The API rounds line amounts to the shop's 2 decimals unless asked; stored values have up to 6. */
+	const DP = 6;
 	const MAX_LOG  = 50; // examples kept per type; the count is always complete
 
 	/** @var SourceInterface */
 	private $source;
+	private $order_counts = array();
+	private $order_log    = array();
 
 	public function __construct( SourceInterface $source ) {
 		$this->source = $source;
@@ -113,8 +119,9 @@ class Migrator {
 			'page'         => 1,
 			'label'        => __( 'Categories', 'relaunch' ),
 			'progress'     => 0,
-			'totals'       => array( 'products' => 0, 'variable' => 0 ),
-			'done'         => array( 'products' => 0, 'variations' => 0, 'images' => 0 ),
+			'totals'       => array( 'products' => 0, 'variable' => 0, 'customers' => 0, 'orders' => 0 ),
+			'done'         => array( 'products' => 0, 'variations' => 0, 'images' => 0, 'customers' => 0, 'orders' => 0 ),
+			'tax_rates'    => array(), // old tax rate id => new tax rate id
 			'cat_ids'      => array(),
 			'taxonomies'   => array(),
 			'variable'     => array(), // old product id => [new id, lookup]
@@ -166,6 +173,8 @@ class Migrator {
 			return $s;
 		}
 		wp_raise_memory_limit( 'admin' );
+		$this->order_counts = array();
+		$this->order_log    = array();
 		$mapping = Mapping::get();
 		$report  = Scanner::report();
 		$mapper  = new Mapper( $mapping, Targets::attributes(), Targets::categories(), $report['category_list'] ?? array() );
@@ -180,13 +189,15 @@ class Migrator {
 			$s['error']  = $e->getMessage();
 		}
 		wp_defer_term_counting( false );
-		// Merge what the writer did into the run.
-		foreach ( $writer->counts as $type => $c ) {
-			foreach ( $c as $what => $n ) {
-				$s['counts'][ $type ][ $what ] = ( $s['counts'][ $type ][ $what ] ?? 0 ) + $n;
+		// Merge what the writers did into the run.
+		foreach ( array_merge( array( $writer->counts ), $this->order_counts ) as $counts ) {
+			foreach ( $counts as $type => $c ) {
+				foreach ( $c as $what => $n ) {
+					$s['counts'][ $type ][ $what ] = ( $s['counts'][ $type ][ $what ] ?? 0 ) + $n;
+				}
 			}
 		}
-		foreach ( $writer->log as $l ) {
+		foreach ( array_merge( $writer->log, $this->order_log ) as $l ) {
 			$s['log_counts'][ $l[0] ] = ( $s['log_counts'][ $l[0] ] ?? 0 ) + 1;
 			if ( $s['log_counts'][ $l[0] ] <= self::MAX_LOG ) {
 				$s['log'][] = $l;
@@ -224,7 +235,7 @@ class Migrator {
 		foreach ( $by_id as $id => $c ) {
 			$s['cat_ids'][ $id ] = $w->category( $c, $by_id );
 		}
-		return $this->next( $s, 'attributes', __( 'Attributes', 'relaunch' ), 3 );
+		return $this->next( $s, 'attributes', __( 'Attributes', 'relaunch' ), 2 );
 	}
 
 	private function step_attributes( array $s, Writer $w, array $mapping ) {
@@ -234,7 +245,7 @@ class Migrator {
 			}
 			$s['taxonomies'][ $key ] = $w->global_attribute( $key, $rule );
 		}
-		return $this->next( $s, 'products', __( 'Products', 'relaunch' ), 5 );
+		return $this->next( $s, 'products', __( 'Products', 'relaunch' ), 3 );
 	}
 
 	private function step_products( array $s, Writer $w ) {
@@ -266,11 +277,11 @@ class Migrator {
 			$s['page']++;
 			/* translators: 1: done, 2: total */
 			$s['label']    = sprintf( __( 'Products: %1$d of %2$d', 'relaunch' ), $s['done']['products'], $total );
-			$s['progress'] = 5 + (int) ( 45 * $s['done']['products'] / $total );
+			$s['progress'] = 3 + (int) ( 27 * $s['done']['products'] / $total );
 			return $s;
 		}
 		$s['totals']['variable'] = count( $s['variable'] );
-		return $this->next( $s, 'variations', __( 'Variations', 'relaunch' ), 50 );
+		return $this->next( $s, 'variations', __( 'Variations', 'relaunch' ), 30 );
 	}
 
 	private function step_variations( array $s, Writer $w ) {
@@ -303,10 +314,10 @@ class Migrator {
 			$done = $s['totals']['variable'] - $left;
 			/* translators: 1: done, 2: total */
 			$s['label']    = sprintf( __( 'Variations: %1$d of %2$d products', 'relaunch' ), $done, $s['totals']['variable'] );
-			$s['progress'] = 50 + (int) ( 15 * $done / max( 1, $s['totals']['variable'] ) );
+			$s['progress'] = 30 + (int) ( 8 * $done / max( 1, $s['totals']['variable'] ) );
 			return $s;
 		}
-		return $this->next( $s, 'images', __( 'Images', 'relaunch' ), 65 );
+		return $this->next( $s, 'images', __( 'Images', 'relaunch' ), 38 );
 	}
 
 	private function step_images( array $s, Writer $w ) {
@@ -331,10 +342,10 @@ class Migrator {
 		if ( $s['images'] ) {
 			/* translators: 1: done, 2: total */
 			$s['label']    = sprintf( __( 'Images: %1$d of %2$d', 'relaunch' ), $s['done']['images'], $s['images_total'] );
-			$s['progress'] = 65 + (int) ( 30 * $s['done']['images'] / max( 1, $s['images_total'] ) );
+			$s['progress'] = 38 + (int) ( 10 * $s['done']['images'] / max( 1, $s['images_total'] ) );
 			return $s;
 		}
-		return $this->next( $s, 'links', __( 'Upsells, cross-sells and grouped products', 'relaunch' ), 95 );
+		return $this->next( $s, 'links', __( 'Upsells, cross-sells and grouped products', 'relaunch' ), 48 );
 	}
 
 	private function step_links( array $s ) {
@@ -351,13 +362,66 @@ class Migrator {
 			$product->save();
 		}
 		$s['links'] = array();
-		return $this->step_finish( $s );
-	}
-
-	private function step_finish( array $s ) {
 		wp_defer_term_counting( false );
 		wc_recount_all_terms();
 		delete_transient( 'wc_term_counts' );
+		return $this->next( $s, 'customers', __( 'Customers', 'relaunch' ), 48 );
+	}
+
+	private function step_customers( array $s ) {
+		// role=all: the old store's own staff can have orders too; they come over as customers.
+		$res = $this->source->get( 'wc/v3/customers', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'role' => 'all', 'orderby' => 'id', 'order' => 'asc' ) );
+		$s['totals']['customers'] = (int) $res['total'];
+		$w = new OrderWriter( $s['run_id'], $s['tax_rates'] );
+		foreach ( (array) $res['body'] as $c ) {
+			$w->customer( $c );
+			$s['done']['customers']++;
+		}
+		$this->collect( $w );
+		if ( $s['page'] < (int) $res['total_pages'] ) {
+			$s['page']++;
+			/* translators: 1: done, 2: total */
+			$s['label']    = sprintf( __( 'Customers: %1$d of %2$d', 'relaunch' ), $s['done']['customers'], $s['totals']['customers'] );
+			$s['progress'] = 48 + (int) ( 10 * $s['done']['customers'] / max( 1, $s['totals']['customers'] ) );
+			return $s;
+		}
+		return $this->next( $s, 'orders', __( 'Orders', 'relaunch' ), 58 );
+	}
+
+	private function step_orders( array $s ) {
+		$res = $this->source->get( 'wc/v3/orders', array( 'per_page' => self::ORDER_BATCH, 'page' => $s['page'], 'status' => 'any', 'orderby' => 'id', 'order' => 'asc', 'dp' => self::DP ) );
+		$s['totals']['orders'] = (int) $res['total'];
+		$w = new OrderWriter( $s['run_id'], $s['tax_rates'] );
+		foreach ( (array) $res['body'] as $o ) {
+			$notes   = (array) $this->source->get( "wc/v3/orders/{$o['id']}/notes", array( 'type' => 'any' ) )['body'];
+			$refunds = array();
+			if ( ! empty( $o['refunds'] ) ) {
+				$refunds = (array) $this->source->get( "wc/v3/orders/{$o['id']}/refunds", array( 'per_page' => 100, 'dp' => self::DP ) )['body'];
+			}
+			// Oldest note first, so the new store's note list reads the same.
+			usort( $notes, function ( $a, $b ) {
+				return $a['id'] - $b['id'];
+			} );
+			$w->order( $o, $notes, $refunds );
+			$s['done']['orders']++;
+		}
+		$this->collect( $w );
+		if ( $s['page'] < (int) $res['total_pages'] ) {
+			$s['page']++;
+			/* translators: 1: done, 2: total */
+			$s['label']    = sprintf( __( 'Orders: %1$d of %2$d', 'relaunch' ), $s['done']['orders'], $s['totals']['orders'] );
+			$s['progress'] = 58 + (int) ( 40 * $s['done']['orders'] / max( 1, $s['totals']['orders'] ) );
+			return $s;
+		}
+		return $this->step_finish( $s );
+	}
+
+	private function collect( OrderWriter $w ) {
+		$this->order_counts[] = $w->counts;
+		$this->order_log      = array_merge( $this->order_log, $w->log );
+	}
+
+	private function step_finish( array $s ) {
 		$s['status']      = 'done';
 		$s['step']        = 'done';
 		$s['progress']    = 100;

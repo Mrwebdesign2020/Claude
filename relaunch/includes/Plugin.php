@@ -23,6 +23,9 @@ class Plugin {
 		if ( Migrate\Migrator::is_active() ) {
 			add_filter( 'pre_wp_mail', array( __CLASS__, 'block_mail' ), 999 );
 		}
+		// A moved order keeps the number customers know it by (old invoices, emails, the
+		// accountant). Stays on after the migration: it is how the new store shows those orders.
+		add_filter( 'woocommerce_order_number', array( __CLASS__, 'order_number' ), 10, 2 );
 		if ( is_admin() ) {
 			( new Admin\Admin() )->register();
 		}
@@ -37,6 +40,11 @@ class Plugin {
 	public static function block_mail( $short ) {
 		update_option( 'relaunch_mail_blocked', (int) get_option( 'relaunch_mail_blocked', 0 ) + 1, false );
 		return false;
+	}
+
+	public static function order_number( $number, $order ) {
+		$old = $order instanceof \WC_Order ? $order->get_meta( '_relaunch_order_number' ) : '';
+		return '' !== $old ? $old : $number;
 	}
 
 	/**

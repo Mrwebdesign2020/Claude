@@ -1,6 +1,6 @@
 <?php
 /**
- * Step 5: migrate. 0.3 moves the products; customers and orders come in the next build.
+ * Step 5: migrate. Products, then customers and orders, with an undo per run.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +44,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 	<h2>
 		<?php
 		/* translators: %s: run id */
-		printf( esc_html__( 'Migrating products · run %s', 'relaunch' ), '<code>' . esc_html( $state['run_id'] ?? '' ) . '</code>' );
+		printf( esc_html__( 'Migrating · run %s', 'relaunch' ), '<code>' . esc_html( $state['run_id'] ?? '' ) . '</code>' );
 		?>
 	</h2>
 	<p class="relaunch-muted"><?php esc_html_e( 'The old store is only read. You can pause and come back; closing this page pauses it too.', 'relaunch' ); ?></p>
@@ -72,12 +72,12 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 		<?php if ( $blocker ) : ?>
 			<div class="notice notice-warning inline"><p><?php echo esc_html( $blocker ); ?> <a href="<?php echo esc_url( Admin::url( 'trial' ) ); ?>"><?php esc_html_e( 'Go to the trial run', 'relaunch' ); ?></a></p></div>
 		<?php else : ?>
-			<p><?php esc_html_e( 'Moves the products exactly as the last trial showed. You can run it again later: what was moved before gets updated, not duplicated.', 'relaunch' ); ?></p>
+			<p><?php esc_html_e( 'Moves the products, customers and orders exactly as the last trial showed. You can run it again later: what was moved before gets updated, not duplicated.', 'relaunch' ); ?></p>
 			<ul class="relaunch-plan">
 				<li><strong><?php echo $n( $trial['products'] ); ?></strong> <?php esc_html_e( 'products', 'relaunch' ); ?> <span class="relaunch-muted">+ <?php echo $n( $trial['variations'] ); ?> <?php esc_html_e( 'variations', 'relaunch' ); ?></span></li>
 				<li><strong><?php echo $n( $trial['images'] ); ?></strong> <?php esc_html_e( 'images, downloaded once each (same file twice = one image)', 'relaunch' ); ?></li>
 				<li><strong><?php echo $n( $trial['categories_new'] ); ?></strong> <?php esc_html_e( 'new categories', 'relaunch' ); ?>, <strong><?php echo $n( $trial['terms_new'] ); ?></strong> <?php esc_html_e( 'new attribute terms', 'relaunch' ); ?></li>
-				<li class="relaunch-muted"><?php esc_html_e( 'Customers and orders: next build', 'relaunch' ); ?></li>
+				<li><strong><?php echo $n( $trial['customers'] ); ?></strong> <?php esc_html_e( 'customers', 'relaunch' ); ?>, <strong><?php echo $n( $trial['orders'] ); ?></strong> <?php esc_html_e( 'orders with their refunds and notes', 'relaunch' ); ?> <span class="relaunch-muted"><?php esc_html_e( '(totals as they were; no stock or emails)', 'relaunch' ); ?></span></li>
 			</ul>
 		<?php endif; ?>
 		<p class="relaunch-actions">
@@ -91,7 +91,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 // Progress per type for the current or last run.
 if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 	$c     = $state['counts'];
-	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'done' );
+	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'customers', 'orders', 'done' );
 	$at    = array_search( $state['step'], $steps, true );
 	$st    = function ( $step ) use ( $steps, $at, $status ) {
 		$i = array_search( $step, $steps, true );
@@ -113,6 +113,8 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 		array( __( 'Variations', 'relaunch' ), 'variations', sprintf( __( '%1$d · %2$d new, %3$d updated', 'relaunch' ), $state['done']['variations'], $num( 'variation', 'created' ), $num( 'variation', 'updated' ) ) ),
 		array( __( 'Images', 'relaunch' ), 'images', sprintf( __( '%1$d new, %2$d already there', 'relaunch' ), $num( 'image', 'created' ), $num( 'image', 'reused' ) ) ),
 		array( __( 'Upsells, cross-sells, grouped', 'relaunch' ), 'links', __( 'Re-linked to the new IDs', 'relaunch' ) ),
+		array( __( 'Customers', 'relaunch' ), 'customers', sprintf( __( '%1$d of %2$d · %3$d new, %4$d matched by email', 'relaunch' ), $state['done']['customers'] ?? 0, $state['totals']['customers'] ?? 0, $num( 'customer', 'created' ), $num( 'customer', 'matched' ) ) ),
+		array( __( 'Orders', 'relaunch' ), 'orders', sprintf( __( '%1$d of %2$d · %3$d new, %4$d updated · %5$d refunds, %6$d notes', 'relaunch' ), $state['done']['orders'] ?? 0, $state['totals']['orders'] ?? 0, $num( 'order', 'created' ), $num( 'order', 'updated' ), $num( 'refund', 'created' ), $num( 'note', 'created' ) ) ),
 	);
 	?>
 	<div class="relaunch-columns">
@@ -132,8 +134,6 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 						?>
 						<tr><td><?php echo esc_html( $label ); ?></td><td><?php echo esc_html( $result ); ?></td><td><span class="relaunch-badge <?php echo esc_attr( $cls ); ?>"><?php echo esc_html( $txt ); ?></span></td></tr>
 					<?php endforeach; ?>
-					<tr class="is-later"><td><?php esc_html_e( 'Customers', 'relaunch' ); ?></td><td class="relaunch-muted"><?php esc_html_e( 'Next build', 'relaunch' ); ?></td><td></td></tr>
-					<tr class="is-later"><td><?php esc_html_e( 'Orders', 'relaunch' ); ?></td><td class="relaunch-muted"><?php esc_html_e( 'Next build', 'relaunch' ); ?></td><td></td></tr>
 					</tbody>
 				</table>
 			</div>
@@ -150,6 +150,13 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 					'attr_no_match'  => __( 'Attribute value left out', 'relaunch' ),
 					'product_failed' => __( 'Product could not be saved', 'relaunch' ),
 					'field_failed'   => __( 'Field could not be set', 'relaunch' ),
+					'role_changed'   => __( 'Staff account came over as a customer', 'relaunch' ),
+					'customer_failed'  => __( 'Customer could not be saved', 'relaunch' ),
+					'customer_missing' => __( 'Order kept as a guest order', 'relaunch' ),
+					'status_unknown'   => __( 'Order status not on this store, set to on hold', 'relaunch' ),
+					'deleted_product'  => __( 'Order line kept as text (product not here)', 'relaunch' ),
+					'tax_rate_missing' => __( 'Tax rate not set up on this store', 'relaunch' ),
+					'order_failed'     => __( 'Order could not be saved', 'relaunch' ),
 				);
 				?>
 				<div class="relaunch-card">
@@ -170,10 +177,19 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 				<ul class="relaunch-checks">
 					<li><span class="relaunch-badge is-ok">&#10003;</span><div><strong><?php esc_html_e( 'Old store untouched', 'relaunch' ); ?></strong><span><?php esc_html_e( 'Read-only API key.', 'relaunch' ); ?></span></div></li>
 					<li><span class="relaunch-badge is-ok">&#10003;</span><div><strong><?php esc_html_e( 'Every new item is tagged with this run', 'relaunch' ); ?></strong><span><?php esc_html_e( 'Undo deletes exactly those and nothing else.', 'relaunch' ); ?></span></div></li>
+					<li><span class="relaunch-badge is-ok">&#10003;</span><div><strong><?php esc_html_e( 'Orders keep their history', 'relaunch' ); ?></strong><span><?php esc_html_e( 'Totals, VAT, dates and order numbers as they were. No stock change, no payment call, no email.', 'relaunch' ); ?></span></div></li>
 					<li><span class="relaunch-badge is-ok">&#10003;</span><div><strong><?php esc_html_e( 'Safe to run again', 'relaunch' ); ?></strong><span><?php esc_html_e( 'A rerun updates what it moved before.', 'relaunch' ); ?></span></div></li>
 				</ul>
 			</div>
 		</div>
+	</div>
+<?php endif; ?>
+
+<?php if ( 'done' === $status ) : ?>
+	<div class="relaunch-card relaunch-next">
+		<h2><?php esc_html_e( 'Next: check the numbers', 'relaunch' ); ?></h2>
+		<p class="relaunch-muted"><?php esc_html_e( 'Reads the old store again and puts its counts and order totals per year next to this store\'s.', 'relaunch' ); ?></p>
+		<p><a class="button button-primary" href="<?php echo esc_url( Admin::url( 'check', array( 'autostart' => 1 ) ) ); ?>"><?php esc_html_e( 'Run the check', 'relaunch' ); ?></a></p>
 	</div>
 <?php endif; ?>
 
@@ -186,6 +202,8 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 				<th><?php esc_html_e( 'Started', 'relaunch' ); ?></th>
 				<th><?php esc_html_e( 'Products', 'relaunch' ); ?></th>
 				<th><?php esc_html_e( 'Images', 'relaunch' ); ?></th>
+				<th><?php esc_html_e( 'Customers', 'relaunch' ); ?></th>
+				<th><?php esc_html_e( 'Orders', 'relaunch' ); ?></th>
 				<th><?php esc_html_e( 'Status', 'relaunch' ); ?></th>
 				<th></th>
 			</tr></thead>
@@ -201,6 +219,8 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 					<td><?php echo esc_html( wp_date( get_option( 'date_format' ) . ' H:i', $r['started_at'] ) ); ?></td>
 					<td><?php printf( esc_html__( '%1$d new, %2$d updated', 'relaunch' ), (int) ( $c['product']['created'] ?? 0 ), (int) ( $c['product']['updated'] ?? 0 ) ); ?></td>
 					<td><?php printf( esc_html__( '%1$d new, %2$d reused', 'relaunch' ), (int) ( $c['image']['created'] ?? 0 ), (int) ( $c['image']['reused'] ?? 0 ) ); ?></td>
+					<td><?php printf( esc_html__( '%1$d new, %2$d matched', 'relaunch' ), (int) ( $c['customer']['created'] ?? 0 ), (int) ( $c['customer']['matched'] ?? 0 ) ); ?></td>
+					<td><?php printf( esc_html__( '%1$d new, %2$d updated', 'relaunch' ), (int) ( $c['order']['created'] ?? 0 ), (int) ( $c['order']['updated'] ?? 0 ) ); ?></td>
 					<td><span class="relaunch-badge <?php echo esc_attr( $badge ); ?>"><?php echo esc_html( ucfirst( $r['status'] ) ); ?></span></td>
 					<td class="relaunch-right">
 						<?php if ( $can_undo ) : ?>
