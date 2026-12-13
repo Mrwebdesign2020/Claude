@@ -46,6 +46,7 @@ $groups = array(
 	'totals' => __( 'Everything moved', 'relaunch' ),
 	'status' => __( 'Orders per status', 'relaunch' ),
 	'year'   => __( 'Orders per year', 'relaunch' ),
+	'links'  => __( 'Links', 'relaunch' ),
 );
 $ok = ! $report['mismatches'];
 ?>
@@ -89,7 +90,17 @@ $ok = ! $report['mismatches'];
 					<tbody>
 					<?php foreach ( $rows as $r ) : ?>
 						<tr class="<?php echo $r['ok'] ? '' : 'is-mismatch'; ?>">
-							<td><?php echo esc_html( $r['label'] ); ?></td>
+							<td>
+								<?php echo esc_html( $r['label'] ); ?>
+								<?php if ( ! $r['ok'] && ! empty( $r['examples'] ) ) : ?>
+									<br><span class="relaunch-muted relaunch-small">
+										<?php
+										/* translators: %s: order numbers */
+										printf( esc_html__( 'For example %s. Delete the test orders on this store before go-live.', 'relaunch' ), esc_html( '#' . implode( ', #', $r['examples'] ) ) );
+										?>
+									</span>
+								<?php endif; ?>
+							</td>
 							<td class="num"><?php echo $r['money'] ? wp_kses_post( $money( $r['old'] ) ) : esc_html( number_format_i18n( $r['old'] ) ); ?></td>
 							<td class="num"><?php echo $r['money'] ? wp_kses_post( $money( $r['new'] ) ) : esc_html( number_format_i18n( $r['new'] ) ); ?></td>
 							<td class="relaunch-right">

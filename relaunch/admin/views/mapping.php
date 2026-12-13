@@ -167,6 +167,15 @@ $stale  = $trial && $trial['mapping_hash'] !== Mapping::hash( $mapping );
 								<label><?php esc_html_e( 'Find', 'relaunch' ); ?> <input type="text" data-path="<?php echo $path( 'fields', $key, 'params', 'find' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $params['find'] ?? '' ); ?>"></label>
 								<label><?php esc_html_e( 'Replace with', 'relaunch' ); ?> <input type="text" data-path="<?php echo $path( 'fields', $key, 'params', 'replace' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $params['replace'] ?? '' ); ?>"></label>
 							</div>
+							<div class="relaunch-param" data-for="pick">
+								<label><?php esc_html_e( 'Key', 'relaunch' ); ?> <input type="text" placeholder="brand" data-path="<?php echo $path( 'fields', $key, 'params', 'key' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $params['key'] ?? '' ); ?>"></label>
+								<?php
+								$keys = \Relaunch\Mapping\Rules::sample_keys( $scan['samples'] );
+								if ( $keys ) :
+									?>
+									<span class="relaunch-muted"><?php esc_html_e( 'Keys in the samples:', 'relaunch' ); ?> <?php echo implode( ' ', array_map( function ( $k ) { return '<code>' . esc_html( $k ) . '</code>'; }, $keys ) ); // phpcs:ignore ?></span>
+								<?php endif; ?>
+							</div>
 							<div class="relaunch-param" data-for="fixed">
 								<label><?php esc_html_e( 'Value', 'relaunch' ); ?> <input type="text" data-path="<?php echo $path( 'fields', $key, 'params', 'value' ); // phpcs:ignore ?>" value="<?php echo esc_attr( $params['value'] ?? '' ); ?>"></label>
 							</div>

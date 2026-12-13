@@ -100,11 +100,30 @@ class Rules {
 				return array_merge( $row, array( 'target' => $id, 'confidence' => 'high', 'why' => 'Same field name' ) ) + self::transform_for( $f, $t, $row );
 			}
 		}
-		// 3. Data from a feed or SEO plugin that isn't on the new store: skip.
+		// 3. Structured data with a key named like a new field: take that key.
+		if ( in_array( $f['type'], array( 'serialized', 'json' ), true ) ) {
+			foreach ( self::sample_keys( $f['samples'] ) as $k ) {
+				$kt = self::tokens( $k );
+				foreach ( $targets as $id => $t ) {
+					if ( 'attribute' === $t['type'] || ! $kt ) {
+						continue;
+					}
+					$tw  = array_merge( self::tokens( $t['name'] ?? '' ), self::tokens( $t['label'] ) );
+					$all = true;
+					foreach ( $kt as $w ) { // every word of the key, or its translation, is in the field's name
+						$all = $all && array_intersect( array_merge( array( $w ), self::WORDS[ $w ] ?? array() ), $tw );
+					}
+					if ( $all ) {
+						return array_merge( $row, array( 'target' => $id, 'transform' => 'pick', 'params' => array( 'key' => $k ), 'confidence' => 'medium', 'why' => sprintf( 'Key "%s" inside the stored data', $k ) ) );
+					}
+				}
+			}
+		}
+		// 4. Data from a feed or SEO plugin that isn't on the new store: skip.
 		if ( 'serialized' === $f['type'] && $f['source'] ) {
 			return array_merge( $row, array( 'target' => 'skip', 'confidence' => 'medium', 'why' => $f['source'] . ' data, plugin not on the new store' ) );
 		}
-		// 4. Similar name, through the word list.
+		// 5. Similar name, through the word list.
 		$words = self::words( $key );
 		if ( ! $words ) {
 			return $row;
@@ -296,6 +315,23 @@ class Rules {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Keys seen in serialized or JSON samples ("brand", "dimensions.width" shows as "dimensions",
+	 * "width"). Works on the scan's shortened samples too, so it reads keys with a pattern.
+	 */
+	public static function sample_keys( array $samples ) {
+		$keys = array();
+		foreach ( $samples as $s ) {
+			if ( preg_match_all( '/"([A-Za-z_][\w\-]{0,40})"\s*:/', (string) $s, $m ) ) {
+				$keys = array_merge( $keys, $m[1] );
+			}
+			if ( preg_match_all( '/s:\d+:"([A-Za-z_][\w\-]{0,40})";/', (string) $s, $m ) ) {
+				$keys = array_merge( $keys, $m[1] );
+			}
+		}
+		return array_slice( array_values( array_unique( $keys ) ), 0, 12 );
 	}
 
 	public static function sample_items( array $samples, $sep ) {

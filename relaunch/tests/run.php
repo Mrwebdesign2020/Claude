@@ -115,6 +115,21 @@ check( 'Yoast title → Rank Math', array( 'meta:rank_math_title', 'seo_vars', '
 $r = Rules::suggest_field( $f( 'zzz_unknown', 'text', array( 'abc' ) ), $targets );
 check( 'unknown field asks you', array( '', 'choose' ), array( $r['target'], $r['confidence'] ) );
 
+echo "pick (serialized / JSON)\n";
+$gpf = array( 'brand' => 'Van Dam', 'dims' => array( 'w' => 30 ), 'tags' => array( 'a', 'b' ), 'ok' => true );
+check( 'array from REST', 'Van Dam', T::apply( 'pick', array( 'key' => 'brand' ), $gpf )['values']['main'] );
+check( 'dot path', 30, T::apply( 'pick', array( 'key' => 'dims.w' ), $gpf )['values']['main'] );
+check( 'list of values joins', 'a, b', T::apply( 'pick', array( 'key' => 'tags' ), $gpf )['values']['main'] );
+check( 'true becomes 1', 1, T::apply( 'pick', array( 'key' => 'ok' ), $gpf )['values']['main'] );
+check( 'serialized string', 'Van Dam', T::apply( 'pick', array( 'key' => 'brand' ), serialize( $gpf ) )['values']['main'] );
+check( 'JSON string', 'red', T::apply( 'pick', array( 'key' => '0.color' ), '[{"color":"red"}]' )['values']['main'] );
+check( 'missing key is a problem', true, null !== T::apply( 'pick', array( 'key' => 'nope' ), $gpf )['problem'] );
+check( 'plain text is a problem', true, null !== T::apply( 'pick', array( 'key' => 'a' ), 'hello' )['problem'] );
+check( 'serialized objects never come alive', true, null !== T::apply( 'pick', array( 'key' => 'x' ), 'O:8:"stdClass":1:{s:1:"x";i:1;}' )['problem'] );
+check( 'keys from shortened samples', array( 'brand', 'google_product_category', 'condition' ), Rules::sample_keys( array( '{"brand":"Van Dam","google_product_category":"1876","condition":"n…' ) ) );
+$r = Rules::suggest_field( array( 'key' => '_wc_gpf_data', 'type' => 'serialized', 'samples' => array( '{"brand":"Van Dam","condition":"new"}' ), 'source' => 'Google Product Feed', 'fill_rate' => 90 ), array( 'acf:brand' => array( 'id' => 'acf:brand', 'label' => 'Brand', 'group' => 'ACF', 'type' => 'text', 'name' => 'brand' ) ) );
+check( 'feed data with a brand key → pick brand', array( 'acf:brand', 'pick', 'brand' ), array( $r['target'], $r['transform'], $r['params']['key'] ?? '' ) );
+
 echo "check compare\n";
 $side = function ( $orders, $total_cents, $refunded_cents, $status = array( 'completed' => 2 ) ) {
 	return array( 'products' => 3, 'variations' => 1, 'customers' => 2, 'orders' => $orders, 'status' => $status, 'years' => array( '2024' => array( 'orders' => $orders, 'total' => $total_cents, 'refunded' => $refunded_cents, 'refunds' => $refunded_cents ? 1 : 0 ) ) );

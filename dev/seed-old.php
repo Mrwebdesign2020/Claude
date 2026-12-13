@@ -11,6 +11,8 @@
  *   Yoast SEO, serialized Product Feed data, URL, yes/no, date, HTML, ID pointing to a product
  * - simple, variable (with variations), grouped and external products
  * - a duplicate SKU, an image whose file is missing
+ * - hard cases: CDN images (no extension, WebP, AVIF), a JSON field, a deleted product in old orders,
+ *   an order at 00:30 on New Year's Day
  * - customers, guest and account orders over 2022–2026 in all statuses, refunds, coupons, reviews
  * - a custom table (wp_bvd_bezorgslots) and a stub "WooCommerce Subscriptions" plugin, for the warnings
  */
@@ -374,6 +376,47 @@ foreach ( range( 1, 360 ) as $n ) {
 	} elseif ( 'completed' === $status && seed_chance( 4 ) ) {
 		wc_create_refund( array( 'order_id' => $order->get_id(), 'amount' => '2.50', 'reason' => 'Gedeeltelijk terugbetaald' ) );
 	}
+}
+
+// ---------- Hard cases (0.95) ----------
+// 1. Images on a CDN (dev/cdn-router.php on :8083): no extension in the URL, WebP and AVIF.
+$cdn = array( 'http://127.0.0.1:8083/img/stokbrood?w=800' => 'image/jpeg', 'http://127.0.0.1:8083/img/croissant' => 'image/webp', 'http://127.0.0.1:8083/appeltaart.avif' => 'image/avif' );
+$k   = 0;
+foreach ( $cdn as $url => $mime ) {
+	$aid = wp_insert_attachment( array( 'post_title' => 'CDN foto ' . ( ++$k ), 'post_mime_type' => $mime, 'post_status' => 'inherit', 'guid' => $url ) );
+	update_post_meta( $aid, '_dev_cdn_url', $url );
+	// Offload plugins keep the metadata; without it WordPress (and so the REST API) hides the image.
+	$file = 'cdn/' . basename( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	update_post_meta( $aid, '_wp_attached_file', $file );
+	wp_update_attachment_metadata( $aid, array( 'width' => 480, 'height' => 480, 'file' => $file, 'sizes' => array() ) );
+	update_post_meta( $aid, '_wp_attachment_image_alt', "CDN foto $k" );
+	$p = wc_get_product( $sellable[ $k ] );
+	$p->set_gallery_image_ids( array_merge( $p->get_gallery_image_ids(), array( $aid ) ) );
+	$p->save();
+}
+// 2. A JSON custom field from an old plugin (the serialized one is _wc_gpf_data, above).
+foreach ( array_slice( $sellable, 0, 20 ) as $k => $pid ) {
+	update_post_meta( $pid, '_bvd_specs', wp_json_encode( array( 'oven' => $k % 2 ? 'steenoven' : 'heteluchtoven', 'origin' => 'Nederland', 'bake_minutes' => 20 + $k ) ) );
+}
+// 3. A product that was sold and later deleted: three orders keep a line for it.
+$gone = new WC_Product_Simple();
+$gone->set_name( 'Speculaasbrok (uit assortiment)' );
+$gone->set_regular_price( '4.25' );
+$gone->set_sku( 'BVD-OUD-1' );
+$gone_id = $gone->save();
+$touched = wc_get_orders( array( 'limit' => 3, 'status' => 'completed', 'orderby' => 'ID', 'order' => 'ASC' ) );
+foreach ( $touched as $o ) {
+	$o->add_product( wc_get_product( $gone_id ), 2 );
+	$o->calculate_totals();
+	$o->save();
+}
+wp_delete_post( $gone_id, true );
+// 4. An order just after midnight on New Year's Day (still 31 December in UTC), so the check's
+// orders per year must not depend on the stores' time zones.
+$ny = wc_get_orders( array( 'limit' => 1, 'status' => 'completed', 'date_created' => '2025-01-01...2025-12-31', 'orderby' => 'ID', 'order' => 'ASC' ) );
+if ( $ny ) {
+	$ny[0]->set_date_created( '2025-01-01T00:30:00+01:00' );
+	$ny[0]->save();
 }
 
 // ---------- Reviews ----------

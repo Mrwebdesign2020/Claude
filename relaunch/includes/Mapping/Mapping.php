@@ -108,8 +108,8 @@ class Mapping {
 				foreach ( isset( $p['values'] ) && is_array( $p['values'] ) ? $p['values'] : array() as $old => $new ) {
 					$params['values'][ sanitize_text_field( (string) $old ) ] = sanitize_text_field( (string) $new );
 				}
-			} elseif ( in_array( $transform, array( 'replace', 'fixed' ), true ) ) {
-				foreach ( array( 'find', 'replace', 'value' ) as $k ) {
+			} elseif ( in_array( $transform, array( 'replace', 'fixed', 'pick' ), true ) ) {
+				foreach ( array( 'find', 'replace', 'value', 'key' ) as $k ) {
 					if ( isset( $p[ $k ] ) ) {
 						$params[ $k ] = sanitize_text_field( (string) $p[ $k ] );
 					}

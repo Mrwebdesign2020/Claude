@@ -441,6 +441,15 @@ class Writer {
 	 * ACF fields through ACF (so its field reference is set), other custom fields as post meta.
 	 */
 	private function custom_field( $post_id, $target, $value ) {
+		if ( 0 === strpos( $target, 'tax:' ) ) {
+			$tax = substr( $target, 4 );
+			$ids = array();
+			foreach ( array_filter( array_map( 'trim', explode( ',', (string) $value ) ), 'strlen' ) as $name ) {
+				$ids[] = $this->term( $tax, $name, true );
+			}
+			wp_set_object_terms( $post_id, array_values( array_filter( $ids ) ), $tax );
+			return;
+		}
 		if ( 0 === strpos( $target, 'acf:' ) ) {
 			$t = Targets::get( $target );
 			if ( $t && 'date_picker' === $t['type'] && is_string( $value ) ) {
@@ -529,6 +538,26 @@ class Writer {
 	 *
 	 * @param array $img id, src, name, alt from the REST API.
 	 */
+	/**
+	 * A file name WordPress accepts. CDN URLs often have no extension ("/img/8f3a?w=800") or one
+	 * that doesn't match what they serve (a .jpg URL that returns WebP); the content type decides.
+	 */
+	public static function image_filename( $url, $content_type ) {
+		$base = sanitize_file_name( rawurldecode( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) );
+		$type = strtolower( trim( explode( ';', $content_type )[0] ) );
+		$exts = array( 'image/jpeg' => 'jpg', 'image/jpg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp', 'image/avif' => 'avif', 'image/heic' => 'heic', 'image/svg+xml' => 'svg', 'image/bmp' => 'bmp', 'image/tiff' => 'tif' );
+		$want = $exts[ $type ] ?? '';
+		$name = pathinfo( $base, PATHINFO_FILENAME );
+		$ext  = strtolower( pathinfo( $base, PATHINFO_EXTENSION ) );
+		if ( '' === $name ) {
+			$name = 'image-' . substr( md5( $url ), 0, 8 );
+		}
+		if ( '' === $want || $ext === $want || ( 'jpg' === $want && 'jpeg' === $ext ) ) {
+			return '' !== $ext ? "$name.$ext" : $name . '.' . ( $want ? $want : 'jpg' );
+		}
+		return "$name.$want";
+	}
+
 	public function image( array $img, $parent_id, $label ) {
 		$old_key = ! empty( $img['id'] ) ? (string) $img['id'] : md5( $img['src'] );
 		$known   = IdMap::get( 'image', $old_key );
@@ -568,7 +597,7 @@ class Writer {
 			return (int) $same[0];
 		}
 
-		$file = array( 'name' => sanitize_file_name( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ), 'tmp_name' => $tmp );
+		$file = array( 'name' => self::image_filename( $url, (string) wp_remote_retrieve_header( $res, 'content-type' ) ), 'tmp_name' => $tmp );
 		$id   = media_handle_sideload( $file, $parent_id, $img['name'] ?? '' );
 		if ( is_wp_error( $id ) ) {
 			@unlink( $tmp ); // phpcs:ignore

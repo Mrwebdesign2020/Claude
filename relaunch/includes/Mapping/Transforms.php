@@ -22,6 +22,7 @@ class Transforms {
 		'replace'        => 'Find and replace',
 		'fixed'          => 'Fixed value',
 		'seo_vars'       => 'Yoast → Rank Math variables',
+		'pick'           => 'Take one key',
 	);
 
 	const YES = array( 'yes', 'ja', 'y', 'j', '1', 'true', 'on', 'waar' );
@@ -32,6 +33,9 @@ class Transforms {
 	 * @param mixed  $value     Old value.
 	 */
 	public static function apply( $transform, array $params, $value ) {
+		if ( 'pick' === $transform ) {
+			return self::pick( $value, (string) ( $params['key'] ?? '' ) );
+		}
 		if ( is_array( $value ) || is_object( $value ) ) {
 			return 'copy' === $transform || 'fixed' === $transform
 				? self::ok( 'fixed' === $transform ? ( $params['value'] ?? '' ) : $value )
@@ -76,6 +80,56 @@ class Transforms {
 				return self::ok( self::seo_vars( $v ) );
 		}
 		return self::fail( sprintf( 'Unknown transform "%s".', $transform ) );
+	}
+
+	/**
+	 * One value out of structured data: a PHP array (the REST API unserializes meta for us),
+	 * a serialized string, or JSON. Key is a dot path: "brand", "dimensions.width", "0.name".
+	 */
+	public static function pick( $value, $key ) {
+		if ( '' === $key ) {
+			return self::fail( 'Choose which key to take.' );
+		}
+		$data = self::structured( $value );
+		if ( null === $data ) {
+			return self::fail( 'Not serialized or JSON data.' );
+		}
+		foreach ( explode( '.', $key ) as $part ) {
+			if ( is_array( $data ) && array_key_exists( $part, $data ) ) {
+				$data = $data[ $part ];
+			} else {
+				return self::fail( sprintf( 'No key "%s" in this value.', $key ) );
+			}
+		}
+		if ( is_array( $data ) ) {
+			// A list of plain values becomes "a, b, c"; anything deeper stays structured.
+			$flat = array_filter( $data, 'is_scalar' );
+			return count( $flat ) === count( $data ) ? self::ok( implode( ', ', $data ) ) : self::ok( $data );
+		}
+		return self::ok( is_bool( $data ) ? (int) $data : $data );
+	}
+
+	/** @return array|null */
+	public static function structured( $value ) {
+		if ( is_object( $value ) ) {
+			$value = json_decode( json_encode( $value ), true );
+		}
+		if ( is_array( $value ) ) {
+			return $value;
+		}
+		if ( ! is_string( $value ) ) {
+			return null;
+		}
+		$v = trim( $value );
+		if ( preg_match( '/^(a|O):\d+:/', $v ) ) {
+			$u = @unserialize( $v, array( 'allowed_classes' => false ) ); // phpcs:ignore -- no objects, ever
+			return is_array( $u ) ? $u : null;
+		}
+		if ( '' !== $v && ( '{' === $v[0] || '[' === $v[0] ) ) {
+			$j = json_decode( $v, true );
+			return is_array( $j ) ? $j : null;
+		}
+		return null;
 	}
 
 	/**

@@ -33,6 +33,8 @@ echo "== old store"
 make_site old 8081 6.2.4 "Bakkerij van Dam (old)"
 $WP plugin install woocommerce --version=7.9.0 --activate --path="$SITES/old"
 $WP option update woocommerce_custom_orders_table_enabled no --path="$SITES/old"
+mkdir -p "$SITES/old/wp-content/mu-plugins"
+ln -sfn "$DEV/old-cdn.php" "$SITES/old/wp-content/mu-plugins/old-cdn.php"
 $WP eval-file "$DEV/seed-old.php" --path="$SITES/old"
 
 echo "== new store"
@@ -41,6 +43,13 @@ $WP plugin install woocommerce advanced-custom-fields seo-by-rank-math --activat
 mkdir -p "$SITES/new/wp-content/mu-plugins"
 ln -sfn "$DEV/new-store-fields.php" "$SITES/new/wp-content/mu-plugins/new-store-fields.php"
 ln -sfn "$DEV/mail-log.php" "$SITES/new/wp-content/mu-plugins/mail-log.php"
+ln -sfn "$DEV/new-dev-net.php" "$SITES/new/wp-content/mu-plugins/new-dev-net.php"
+# Order storage on the new store: HPOS (default), or NEW_ORDER_STORAGE=posts ./dev/setup.sh for the older posts table.
+if [ "${NEW_ORDER_STORAGE:-hpos}" = posts ]; then
+  $WP wc hpos disable --path="$SITES/new" || true
+else
+  $WP wc hpos enable --path="$SITES/new" || true
+fi
 $WP eval-file "$DEV/seed-new.php" --path="$SITES/new"
 $WP option update blog_public 0 --path="$SITES/new"
 ln -sfn "$ROOT/relaunch" "$SITES/new/wp-content/plugins/relaunch"
@@ -54,3 +63,4 @@ done
 relaunch_active || { echo "Relaunch did not activate" >&2; exit 1; }
 
 echo "Done. Start the servers with: $DEV/serve.sh"
+rm -f "$SITES/new-mail.log"   # setup itself may send test-order emails; start the log clean

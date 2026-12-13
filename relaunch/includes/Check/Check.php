@@ -92,14 +92,17 @@ class Check {
 	}
 
 	private function step_orders( array $s ) {
-		$res = $this->source->get( 'wc/v3/orders', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'any', '_fields' => 'id,status,total,date_created,refunds' ) );
+		$res = $this->source->get( 'wc/v3/orders', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'any', '_fields' => 'id,number,status,total,date_created_gmt,refunds' ) );
 		$total = max( 1, (int) $res['total'] );
 		foreach ( (array) $res['body'] as $o ) {
 			$refunded = 0.0;
 			foreach ( (array) $o['refunds'] as $r ) {
 				$refunded += abs( (float) $r['total'] );
 			}
-			self::add( $s['old'], $o['status'], substr( $o['date_created'], 0, 4 ), (float) $o['total'], $refunded );
+			// Years in this store's time zone for both sides, from the UTC date: a store still on
+			// WordPress's default UTC must not move a New Year's Eve order into the other year.
+			$year = ( new \DateTime( $o['date_created_gmt'] . ' UTC' ) )->setTimezone( wp_timezone() )->format( 'Y' );
+			self::add( $s['old'], $o['status'], $year, (float) $o['total'], $refunded );
 		}
 		if ( $s['page'] < (int) $res['total_pages'] ) {
 			$s['page']++;
@@ -119,28 +122,29 @@ class Check {
 			$s['new']['variations'] = self::mapped_posts( 'variation' );
 			$s['new']['customers']  = self::mapped_users();
 		}
-		$res = wc_get_orders(
-			array(
-				'type'       => 'shop_order',
-				'status'     => array_keys( wc_get_order_statuses() ),
-				'meta_query' => array( array( 'key' => '_relaunch_old_id', 'compare' => 'EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
-				'limit'      => self::NEW_PAGE,
-				'page'       => $s['page'],
-				'orderby'    => 'ID',
-				'order'      => 'ASC',
-				'paginate'   => true,
-			)
-		);
-		foreach ( $res->orders as $order ) {
-			$created = $order->get_date_created();
+		// Moved orders are the ones in the ID map (wc_get_orders ignores meta_query, and the map
+		// works the same for both order storage types).
+		global $wpdb;
+		$total = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . IdMap::table() . " WHERE type = 'order'" ); // phpcs:ignore
+		$ids   = $wpdb->get_col( $wpdb->prepare( 'SELECT new_id FROM ' . IdMap::table() . " WHERE type = 'order' ORDER BY id LIMIT %d OFFSET %d", self::NEW_PAGE, ( $s['page'] - 1 ) * self::NEW_PAGE ) ); // phpcs:ignore
+		foreach ( $ids as $id ) {
+			$order = wc_get_order( (int) $id );
+			if ( ! $order || 'shop_order' !== $order->get_type() || ! array_key_exists( 'wc-' . $order->get_status(), wc_get_order_statuses() ) ) {
+				continue; // deleted or trashed since
+			}
+			$created        = $order->get_date_created();
+			$s['numbers'][] = $order->get_order_number();
+			$s['moved'][]   = (int) $id;
 			self::add( $s['new'], $order->get_status(), $created ? $created->date( 'Y' ) : '?', (float) $order->get_total(), (float) $order->get_total_refunded() );
 		}
-		if ( $s['page'] < (int) $res->max_num_pages ) {
+		if ( $s['page'] * self::NEW_PAGE < $total ) {
 			$s['page']++;
-			$s['progress'] = 60 + (int) ( 38 * $s['new']['orders'] / max( 1, (int) $res->total ) );
+			$s['progress'] = 60 + (int) ( 38 * $s['page'] * self::NEW_PAGE / max( 1, $total ) );
 			return $s;
 		}
 		$s['rows']        = self::compare( $s['old'], $s['new'] );
+		$s['rows'][]      = self::duplicate_numbers( $s['numbers'] ?? array(), $s['moved'] ?? array() );
+		unset( $s['numbers'], $s['moved'] );
 		$s['mismatches']  = count( array_filter( $s['rows'], function ( $r ) {
 			return ! $r['ok'];
 		} ) );
@@ -162,6 +166,28 @@ class Check {
 		$y['refunded'] += (int) round( $refunded * 100 );
 		$y['refunds']  += $refunded > 0 ? 1 : 0;
 		$side['years'][ $year ] = $y;
+	}
+
+	/**
+	 * Orders that were already on this store (test orders) keep their own numbers. When one of
+	 * them has the same visible number as a moved order, people will mix them up.
+	 */
+	private static function duplicate_numbers( array $moved, array $moved_ids ) {
+		$all = wc_get_orders(
+			array(
+				'type'   => 'shop_order',
+				'status' => array_keys( wc_get_order_statuses() ),
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		);
+		$own = array_filter( array_map( 'wc_get_order', array_diff( $all, $moved_ids ) ) );
+		$own_numbers = array();
+		foreach ( $own as $o ) {
+			$own_numbers[] = (string) $o->get_order_number();
+		}
+		$dupes = array_intersect( array_map( 'strval', $moved ), $own_numbers );
+		return array( 'group' => 'links', 'label' => 'Order numbers used twice (moved order and an order made on this store)', 'old' => 0, 'new' => count( $dupes ), 'ok' => ! $dupes, 'money' => false, 'examples' => array_slice( array_values( $dupes ), 0, 5 ), 'own_orders' => count( $own ) );
 	}
 
 	/** Moved things that still exist here: a mapped product someone deleted since doesn't count. */

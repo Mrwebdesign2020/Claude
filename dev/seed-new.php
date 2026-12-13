@@ -42,4 +42,21 @@ foreach ( $tree as $parent => $children ) {
 		}
 	}
 }
+// Two test orders the agency placed while building the new store (a hard case: they must stay
+// out of the check's counts, keep their own numbers and survive an undo).
+if ( ! wc_get_orders( array( 'limit' => 1, 'meta_key' => '_dev_test_order', 'return' => 'ids' ) ) ) { // phpcs:ignore
+	foreach ( array( 'completed', 'pending' ) as $st ) {
+		$o = wc_create_order();
+		$o->set_billing_email( 'test@mrwebdesign.example' );
+		$o->set_billing_first_name( 'Test' );
+		$fee = new WC_Order_Item_Fee();
+		$fee->set_name( 'Testbestelling' );
+		$fee->set_total( '1.00' );
+		$o->add_item( $fee );
+		$o->calculate_totals( false );
+		$o->update_meta_data( '_dev_test_order', 1 );
+		$o->set_status( $st );
+		$o->save();
+	}
+}
 WP_CLI::success( 'New store structure ready.' );

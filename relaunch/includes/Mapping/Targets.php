@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
  * Everything an old field can be mapped to on the new store: WooCommerce fields, ACF fields,
  * SEO plugin fields, custom fields already used on products, and global attributes.
  *
- * Target ids: core:<prop>, acf:<field_key>, meta:<meta_key>, attr:<taxonomy>, skip.
+ * Target ids: core:<prop>, tax:<taxonomy>, acf:<field_key>, meta:<meta_key>, attr:<taxonomy>, skip.
  */
 class Targets {
 
@@ -37,6 +37,11 @@ class Targets {
 		}
 		foreach ( $core as $prop => list( $label, $type ) ) {
 			$t[ "core:$prop" ] = array( 'id' => "core:$prop", 'label' => $label, 'group' => 'WooCommerce', 'type' => $type );
+		}
+
+		// Taxonomies that hold one product fact each. Brands are built into WooCommerce since 9.6.
+		if ( taxonomy_exists( 'product_brand' ) ) {
+			$t['tax:product_brand'] = array( 'id' => 'tax:product_brand', 'label' => 'Brand', 'name' => 'brand', 'group' => 'WooCommerce', 'type' => 'taxonomy', 'taxonomy' => 'product_brand' );
 		}
 
 		// ACF fields on products.

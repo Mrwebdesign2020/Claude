@@ -223,8 +223,9 @@ class OrderWriter {
 			$item = new \WC_Order_Item_Product();
 			$pid  = $li['product_id'] ? IdMap::get( 'product', $li['product_id'] ) : 0;
 			$vid  = $li['variation_id'] ? IdMap::get( 'variation', $li['variation_id'] ) : 0;
-			if ( $li['product_id'] && ! $pid ) {
-				$this->log( 'deleted_product', sprintf( 'Order %s: "%s" kept as a text line (product not on the new store)', $o['number'], $li['name'] ) );
+			if ( ! $pid ) {
+				$why = $li['product_id'] ? __( 'product not on the new store', 'relaunch' ) : __( 'product deleted on the old store', 'relaunch' );
+				$this->log( 'deleted_product', sprintf( 'Order %s: "%s" kept as a text line (%s)', $o['number'], $li['name'], $why ) );
 			}
 			$item->set_props(
 				array(
