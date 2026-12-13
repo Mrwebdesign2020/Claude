@@ -15,7 +15,7 @@ Target: the plugin on branch `claude/exciting-lamport-j6xwpb` (v0.11.2 + phone l
 | 03d Own shop | Same presets, but they apply to your own account; the button is Apply. |
 | 04 Roles | Tick which roles get the preset, with user counts. Other administrators keep full access unless ticked. You (administrator) always keep full access. Reset hint. |
 | 05 Branding (optional) | Agency logo upload, accent colour (3 swatches + hex), toggles: login screen, admin sidebar & top bar, replace "Howdy". Live login preview. Do this later / Apply & finish. |
-| 06 / 06b Done | "Your admin is simplified": items hidden, roles simplified, 1 click to undo; next steps checklist; tips opt-in; Go to dashboard / See it as your client sees it. |
+| 06 / 06b Done | "Your admin is simplified": items hidden, roles simplified, 1 click to undo; next steps checklist; tips opt-in (replaced by the feedback-call offer, see decisions); Go to dashboard / See it as your client sees it. |
 | 07 Client preview | Admin sees the admin as a Shop manager would, with a banner and Exit preview. Dashboard has a "Need help? Contact your web agency" card. |
 | 08 Setup skipped | Dashboard notice "active, but nothing is simplified yet" with Resume setup / Dismiss, and a setup checklist card (0 of 4 done). |
 
@@ -60,7 +60,7 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 ### 1. Menu engine (foundation)
 - `Presets` class: shop manager, content editor, minimal, custom; own-shop variants.
 - `MenuBuilder` builds from a profile's item list instead of the fixed spec; hidden third-party items stay reachable through their URL as today.
-- Third-party menu detection: read `$menu` on `admin_menu` late priority for an administrator, store a snapshot (`sawc_menu_snapshot`) so the wizard can list "Other plugins" with real names and the real count ("22 items").
+- Third-party menu detection: read `$menu` on `admin_menu` late priority for an administrator, store a snapshot (`sawc_menu_catalog`) so the wizard can list "Other plugins" with real names and the real count ("22 items").
 - Administrator is never simplified unless the own-shop path picked it.
 - Migration and unit tests (PHPUnit): presets, building from items, migration, admin protection.
 
@@ -77,7 +77,7 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 - Custom: grouped checkboxes from the snapshot; Dashboard locked on.
 - Roles: real roles with user counts (`count_users()`), current user locked, other administrators off by default.
 - Branding: logo (media library, SVG/PNG), accent colour into the existing `Palette`, three toggles; live login preview. Writes the existing `sawc_branding` option.
-- Done: stats from what was applied; next steps link to the Menu tab (fine-tune per role) and to dashboard widgets once that exists.
+- Done: stats from what was applied; next steps link to the Menu tab (fine-tune per role) and to dashboard widgets once that exists; the feedback-call card (decision 3).
 
 ### 4. Preview as a role
 - "See it as your client sees it" sets a short-lived user meta (`sawc_preview_role`) on the admin; while set, the menu and dashboard render with that role's profile and a banner with Exit preview.
@@ -93,14 +93,32 @@ sawc_setup = { state: "new" | "skipped" | "done", audience: "client" | "own", co
 - Tests: PHPUnit for apply/migration, Jest for the wizard state, a Playwright run in WordPress Playground through both paths on desktop and phone.
 - Update the website demo: start the visitor at the wizard or keep the current guided tour (decide after it is built).
 
-## Decisions needed before building
+## Decisions (agreed)
 
-1. **Can clients get back to the full menu?** Today every simplified user has a "Full WordPress menu" link. For client roles the design implies no. Recommendation: no link for client roles; keep it for the own-shop admin.
-2. **Hidden or blocked?** Hiding a menu item does not stop someone opening its URL. Recommendation: keep hiding only for this release, and say so in the copy ("hidden from the menu"); blocking URLs per role is a later feature.
-3. **Tips opt-in on the Done screen.** It needs a mailing service and a privacy note, and the plugin must send nothing without consent. Recommendation: leave it out of the first build, or post to an endpoint on simplified-admin.com once you choose the service.
-4. **Preview copy.** "This is exactly what your client sees" is not strictly true without switching users. Recommendation: "Previewing the Shop manager menu." Alternative: real user switching, which is much more work.
-5. **"Most common" badge** on "I'm building it for a client": keep it only if it is true for your users; otherwise drop it.
-6. **Dashboard widgets and the "Need help? Contact your web agency" card** (screen 07): not part of the wizard; plan them as the next feature, or include them now (adds a phase).
+1. **No "Full WordPress menu" link for client roles.** The own-shop admin keeps it. Built in phase 1 as `toggle_roles`.
+2. **Hide only.** The copy says "hidden from the menu". Blocking URLs per role is a later feature.
+3. **No tips opt-in. Instead, the Done screen offers a 15-minute feedback call in exchange for 50% off the lifetime deal.** This gets feedback in quickly. Details:
+   - A card on the Done screen (and on the dashboard setup checklist until dismissed): "Book a 15-minute call, tell us what you think, and get 50% off the lifetime deal."
+   - The button opens the booking page in a new tab. The plugin sends nothing and stores nothing, apart from a per-user "dismissed" flag.
+   - The booking URL and the offer text are filterable constants, so they can change without a release, and the card is easy to switch off.
+   - **Still needed:** the booking link (Calendly, Cal.com, or similar), the exact offer terms (how the 50% is given: a coupon code after the call, or a private checkout link), and an end date if there is one.
+4. **Preview banner:** "Previewing the Shop manager menu".
+5. **"Most common" badge:** drop it, unless usage data later shows it is true.
+6. **Dashboard widgets and the "Need help? Contact your web agency" card** (screen 07) are the next feature after onboarding.
+
+## Progress
+
+- **Phase 1 (menu engine) is done** on the local plugin branch `menu-engine`, commit a0c7841 (not pushed yet).
+  - Classes: `Presets`, `Profiles`, `Catalog`.
+  - Per-role profiles in `sawc_menu`.
+  - `toggle_roles`.
+  - Payments, Comments and Tools added to the spec.
+  - Menu inventory saved in `sawc_menu_catalog`.
+  - Old settings migrate lazily to classic profiles with the link, so existing sites see no change.
+- Checks run:
+  - 73 PHPUnit tests and phpcs pass.
+  - tsc, lint and build pass.
+  - In WordPress Playground: the old menu is unchanged. Shop preset with no link shows Dashboard, Orders, Products, Customers, Analytics, Pages, and the toggle URL is refused.
 
 ## Order and rough size
 
