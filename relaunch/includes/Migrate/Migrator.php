@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Moves the store: categories → global attributes → products → variations → images → links →
- * customers → orders (with their refunds and notes).
+ * customers → orders (with their refunds and notes) → coupons → reviews.
  * One batch per step() call, driven by the browser (AJAX) or WP-CLI, like the scan and the trial.
  * Every new thing goes into the ID map with the run's id, so it can be undone.
  */
@@ -410,13 +410,61 @@ class Migrator {
 			$s['page']++;
 			/* translators: 1: done, 2: total */
 			$s['label']    = sprintf( __( 'Orders: %1$d of %2$d', 'relaunch' ), $s['done']['orders'], $s['totals']['orders'] );
-			$s['progress'] = 58 + (int) ( 40 * $s['done']['orders'] / max( 1, $s['totals']['orders'] ) );
+			$s['progress'] = 58 + (int) ( 36 * $s['done']['orders'] / max( 1, $s['totals']['orders'] ) );
+			return $s;
+		}
+		return $this->next( $s, 'coupons', __( 'Coupons', 'relaunch' ), 94 );
+	}
+
+	private function step_coupons( array $s ) {
+		$res = $this->source->get( 'wc/v3/coupons', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'orderby' => 'id', 'order' => 'asc' ) );
+		$w   = new ExtrasWriter( $s['run_id'] );
+		foreach ( (array) $res['body'] as $c ) {
+			$w->coupon( $c );
+			$s['done']['coupons'] = ( $s['done']['coupons'] ?? 0 ) + 1;
+		}
+		$this->collect( $w );
+		$s['totals']['coupons'] = (int) $res['total'];
+		if ( $s['page'] < (int) $res['total_pages'] ) {
+			$s['page']++;
+			return $s;
+		}
+		return $this->next( $s, 'reviews', __( 'Reviews', 'relaunch' ), 96 );
+	}
+
+	private function step_reviews( array $s ) {
+		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'all', 'orderby' => 'id', 'order' => 'asc' ) );
+		$w   = new ExtrasWriter( $s['run_id'] );
+		$recount = array();
+		foreach ( (array) $res['body'] as $r ) {
+			$pid = $w->review( $r );
+			if ( $pid ) {
+				$recount[ $pid ] = true;
+			}
+			$s['done']['reviews'] = ( $s['done']['reviews'] ?? 0 ) + 1;
+		}
+		// Average rating and review count on each product, the way WooCommerce keeps them.
+		foreach ( array_keys( $recount ) as $pid ) {
+			$product = wc_get_product( $pid );
+			if ( $product ) {
+				$product->set_rating_counts( \WC_Comments::get_rating_counts_for_product( $product ) );
+				$product->set_average_rating( \WC_Comments::get_average_rating_for_product( $product ) );
+				$product->set_review_count( \WC_Comments::get_review_count_for_product( $product ) );
+				$product->save();
+			}
+		}
+		$this->collect( $w );
+		$s['totals']['reviews'] = (int) $res['total'];
+		if ( $s['page'] < (int) $res['total_pages'] ) {
+			$s['page']++;
+			$s['progress'] = 96 + (int) ( 3 * $s['done']['reviews'] / max( 1, $s['totals']['reviews'] ) );
 			return $s;
 		}
 		return $this->step_finish( $s );
 	}
 
-	private function collect( OrderWriter $w ) {
+	/** @param OrderWriter|ExtrasWriter $w */
+	private function collect( $w ) {
 		$this->order_counts[] = $w->counts;
 		$this->order_log      = array_merge( $this->order_log, $w->log );
 	}

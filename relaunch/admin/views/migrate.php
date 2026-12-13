@@ -78,6 +78,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 				<li><strong><?php echo $n( $trial['images'] ); ?></strong> <?php esc_html_e( 'images, downloaded once each (same file twice = one image)', 'relaunch' ); ?></li>
 				<li><strong><?php echo $n( $trial['categories_new'] ); ?></strong> <?php esc_html_e( 'new categories', 'relaunch' ); ?>, <strong><?php echo $n( $trial['terms_new'] ); ?></strong> <?php esc_html_e( 'new attribute terms', 'relaunch' ); ?></li>
 				<li><strong><?php echo $n( $trial['customers'] ); ?></strong> <?php esc_html_e( 'customers', 'relaunch' ); ?>, <strong><?php echo $n( $trial['orders'] ); ?></strong> <?php esc_html_e( 'orders with their refunds and notes', 'relaunch' ); ?> <span class="relaunch-muted"><?php esc_html_e( '(totals as they were; no stock or emails)', 'relaunch' ); ?></span></li>
+				<li><?php esc_html_e( 'Coupons with how often they were used, and product reviews with their ratings', 'relaunch' ); ?></li>
 			</ul>
 		<?php endif; ?>
 		<p class="relaunch-actions">
@@ -91,7 +92,7 @@ $mode = array( 'running' => 'resume', 'paused' => 'paused' )[ $status ] ?? '';
 // Progress per type for the current or last run.
 if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 	$c     = $state['counts'];
-	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'customers', 'orders', 'done' );
+	$steps = array( 'categories', 'attributes', 'products', 'variations', 'images', 'links', 'customers', 'orders', 'coupons', 'reviews', 'done' );
 	$at    = array_search( $state['step'], $steps, true );
 	$st    = function ( $step ) use ( $steps, $at, $status ) {
 		$i = array_search( $step, $steps, true );
@@ -115,6 +116,8 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 		array( __( 'Upsells, cross-sells, grouped', 'relaunch' ), 'links', __( 'Re-linked to the new IDs', 'relaunch' ) ),
 		array( __( 'Customers', 'relaunch' ), 'customers', sprintf( __( '%1$d of %2$d · %3$d new, %4$d matched by email', 'relaunch' ), $state['done']['customers'] ?? 0, $state['totals']['customers'] ?? 0, $num( 'customer', 'created' ), $num( 'customer', 'matched' ) ) ),
 		array( __( 'Orders', 'relaunch' ), 'orders', sprintf( __( '%1$d of %2$d · %3$d new, %4$d updated · %5$d refunds, %6$d notes', 'relaunch' ), $state['done']['orders'] ?? 0, $state['totals']['orders'] ?? 0, $num( 'order', 'created' ), $num( 'order', 'updated' ), $num( 'refund', 'created' ), $num( 'note', 'created' ) ) ),
+		array( __( 'Coupons', 'relaunch' ), 'coupons', sprintf( __( '%1$d new, %2$d updated, %3$d already here', 'relaunch' ), $num( 'coupon', 'created' ), $num( 'coupon', 'updated' ), $num( 'coupon', 'matched' ) ) ),
+		array( __( 'Reviews', 'relaunch' ), 'reviews', sprintf( __( '%1$d new, %2$d updated', 'relaunch' ), $num( 'review', 'created' ), $num( 'review', 'updated' ) ) ),
 	);
 	?>
 	<div class="relaunch-columns">
@@ -157,6 +160,12 @@ if ( $state && ! in_array( $status, array( 'undone' ), true ) ) :
 					'deleted_product'  => __( 'Order line kept as text (product not here)', 'relaunch' ),
 					'tax_rate_missing' => __( 'Tax rate not set up on this store', 'relaunch' ),
 					'order_failed'     => __( 'Order could not be saved', 'relaunch' ),
+					'coupon_exists'    => __( 'Coupon code already on this store, kept as it is', 'relaunch' ),
+					'coupon_failed'    => __( 'Coupon could not be saved', 'relaunch' ),
+					'coupon_category'  => __( 'Coupon category not on this store', 'relaunch' ),
+					'review_skipped'   => __( 'Review left out (product not here)', 'relaunch' ),
+					'review_failed'    => __( 'Review could not be saved', 'relaunch' ),
+					'image_failed'     => __( 'Image could not be saved', 'relaunch' ),
 				);
 				?>
 				<div class="relaunch-card">

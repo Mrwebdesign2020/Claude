@@ -50,7 +50,7 @@ class Check {
 	}
 
 	private static function blank() {
-		return array( 'products' => 0, 'variations' => 0, 'customers' => 0, 'orders' => 0, 'status' => array(), 'years' => array() );
+		return array( 'products' => 0, 'variations' => 0, 'customers' => 0, 'orders' => 0, 'coupons' => 0, 'coupon_uses' => 0, 'reviews' => 0, 'status' => array(), 'years' => array() );
 	}
 
 	public function step() {
@@ -88,6 +88,16 @@ class Check {
 		}
 		$res = $this->source->get( 'wc/v3/customers', array( 'per_page' => 1, 'role' => 'all' ) );
 		$s['old']['customers'] = (int) $res['total'];
+		$page = 1;
+		do {
+			$res = $this->source->get( 'wc/v3/coupons', array( 'per_page' => 100, 'page' => $page++, '_fields' => 'id,usage_count' ) );
+			$s['old']['coupons'] = (int) $res['total'];
+			foreach ( (array) $res['body'] as $c ) {
+				$s['old']['coupon_uses'] += (int) $c['usage_count'];
+			}
+		} while ( $page <= (int) $res['total_pages'] );
+		$res = $this->source->get( 'wc/v3/products/reviews', array( 'per_page' => 1, 'status' => 'all' ) );
+		$s['old']['reviews'] = (int) $res['total'];
 		return $this->next( $s, 'orders', __( 'Reading orders on the old store', 'relaunch' ), 20 );
 	}
 
@@ -121,6 +131,9 @@ class Check {
 			$s['new']['products']   = self::mapped_posts( 'product' );
 			$s['new']['variations'] = self::mapped_posts( 'variation' );
 			$s['new']['customers']  = self::mapped_users();
+			$s['new']['coupons']    = self::mapped_posts( 'coupon' );
+			$s['new']['coupon_uses'] = self::mapped_coupon_uses();
+			$s['new']['reviews']    = self::mapped_comments( 'review' );
 		}
 		// Moved orders are the ones in the ID map (wc_get_orders ignores meta_query, and the map
 		// works the same for both order storage types).
@@ -196,6 +209,16 @@ class Check {
 		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . IdMap::table() . " m JOIN {$wpdb->posts} p ON p.ID = m.new_id WHERE m.type = %s", $type ) ); // phpcs:ignore
 	}
 
+	private static function mapped_comments( $type ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . IdMap::table() . " m JOIN {$wpdb->comments} c ON c.comment_ID = m.new_id WHERE m.type = %s", $type ) ); // phpcs:ignore
+	}
+
+	private static function mapped_coupon_uses() {
+		global $wpdb;
+		return (int) $wpdb->get_var( 'SELECT COALESCE( SUM( pm.meta_value ), 0 ) FROM ' . IdMap::table() . " m JOIN {$wpdb->postmeta} pm ON pm.post_id = m.new_id AND pm.meta_key = 'usage_count' WHERE m.type = 'coupon'" ); // phpcs:ignore
+	}
+
 	private static function mapped_users() {
 		global $wpdb;
 		return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . IdMap::table() . " m JOIN {$wpdb->users} u ON u.ID = m.new_id WHERE m.type = 'customer'" ); // phpcs:ignore
@@ -213,6 +236,11 @@ class Check {
 		$row( 'totals', 'Variations', $old['variations'], $new['variations'] );
 		$row( 'totals', 'Customers', $old['customers'], $new['customers'] );
 		$row( 'totals', 'Orders', $old['orders'], $new['orders'] );
+		if ( isset( $old['coupons'] ) ) {
+			$row( 'totals', 'Coupons', $old['coupons'], $new['coupons'] );
+			$row( 'totals', 'Times coupons were used', $old['coupon_uses'], $new['coupon_uses'] );
+			$row( 'totals', 'Reviews', $old['reviews'], $new['reviews'] );
+		}
 		$statuses = array_unique( array_merge( array_keys( $old['status'] ), array_keys( $new['status'] ) ) );
 		sort( $statuses );
 		foreach ( $statuses as $st ) {

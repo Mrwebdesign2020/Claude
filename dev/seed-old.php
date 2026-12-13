@@ -435,6 +435,17 @@ foreach ( range( 1, 40 ) as $n ) {
 	update_comment_meta( $cid, 'rating', mt_rand( 3, 5 ) );
 }
 
+// Two reviews waiting for approval, and a coupon limited to some products and a category.
+foreach ( get_comments( array( 'type' => 'review', 'number' => 2, 'orderby' => 'comment_ID', 'order' => 'ASC' ) ) as $c ) {
+	wp_set_comment_status( $c->comment_ID, 'hold' );
+}
+$kerst = new WC_Coupon( 'KERST2024' );
+$kerst->set_product_ids( array_slice( $sellable, 0, 3 ) );
+$kerst->set_product_categories( array( $cats['Sale 2023'] ) );
+$kerst->set_date_expires( '2024-12-31' );
+$kerst->set_usage_limit( 100 );
+$kerst->save();
+
 // ---------- Things version 1 doesn't move (for the warnings) ----------
 global $wpdb;
 $wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}bvd_bezorgslots ( id BIGINT AUTO_INCREMENT PRIMARY KEY, order_id BIGINT, slot VARCHAR(40) )" );

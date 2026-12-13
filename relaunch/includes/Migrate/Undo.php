@@ -16,7 +16,7 @@ class Undo {
 	 * Children before parents: notes and refunds before their order, orders before the
 	 * customer, variations before products, terms before their attribute.
 	 */
-	const ORDER = array( 'note', 'refund', 'order', 'customer', 'variation', 'product', 'image', 'term', 'tag', 'cat', 'attribute' );
+	const ORDER = array( 'review', 'coupon', 'note', 'refund', 'order', 'customer', 'variation', 'product', 'image', 'term', 'tag', 'cat', 'attribute' );
 
 	public static function state() {
 		return get_option( self::OPTION, null );
@@ -103,7 +103,18 @@ class Undo {
 	private function delete( $type, $id ) {
 		switch ( $type ) {
 			case 'note':
-				return (bool) wp_delete_comment( $id, true );
+			case 'review':
+				$c = get_comment( $id );
+				if ( ! $c ) {
+					return false;
+				}
+				wp_delete_comment( $id, true );
+				if ( 'review' === $c->comment_type && wc_get_product( $c->comment_post_ID ) ) {
+					\WC_Comments::clear_transients( $c->comment_post_ID ); // recounts the product's rating
+				}
+				return true;
+			case 'coupon':
+				return (bool) wp_delete_post( $id, true );
 			case 'refund':
 			case 'order':
 				$o = wc_get_order( $id );
