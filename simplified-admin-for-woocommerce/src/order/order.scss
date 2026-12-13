@@ -715,9 +715,21 @@
 		gap: 6px 12px;
 		align-items: start;
 
-		> .sawc-oitem__image { grid-area: image; }
-		> .sawc-oitem__body { grid-area: body; }
-		> .sawc-oitem__price { grid-area: price; }
-		> .sawc-oitem__total { grid-area: total; text-align: right; }
+		> .sawc-oitem__image {
+			grid-area: image;
+		}
+
+		> .sawc-oitem__body {
+			grid-area: body;
+		}
+
+		> .sawc-oitem__price {
+			grid-area: price;
+		}
+
+		> .sawc-oitem__total {
+			grid-area: total;
+			text-align: right;
+		}
 	}
 }

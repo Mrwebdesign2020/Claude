@@ -368,20 +368,23 @@
 			flex: 1 0 100%;
 		}
 
-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_status,
-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_stock,
-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-price,
-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_total,
-		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_actions {
-			display: block;
-			// Line up under the title: checkbox column (63px) + title padding (10px).
-			padding: 0 10px 8px 73px;
-			border-top: 0;
-			width: auto;
-			text-align: left;
+		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td {
 
-			&::before {
-				display: none;
+			&.column-sawc_status,
+			&.column-sawc_stock,
+			&.column-price,
+			&.column-sawc_total,
+			&.column-sawc_actions {
+				display: block;
+				// Under the title: checkbox column 63px + title padding 10px.
+				padding: 0 10px 8px 73px;
+				border-top: 0;
+				width: auto;
+				text-align: left;
+
+				&::before {
+					display: none;
+				}
 			}
 		}
 

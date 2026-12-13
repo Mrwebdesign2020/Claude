@@ -99,9 +99,14 @@ export function VariationsTable( {
 	const [ groupBy, setGroupBy ] = useState< string >(
 		active[ 0 ]?.uid ?? ''
 	);
-	const [ collapsed, setCollapsed ] = useState< Record< string, boolean > >(
+	// Groups start closed; a group the person opens or closes keeps that choice.
+	const [ expanded, setExpanded ] = useState< Record< string, boolean > >(
 		{}
 	);
+
+	// A new search or filter starts fresh: matching groups open, and
+	// clearing it closes them again.
+	useEffect( () => setExpanded( {} ), [ search, filters, stock ] );
 
 	const groupAttribute =
 		active.find( ( a ) => a.uid === groupBy ) ??
@@ -165,6 +170,24 @@ export function VariationsTable( {
 				} ) )
 				.filter( ( g ) => g.rows.length )
 		: [ { value: null, rows: visible, all: variations } ];
+
+	// While searching or filtering, open the groups so the matches show.
+	const filtering =
+		search.trim() !== '' ||
+		stock !== '' ||
+		Object.values( filters ).some( Boolean );
+	const groupIsOpen = ( id: string, hasHeader: boolean ) => {
+		if ( ! hasHeader || groups.length === 1 ) {
+			return true;
+		}
+		return id in expanded ? expanded[ id ] : filtering;
+	};
+	const groupIds = groups.map( ( g ) => g.value?.key ?? '__all' );
+	const allOpen = groupIds.every( ( id ) => groupIsOpen( id, true ) );
+	const setAllOpen = ( open: boolean ) =>
+		setExpanded(
+			Object.fromEntries( groupIds.map( ( id ) => [ id, open ] ) )
+		);
 
 	const setGroupImage = ( rows: Variation[], label: string ) =>
 		openMediaPicker(
@@ -346,6 +369,23 @@ export function VariationsTable( {
 							</select>
 						</label>
 					) }
+					{ groupAttribute && groups.length > 1 && (
+						<button
+							type="button"
+							className="sawc-link-button sawc-groups-toggle"
+							onClick={ () => setAllOpen( ! allOpen ) }
+						>
+							{ allOpen
+								? __(
+										'Close all',
+										'simplified-admin-for-woocommerce'
+									)
+								: __(
+										'Open all',
+										'simplified-admin-for-woocommerce'
+									) }
+						</button>
+					) }
 				</div>
 			) }
 
@@ -409,7 +449,7 @@ export function VariationsTable( {
 
 				{ groups.map( ( group ) => {
 					const id = group.value?.key ?? '__all';
-					const isCollapsed = !! collapsed[ id ];
+					const isCollapsed = ! groupIsOpen( id, !! group.value );
 					const stockTotal = group.all.reduce(
 						( sum, v ) =>
 							sum + ( v.stock && v.stock > 0 ? v.stock : 0 ),
@@ -450,9 +490,9 @@ export function VariationsTable( {
 											className={ `sawc-group__toggle${ isCollapsed ? ' is-collapsed' : '' }` }
 											aria-expanded={ ! isCollapsed }
 											onClick={ () =>
-												setCollapsed( {
-													...collapsed,
-													[ id ]: ! isCollapsed,
+												setExpanded( {
+													...expanded,
+													[ id ]: isCollapsed,
 												} )
 											}
 										>
@@ -680,7 +720,13 @@ export function VariationsTable( {
 													</span>
 												</span>
 											</span>
-											<span role="cell" data-label={ __( 'Price', 'simplified-admin-for-woocommerce' ) }>
+											<span
+												role="cell"
+												data-label={ __(
+													'Price',
+													'simplified-admin-for-woocommerce'
+												) }
+											>
 												<MoneyInput
 													value={ v.regular_price }
 													currency={ currency }
@@ -700,7 +746,13 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell" data-label={ __( 'Sale price', 'simplified-admin-for-woocommerce' ) }>
+											<span
+												role="cell"
+												data-label={ __(
+													'Sale price',
+													'simplified-admin-for-woocommerce'
+												) }
+											>
 												<MoneyInput
 													value={ v.sale_price }
 													currency={ currency }
@@ -720,7 +772,13 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell" data-label={ __( 'SKU', 'simplified-admin-for-woocommerce' ) }>
+											<span
+												role="cell"
+												data-label={ __(
+													'SKU',
+													'simplified-admin-for-woocommerce'
+												) }
+											>
 												<input
 													className="sawc-cell-input"
 													value={ v.sku }
@@ -739,7 +797,13 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell" data-label={ __( 'Stock', 'simplified-admin-for-woocommerce' ) }>
+											<span
+												role="cell"
+												data-label={ __(
+													'Stock',
+													'simplified-admin-for-woocommerce'
+												) }
+											>
 												<StockInput
 													value={ v.stock }
 													label={ sprintf(
@@ -757,7 +821,13 @@ export function VariationsTable( {
 													}
 												/>
 											</span>
-											<span role="cell" data-label={ __( 'Status', 'simplified-admin-for-woocommerce' ) }>
+											<span
+												role="cell"
+												data-label={ __(
+													'Status',
+													'simplified-admin-for-woocommerce'
+												) }
+											>
 												{ v.enabled ? (
 													<span
 														className={ `sawc-badge sawc-badge--${ STATUS[ state ].tone }` }
@@ -778,7 +848,10 @@ export function VariationsTable( {
 													</span>
 												) }
 											</span>
-											<span role="cell" className="sawc-row__menu">
+											<span
+												role="cell"
+												className="sawc-row__menu"
+											>
 												<RowMenu
 													variation={ v }
 													title={ title }

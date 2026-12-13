@@ -560,6 +560,11 @@
 	}
 }
 
+.sawc-groups-toggle {
+	font-size: 13px;
+	white-space: nowrap;
+}
+
 // Table.
 
 $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(90px, 1.1fr) 56px minmax(92px, auto) 28px;
@@ -1395,14 +1400,39 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
 		padding-top: 12px;
 		padding-bottom: 14px;
 
-		> :nth-child(1) { grid-area: check; align-self: center; }
-		> :nth-child(2) { grid-area: variation; }
-		> :nth-child(3) { grid-area: price; }
-		> :nth-child(4) { grid-area: sale; }
-		> :nth-child(5) { grid-area: sku; }
-		> :nth-child(6) { grid-area: stock; }
-		> :nth-child(7) { grid-area: status; }
-		> :nth-child(8) { grid-area: menu; align-self: center; }
+		> :nth-child(1) {
+			grid-area: check;
+			align-self: center;
+		}
+
+		> :nth-child(2) {
+			grid-area: variation;
+		}
+
+		> :nth-child(3) {
+			grid-area: price;
+		}
+
+		> :nth-child(4) {
+			grid-area: sale;
+		}
+
+		> :nth-child(5) {
+			grid-area: sku;
+		}
+
+		> :nth-child(6) {
+			grid-area: stock;
+		}
+
+		> :nth-child(7) {
+			grid-area: status;
+		}
+
+		> :nth-child(8) {
+			grid-area: menu;
+			align-self: center;
+		}
 
 		> [data-label]::before {
 			content: attr(data-label);
@@ -1442,8 +1472,9 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
 	}
 }
 
-// Phone: bulk-edit popovers open as a bottom sheet so they never run off the card.
+// Phone: bulk-edit popovers open as a bottom sheet, never off the card.
 @media (max-width: 640px) {
+
 	.sawc-popover,
 	.sawc-popover--start,
 	.sawc-popover--end {
