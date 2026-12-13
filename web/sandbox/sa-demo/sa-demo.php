@@ -201,7 +201,7 @@ add_action(
 			.sa-demo__cta { display: block; padding: 12px; border-radius: 999px; background: #16181d; color: #fff !important; text-align: center; font-weight: 600; text-decoration: none; }
 			.sa-demo__cta:hover { background: #2c3038; }
 			.sa-demo__back { display: block; margin-top: 10px; text-align: center; font-size: 13px; color: #50575e; }
-			@media (max-width: 782px) { .sa-demo { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); } }
+			@media (max-width: 782px) { .sa-demo { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); } #wpbody-content { padding-bottom: 96px; } body:has(.sawc-popover) .sa-demo { display: none; } }
 		</style>
 		<script>
 			( function () {

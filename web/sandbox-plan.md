@@ -117,3 +117,19 @@ The `/demo/` page (draft, page 97) explains the demo and links to it.
 - "Try the demo" (outline button, links to `/demo/`) added to the hero of Home, Features and
   For agencies (next to "Talk to us"). Speed Optimizer cache purged.
 - Checked on desktop and phone: all four pages load, the buttons show, no JS errors.
+
+## Phone layout (13 Dec 2026)
+
+The demo's four steps now work on a phone (tested at iPhone 13 size, 0/4 to 4/4, no errors).
+
+Plugin changes (in `web/sandbox/plugin-mobile.patch`, built into the demo zip; not yet on the plugin branch):
+- Variations: each row becomes a small card with labelled Price, Sale price, SKU, Stock and Status fields; inputs are full width, 40px tall and 16px text, so phones don't zoom in.
+- Bulk edit: the popups (Set price and the rest) open as a bottom sheet instead of running off the card.
+- Products and Orders lists: the title gets its own line, and status, stock, price, total and the Complete button show under each row.
+- Order screen: item rows keep image, name, price and total readable.
+
+Demo changes:
+- The "Demo store" pill sits in the corner and hides while a bulk-edit popup is open.
+- Seed: past orders no longer leave a variation with negative stock.
+
+Note: the demo plugin zip is now v0.11.2 plus this patch. Replace it with the beta build when that lands.

@@ -328,7 +328,8 @@ $shirt->set_attributes( $attributes );
 $shirt_id = $shirt->save();
 // Stock per variation: mostly healthy, a few low (Ink / L) and one sold out.
 $stock = array( 'Sand-M' => 24, 'Ink-L' => 2, 'Teal-S' => 5, 'Berry-XL' => 1, 'Mist-XXL' => 0 );
-$i     = 0;
+$i       = 0;
+$planned = array();
 foreach ( $colors as $c => $hex ) {
 	foreach ( $sizes as $s ) {
 		$variation = new WC_Product_Variation();
@@ -342,11 +343,12 @@ foreach ( $colors as $c => $hex ) {
 		$variation->set_regular_price( '49' );
 		$variation->set_sku( 'LS-' . strtoupper( $c ) . '-' . $s );
 		$variation->set_manage_stock( true );
-		$variation->set_stock_quantity( $stock[ $c . '-' . $s ] ?? 6 + ( $i * 5 ) % 13 );
+		$qty = $stock[ $c . '-' . $s ] ?? 6 + ( $i * 5 ) % 13;
+		$variation->set_stock_quantity( $qty );
 		if ( $photos[ $c ] ) {
 			$variation->set_image_id( $photos[ $c ] );
 		}
-		$variation->save();
+		$planned[ $variation->save() ] = $qty;
 		++$i;
 	}
 }
@@ -374,7 +376,20 @@ $coupon->save();
 $demo();
 $orders();
 
-// The demo checklist compares stock against these values (after the demo orders took theirs).
+// The past orders took stock; put the shirt back to the levels the pictures show,
+// and never leave anything below zero.
+foreach ( $planned as $vid => $qty ) {
+	wc_update_product_stock( $vid, $qty, 'set' );
+}
+foreach ( wc_get_products( array( 'limit' => -1, 'type' => array( 'simple', 'variation' ), 'return' => 'ids' ) ) as $pid ) {
+	$item = wc_get_product( $pid );
+	if ( $item && $item->managing_stock() && $item->get_stock_quantity() < 0 ) {
+		wc_update_product_stock( $item, 0, 'set' );
+	}
+}
+WC_Product_Variable::sync( $shirt_id );
+
+// The demo checklist compares stock against these values.
 $start = array();
 foreach ( wc_get_product( $shirt_id )->get_children() as $vid ) {
 	$start[ $vid ] = (int) wc_get_product( $vid )->get_stock_quantity();

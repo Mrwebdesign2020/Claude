@@ -1,0 +1,215 @@
+diff --git a/simplified-admin-for-woocommerce/src/order/order.scss b/simplified-admin-for-woocommerce/src/order/order.scss
+index dc390b3..5e6af14 100644
+--- a/simplified-admin-for-woocommerce/src/order/order.scss
++++ b/simplified-admin-for-woocommerce/src/order/order.scss
+@@ -703,3 +703,21 @@
+ .sawc-switch-editor {
+ 	margin: 8px 0;
+ }
++
++// Phones: the item name gets the full width, price and total go below it.
++@media (max-width: 600px) {
++
++	.sawc-oitem {
++		grid-template-columns: 48px minmax(0, 1fr) auto;
++		grid-template-areas:
++			"image body body"
++			"image price total";
++		gap: 6px 12px;
++		align-items: start;
++
++		> .sawc-oitem__image { grid-area: image; }
++		> .sawc-oitem__body { grid-area: body; }
++		> .sawc-oitem__price { grid-area: price; }
++		> .sawc-oitem__total { grid-area: total; text-align: right; }
++	}
++}
+diff --git a/simplified-admin-for-woocommerce/src/styles/_list-table.scss b/simplified-admin-for-woocommerce/src/styles/_list-table.scss
+index 5fbb59e..8c005cf 100644
+--- a/simplified-admin-for-woocommerce/src/styles/_list-table.scss
++++ b/simplified-admin-for-woocommerce/src/styles/_list-table.scss
+@@ -360,4 +360,30 @@
+ 		}
+ 	}
+ 
++
++	// Phones: title on its own line, and the columns that matter under each row.
++	@media (max-width: 782px) {
++
++		.wrap > .wp-heading-inline {
++			flex: 1 0 100%;
++		}
++
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_status,
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_stock,
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-price,
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_total,
++		.wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary ~ td.column-sawc_actions {
++			display: block;
++			// Line up under the title: checkbox column (63px) + title padding (10px).
++			padding: 0 10px 8px 73px;
++			border-top: 0;
++			width: auto;
++			text-align: left;
++
++			&::before {
++				display: none;
++			}
++		}
++
++	}
+ }
+diff --git a/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx b/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
+index f88c3ae..91f2375 100644
+--- a/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
++++ b/simplified-admin-for-woocommerce/src/variations/VariationsTable.tsx
+@@ -680,7 +680,7 @@ export function VariationsTable( {
+ 													</span>
+ 												</span>
+ 											</span>
+-											<span role="cell">
++											<span role="cell" data-label={ __( 'Price', 'simplified-admin-for-woocommerce' ) }>
+ 												<MoneyInput
+ 													value={ v.regular_price }
+ 													currency={ currency }
+@@ -700,7 +700,7 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell">
++											<span role="cell" data-label={ __( 'Sale price', 'simplified-admin-for-woocommerce' ) }>
+ 												<MoneyInput
+ 													value={ v.sale_price }
+ 													currency={ currency }
+@@ -720,7 +720,7 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell">
++											<span role="cell" data-label={ __( 'SKU', 'simplified-admin-for-woocommerce' ) }>
+ 												<input
+ 													className="sawc-cell-input"
+ 													value={ v.sku }
+@@ -739,7 +739,7 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell">
++											<span role="cell" data-label={ __( 'Stock', 'simplified-admin-for-woocommerce' ) }>
+ 												<StockInput
+ 													value={ v.stock }
+ 													label={ sprintf(
+@@ -757,7 +757,7 @@ export function VariationsTable( {
+ 													}
+ 												/>
+ 											</span>
+-											<span role="cell">
++											<span role="cell" data-label={ __( 'Status', 'simplified-admin-for-woocommerce' ) }>
+ 												{ v.enabled ? (
+ 													<span
+ 														className={ `sawc-badge sawc-badge--${ STATUS[ state ].tone }` }
+@@ -778,7 +778,7 @@ export function VariationsTable( {
+ 													</span>
+ 												) }
+ 											</span>
+-											<span role="cell">
++											<span role="cell" className="sawc-row__menu">
+ 												<RowMenu
+ 													variation={ v }
+ 													title={ title }
+diff --git a/simplified-admin-for-woocommerce/src/variations/variations.scss b/simplified-admin-for-woocommerce/src/variations/variations.scss
+index c82858c..c3d2208 100644
+--- a/simplified-admin-for-woocommerce/src/variations/variations.scss
++++ b/simplified-admin-for-woocommerce/src/variations/variations.scss
+@@ -1371,3 +1371,91 @@ $columns: 18px minmax(150px, 1.6fr) minmax(80px, 1fr) minmax(80px, 1fr) minmax(9
+ 	font-size: 12px;
+ 	line-height: 1.4;
+ }
++
++// Phones: each variation becomes a small card with labelled fields.
++@media (max-width: 640px) {
++
++	.sawc-table__head {
++		grid-template-columns: 18px 1fr;
++
++		> :nth-child(n + 3) {
++			display: none;
++		}
++	}
++
++	.sawc-row {
++		grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr) 28px;
++		grid-template-areas:
++			"check variation variation menu"
++			". price sale ."
++			". sku stock ."
++			". status status .";
++		gap: 10px 10px;
++		align-items: start;
++		padding-top: 12px;
++		padding-bottom: 14px;
++
++		> :nth-child(1) { grid-area: check; align-self: center; }
++		> :nth-child(2) { grid-area: variation; }
++		> :nth-child(3) { grid-area: price; }
++		> :nth-child(4) { grid-area: sale; }
++		> :nth-child(5) { grid-area: sku; }
++		> :nth-child(6) { grid-area: stock; }
++		> :nth-child(7) { grid-area: status; }
++		> :nth-child(8) { grid-area: menu; align-self: center; }
++
++		> [data-label]::before {
++			content: attr(data-label);
++			display: block;
++			margin-bottom: 4px;
++			color: var(--sawc-text-secondary);
++			font-size: 12px;
++			font-weight: 500;
++		}
++
++		> :nth-child(7)::before {
++			display: none;
++		}
++	}
++
++	.sawc-row__details {
++		white-space: normal;
++	}
++
++	.sawc-row .sawc-money,
++	.sawc-row .sawc-cell-input {
++		width: 100%;
++	}
++
++	.sawc-cell-input {
++		min-height: 40px;
++		font-size: 16px !important; // No zoom on focus in iOS Safari.
++	}
++
++	.sawc-group__image {
++		margin-left: 0;
++	}
++
++	.sawc-variants-section__header {
++		flex-wrap: wrap;
++		gap: 8px;
++	}
++}
++
++// Phone: bulk-edit popovers open as a bottom sheet so they never run off the card.
++@media (max-width: 640px) {
++	.sawc-popover,
++	.sawc-popover--start,
++	.sawc-popover--end {
++		position: fixed;
++		top: auto;
++		right: 12px;
++		bottom: 12px;
++		left: 12px;
++		z-index: 100000;
++		width: auto;
++		max-height: calc(100vh - 96px);
++		overflow-y: auto;
++		box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.2);
++	}
++}
