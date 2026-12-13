@@ -433,3 +433,24 @@ Decided on 13 December 2026:
   - TBT is 0 ms and CLS is 0 on all three.
   - SEO is low only because the pages are still private (`noindex`). Re-run after launch.
 - **Not tested:** sending the forms, because that creates entries and emails. After launch, send one test through Support and check that the email arrives.
+
+### Step 8: live (done, 13 December 2026)
+
+The owner chose to publish without a SiteGround backup, because the site had no visitors yet.
+
+- All 13 pages changed from private to published: 13, 57, 58, 65, 66, 67, 69, 70, 71, 72, 73, 74, 75.
+- Front page set to a static page: `show_on_front=page`, `page_on_front=13`.
+- The draft was published as the theme `simplified-admin` and activated. Ipsum stays installed, so rolling back is `theme activate ipsum` (the pages would need to go back to private too).
+- Checked without the preview token:
+  - Every page returns 200 and loads the new theme, with no preview banner.
+  - Rank Math prints `index, follow` on pages and `noindex` on the 404 page.
+  - `/sitemap_index.xml`, `/page-sitemap.xml` and `/robots.txt` return 200.
+  - The waitlist dialog opens from "Get it free" on the homepage.
+- Speed Optimizer (sg-cachepress) activation was requested and is waiting for the owner's approval link. After it is activated, purge the cache.
+
+Still to do before real launch traffic:
+
+- Replace the placeholder content: changelog and compatibility samples, legal text, support response times.
+- Send one test submission per form and check the notification emails arrive.
+- Add GA4 by setting the option `simplified_admin_ga4_id`; the consent banner turns on by itself.
+- Connect Freemius checkout to the plan buttons.
