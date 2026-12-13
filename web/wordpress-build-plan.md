@@ -454,3 +454,20 @@ Still to do before real launch traffic:
 - Send one test submission per form and check the notification emails arrive.
 - Add GA4 by setting the option `simplified_admin_ga4_id`; the consent banner turns on by itself.
 - Connect Freemius checkout to the plan buttons.
+
+### Step 9: mobile menu, micro-animations, mobile illustrations (done, live 13 December 2026)
+
+- **Mobile menu** (below 600px): a full-screen sheet built on the core navigation overlay, so the focus trap and Escape key still work.
+  - Logo at the top left, round close button, large links with arrows, and the current page in teal (`aria-current` is set by site.js).
+  - A full-width "Get it free" link (`.sa-nav-cta`) closes the sheet and opens the waitlist.
+  - Small links to Compatibility, Changelog and Support (`.sa-nav-sub`). These extra items are hidden on desktop.
+  - The sheet fades in with its items one after another and fades out on close. The menu button is round and sits at the far right.
+- **Micro-animations**, all only with `prefers-reduced-motion: no-preference`:
+  - site.js tags content blocks `.sa-r`, and they rise in when they scroll into view. The check is vertical only, so slider cards show with their row and hidden tab panels show after a tap. The CSS uses `translate`, so existing transforms keep working.
+  - Buttons lift on hover and shrink when pressed; cards lift on hover.
+  - The header slims down and gets a soft shadow once the page scrolls.
+  - The waitlist backdrop fades in.
+- **Sticky header fixed**: the sticky rule now applies to `header.wp-block-template-part`. On `.sa-header` it never stuck, because its parent is exactly as tall as it is.
+- **Hero illustrations on phones**: `.sa-stage img` now shows the whole picture instead of a 180% crop.
+- Checked 11 pages at 390px and 1440px: no JS errors, no sideways scroll, all animated content ends up visible, the header stays at the top, and the menu and waitlist both work.
+- Rollback: `theme restore-backup simplified-admin`.
