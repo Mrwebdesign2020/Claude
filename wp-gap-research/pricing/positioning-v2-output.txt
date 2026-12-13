@@ -1,0 +1,22 @@
+Assumptions: 100 accounts, segment mix as before, 5% of revenue refunded under the guarantee.
+
+Old spec prices (79/179/399), pay per migration, no refunds
+  freelancer     1.5 relaunches/yr  pays ~EUR 180/yr
+  small agency     4 relaunches/yr  pays ~EUR 584/yr
+  mid agency      12 relaunches/yr  pays ~EUR 2,004/yr
+  Year 1: EUR 61,520   Years 1+2: EUR 100,055
+  Paying accounts needed for EUR 60k in year 1: 98
+
+v2 launch (149/349/749)
+  freelancer     1.5 relaunches/yr  pays ~EUR 326/yr
+  small agency     4 relaunches/yr  pays ~EUR 1,060/yr
+  mid agency      12 relaunches/yr  pays ~EUR 3,067/yr
+  Year 1: EUR 103,092   Years 1+2: EUR 167,466
+  Paying accounts needed for EUR 60k in year 1: 58
+
+v2 high test (249/549/1190)
+  freelancer     1.5 relaunches/yr  pays ~EUR 529/yr
+  small agency     4 relaunches/yr  pays ~EUR 1,425/yr
+  mid agency      12 relaunches/yr  pays ~EUR 4,676/yr
+  Year 1: EUR 150,929   Years 1+2: EUR 244,903
+  Paying accounts needed for EUR 60k in year 1: 40
