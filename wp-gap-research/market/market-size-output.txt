@@ -1,0 +1,17 @@
+Live WooCommerce stores: 4,302,967; with 100+ products: 970,758 (22.6%); with 250+: 601,524
+Leaving Woo: ~177,776/yr (4.1% of stores); joining: ~109,372/yr
+
+TOP-DOWN: agency-led WooCommerce relaunches into a new install, per year
+  low     601,524 stores / 4.0 yrs x 80% stay x 25% new install x 50% agency =   15,038 worldwide   NL ~  363
+  base    970,758 stores / 3.0 yrs x 85% stay x 40% new install x 65% agency =   71,513 worldwide   NL ~1,728
+  high    970,758 stores / 2.5 yrs x 90% stay x 50% new install x 80% agency =  139,789 worldwide   NL ~3,379
+
+BOTTOM-UP: Woo relaunches per agency per year (from The Admin Bar 2026 survey)
+  eCommerce-offering, median                12.7 projects -> generalist 0.5 | typical 0.8 | Woo specialist 1.5
+  eCommerce-offering, p90                   44.0 projects -> generalist 1.8 | typical 2.6 | Woo specialist 5.3
+  eCommerce-offering, team of 3+, median    17.7 projects -> generalist 0.7 | typical 1.1 | Woo specialist 2.1
+
+Average relaunch at v2 prices: EUR 279. EUR 60,000 a year needs 215 paid relaunches:
+  low   = 1.43% of all agency-led Woo relaunches worldwide
+  base  = 0.30% of all agency-led Woo relaunches worldwide
+  high  = 0.15% of all agency-led Woo relaunches worldwide
