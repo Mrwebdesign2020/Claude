@@ -82,8 +82,31 @@ Only needed if a paid add-on comes whose code should not be public, or to show s
 - rate limits
 - a reset timer in the banner
 
-## Decisions needed
+## Decisions (13 Dec 2026)
 
-1. **Is v0.11.2 the version to show,** or wait for a newer build after the beta?
-2. **Demo content:** option A (as it is) or B (match the Linen shirt pictures)?
-3. **For agencies:** should "Try the demo" replace "Talk to us", or sit next to it?
+1. **Version:** show v0.11.2 for now. Replace the zip in `web/sandbox/` after the beta.
+2. **Demo content:** match the website pictures (option B). The Linen shirt has 30 variations
+   (6 colours x 5 sizes) at €49, with a colour photo for each colour.
+3. **For agencies:** "Try the demo" sits next to "Talk to us".
+
+## Built (13 Dec 2026)
+
+Files in `web/sandbox/`:
+
+- `blueprint.json`: installs WooCommerce, the plugin and the demo add-on, seeds the store,
+  logs in as `shopmanager` and opens the Linen shirt.
+- `simplified-admin-for-woocommerce.zip`: v0.11.2, built from the plugin branch.
+- `sa-demo/` and `sa-demo.zip`: the demo add-on.
+  - `seed.php`: the plugin's `bin/seed.php`, changed to match the pictures.
+  - `sa-demo.php`: the corner panel (Simple view / Standard view switch, a four-step
+    checklist that ticks off from the store's own data, "Get it free"). It also adds
+    `FIND_IN_SET` to SQLite, so the dashboard shows real sales.
+
+The link: `https://playground.wordpress.net/?mode=seamless&blueprint-url=` + the raw GitHub
+URL of `blueprint.json`, url-encoded. The files are served from this repo's branch for now;
+move them to `main` or to simplified-admin.com before the link is shared widely.
+
+Tested in a local Playground: the store builds, the panel starts at 0/4, all four steps tick
+off, the dashboard shows €2,035.60 over 30 days, no JS errors, and the panel works on a phone.
+
+The `/demo/` page (draft, page 97) explains the demo and links to it.

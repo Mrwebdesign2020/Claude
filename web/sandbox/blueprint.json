@@ -1,5 +1,10 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Simplified Admin for WooCommerce demo",
+    "description": "A small clothing store with Simplified Admin, as on simplified-admin.com.",
+    "author": "simplified-admin"
+  },
   "preferredVersions": {
     "php": "8.2",
     "wp": "latest"
@@ -7,7 +12,7 @@
   "features": {
     "networking": true
   },
-  "landingPage": "/wp-admin/edit.php?post_type=product",
+  "landingPage": "/wp-admin/?sa_demo_start=1",
   "steps": [
     {
       "step": "defineWpConfigConsts",
@@ -26,20 +31,19 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://simplified-admin.com/sandbox/simplified-admin-for-woocommerce.zip"
+        "url": "https://raw.githubusercontent.com/Mrwebdesign2020/Claude/claude/determined-allen-deu31i/web/sandbox/simplified-admin-for-woocommerce.zip"
       }
     },
     {
-      "step": "writeFile",
-      "path": "/wordpress/seed.php",
-      "data": {
+      "step": "installPlugin",
+      "pluginData": {
         "resource": "url",
-        "url": "https://simplified-admin.com/sandbox/seed.php"
+        "url": "https://raw.githubusercontent.com/Mrwebdesign2020/Claude/claude/determined-allen-deu31i/web/sandbox/sa-demo.zip"
       }
     },
     {
       "step": "wp-cli",
-      "command": "wp eval-file /wordpress/seed.php"
+      "command": "wp eval-file wp-content/plugins/sa-demo/seed.php"
     },
     {
       "step": "wp-cli",
@@ -50,9 +54,5 @@
       "username": "shopmanager",
       "password": "password"
     }
-  ],
-  "meta": {
-    "title": "Simplified Admin for WooCommerce demo",
-    "description": "Studio Basics demo store with Simplified Admin. Draft: file URLs are placeholders until the files are hosted on simplified-admin.com."
-  }
+  ]
 }
