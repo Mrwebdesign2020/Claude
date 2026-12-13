@@ -124,3 +124,11 @@
 	.relaunch-side { flex-basis: auto; width: 100%; }
 	.relaunch-summary { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Migrate */
+.relaunch-plan { margin: 0 0 12px; }
+.relaunch-plan li { margin-bottom: 6px; }
+.relaunch-table tr.is-later td { color: #8c8f94; }
+.relaunch-right { text-align: right; }
+.relaunch-runs code, .relaunch-card h2 code { font-size: 12px; background: #f0f0f1; padding: 1px 6px; border-radius: 3px; }
+.relaunch .button-link.relaunch-link-danger { color: #b32d2e; margin: 0; }

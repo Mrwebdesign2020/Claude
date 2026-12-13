@@ -134,5 +134,9 @@ $badges = array(
 	<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=relaunch_trial_csv' ), 'relaunch_trial_csv' ) ); ?>"><?php esc_html_e( 'Download problems (CSV)', 'relaunch' ); ?></a>
 	<button type="button" class="button" data-relaunch-job-restart="trial"><?php esc_html_e( 'Run the trial again', 'relaunch' ); ?></button>
 	<a class="button" href="<?php echo esc_url( Admin::url( 'mapping' ) ); ?>"><?php esc_html_e( 'Back to mapping', 'relaunch' ); ?></a>
-	<button type="button" class="button button-primary" disabled title="<?php esc_attr_e( 'Comes in the next build', 'relaunch' ); ?>"><?php esc_html_e( 'Start migration', 'relaunch' ); ?></button>
+	<?php if ( $count_by['error'] || $stale ) : ?>
+		<button type="button" class="button button-primary" disabled title="<?php esc_attr_e( 'Fix the blocking problems and run the trial again first', 'relaunch' ); ?>"><?php esc_html_e( 'Continue to migration', 'relaunch' ); ?></button>
+	<?php else : ?>
+		<a class="button button-primary" href="<?php echo esc_url( Admin::url( 'migrate' ) ); ?>"><?php esc_html_e( 'Continue to migration', 'relaunch' ); ?></a>
+	<?php endif; ?>
 </p>

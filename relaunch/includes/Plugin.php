@@ -18,12 +18,25 @@ class Plugin {
 			);
 			return;
 		}
+		Migrate\IdMap::install();
+		// Safety rule: no emails leave the new store while a migration is running or paused.
+		if ( Migrate\Migrator::is_active() ) {
+			add_filter( 'pre_wp_mail', array( __CLASS__, 'block_mail' ), 999 );
+		}
 		if ( is_admin() ) {
 			( new Admin\Admin() )->register();
 		}
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'relaunch', Cli\Commands::class );
 		}
+	}
+
+	/**
+	 * Swallows an email during a run and counts it, so the screen can say what was held back.
+	 */
+	public static function block_mail( $short ) {
+		update_option( 'relaunch_mail_blocked', (int) get_option( 'relaunch_mail_blocked', 0 ) + 1, false );
+		return false;
 	}
 
 	/**

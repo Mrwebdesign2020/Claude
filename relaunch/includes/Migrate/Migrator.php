@@ -1,0 +1,388 @@
+<?php
+namespace Relaunch\Migrate;
+
+use Relaunch\Connection;
+use Relaunch\Mapping\Mapper;
+use Relaunch\Mapping\Mapping;
+use Relaunch\Mapping\Targets;
+use Relaunch\Scan\Scanner;
+use Relaunch\Source\SourceException;
+use Relaunch\Source\SourceInterface;
+use Relaunch\Trial\TrialRun;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Moves the products: categories → global attributes → products → variations → images → links.
+ * One batch per step() call, driven by the browser (AJAX) or WP-CLI, like the scan and the trial.
+ * Every new thing goes into the ID map with the run's id, so it can be undone.
+ */
+class Migrator {
+
+	const OPTION   = 'relaunch_migrate';
+	const RUNS     = 'relaunch_runs';
+	const PER_PAGE = 25;
+	const VAR_BATCH = 5;
+	const IMG_BATCH = 8;
+	const MAX_LOG  = 50; // examples kept per type; the count is always complete
+
+	/** @var SourceInterface */
+	private $source;
+
+	public function __construct( SourceInterface $source ) {
+		$this->source = $source;
+	}
+
+	public static function state() {
+		return get_option( self::OPTION, null );
+	}
+
+	public static function report() {
+		$s = self::state();
+		return $s && 'done' === $s['status'] ? $s : null;
+	}
+
+	public static function is_active() {
+		$s = self::state();
+		return $s && in_array( $s['status'], array( 'running', 'paused' ), true );
+	}
+
+	/** Runs, newest first. */
+	public static function runs() {
+		return (array) get_option( self::RUNS, array() );
+	}
+
+	private static function save_run( array $run ) {
+		$runs                 = self::runs();
+		$runs[ $run['id'] ]   = $run;
+		uasort( $runs, function ( $a, $b ) {
+			return $b['started_at'] - $a['started_at'];
+		} );
+		update_option( self::RUNS, $runs, false );
+	}
+
+	public static function update_run( $id, array $changes ) {
+		$runs = self::runs();
+		if ( isset( $runs[ $id ] ) ) {
+			$runs[ $id ] = array_merge( $runs[ $id ], $changes );
+			update_option( self::RUNS, $runs, false );
+		}
+	}
+
+	/**
+	 * Why a run can't start yet, or '' when it can.
+	 */
+	public static function blocker() {
+		if ( ! Scanner::report() ) {
+			return __( 'Scan the old store first.', 'relaunch' );
+		}
+		if ( ! is_array( get_option( Mapping::OPTION ) ) ) {
+			return __( 'Save the mapping first.', 'relaunch' );
+		}
+		$trial = TrialRun::report();
+		if ( ! $trial ) {
+			return __( 'Run the trial first.', 'relaunch' );
+		}
+		if ( $trial['mapping_hash'] !== Mapping::hash( Mapping::get() ) ) {
+			return __( 'The mapping changed after the last trial. Run the trial again.', 'relaunch' );
+		}
+		if ( $trial['errors'] ) {
+			return __( 'The last trial found blocking problems. Fix them and run the trial again.', 'relaunch' );
+		}
+		if ( self::is_active() ) {
+			return __( 'A run is already going.', 'relaunch' );
+		}
+		if ( Undo::is_active() ) {
+			return __( 'An undo is still going.', 'relaunch' );
+		}
+		return '';
+	}
+
+	public function start() {
+		$why = self::blocker();
+		if ( $why ) {
+			throw new \RuntimeException( $why );
+		}
+		IdMap::install();
+		$id    = 'r' . gmdate( 'ymd-His' );
+		$state = array(
+			'status'       => 'running',
+			'run_id'       => $id,
+			'started_at'   => time(),
+			'step'         => 'categories',
+			'page'         => 1,
+			'label'        => __( 'Categories', 'relaunch' ),
+			'progress'     => 0,
+			'totals'       => array( 'products' => 0, 'variable' => 0 ),
+			'done'         => array( 'products' => 0, 'variations' => 0, 'images' => 0 ),
+			'cat_ids'      => array(),
+			'taxonomies'   => array(),
+			'variable'     => array(), // old product id => [new id, lookup]
+			'images'       => array(), // queue of [new post id, is variation, images[], label]
+			'images_total' => 0,
+			'links'        => array(), // new id => [upsell old ids, cross-sell old ids, grouped old ids]
+			'skus'         => array(),
+			'counts'       => array(),
+			'log'          => array(),
+			'log_counts'   => array(),
+		);
+		self::save_run(
+			array(
+				'id'         => $id,
+				'started_at' => time(),
+				'status'     => 'running',
+				'counts'     => array(),
+				'by'         => get_current_user_id(),
+			)
+		);
+		$this->save( $state );
+		return $state;
+	}
+
+	public function pause() {
+		$s = self::state();
+		if ( $s && 'running' === $s['status'] ) {
+			$s['status'] = 'paused';
+			$s['label']  = __( 'Paused', 'relaunch' );
+			$this->save( $s );
+			self::update_run( $s['run_id'], array( 'status' => 'paused' ) );
+		}
+		return $s;
+	}
+
+	public function resume() {
+		$s = self::state();
+		if ( $s && 'paused' === $s['status'] ) {
+			$s['status'] = 'running';
+			$this->save( $s );
+			self::update_run( $s['run_id'], array( 'status' => 'running' ) );
+		}
+		return $s;
+	}
+
+	public function step() {
+		$s = self::state();
+		if ( ! $s || 'running' !== $s['status'] ) {
+			return $s;
+		}
+		wp_raise_memory_limit( 'admin' );
+		$mapping = Mapping::get();
+		$report  = Scanner::report();
+		$mapper  = new Mapper( $mapping, Targets::attributes(), Targets::categories(), $report['category_list'] ?? array() );
+		$conn    = Connection::get();
+		$writer  = new Writer( $s['run_id'], $mapping, $mapper, $conn['url'] );
+		wp_defer_term_counting( true );
+		try {
+			$method = 'step_' . $s['step'];
+			$s      = $this->$method( $s, $writer, $mapping, $report );
+		} catch ( SourceException $e ) {
+			$s['status'] = 'error';
+			$s['error']  = $e->getMessage();
+		}
+		wp_defer_term_counting( false );
+		// Merge what the writer did into the run.
+		foreach ( $writer->counts as $type => $c ) {
+			foreach ( $c as $what => $n ) {
+				$s['counts'][ $type ][ $what ] = ( $s['counts'][ $type ][ $what ] ?? 0 ) + $n;
+			}
+		}
+		foreach ( $writer->log as $l ) {
+			$s['log_counts'][ $l[0] ] = ( $s['log_counts'][ $l[0] ] ?? 0 ) + 1;
+			if ( $s['log_counts'][ $l[0] ] <= self::MAX_LOG ) {
+				$s['log'][] = $l;
+			}
+		}
+		// A pause clicked while this batch was working must win over the "running" we loaded.
+		if ( 'running' === $s['status'] && 'paused' === self::fresh_status() ) {
+			$s['status'] = 'paused';
+			$s['label']  = __( 'Paused', 'relaunch' );
+		}
+		$this->save( $s );
+		self::update_run( $s['run_id'], array( 'status' => $s['status'], 'counts' => $s['counts'], 'log_counts' => $s['log_counts'] ?? array() ) + ( 'done' === $s['status'] ? array( 'finished_at' => time() ) : array() ) );
+		return $s;
+	}
+
+	/**
+	 * The status as stored right now, past any cache, since another request may have changed it.
+	 */
+	private static function fresh_status() {
+		global $wpdb;
+		wp_cache_delete( self::OPTION, 'options' );
+		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION ) ); // phpcs:ignore
+		$s   = maybe_unserialize( $raw );
+		return is_array( $s ) ? $s['status'] : '';
+	}
+
+	private function save( array $s ) {
+		update_option( self::OPTION, $s, false );
+	}
+
+	// ---------- Steps ----------
+
+	private function step_categories( array $s, Writer $w, array $mapping, array $report ) {
+		$by_id = array_column( $report['category_list'] ?? array(), null, 'id' );
+		foreach ( $by_id as $id => $c ) {
+			$s['cat_ids'][ $id ] = $w->category( $c, $by_id );
+		}
+		return $this->next( $s, 'attributes', __( 'Attributes', 'relaunch' ), 3 );
+	}
+
+	private function step_attributes( array $s, Writer $w, array $mapping ) {
+		foreach ( $mapping['attributes'] as $key => $rule ) {
+			if ( 'skip' === $rule['target'] || 'local' === $rule['target'] ) {
+				continue;
+			}
+			$s['taxonomies'][ $key ] = $w->global_attribute( $key, $rule );
+		}
+		return $this->next( $s, 'products', __( 'Products', 'relaunch' ), 5 );
+	}
+
+	private function step_products( array $s, Writer $w ) {
+		$this->register_attribute_taxonomies( $s );
+		$res = $this->source->get( 'wc/v3/products', array( 'per_page' => self::PER_PAGE, 'page' => $s['page'], 'status' => 'any', 'orderby' => 'id', 'order' => 'asc' ) );
+		$s['totals']['products'] = (int) $res['total'];
+		foreach ( (array) $res['body'] as $p ) {
+			$r = $w->product( $p, $s['cat_ids'], $s['taxonomies'], $s['skus'] );
+			$s['done']['products']++;
+			if ( ! $r ) {
+				continue;
+			}
+			list( $new_id, $lookup ) = $r;
+			$label                   = sprintf( '#%d %s', $p['id'], wp_specialchars_decode( $p['name'] ) );
+			if ( 'variable' === $p['type'] ) {
+				$s['variable'][ $p['id'] ] = array( $new_id, $lookup, $label );
+			}
+			if ( ! empty( $p['images'] ) ) {
+				$s['images'][] = array( $new_id, false, $p['images'], $label );
+				$s['images_total'] += count( $p['images'] );
+			}
+			$links = array( $p['upsell_ids'] ?? array(), $p['cross_sell_ids'] ?? array(), 'grouped' === $p['type'] ? ( $p['grouped_products'] ?? array() ) : array() );
+			if ( array_filter( $links ) ) {
+				$s['links'][ $new_id ] = $links;
+			}
+		}
+		$total = max( 1, $s['totals']['products'] );
+		if ( $s['page'] < (int) $res['total_pages'] ) {
+			$s['page']++;
+			/* translators: 1: done, 2: total */
+			$s['label']    = sprintf( __( 'Products: %1$d of %2$d', 'relaunch' ), $s['done']['products'], $total );
+			$s['progress'] = 5 + (int) ( 45 * $s['done']['products'] / $total );
+			return $s;
+		}
+		$s['totals']['variable'] = count( $s['variable'] );
+		return $this->next( $s, 'variations', __( 'Variations', 'relaunch' ), 50 );
+	}
+
+	private function step_variations( array $s, Writer $w ) {
+		$this->register_attribute_taxonomies( $s );
+		$batch = array_slice( $s['variable'], 0, self::VAR_BATCH, true );
+		foreach ( $batch as $old_id => list( $new_id, $lookup, $label ) ) {
+			$page = 1;
+			$kept = array();
+			do {
+				$res = $this->source->get( "wc/v3/products/$old_id/variations", array( 'per_page' => 100, 'page' => $page ) );
+				foreach ( (array) $res['body'] as $v ) {
+					$vid = $w->variation( $v, $new_id, $lookup, $s['skus'] );
+					$s['done']['variations']++;
+					if ( $vid ) {
+						$kept[] = $vid;
+						if ( ! empty( $v['image']['src'] ) ) {
+							$s['images'][] = array( $vid, true, array( $v['image'] ), $label . ' (variation)' );
+							$s['images_total']++;
+						}
+					}
+				}
+				$page++;
+			} while ( $page <= (int) $res['total_pages'] );
+			\WC_Product_Variable::sync( $new_id );
+			wc_delete_product_transients( $new_id );
+			unset( $s['variable'][ $old_id ] );
+		}
+		$left = count( $s['variable'] );
+		if ( $left ) {
+			$done = $s['totals']['variable'] - $left;
+			/* translators: 1: done, 2: total */
+			$s['label']    = sprintf( __( 'Variations: %1$d of %2$d products', 'relaunch' ), $done, $s['totals']['variable'] );
+			$s['progress'] = 50 + (int) ( 15 * $done / max( 1, $s['totals']['variable'] ) );
+			return $s;
+		}
+		return $this->next( $s, 'images', __( 'Images', 'relaunch' ), 65 );
+	}
+
+	private function step_images( array $s, Writer $w ) {
+		$n = 0;
+		while ( $s['images'] && $n < self::IMG_BATCH ) {
+			list( $post_id, $is_var, $images, $label ) = array_shift( $s['images'] );
+			$ids = array();
+			foreach ( $images as $img ) {
+				$ids[] = $w->image( $img, $post_id, $label );
+				$s['done']['images']++;
+				$n++;
+			}
+			$product = wc_get_product( $post_id );
+			if ( $product ) {
+				$product->set_image_id( $ids[0] ?? 0 );
+				if ( ! $is_var ) {
+					$product->set_gallery_image_ids( array_values( array_filter( array_slice( $ids, 1 ) ) ) );
+				}
+				$product->save();
+			}
+		}
+		if ( $s['images'] ) {
+			/* translators: 1: done, 2: total */
+			$s['label']    = sprintf( __( 'Images: %1$d of %2$d', 'relaunch' ), $s['done']['images'], $s['images_total'] );
+			$s['progress'] = 65 + (int) ( 30 * $s['done']['images'] / max( 1, $s['images_total'] ) );
+			return $s;
+		}
+		return $this->next( $s, 'links', __( 'Upsells, cross-sells and grouped products', 'relaunch' ), 95 );
+	}
+
+	private function step_links( array $s ) {
+		foreach ( $s['links'] as $new_id => list( $up, $cross, $grouped ) ) {
+			$product = wc_get_product( $new_id );
+			if ( ! $product ) {
+				continue;
+			}
+			$product->set_upsell_ids( array_values( IdMap::get_many( 'product', $up ) ) );
+			$product->set_cross_sell_ids( array_values( IdMap::get_many( 'product', $cross ) ) );
+			if ( $product->is_type( 'grouped' ) ) {
+				$product->set_children( array_values( IdMap::get_many( 'product', $grouped ) ) );
+			}
+			$product->save();
+		}
+		$s['links'] = array();
+		return $this->step_finish( $s );
+	}
+
+	private function step_finish( array $s ) {
+		wp_defer_term_counting( false );
+		wc_recount_all_terms();
+		delete_transient( 'wc_term_counts' );
+		$s['status']      = 'done';
+		$s['step']        = 'done';
+		$s['progress']    = 100;
+		$s['label']       = __( 'Done', 'relaunch' );
+		$s['finished_at'] = time();
+		$s['skus']        = array();
+		return $s;
+	}
+
+	private function next( array $s, $step, $label, $progress ) {
+		$s['step']     = $step;
+		$s['page']     = 1;
+		$s['label']    = $label;
+		$s['progress'] = $progress;
+		return $s;
+	}
+
+	/**
+	 * Attributes made earlier in this run don't exist as taxonomies until WooCommerce's next load.
+	 */
+	private function register_attribute_taxonomies( array $s ) {
+		foreach ( array_filter( $s['taxonomies'] ) as $tax ) {
+			if ( ! taxonomy_exists( $tax ) ) {
+				register_taxonomy( $tax, array( 'product', 'product_variation' ), array( 'hierarchical' => false, 'show_ui' => false, 'query_var' => true, 'rewrite' => false ) );
+			}
+		}
+	}
+}

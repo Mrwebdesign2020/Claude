@@ -166,7 +166,7 @@ class Mapper {
 		return is_array( $value ) ? implode( ', ', $value ) : (string) $value;
 	}
 
-	private function attribute_rule( $id, $name ) {
+	public function attribute_rule( $id, $name ) {
 		if ( isset( $this->mapping['attributes'][ $id ] ) ) {
 			return $this->mapping['attributes'][ $id ];
 		}
@@ -179,7 +179,7 @@ class Mapper {
 		return null;
 	}
 
-	private function attribute_key( $id, $name ) {
+	public function attribute_key( $id, $name ) {
 		if ( isset( $this->mapping['attributes'][ $id ] ) ) {
 			return $id;
 		}

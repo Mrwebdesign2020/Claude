@@ -4,6 +4,9 @@ namespace Relaunch\Cli;
 use Relaunch\Connection;
 use Relaunch\Plugin;
 use Relaunch\Mapping\Mapping;
+use Relaunch\Migrate\IdMap;
+use Relaunch\Migrate\Migrator;
+use Relaunch\Migrate\Undo;
 use Relaunch\Scan\Scanner;
 use Relaunch\Trial\TrialRun;
 use Relaunch\Source\RestSource;
@@ -159,12 +162,27 @@ class Commands {
 	 * ---
 	 * default: table
 	 * ---
+	 *
+	 * [--set=<setting>]
+	 * : Change a setting and save the mapping, e.g. --set=duplicate_sku=suffix or --set=existing=update.
 	 */
 	public function mapping( $args, $assoc ) {
 		if ( ! Scanner::report() ) {
 			WP_CLI::error( 'No scan yet. Run: wp relaunch scan' );
 		}
 		$m = Mapping::get();
+		if ( ! empty( $assoc['set'] ) ) {
+			list( $k, $v ) = array_pad( explode( '=', $assoc['set'], 2 ), 2, '' );
+			$in             = $m;
+			$in['settings'][ $k ] = $v;
+			$clean = Mapping::sanitize( $in, $m );
+			if ( ! isset( $m['settings'][ $k ] ) || $clean['settings'][ $k ] !== $v ) {
+				WP_CLI::error( "Unknown setting or value: {$assoc['set']}" );
+			}
+			Mapping::save( $clean );
+			WP_CLI::success( "Saved: $k = $v. Run the trial again before you migrate." );
+			return;
+		}
 		if ( 'json' === $assoc['format'] ) {
 			WP_CLI::line( wp_json_encode( $m, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
 			return;
@@ -259,6 +277,117 @@ class Commands {
 			WP_CLI::warning( sprintf( '%d blocking problems.', $r['errors'] ) );
 		} else {
 			WP_CLI::success( 'No blocking problems.' );
+		}
+	}
+
+	/**
+	 * Migrates the products (categories, attributes, products, variations, images) to this store.
+	 * Needs a clean trial on the current mapping. Safe to run again: it updates what it moved before.
+	 */
+	public function migrate( $args, $assoc ) {
+		$source = Plugin::source();
+		if ( ! $source ) {
+			WP_CLI::error( 'Not connected.' );
+		}
+		$m = new Migrator( $source );
+		$s = Migrator::state();
+		if ( $s && 'paused' === $s['status'] ) {
+			WP_CLI::log( "Resuming paused run {$s['run_id']}." );
+			$s = $m->resume();
+		} else {
+			try {
+				$s = $m->start();
+			} catch ( \RuntimeException $e ) {
+				WP_CLI::error( $e->getMessage() );
+			}
+		}
+		$label = '';
+		while ( 'running' === $s['status'] ) {
+			$s = $m->step();
+			if ( $s['label'] !== $label ) {
+				$label = $s['label'];
+				WP_CLI::log( sprintf( '[%3d%%] %s', $s['progress'], $label ) );
+			}
+		}
+		if ( 'error' === $s['status'] ) {
+			WP_CLI::error( $s['error'] );
+		}
+		$this->print_run( $s );
+		WP_CLI::success( sprintf( 'Run %s done in %ds. Undo with: wp relaunch undo %s', $s['run_id'], $s['finished_at'] - $s['started_at'], $s['run_id'] ) );
+	}
+
+	/**
+	 * Deletes everything one run created on this store, and nothing else.
+	 *
+	 * <run>
+	 * : Run id, from `wp relaunch runs`. Use "last" for the newest run that isn't undone yet.
+	 *
+	 * [--yes]
+	 * : Don't ask.
+	 */
+	public function undo( $args, $assoc ) {
+		$run = $args[0];
+		if ( 'last' === $run ) {
+			$run = '';
+			foreach ( Migrator::runs() as $id => $r ) {
+				if ( 'undone' !== $r['status'] ) {
+					$run = (string) $id;
+					break;
+				}
+			}
+			if ( '' === $run ) {
+				WP_CLI::error( 'No run left to undo.' );
+			}
+		}
+		WP_CLI::confirm( "Delete everything run $run created on this store?", $assoc );
+		$u = new Undo();
+		try {
+			$s = $u->start( $run );
+		} catch ( \RuntimeException $e ) {
+			WP_CLI::error( $e->getMessage() );
+		}
+		while ( 'running' === $s['status'] ) {
+			$s = $u->step();
+		}
+		$parts = array();
+		foreach ( $s['deleted'] as $type => $n ) {
+			$parts[] = "$n $type";
+		}
+		WP_CLI::success( "Run $run undone. Deleted: " . ( $parts ? implode( ', ', $parts ) : 'nothing' ) . '.' );
+	}
+
+	/**
+	 * Lists migration runs.
+	 */
+	public function runs( $args, $assoc ) {
+		$rows = array();
+		foreach ( Migrator::runs() as $r ) {
+			$c      = $r['counts'];
+			$rows[] = array(
+				'run'        => $r['id'],
+				'started'    => wp_date( 'Y-m-d H:i', $r['started_at'] ),
+				'status'     => $r['status'],
+				'products'   => ( $c['product']['created'] ?? 0 ) . ' new, ' . ( $c['product']['updated'] ?? 0 ) . ' updated',
+				'variations' => ( $c['variation']['created'] ?? 0 ) + ( $c['variation']['updated'] ?? 0 ),
+				'images'     => ( $c['image']['created'] ?? 0 ) . ' new, ' . ( $c['image']['reused'] ?? 0 ) . ' reused',
+				'in map'     => IdMap::count_run( $r['id'] ),
+			);
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'run', 'started', 'status', 'products', 'variations', 'images', 'in map' ) );
+	}
+
+	private function print_run( array $s ) {
+		$rows = array();
+		foreach ( $s['counts'] as $type => $c ) {
+			$rows[] = array( 'type' => $type ) + array_merge( array( 'created' => 0, 'updated' => 0, 'reused' => 0 ), $c );
+		}
+		WP_CLI\Utils\format_items( 'table', $rows, array( 'type', 'created', 'updated', 'reused' ) );
+		$types = $s['log_counts'] ?? array_count_values( array_column( $s['log'], 0 ) );
+		foreach ( $types as $t => $n ) {
+			$ex = array_values( array_filter( $s['log'], function ( $l ) use ( $t ) {
+				return $l[0] === $t;
+			} ) );
+			WP_CLI::warning( "$t ($n): " . $ex[0][1] );
 		}
 	}
 }

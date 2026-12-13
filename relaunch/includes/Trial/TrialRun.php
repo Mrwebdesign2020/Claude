@@ -3,6 +3,7 @@ namespace Relaunch\Trial;
 
 use Relaunch\Mapping\Mapper;
 use Relaunch\Mapping\Mapping;
+use Relaunch\Migrate\IdMap;
 use Relaunch\Mapping\Targets;
 use Relaunch\Scan\Scanner;
 use Relaunch\Source\SourceException;
@@ -50,6 +51,7 @@ class TrialRun {
 				? array( 'warn', __( 'Duplicate SKU', 'relaunch' ), __( 'Second product gets -2 added to its SKU', 'relaunch' ) )
 				: array( 'error', __( 'Duplicate SKU', 'relaunch' ), __( 'Blocks the migration', 'relaunch' ) ),
 			'sku_on_new_store' => array( 'error', __( 'SKU already used on the new store', 'relaunch' ), __( 'Blocks the migration (or choose "update them" in the mapping)', 'relaunch' ) ),
+			'duplicate_gtin'   => array( 'warn', __( 'Duplicate GTIN / EAN', 'relaunch' ), __( 'Only the first product gets it; the others are left without', 'relaunch' ) ),
 			'image_missing'    => array( 'warn', __( 'Image not found', 'relaunch' ), __( 'Product without that image', 'relaunch' ) ),
 			'attr_no_match'    => array( 'warn', __( 'Attribute value with no match', 'relaunch' ), __( 'Value left empty', 'relaunch' ) ),
 			'value_no_match'   => array( 'warn', __( 'Field value with no match', 'relaunch' ), __( 'Value left out', 'relaunch' ) ),
@@ -75,6 +77,7 @@ class TrialRun {
 				'products'   => 0,
 				'variations' => 0,
 				'skus'       => array(),
+				'gtins'      => array(),
 				'ids'        => array(),
 				'variable'   => array(),
 				'images'     => array(),
@@ -162,6 +165,11 @@ class TrialRun {
 			}
 
 			$plan = $mapper->product( $p );
+			foreach ( $plan['fields'] as $f ) {
+				if ( 'core:global_unique_id' === $f['target'] && '' !== (string) $f['raw'] ) {
+					$acc['gtins'][ (string) $f['raw'] ][] = $label;
+				}
+			}
 			foreach ( $plan['attributes'] as $a ) {
 				$whole_new = __( 'new global attribute', 'relaunch' ) === $a['target'];
 				foreach ( $a['values'] as $new ) {
@@ -313,12 +321,25 @@ class TrialRun {
 				$this->problem( $s, 'duplicate_sku', sprintf( '%s on %s', $sku, implode( ' and ', $who ) ) );
 			}
 		}
+		// WooCommerce 9.2+ refuses a GTIN that another product already has.
+		foreach ( $acc['gtins'] as $gtin => $who ) {
+			if ( count( $who ) > 1 ) {
+				$this->problem( $s, 'duplicate_gtin', sprintf( '%s on %s', $gtin, implode( ' and ', array_slice( $who, 0, 3 ) ) . ( count( $who ) > 3 ? sprintf( ' (+%d)', count( $who ) - 3 ) : '' ) ) );
+				$s['problems']['duplicate_gtin']['count'] += count( $who ) - 2;
+			}
+		}
+		$acc['gtins'] = array();
 		// SKUs that already exist on the new store.
 		if ( 'update' !== $mapping['settings']['existing'] ) {
+			$ours = array_flip( array_merge( array_values( IdMap::get_many( 'product', $acc['ids'] ) ), array_values( IdMap::get_many( 'variation', $acc['ids'] ) ) ) );
 			foreach ( array_chunk( array_keys( $acc['skus'] ), 200 ) as $chunk ) {
 				$in    = implode( ',', array_fill( 0, count( $chunk ), '%s' ) );
-				$found = $wpdb->get_col( $wpdb->prepare( "SELECT sku FROM {$wpdb->prefix}wc_product_meta_lookup WHERE sku IN ($in)", $chunk ) ); // phpcs:ignore
-				foreach ( $found as $sku ) {
+				$found = $wpdb->get_results( $wpdb->prepare( "SELECT product_id, sku FROM {$wpdb->prefix}wc_product_meta_lookup WHERE sku IN ($in)", $chunk ), ARRAY_A ); // phpcs:ignore
+				foreach ( $found as $row ) {
+					$sku = $row['sku'];
+					if ( isset( $ours[ (int) $row['product_id'] ] ) ) {
+						continue; // moved by an earlier run: a rerun updates it
+					}
 					$this->problem( $s, 'sku_on_new_store', sprintf( '%s (%s)', $sku, $acc['skus'][ $sku ][0] ) );
 				}
 			}

@@ -30,7 +30,13 @@ wp --path=dev/sites/new relaunch connect --store=http://localhost:8081 --key=$co
 wp --path=dev/sites/new relaunch scan
 wp --path=dev/sites/new relaunch mapping     # the suggested mapping
 wp --path=dev/sites/new relaunch trial       # runs everything through the mapping, writes nothing
+wp --path=dev/sites/new relaunch mapping --set=duplicate_sku=suffix   # the seed's duplicate SKU blocks until you pick this
+wp --path=dev/sites/new relaunch migrate     # products, variations, categories, attributes, images
+wp --path=dev/sites/new relaunch runs
+wp --path=dev/sites/new relaunch undo last --yes
 ```
+
+A migration starts only after a clean trial on the current mapping. Run it twice and the second run updates the same 62 products (the ID map in `wp_relaunch_map` remembers what became what). Undo deletes exactly what a run created and leaves the new store as `setup.sh` made it.
 
 Or in the browser: new store → Relaunch → paste the URL and keys → Start scan.
 
@@ -45,6 +51,14 @@ Or in the browser: new store → Relaunch → paste the URL and keys → Start s
 
 A fresh trial lists exactly these: duplicate SKU (blocks), "12 cm" that can't split into width × height, lupine, Zwart, the Kerststol image, and the unmapped fields.
 - a custom table `wp_bvd_bezorgslots` and a stub "WooCommerce Subscriptions" plugin, for the warnings
+
+## Bigger catalogue
+
+```bash
+wp --path=dev/sites/old eval-file dev/seed-scale.php        # grows the old store to 1,284 products
+```
+
+On this machine: trial 8 s, migrate 73 s, rerun 38 s, undo 48 s. The copies share EAN codes, so the trial shows "Duplicate GTIN / EAN" (WooCommerce refuses a GTIN twice).
 
 ## Unit tests
 

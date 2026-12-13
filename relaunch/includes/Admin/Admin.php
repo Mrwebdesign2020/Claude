@@ -5,6 +5,8 @@ use Relaunch\Connection;
 use Relaunch\Mapping\Mapper;
 use Relaunch\Mapping\Mapping;
 use Relaunch\Mapping\Targets;
+use Relaunch\Migrate\Migrator;
+use Relaunch\Migrate\Undo;
 use Relaunch\Plugin;
 use Relaunch\Scan\Scanner;
 use Relaunch\Trial\TrialRun;
@@ -40,6 +42,8 @@ class Admin {
 		add_action( 'admin_post_relaunch_scan_download', array( $this, 'handle_scan_download' ) );
 		add_action( 'wp_ajax_relaunch_job_start', array( $this, 'ajax_job_start' ) );
 		add_action( 'wp_ajax_relaunch_job_step', array( $this, 'ajax_job_step' ) );
+		add_action( 'wp_ajax_relaunch_job_pause', array( $this, 'ajax_job_pause' ) );
+		add_action( 'wp_ajax_relaunch_job_resume', array( $this, 'ajax_job_resume' ) );
 		add_action( 'wp_ajax_relaunch_mapping_preview', array( $this, 'ajax_mapping_preview' ) );
 		add_action( 'admin_post_relaunch_mapping_save', array( $this, 'handle_mapping_save' ) );
 		add_action( 'admin_post_relaunch_mapping_download', array( $this, 'handle_mapping_download' ) );
@@ -64,7 +68,7 @@ class Admin {
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'relaunch_ajax' ),
-				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ) ),
+				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ), 'migrate' => self::url( 'migrate' ), 'undo' => self::url( 'migrate', array( 'undone' => 1 ) ) ),
 			)
 		);
 		if ( 'mapping' === ( $_GET['step'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -85,9 +89,10 @@ class Admin {
 		$mapped    = $scanned && is_array( get_option( Mapping::OPTION ) );
 		$trial     = TrialRun::report();
 		$tried     = $mapped && $trial && ! $trial['errors'];
+		$migrated  = (bool) Migrator::report();
 		$states    = array();
 		foreach ( self::STEPS as $key => $label ) {
-			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried );
+			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried ) || ( 'migrate' === $key && $migrated );
 			if ( $key === $current ) {
 				$states[ $key ] = 'current';
 			} elseif ( $done ) {
@@ -107,10 +112,10 @@ class Admin {
 		if ( ! isset( self::STEPS[ $step ] ) ) {
 			$step = Connection::get() ? 'scan' : 'connect';
 		}
-		if ( in_array( $step, array( 'scan', 'mapping', 'trial' ), true ) && ! Connection::get() ) {
+		if ( in_array( $step, array( 'scan', 'mapping', 'trial', 'migrate' ), true ) && ! Connection::get() ) {
 			$step = 'connect';
 		}
-		if ( in_array( $step, array( 'mapping', 'trial' ), true ) && ! Scanner::report() ) {
+		if ( in_array( $step, array( 'mapping', 'trial', 'migrate' ), true ) && ! Scanner::report() ) {
 			$step = 'scan';
 		}
 		$connection = Connection::get();
@@ -228,12 +233,39 @@ class Admin {
 		if ( 'trial' === $job && Scanner::report() ) {
 			return new TrialRun( $source );
 		}
+		if ( 'migrate' === $job ) {
+			return new Migrator( $source );
+		}
+		if ( 'undo' === $job ) {
+			return new Undo();
+		}
 		wp_send_json_error( array( 'message' => 'unknown job' ), 400 );
 	}
 
 	public function ajax_job_start() {
 		$job = $this->job_from_request();
-		wp_send_json_success( self::public_state( $job->start() ) );
+		try {
+			$state = $job instanceof Undo ? $job->start( sanitize_text_field( wp_unslash( $_POST['run'] ?? '' ) ) ) : $job->start(); // phpcs:ignore WordPress.Security.NonceVerification -- checked in job_from_request
+		} catch ( \RuntimeException $e ) {
+			wp_send_json_error( array( 'message' => $e->getMessage() ), 400 );
+		}
+		wp_send_json_success( self::public_state( $state ) );
+	}
+
+	public function ajax_job_pause() {
+		$job = $this->job_from_request();
+		if ( ! $job instanceof Migrator ) {
+			wp_send_json_error( array( 'message' => 'only a migration can pause' ), 400 );
+		}
+		wp_send_json_success( self::public_state( $job->pause() ) );
+	}
+
+	public function ajax_job_resume() {
+		$job = $this->job_from_request();
+		if ( ! $job instanceof Migrator ) {
+			wp_send_json_error( array( 'message' => 'only a migration can resume' ), 400 );
+		}
+		wp_send_json_success( self::public_state( $job->resume() ) );
 	}
 
 	public function ajax_job_step() {
