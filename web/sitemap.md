@@ -328,3 +328,27 @@ When these pages exist, the homepage prototype links change:
   - Fill in the "Last updated" dates.
 
 **Phase 1 design status:** all 10 phase 1 pages are designed: Home, Features, For agencies, Pricing, Compatibility, Docs (home and article), Changelog, Support and Legal.
+
+## Mobile layouts
+
+Every phase 1 page has a 390px mobile frame in Figma. They sit in a row below the desktop pages (y = 11200), each one under its desktop page, and are named "<page> (mobile)". Prototype start point: "Homepage (mobile)".
+
+**Rules applied to every page:**
+- **Rows:** multi-column rows stack into one column. Small items (pills, footer link columns) wrap instead.
+- **Type scale:** 72→44, 64→40, 56→36, 48→34, 44→32, 36→28, 28→24. Body text stays 15-17px.
+- **Spacing:** side padding 20px; section padding 40px top and bottom; hero 64px top.
+- **Nav:** the logo, "Get it free" and a menu button. The menu opens the full link list (noted in Figma).
+- **Pictures:** product screens and illustrations are the desktop artwork, scaled to fit. The homepage hero uses a larger, cropped view of the admin screen.
+- **Equal-height cards:** on mobile they hug their content.
+
+**Page-specific changes:**
+- **Plan comparison** (Homepage, Pricing): plan tabs plus one plan's column (Agency shown), instead of the five-column table.
+- **Docs article, Legal:** the side lists become a "Section selector" at the top that opens a sheet. "On this page" is hidden.
+- **Changelog:** the version list is hidden. The type filters and "Get updates" stay.
+- **Compatibility:** the column headings are hidden. Each plugin shows as a stacked item with its status tag.
+- **Interactive tabs** (Feature tabs, Audience tabs, FAQ topics): detached into plain frames on mobile, so the tab switching only works in the desktop prototype.
+
+**Prototype links fixed on all inner pages, desktop and mobile:**
+- Nav and footer links copied from the homepage used to scroll to homepage sections. They now open the matching page: Features, Pricing, For agencies, Docs, Changelog, Support, Compatibility and the legal pages. Links that name no page go to Home.
+- Mobile links go to mobile pages.
+- "Get it free" still has no destination (WordPress.org is external).
