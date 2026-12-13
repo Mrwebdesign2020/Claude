@@ -144,5 +144,5 @@ Spec: "Version 1.1: WordPress content". Starts after the pilot review. If the pi
 ## Decisions for you
 
 1. **Which client store do we copy for the real test on 18 Dec?** Ideally a recent relaunch where you know what went wrong with WP All Import.
-2. **Payment for the founding offer:** proposed in the spec ("Pricing and credits" → Rollout): no licensing during the January pilot, a manual payment link with credits on our server in February, Freemius in 1.1. Confirm or change.
+2. **Payment for the founding offer:** decided in the spec ("Pricing" → Rollout): no billing during the January pilot, but a real price quoted after each scan as a price test; a manual payment link with a prepaid balance on our server in February; Freemius and the premium build in 1.1.
 3. **Name:** "Relaunch" is still a working name. Check it before the landing page goes up.
