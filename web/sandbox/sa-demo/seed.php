@@ -404,6 +404,24 @@ update_option( 'sa_demo_order', $newest ? (int) $newest[0] : 0, false );
 update_option( 'sawc_setup', array( 'state' => 'done', 'audience' => 'own', 'completed_at' => time() ), false );
 delete_transient( 'sawc_setup_redirect' );
 
+// Sample help card on the Shop manager's Dashboard. The agency is made up.
+update_option(
+	'sawc_dashboard',
+	array(
+		'widgets' => array(),
+		'help'    => array(
+			'enabled'    => true,
+			'name'       => 'Northwind Studio',
+			'message'    => 'This is a sample help card. In your clients\' admin it shows your own agency\'s contact details.',
+			'email'      => 'help@example.com',
+			'phone'      => '',
+			'link_label' => 'Open a support ticket',
+			'link_url'   => 'https://example.com/support',
+			'logo'       => false,
+		),
+	)
+);
+
 // The standard view: the admin user sees WordPress and WooCommerce's own screens.
 $admin = get_user_by( 'login', 'admin' );
 if ( $admin ) {

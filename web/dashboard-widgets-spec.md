@@ -1,6 +1,6 @@
 # Spec: dashboard widgets and the agency help card
 
-Status: draft for review. Nothing is built yet. Decisions marked **Open** need an answer before building.
+Status: built in plugin commit ce9fde7. The five open questions were decided on the recommendations below, and the help card is free. A few details changed while building; the "As built" section at the end lists them.
 
 Sources: the onboarding plan (`web/onboarding-plan.md`, gap table and decision 6) and screen 07 "Client preview" in the Figma onboarding prototype. Screen 07 shows the card as "Need help?" with "Questions about your shop? Contact your web agency, we usually reply within a few hours." under the recent orders.
 
@@ -46,11 +46,11 @@ When a role gets a simplified profile, its hidden widgets follow its preset:
 | Content editor | Activity, Quick Draft | everything else |
 | Custom | same as Shop manager | |
 
-**Open 1:** should widgets from other plugins be hidden by default for simplified roles? My recommendation: yes. It matches the promise of a clean admin, and the agency sees each one in the list and can turn it back on. The risk is a client missing a box they used, such as a booking or forms plugin's summary. That's why the list names them.
+**Decided 1 (was open):** should widgets from other plugins be hidden by default for simplified roles? My recommendation: yes. It matches the promise of a clean admin, and the agency sees each one in the list and can turn it back on. The risk is a client missing a box they used, such as a booking or forms plugin's summary. That's why the list names them.
 
 ### Where the agency sets it
 
-**Open 2:** a new "Dashboard" tab in Settings › Simplified Admin, or a card on the Menu tab. My recommendation: a card on the Menu tab, under each role's menu items. The menu and the dashboard are both "what this role sees", and it keeps the settings in one place. It has the same per-role layout as the menu items: a list of the role's widgets with a checkbox each, grouped as above.
+**Decided 2 (was open):** a new "Dashboard" tab in Settings › Simplified Admin, or a card on the Menu tab. My recommendation: a card on the Menu tab, under each role's menu items. The menu and the dashboard are both "what this role sees", and it keeps the settings in one place. It has the same per-role layout as the menu items: a list of the role's widgets with a checkbox each, grouped as above.
 
 The existing preview links (Preview the Shop manager menu) also show that role's dashboard, so the agency can check the result.
 
@@ -87,9 +87,9 @@ Users with a simplified role, as in Part 1. Administrators see it only while pre
 
 A "Help card" section on the Branding tab, with a live preview of the card: an on/off switch, agency name, message, email, phone, link label and link URL, and "Show the agency logo". It belongs on the Branding tab because it's white-label agency content, like the logo and colours.
 
-**Open 3:** should the help card also be offered in the wizard's Branding step? My recommendation: no. Keep the wizard short and add "Add your contact details to the help card" to the Done screen's next steps instead.
+**Decided 3 (was open):** should the help card also be offered in the wizard's Branding step? My recommendation: no. Keep the wizard short and add "Add your contact details to the help card" to the Done screen's next steps instead.
 
-**Open 4:** is the help card part of the free plugin or a paid (agency) feature? This decides whether it needs a licence check. The spec doesn't assume either.
+**Decided 4:** the help card is part of the free plugin, so it needs no licence check.
 
 ### Data and safety
 
@@ -100,14 +100,14 @@ A "Help card" section on the Branding tab, with a live preview of the card: an o
 
 ### Website demo
 
-**Open 5:** should the demo's Shop manager dashboard show a sample help card? This could use a made-up agency such as "Northwind Studio" with example.com contact details, labelled as sample content. It shows the feature without inventing anything real. My recommendation: yes.
+**Decided 5 (was open):** should the demo's Shop manager dashboard show a sample help card? This could use a made-up agency such as "Northwind Studio" with example.com contact details, labelled as sample content. It shows the feature without inventing anything real. My recommendation: yes.
 
 ## Build order
 
 1. Widget catalog, per-role hiding and defaults, with PHPUnit tests for the pure parts (defaults per preset, merging several roles, cleaning stored values).
 2. The setting in the admin, with the preview links checked in Playground.
 3. The help card: setting, preview, dashboard box.
-4. Wiring: Done screen next steps, reset, uninstall, readme FAQ, accessibility check (axe, keyboard, RTL), demo (if Open 5 is yes).
+4. Wiring: Done screen next steps, reset, uninstall, readme FAQ, accessibility check (axe, keyboard, RTL), demo .
 
 ## Acceptance checks
 
@@ -118,3 +118,26 @@ A "Help card" section on the Branding tab, with a live preview of the card: an o
 - Administrators and exempt users keep the full dashboard.
 - Reset brings back WordPress's default dashboard for every role.
 - axe reports no issues on the setting and the card, in LTR and RTL.
+
+## As built (changes from the draft above)
+
+- **Stored as "shown", not "hidden".** Each role stores `{ all, shown }`. `all` keeps every widget, which is WordPress's default. Otherwise only the widgets in `shown` stay, so a widget a plugin adds later starts hidden, as decided in 1. The option is `sawc_dashboard`: `{ widgets: { <role>: { all, shown } }, help: { … } }`.
+- **No rule means no change.** A role without a rule keeps every widget. The defaults per preset are written by setup when it applies, not filled in on read, so sites that update the plugin without running setup see no change. The classic preset (a role added in Settings without setup) keeps every widget for the same reason.
+- **The settings card has its own role picker.** The Menu tab has no per-role menu editor (setup sets the menu items), so the "Dashboard widgets" card has a role dropdown, then "Show every widget" or "Choose widgets" with grouped checkboxes.
+- **Catalog.** Other plugins' widgets are recorded whenever an administrator opens the Dashboard, before anything is hidden. That includes administrators whose own menu is simplified, because on a fresh install the defaults simplify administrators too.
+- **Help card logo.** The card uses the login logo, which is where setup saves the agency logo, else the menu logo.
+- **Help card placement.** The card is the first box in the right-hand column of the widgets. For roles with the store overview, that puts it under the recent orders, as in screen 07.
+- **Phone links.** In international numbers the `tel:` link drops the "(0)" trunk prefix ("+31 (0)20 123 4567" dials +31201234567). A phone field without digits is shown without a link. Phone and email stay left-to-right in RTL.
+- **Website demo.** The demo seed sets a sample help card from the made-up "Northwind Studio", with example.com contact details and a message that says it is a sample. The demo's Shop manager keeps all widgets, because the demo doesn't run setup.
+
+### Checked
+
+- PHPUnit: 90 tests, including the widget rules, `Plan::dashboard()` and the phone links. Also phpcs, tsc, lint-js, lint-style, vitest (98) and the build.
+- Playground, after client setup with Shop manager and Editor:
+  - Shop manager sees only the widget ticked for it plus the help card, and Screen Options offers only those.
+  - Editor sees only the help card.
+  - The administrator keeps the full Dashboard without the help card.
+  - Previewing Shop manager matches the real Shop manager.
+  - Reset brings back the standard Dashboard.
+- axe-core: 0 issues on the settings card, the help card settings and the help card, in LTR and RTL.
+
