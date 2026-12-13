@@ -446,7 +446,7 @@ The owner chose to publish without a SiteGround backup, because the site had no 
   - Rank Math prints `index, follow` on pages and `noindex` on the 404 page.
   - `/sitemap_index.xml`, `/page-sitemap.xml` and `/robots.txt` return 200.
   - The waitlist dialog opens from "Get it free" on the homepage.
-- Speed Optimizer (sg-cachepress) activation was requested and is waiting for the owner's approval link. After it is activated, purge the cache.
+- Speed Optimizer (sg-cachepress) 7.8.6 activated (owner approved) and the cache purged. Pages are served from the SiteGround cache (`x-proxy-cache: HIT`); no JS errors and the waitlist dialog still opens.
 
 Still to do before real launch traffic:
 
