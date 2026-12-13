@@ -1,6 +1,6 @@
 """Hero stage (Figma node 42:311, 1376 x 660): the simplified product screen in a browser window over the teal block,
 with the bulk-edit and shop-manager cards floating beside it. Rendered at 2x.
-python3 hero.py [out.png] [--stages DIR]   (--stages: frames for the drawn step-by-step GIF)
+python3 hero.py [out.png] [--stages DIR] [--mobile OUT]   (--stages: frames for the drawn step-by-step GIF)
 """
 import sys
 from sa_kit import *
@@ -258,4 +258,15 @@ for nm in ALL: s.ui.pose(nm)
 for nm in ALL: s.ui.show(nm)
 s.ui.hide('seg_std', 'std_extra')
 s.save(out, stages_dir=stages)
+
+# ------------------------------------------------------------------ mobile crop (Homepage (mobile) › Stage crop, 350 x 343)
+if '--mobile' in sys.argv:
+    mout = sys.argv[sys.argv.index('--mobile') + 1]
+    s.ui.pose('fc_right', dx=(812 - RX) * K, dy=(440 - RY) * K)
+    s.ui.hide('fc_left', 'cursor')
+    X0, Y0, CW = 404, 0, 706                        # crop window in desktop units (706 x 692 -> 350 x 343)
+    img = s.ui.composite().crop((X0 * K, Y0 * K, (X0 + CW) * K, (Y0 + round(CW * 343 / 350)) * K))
+    from PIL import Image
+    img.resize((1050, 1029), Image.LANCZOS).save(mout)
+    print('saved', mout)
 print('saved', out)
