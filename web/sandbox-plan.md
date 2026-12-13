@@ -122,7 +122,7 @@ The `/demo/` page (draft, page 97) explains the demo and links to it.
 
 The demo's four steps now work on a phone (tested at iPhone 13 size, 0/4 to 4/4, no errors).
 
-Plugin changes (in `web/sandbox/plugin-mobile.patch`, built into the demo zip; not yet on the plugin branch):
+Plugin changes (in `web/sandbox/plugin-mobile.patch`, built into the demo zip; also pushed to the plugin branch `claude/exciting-lamport-j6xwpb` as 185c0a1):
 - Variations: each row becomes a small card with labelled Price, Sale price, SKU, Stock and Status fields; inputs are full width, 40px tall and 16px text, so phones don't zoom in.
 - Bulk edit: the popups (Set price and the rest) open as a bottom sheet instead of running off the card.
 - Products and Orders lists: the title gets its own line, and status, stock, price, total and the Complete button show under each row.
@@ -132,4 +132,4 @@ Demo changes:
 - The "Demo store" pill sits in the corner and hides while a bulk-edit popup is open.
 - Seed: past orders no longer leave a variation with negative stock.
 
-Note: the demo plugin zip is now v0.11.2 plus this patch. Replace it with the beta build when that lands.
+Note: the demo plugin zip is v0.11.2 plus this patch. The beta, built from the plugin branch, will include it.
