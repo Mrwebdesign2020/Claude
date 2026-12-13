@@ -30,7 +30,7 @@ define( 'SAWC_URL', plugin_dir_url( __FILE__ ) );
 defined( 'SAWC_USAGE_ENDPOINT' ) || define( 'SAWC_USAGE_ENDPOINT', 'https://simplified-admin.com/wp-json/sawc-usage/v1/report' );
 
 // Booking page for the feedback call offered at the end of setup. Empty hides the offer.
-defined( 'SAWC_FEEDBACK_CALL_URL' ) || define( 'SAWC_FEEDBACK_CALL_URL', '' );
+defined( 'SAWC_FEEDBACK_CALL_URL' ) || define( 'SAWC_FEEDBACK_CALL_URL', 'https://tidycal.com/mrwebdesign/simplified-admin-feedback' );
 
 require_once SAWC_DIR . 'includes/autoload.php';
 

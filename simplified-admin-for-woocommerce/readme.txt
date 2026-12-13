@@ -141,6 +141,10 @@ From WooCommerce Analytics, the same numbers as Analytics › Revenue: sales aft
 
 Only after an administrator opts in, and then only anonymous usage figures, once a week. See Privacy and usage data above for exactly what is sent, or Settings › Simplified Admin › Usage data for the report as it would be sent now. Developers can turn it off completely with the `sawc_usage_endpoint` filter (return an empty string).
 
+= What is the feedback call at the end of setup? =
+
+An optional offer: book a 15-minute call with us and get 50% off the lifetime deal. The button opens our booking page on tidycal.com in a new tab; nothing is sent until you book there yourself. "No thanks" hides it for that user. Developers can remove it with the `sawc_feedback_call_url` filter (return an empty string).
+
 = Does it work with my theme? =
 
 The swatches work with block themes and classic themes. They take the theme's font and colours, and WooCommerce's own variation form stays in the page, so themes and plugins that change it keep working.
