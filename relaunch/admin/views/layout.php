@@ -49,6 +49,7 @@ $new_host = $host( home_url() );
 				|| ( 'scan' === $key && $connection )
 				|| ( in_array( $key, array( 'mapping', 'trial' ), true ) && $connection && $scanned )
 				|| ( 'migrate' === $key && $connection && $scanned && ( \Relaunch\Trial\TrialRun::report() || \Relaunch\Migrate\Migrator::runs() ) )
+				|| ( 'sync' === $key && $connection && \Relaunch\Migrate\Migrator::report() )
 				|| ( 'check' === $key && $connection && \Relaunch\Migrate\Migrator::runs() );
 			?>
 			<li class="relaunch-step is-<?php echo esc_attr( $state ); ?>">

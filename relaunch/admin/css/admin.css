@@ -138,3 +138,8 @@
 .relaunch-check td.num, .relaunch-check th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .relaunch-small { font-size: 12px; }
 .relaunch-side ul.relaunch-small { margin-left: 1.2em; list-style: disc; }
+
+/* Sync */
+.relaunch-summary.is-3 { grid-template-columns: repeat(3, 1fr); }
+.relaunch-golive form { margin: 2px 0 0; }
+.relaunch-golive .button-link { font-size: 12px; }

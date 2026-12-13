@@ -401,6 +401,70 @@ class Commands {
 	}
 
 	/**
+	 * Sync until go-live: copies orders, customers and stock that are new or changed on the old
+	 * store since the last sync. Without options it runs one sync now (sync must be on).
+	 *
+	 * [--enable]
+	 * : Switch sync on (every 15 minutes through WP-Cron) and run the first sync.
+	 *
+	 * [--disable]
+	 * : Switch sync off. Emails come back on.
+	 *
+	 * [--status]
+	 * : Show where sync stands and the go-live checklist.
+	 */
+	public function sync( $args, $assoc ) {
+		$sync = \Relaunch\Sync\Sync::class;
+		if ( ! empty( $assoc['disable'] ) ) {
+			$sync::disable();
+			WP_CLI::success( 'Sync is off. Emails are back on.' );
+			return;
+		}
+		if ( ! empty( $assoc['status'] ) ) {
+			$s = $sync::state();
+			WP_CLI::log( sprintf( 'Sync: %s. Last synced: %s. Since: %s UTC. Conflicts: %d.', $s['enabled'] ? 'on' : 'off', $s['last_at'] ? wp_date( 'Y-m-d H:i', $s['last_at'] ) : 'never', $s['since'] ?: '-', count( $s['conflicts'] ) ) );
+			$rows = array();
+			foreach ( $sync::checklist() as $item ) {
+				$rows[] = array( 'step' => $item[0], 'done' => $item[2] ? wp_date( 'Y-m-d H:i', $item[2] ) : '' );
+			}
+			WP_CLI\Utils\format_items( 'table', $rows, array( 'step', 'done' ) );
+			return;
+		}
+		$source = Plugin::source();
+		if ( ! $source ) {
+			WP_CLI::error( 'Not connected.' );
+		}
+		try {
+			if ( ! empty( $assoc['enable'] ) ) {
+				$sync::enable();
+			}
+			$job = new $sync( $source );
+			$s   = $sync::state();
+			$s   = 'running' === $s['status'] ? $s : $job->start();
+		} catch ( \RuntimeException $e ) {
+			WP_CLI::error( $e->getMessage() );
+		}
+		while ( 'running' === $s['status'] ) {
+			$s = $job->step();
+		}
+		if ( 'error' === $s['status'] ) {
+			WP_CLI::error( $s['error'] );
+		}
+		$h = $s['history'][0];
+		foreach ( $h['counts'] as $type => $c ) {
+			$parts = array();
+			foreach ( $c as $what => $n ) {
+				$parts[] = "$n $what";
+			}
+			WP_CLI::log( sprintf( '%-10s %s', $type, implode( ', ', $parts ) ) );
+		}
+		foreach ( $h['log'] as $l ) {
+			WP_CLI::log( "  {$l[0]}: {$l[1]}" );
+		}
+		WP_CLI::success( sprintf( 'Synced in %ds.%s', $h['seconds'], $s['conflicts'] ? ' Conflicts: ' . count( $s['conflicts'] ) : '' ) );
+	}
+
+	/**
 	 * Lists migration runs.
 	 */
 	public function runs( $args, $assoc ) {

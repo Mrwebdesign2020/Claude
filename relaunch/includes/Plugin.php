@@ -19,8 +19,12 @@ class Plugin {
 			return;
 		}
 		Migrate\IdMap::install();
-		// Safety rule: no emails leave the new store while a migration is running or paused.
-		if ( Migrate\Migrator::is_active() ) {
+		// Sync until go-live: every 15 minutes through WP-Cron.
+		add_filter( 'cron_schedules', array( __CLASS__, 'cron_schedules' ) ); // phpcs:ignore WordPress.WP.CronInterval
+		add_action( Sync\Sync::HOOK, array( Sync\Sync::class, 'tick' ) );
+		// Safety rule: no emails leave the new store while a migration is running or paused, or
+		// while sync is on (until go-live).
+		if ( Migrate\Migrator::is_active() || Sync\Sync::is_enabled() ) {
 			add_filter( 'pre_wp_mail', array( __CLASS__, 'block_mail' ), 999 );
 		}
 		// A moved order keeps the number customers know it by (old invoices, emails, the
@@ -40,6 +44,11 @@ class Plugin {
 	public static function block_mail( $short ) {
 		update_option( 'relaunch_mail_blocked', (int) get_option( 'relaunch_mail_blocked', 0 ) + 1, false );
 		return false;
+	}
+
+	public static function cron_schedules( $schedules ) {
+		$schedules['relaunch_15min'] = array( 'interval' => 15 * MINUTE_IN_SECONDS, 'display' => 'Every 15 minutes (Relaunch sync)' );
+		return $schedules;
 	}
 
 	public static function order_number( $number, $order ) {

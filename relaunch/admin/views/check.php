@@ -129,9 +129,9 @@ $ok = ! $report['mismatches'];
 				<?php
 				if ( $report['mail_blocked'] ) {
 					/* translators: %d: number of emails */
-					printf( esc_html( _n( '%d email was held back during migration runs. None left this store.', '%d emails were held back during migration runs. None left this store.', $report['mail_blocked'], 'relaunch' ) ), (int) $report['mail_blocked'] );
+					printf( esc_html( _n( '%d email was held back during migration runs and sync. None left this store.', '%d emails were held back during migration runs. None left this store.', $report['mail_blocked'], 'relaunch' ) ), (int) $report['mail_blocked'] );
 				} else {
-					esc_html_e( 'Nothing tried to send an email during the migration runs.', 'relaunch' );
+					esc_html_e( 'Nothing tried to send an email during the migration runs and sync.', 'relaunch' );
 				}
 				?>
 			</p>

@@ -10,6 +10,7 @@ use Relaunch\Migrate\Migrator;
 use Relaunch\Migrate\Undo;
 use Relaunch\Plugin;
 use Relaunch\Scan\Scanner;
+use Relaunch\Sync\Sync;
 use Relaunch\Trial\TrialRun;
 use Relaunch\Source\RestSource;
 use Relaunch\Source\SourceException;
@@ -51,6 +52,9 @@ class Admin {
 		add_action( 'admin_post_relaunch_mapping_upload', array( $this, 'handle_mapping_upload' ) );
 		add_action( 'admin_post_relaunch_mapping_reset', array( $this, 'handle_mapping_reset' ) );
 		add_action( 'admin_post_relaunch_trial_csv', array( $this, 'handle_trial_csv' ) );
+		add_action( 'admin_post_relaunch_sync_switch', array( $this, 'handle_sync_switch' ) );
+		add_action( 'admin_post_relaunch_sync_check', array( $this, 'handle_sync_check' ) );
+		add_action( 'admin_post_relaunch_sync_take_old', array( $this, 'handle_sync_take_old' ) );
 	}
 
 	public function menu() {
@@ -69,7 +73,7 @@ class Admin {
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'relaunch_ajax' ),
-				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ), 'migrate' => self::url( 'migrate' ), 'check' => self::url( 'check' ), 'undo' => self::url( 'migrate', array( 'undone' => 1 ) ) ),
+				'urls'    => array( 'scan' => self::url( 'scan' ), 'trial' => self::url( 'trial' ), 'migrate' => self::url( 'migrate' ), 'check' => self::url( 'check' ), 'sync' => self::url( 'sync' ), 'undo' => self::url( 'migrate', array( 'undone' => 1 ) ) ),
 			)
 		);
 		if ( 'mapping' === ( $_GET['step'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -93,9 +97,12 @@ class Admin {
 		$migrated  = (bool) Migrator::report();
 		$check     = Check::report();
 		$checked   = $check && ! $check['mismatches'];
+		$synced    = $migrated && Sync::report() && ! array_filter( Sync::checklist(), function ( $i ) {
+			return ! $i[2];
+		} );
 		$states    = array();
 		foreach ( self::STEPS as $key => $label ) {
-			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried ) || ( 'migrate' === $key && $migrated ) || ( 'check' === $key && $checked );
+			$done = ( 'connect' === $key && $connected ) || ( 'scan' === $key && $scanned ) || ( 'mapping' === $key && $mapped ) || ( 'trial' === $key && $tried ) || ( 'migrate' === $key && $migrated ) || ( 'sync' === $key && $synced ) || ( 'check' === $key && $checked );
 			if ( $key === $current ) {
 				$states[ $key ] = 'current';
 			} elseif ( $done ) {
@@ -115,7 +122,7 @@ class Admin {
 		if ( ! isset( self::STEPS[ $step ] ) ) {
 			$step = Connection::get() ? 'scan' : 'connect';
 		}
-		if ( in_array( $step, array( 'scan', 'mapping', 'trial', 'migrate', 'check' ), true ) && ! Connection::get() ) {
+		if ( in_array( $step, array( 'scan', 'mapping', 'trial', 'migrate', 'sync', 'check' ), true ) && ! Connection::get() ) {
 			$step = 'connect';
 		}
 		if ( in_array( $step, array( 'mapping', 'trial', 'migrate' ), true ) && ! Scanner::report() ) {
@@ -245,6 +252,9 @@ class Admin {
 		if ( 'check' === $job ) {
 			return new Check( $source );
 		}
+		if ( 'sync' === $job ) {
+			return new Sync( $source );
+		}
 		wp_send_json_error( array( 'message' => 'unknown job' ), 400 );
 	}
 
@@ -293,6 +303,55 @@ class Admin {
 			'progress' => $state['progress'] ?? 0,
 			'error'    => $state['error'] ?? '',
 		);
+	}
+
+	// ---------- Sync ----------
+
+	public function handle_sync_switch() {
+		$this->guard( 'relaunch_sync_switch' );
+		if ( ! empty( $_POST['on'] ) ) {
+			try {
+				Sync::enable();
+			} catch ( \RuntimeException $e ) {
+				set_transient( 'relaunch_notice', array( 'error', $e->getMessage() ), 60 );
+				wp_safe_redirect( self::url( 'sync' ) );
+				exit;
+			}
+			// First sync right away, on the screen; cron takes over from there.
+			wp_safe_redirect( self::url( 'sync', array( 'autostart' => 1 ) ) );
+			exit;
+		}
+		Sync::disable();
+		set_transient( 'relaunch_notice', array( 'success', __( 'Sync is off. Emails are back on for this store.', 'relaunch' ) ), 60 );
+		wp_safe_redirect( self::url( 'sync' ) );
+		exit;
+	}
+
+	public function handle_sync_check() {
+		$this->guard( 'relaunch_sync_check' );
+		$item = sanitize_key( $_POST['item'] ?? '' );
+		$list = Sync::checklist();
+		if ( isset( $list[ $item ] ) && $list[ $item ][3] ) {
+			Sync::set_check( $item, ! empty( $_POST['done'] ) );
+		}
+		wp_safe_redirect( self::url( 'sync' ) . '#golive' );
+		exit;
+	}
+
+	public function handle_sync_take_old() {
+		$this->guard( 'relaunch_sync_take_old' );
+		$source = Plugin::source();
+		try {
+			if ( ! $source ) {
+				throw new SourceException( __( 'Not connected to an old store.', 'relaunch' ) );
+			}
+			( new Sync( $source ) )->take_old( (int) ( $_POST['order'] ?? 0 ) );
+			set_transient( 'relaunch_notice', array( 'success', __( 'The old store\'s version of the order is copied over.', 'relaunch' ) ), 60 );
+		} catch ( SourceException $e ) {
+			set_transient( 'relaunch_notice', array( 'error', $e->getMessage() ), 60 );
+		}
+		wp_safe_redirect( self::url( 'sync' ) );
+		exit;
 	}
 
 	// ---------- Mapping ----------

@@ -110,6 +110,7 @@ class Migrator {
 			throw new \RuntimeException( $why );
 		}
 		IdMap::install();
+		\Relaunch\Sync\Sync::reset(); // sync follows the newest run
 		$id    = 'r' . gmdate( 'ymd-His' );
 		$state = array(
 			'status'       => 'running',

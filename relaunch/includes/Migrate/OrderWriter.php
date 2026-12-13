@@ -190,6 +190,7 @@ class OrderWriter {
 		}
 		$order->update_meta_data( '_relaunch_old_id', (int) $o['id'] );
 		$order->update_meta_data( '_relaunch_order_number', (string) $o['number'] );
+		$order->update_meta_data( '_relaunch_written_at', time() ); // sync compares this with later edits here
 		if ( $created ) {
 			$order->update_meta_data( '_relaunch_run', $this->run_id );
 		}

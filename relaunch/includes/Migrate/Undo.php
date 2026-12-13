@@ -53,6 +53,7 @@ class Undo {
 		if ( $m && $m['run_id'] === $run_id ) {
 			$m['status'] = 'undone';
 			update_option( Migrator::OPTION, $m, false );
+			\Relaunch\Sync\Sync::reset(); // sync wrote under this run: it goes too
 		}
 		Migrator::update_run( $run_id, array( 'status' => 'undoing' ) );
 		update_option( self::OPTION, $state, false );
