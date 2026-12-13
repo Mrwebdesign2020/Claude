@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent office</title>
+<meta name="claude:search" content="A 3D virtual office where each AI agent of a WordPress plugin business sits at its own desk, grouped into strategy, build, revenue and customer zones. Watch agents work through tasks and hand work to each other along glowing arcs, click any agent to see its role, current task, queue, tools and connections, and follow a live handoff feed. Like an isometric org chart or a game-style control room for an AI team; the roster can be replaced with your own JSON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#111317);--panel:light-dark(#ffffff,#191c21);--ink:light-dark(#15171b,#ecebe6);--mute:light-dark(#5d6168,#9ea3ab);--line:light-dark(#dcdad3,#2a2e35);--acc:#3858e9;--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:14px max(2vw,16px)}
+h1{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-inline-start:auto}
+.stats div{display:grid}
+.stats b{font-size:24px;line-height:1.1;font-weight:800}
+.stats span{font-size:13px;color:var(--mute)}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-block:1px solid var(--line)}
+.stage{position:relative;height:clamp(440px,74vh,820px);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;padding:4px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px #0002;text-align:left;max-width:200px;line-height:1.25;will-change:transform}
+.tag b{display:flex;align-items:center;gap:6px;font-size:14px}
+.tag b i{width:9px;height:9px;border-radius:50%;flex:none}
+.tag small{display:none;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag.sel small,.tag:hover small{display:block}
+.tag.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 6px 18px #0003;z-index:3}
+.tag.dim{opacity:.45}
+.zone{position:absolute;left:0;top:0;font-weight:800;font-size:15px;color:var(--mute);white-space:nowrap}
+.flab{position:absolute;left:0;top:0;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--hi);color:#15171b;font-weight:600;white-space:nowrap;display:none}
+.hint{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute);margin:0;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+aside{border-inline-start:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;height:clamp(440px,74vh,820px)}
+#detail{padding:18px 18px 12px;overflow:auto;flex:1 1 60%}
+.who{display:flex;gap:12px;align-items:center}
+.sw{width:38px;height:38px;border-radius:50%;flex:none}
+.who h2{margin:0;font-size:26px;line-height:1.05}
+.who p{margin:2px 0 0;color:var(--mute)}
+.now{margin:14px 0 6px;font-weight:600}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s linear}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+dt{font-size:13px;color:var(--mute)}dd{margin:0;font-weight:800;font-size:18px}
+h3{font-size:14px;margin:16px 0 6px}
+ul{margin:0;padding-left:18px}
+.links{list-style:none;padding:0;display:grid;gap:4px}
+.links button{min-height:36px;width:100%;text-align:left;display:flex;gap:8px;align-items:center;padding:4px 10px}
+.links i{width:9px;height:9px;border-radius:50%;flex:none}
+.links span{color:var(--mute);margin-inline-start:auto;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.row{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.feedh{margin:0;padding:10px 18px;border-top:1px solid var(--line);font-size:15px}
+#feed{list-style:none;margin:0;padding:0 18px 14px;overflow:auto;flex:1 1 40%;font-size:14px}
+#feed li{padding:6px 0;border-bottom:1px solid var(--line)}
+#feed time{color:var(--mute);margin-inline-end:6px;font-variant-numeric:tabular-nums}
+#feed em{font-style:normal;color:var(--mute)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(2vw,16px)}
+.band h2{font-size:clamp(24px,2.6vw,34px);line-height:1.05;margin:0 0 6px}
+.band>p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+#roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{text-align:left;padding:14px;display:grid;gap:6px;min-height:0;align-content:start}
+.card .who h2{font-size:19px}.card .sw{width:26px;height:26px}
+.card small{color:var(--mute);font-size:13px;display:block;min-height:2.5em}
+details{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+textarea{width:100%;min-height:280px;font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+#msg{color:var(--mute);margin:8px 0 0}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-inline-start:0;border-top:1px solid var(--line);height:auto}#detail,#feed{flex:none}#feed{max-height:300px}.stage{height:clamp(380px,62vh,620px)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Agent office</h1>
+    <p class="sub">The AI team behind your WordPress plugin business, live at their desks</p>
+  </div>
+  <div class="stats">
+    <div><b id="sWork">0</b><span>agents working</span></div>
+    <div><b id="sHand">0</b><span>handoffs</span></div>
+    <div><b id="sDone">0</b><span>tasks done</span></div>
+    <div><b id="sClock">09:00</b><span>office time</span></div>
+  </div>
+  <div class="ctl">
+    <button id="bPause" aria-pressed="false">Pause</button>
+    <button id="bSpeed">Speed 1×</button>
+    <button id="bView">Overview</button>
+  </div>
+</header>
+<main>
+  <section class="stage" id="stage">
+    <div id="load">Loading the office…</div>
+    <canvas id="c" aria-label="3D office with AI agents at their desks"></canvas>
+    <div id="labels"></div>
+    <p class="hint">Drag to orbit · scroll or pinch to zoom · click an agent</p>
+  </section>
+  <aside>
+    <div id="detail"></div>
+    <h2 class="feedh">Live handoffs</h2>
+    <ol id="feed"></ol>
+  </aside>
+</main>
+<section class="band">
+  <h2>The team</h2>
+  <p>Nine agents, four zones. Work starts with research, becomes a spec, gets built and tested, ships with docs, and the money and customer side feeds back into the next decision. Sample roster and tasks; swap in your own below.</p>
+  <div id="roster"></div>
+  <details>
+    <summary>Use your own agents</summary>
+    <p class="note">Edit the JSON and press Apply. Each agent needs an id, name, role, zone and color; x and z place the desk (leave them out for an automatic layout). Each task's "to" must match a flow from that agent. Saved in this browser only.</p>
+    <textarea id="cfg" spellcheck="false" aria-label="Office configuration JSON"></textarea>
+    <div class="row">
+      <button id="bApply" class="on">Apply</button>
+      <button id="bCopy">Copy JSON</button>
+      <button id="bReset">Back to sample team</button>
+    </div>
+    <p id="msg"></p>
+  </details>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SAMPLE = {
+  zones: [
+    {id:'strategy', name:'Research & content', x:-8, z:-6, tint:'#0d7680'},
+    {id:'build', name:'Build & QA', x:8, z:-6, tint:'#c1121f'},
+    {id:'revenue', name:'Licensing & revenue', x:8, z:6, tint:'#15803d'},
+    {id:'customers', name:'Customers', x:-8, z:6, tint:'#0891b2'}
+  ],
+  agents: [
+    {id:'atlas', name:'Atlas', role:'Chief of staff · orchestrator', zone:'hub', x:0, z:0, color:'#3858e9',
+      tools:['Roadmap board','KPI digest','Claude'],
+      duties:['Turns research into a ranked roadmap','Writes specs and assigns work','Signs off releases and launches'],
+      tasks:[{t:'Spec: Stripe checkout block for SlotPress', to:'forge'},{t:'Launch brief: FormGuard Pro 2.4', to:'quill'},{t:'Ranking Q1 plugin bets', to:'forge'},{t:'Pricing page: push annual plans', to:'quill'}]},
+    {id:'scout', name:'Scout', role:'Market researcher', zone:'strategy', x:-11, z:-6, color:'#0d7680',
+      tools:['WP.org reviews','Google Trends','Competitor sites'],
+      duties:['Mines 1-star reviews for unmet needs','Tracks competitor pricing and features','Validates plugin ideas before build'],
+      tasks:[{t:'Scanning 1-star reviews in the forms niche', to:'atlas'},{t:'Competitor pricing sweep: booking plugins', to:'atlas'},{t:'Validating idea: WooCommerce B2B quotes', to:'atlas'}]},
+    {id:'quill', name:'Quill', role:'Docs, content & SEO', zone:'strategy', x:-5, z:-6, color:'#d97706',
+      tools:['Docs site','readme.txt','Search Console'],
+      duties:['Writes docs, changelogs and readme.txt','Builds landing and comparison pages','Keeps WP.org listing ranking'],
+      tasks:[{t:'Docs: setting up the checkout block', to:'pulse'},{t:'readme.txt and changelog for 2.4', to:'pulse'},{t:'Comparison page vs. the market leader', to:'pulse'}]},
+    {id:'forge', name:'Forge', role:'Plugin engineer', zone:'build', x:5, z:-6, color:'#c1121f',
+      tools:['wp-env','Git','WP coding standards'],
+      duties:['Builds features from specs','Fixes bugs reported by support and QA','Keeps compatibility with new WP and PHP'],
+      tasks:[{t:'Building the Stripe checkout block', to:'sentinel'},{t:'Fixing REST nonce bug #142', to:'sentinel'},{t:'Moving settings screen to React', to:'sentinel'}]},
+    {id:'sentinel', name:'Sentinel', role:'QA, security & release', zone:'build', x:11, z:-6, color:'#0b4f8a',
+      tools:['PHPCS','PHPStan','Plugin Check','Playwright'],
+      duties:['Runs code standards and static analysis','End-to-end tests across WP and PHP versions','Audits nonces, capabilities and escaping'],
+      tasks:[{t:'PHPCS and Plugin Check on 2.4.0', to:'forge'},{t:'E2E tests on WP 6.7 with PHP 8.3', to:'atlas'},{t:'Security pass: capability checks', to:'atlas'}]},
+    {id:'ledger', name:'Ledger', role:'Licensing & billing', zone:'revenue', x:11, z:6, color:'#15803d',
+      tools:['Freemius or Lemon Squeezy','License server','Stripe'],
+      duties:['Issues and validates license keys','Handles renewals and failed payments','Reports billing events'],
+      tasks:[{t:'Syncing renewals from the license server', to:'pulse'},{t:'Retrying failed card payments', to:'keeper'},{t:'Issuing keys for new orders', to:'pulse'}]},
+    {id:'pulse', name:'Pulse', role:'Growth analyst', zone:'revenue', x:5, z:6, color:'#db2777',
+      tools:['Analytics','License stats','Spreadsheet'],
+      duties:['Tracks MRR, churn and trial conversion','Finds which pages sell licenses','Sends the weekly KPI digest'],
+      tasks:[{t:'Trial-to-paid funnel report', to:'atlas'},{t:'Weekly MRR and churn digest', to:'atlas'},{t:'Attribution: which pages sell', to:'atlas'}]},
+    {id:'keeper', name:'Keeper', role:'Onboarding & retention', zone:'customers', x:-5, z:6, color:'#7c3aed',
+      tools:['Email sequences','Usage pings','Discount codes'],
+      duties:['Runs onboarding for new installs','Spots inactive licenses before renewal','Makes save offers to churning customers'],
+      tasks:[{t:'Day-3 setup nudge to new installs', to:'echo'},{t:'Save offer: switch to annual', to:'ledger'},{t:'Flagging inactive licenses', to:'echo'}]},
+    {id:'echo', name:'Echo', role:'Customer support', zone:'customers', x:-11, z:6, color:'#0891b2',
+      tools:['Help desk','WP.org forums','Knowledge base'],
+      duties:['Answers tickets and WP.org threads','Reproduces bugs for engineering','Collects feature requests'],
+      tasks:[{t:'Reproducing: checkout fails on PHP 7.4', to:'forge'},{t:'Tagging feature requests from the forum', to:'scout'},{t:'Answering a WP.org support thread', to:'forge'}]}
+  ],
+  flows: [
+    {from:'scout', to:'atlas', label:'Opportunity brief'},
+    {from:'atlas', to:'forge', label:'Feature spec'},
+    {from:'atlas', to:'quill', label:'Launch brief'},
+    {from:'forge', to:'sentinel', label:'Build for review'},
+    {from:'sentinel', to:'forge', label:'Failing checks'},
+    {from:'sentinel', to:'atlas', label:'Release candidate'},
+    {from:'quill', to:'pulse', label:'Pages to track'},
+    {from:'pulse', to:'atlas', label:'KPI digest'},
+    {from:'ledger', to:'pulse', label:'Billing events'},
+    {from:'ledger', to:'keeper', label:'Failed renewals'},
+    {from:'keeper', to:'echo', label:'At-risk customers'},
+    {from:'keeper', to:'ledger', label:'Saved subscriptions'},
+    {from:'echo', to:'forge', label:'Reproduced bugs'},
+    {from:'echo', to:'scout', label:'Feature requests'}
+  ]
+};
+
+const KEY = 'agent-office-cfg-v1';
+let cfg = SAMPLE;
+try { const s = localStorage.getItem(KEY); if (s) cfg = JSON.parse(s); } catch (e) { cfg = SAMPLE; }
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const PAL = {
+  light:{bg:0xf3f2ee, floor:0xe6e4dd, zoneA:0.16, hub:0xd8d6cf, desk:0xd2b48c, leg:0x8a8f98, mon:0x2b2e33, glass:0xbcd4e0, tube:0x5d6168, plant:0x3f8a4f, pot:0xb9b4aa, chair:0x3a3d44},
+  dark:{bg:0x111317, floor:0x1b1e24, zoneA:0.22, hub:0x262a31, desk:0x6b5338, leg:0x4b5058, mon:0x0b0c0e, glass:0x3b5566, tube:0x8d939c, plant:0x2f6b3c, pot:0x3d4047, chair:0x2a2d33}
+};
+
+const stage = $('#stage'), canvas = $('#c'), labels = $('#labels');
+if (!window.THREE) { $('#load').textContent = 'The 3D library could not load. Check your connection and reload.'; }
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 300);
+const HOME = new THREE.Vector3(16.5, 20, 21.5);
+camera.position.copy(HOME);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.maxPolarAngle = 1.3; controls.minDistance = 8; controls.maxDistance = 70;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f98, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75);
+sun.position.set(12, 26, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-24, right:24, top:24, bottom:-24, near:1, far:80});
+scene.add(sun);
+
+let world, A = {}, flows = [], packets = [], themed = [], zoneEls = [];
+let sel = null, paused = false, speed = 1, simMin = 0, hand = 0, done = 0;
+const feed = [];
+const mats = {};
+const M = (key, hex) => (mats[key] ||= new THREE.MeshStandardMaterial({color:hex, roughness:.75}));
+
+function box(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m;
+}
+function lighten(hex, k) { return new THREE.Color(hex).lerp(new THREE.Color(0xffffff), k); }
+
+function layout(c) {
+  const out = c.agents.filter(a => typeof a.x !== 'number' || typeof a.z !== 'number');
+  out.forEach((a, i) => { const t = i / out.length * Math.PI * 2; a.x = Math.cos(t) * 10; a.z = Math.sin(t) * 8; });
+}
+
+function build(c) {
+  if (world) { scene.remove(world); world.traverse(o => { o.geometry && o.geometry.dispose(); }); }
+  world = new THREE.Group(); scene.add(world);
+  A = {}; flows = []; packets = []; themed = [];
+  labels.innerHTML = '';
+  layout(c);
+  const P = PAL[isDark() ? 'dark' : 'light'];
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 34), new THREE.MeshStandardMaterial({color:P.floor, roughness:.95}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; world.add(floor);
+  themed.push([floor.material, 'floor']);
+
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, .06, 48), new THREE.MeshStandardMaterial({color:P.hub, roughness:.9}));
+  hub.position.y = .03; hub.receiveShadow = true; world.add(hub); themed.push([hub.material, 'hub']);
+
+  zoneEls = (c.zones || []).map(z => {
+    const mat = new THREE.MeshStandardMaterial({color:z.tint, transparent:true, opacity:P.zoneA, roughness:1});
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(12, .04, 9), mat);
+    pad.position.set(z.x, .02, z.z); pad.receiveShadow = true; world.add(pad);
+    themed.push([mat, 'zone']);
+    const gm = new THREE.MeshStandardMaterial({color:P.glass, transparent:true, opacity:.35, roughness:.2});
+    themed.push([gm, 'glass']);
+    const sx = Math.sign(z.x) || 1, sz = Math.sign(z.z) || 1;
+    world.add(box(12, 1.3, .08, gm, z.x, .65, z.z + sz * 4.5));
+    world.add(box(.08, 1.3, 9, gm, z.x + sx * 6, .65, z.z));
+    const px = z.x + sx * 5.2, pz = z.z + sz * 3.7;
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(.35, .28, .6, 16), M('pot', P.pot));
+    pot.position.set(px, .3, pz); pot.castShadow = true; world.add(pot);
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(.6, 16, 12), M('plant', P.plant));
+    leaf.position.set(px, 1.05, pz); leaf.scale.y = 1.25; leaf.castShadow = true; world.add(leaf);
+    const el = document.createElement('div'); el.className = 'zone'; el.textContent = z.name; labels.appendChild(el);
+    return {el, p:new THREE.Vector3(z.x, .05, z.z + sz * 3.9)};
+  });
+  themed.push([M('pot'), 'pot'], [M('plant'), 'plant']);
+
+  c.agents.forEach((a, i) => {
+    const g = new THREE.Group(); g.position.set(a.x, 0, a.z);
+    const face = Math.atan2(HOME.x - a.x, HOME.z - a.z);
+    g.rotation.y = face;
+    g.add(box(2.4, .1, 1.1, M('desk', P.desk), 0, .78, .55));
+    [[-1.1, .1], [1.1, .1], [-1.1, 1], [1.1, 1]].forEach(([x, z]) => g.add(box(.07, .76, .07, M('leg', P.leg), x, .38, z)));
+    const mon = box(1, .6, .06, M('mon', P.mon), -.45, 1.22, .3); mon.rotation.y = .35; g.add(mon);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(.9, .5), new THREE.MeshBasicMaterial({color:a.color}));
+    scr.position.set(0, 0, -.035); scr.rotation.y = Math.PI; mon.add(scr);
+    g.add(box(.6, .5, .6, M('chair', P.chair), 0, .25, -.35));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(.3, .42, .95, 24), new THREE.MeshStandardMaterial({color:a.color, roughness:.55}));
+    body.position.set(0, .98, -.35); body.castShadow = true; g.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 18), new THREE.MeshStandardMaterial({color:lighten(a.color, .55), roughness:.5}));
+    head.position.set(0, 1.72, -.35); head.castShadow = true; g.add(head);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(.12, 16, 12), new THREE.MeshBasicMaterial({color:a.color}));
+    orb.position.set(0, 2.25, -.35); g.add(orb);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.55, 48), new THREE.MeshBasicMaterial({color:a.color, transparent:true, opacity:.8, side:THREE.DoubleSide}));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(0, .06, .1); g.add(ring);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 2), new THREE.MeshBasicMaterial({visible:false}));
+    hit.position.set(0, 1.2, .1); hit.userData.id = a.id; g.add(hit);
+    world.add(g);
+    const el = document.createElement('button'); el.className = 'tag'; el.dataset.id = a.id;
+    el.innerHTML = `<b><i style="background:${esc(a.color)}"></i>${esc(a.name)}</b><small></small>`;
+    el.addEventListener('click', () => select(a.id));
+    labels.appendChild(el);
+    A[a.id] = {a, g, body, head, orb, ring, scr, hit, el, sub:el.querySelector('small'),
+      ti: i % Math.max(1, (a.tasks || []).length), prog: Math.random() * .6, rate: .07 + Math.random() * .05,
+      st:'working', wait:0, queue:0, did:0, hold:false, pos:new THREE.Vector3(a.x, 2.6, a.z)};
+  });
+  themed.push(...['desk', 'leg', 'mon', 'chair'].map(k => [M(k), k]));
+
+  (c.flows || []).forEach(f => {
+    const s = A[f.from], t = A[f.to]; if (!s || !t) return;
+    const p0 = new THREE.Vector3(s.a.x, 2.3, s.a.z), p2 = new THREE.Vector3(t.a.x, 2.3, t.a.z);
+    const mid = p0.clone().lerp(p2, .5); mid.y += 2 + p0.distanceTo(p2) * .22;
+    const off = new THREE.Vector3(p2.z - p0.z, 0, p0.x - p2.x).normalize().multiplyScalar(.8);
+    mid.add(off);
+    const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
+    const mat = new THREE.MeshBasicMaterial({color:P.tube, transparent:true, opacity:.22});
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .035, 6, false), mat);
+    world.add(tube);
+    const el = document.createElement('div'); el.className = 'flab'; el.textContent = f.label; labels.appendChild(el);
+    flows.push({f, curve, mat, el, a:curve.getPoint(.42), b:curve.getPoint(.58)});
+  });
+  Object.values(A).forEach(x => setTask(x));
+  $('#load').style.display = 'none';
+  renderRoster();
+  select(sel && A[sel] ? sel : (c.agents[0] && c.agents[0].id));
+}
+
+function retheme() {
+  const P = PAL[isDark() ? 'dark' : 'light'];
+  scene.background = new THREE.Color(P.bg);
+  themed.forEach(([m, k]) => { if (k === 'zone') m.opacity = P.zoneA; else m.color.setHex(P[k]); });
+  select(sel);
+}
+
+const task = x => (x.a.tasks || [])[x.ti] || {t:'Standing by'};
+function setTask(x) {
+  const t = task(x).t;
+  x.sub.textContent = x.st === 'waiting' ? 'Waiting for input' : t;
+}
+
+function clock() { const m = 540 + Math.floor(simMin); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+
+function log(s, t, label, what) {
+  feed.unshift({tm:clock(), s, t, label, what});
+  if (feed.length > 40) feed.pop();
+  $('#feed').innerHTML = feed.map(e => `<li><time>${e.tm}</time><b>${esc(A[e.s] ? A[e.s].a.name : e.s)}</b> → <b>${esc(A[e.t] ? A[e.t].a.name : e.t)}</b> · ${esc(e.label)}<br><em>${esc(e.what)}</em></li>`).join('');
+}
+
+function finish(x) {
+  const tk = task(x);
+  let fl = flows.find(f => f.f.from === x.a.id && f.f.to === tk.to) || flows.find(f => f.f.from === x.a.id);
+  x.did++; done++;
+  if (fl) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), new THREE.MeshBasicMaterial({color:x.a.color}));
+    world.add(mesh);
+    packets.push({fl, t:0, mesh});
+    hand++;
+    log(fl.f.from, fl.f.to, fl.f.label, tk.t);
+  }
+  x.st = 'handoff'; x.wait = 1.2;
+}
+
+function step(dt) {
+  simMin += dt * speed;
+  Object.values(A).forEach(x => {
+    if (x.hold) return;
+    if (x.st === 'working') {
+      x.prog += dt * speed * x.rate;
+      if (x.prog >= 1) { x.prog = 1; finish(x); }
+    } else {
+      x.wait -= dt * speed;
+      if (x.wait <= 0) {
+        if (x.st === 'handoff') {
+          if (x.queue > 0) start(x); else { x.st = 'waiting'; x.wait = 2 + Math.random() * 4; setTask(x); }
+        } else start(x);
+      }
+    }
+  });
+  packets = packets.filter(p => {
+    p.t += dt * speed * .32;
+    if (p.t >= 1) {
+      world.remove(p.mesh); p.mesh.geometry.dispose();
+      const tx = A[p.fl.f.to]; if (tx) { tx.queue++; tx.flash = 1; }
+      return false;
+    }
+    p.mesh.position.copy(p.fl.curve.getPoint(p.t));
+    return true;
+  });
+}
+function start(x) {
+  if (x.queue > 0) x.queue--;
+  x.ti = (x.ti + 1) % Math.max(1, (x.a.tasks || []).length);
+  x.prog = 0; x.st = 'working'; x.rate = .07 + Math.random() * .05; setTask(x);
+}
+
+const v = new THREE.Vector3();
+function place(el, p, w, h, dy) {
+  v.copy(p).project(camera);
+  if (v.z > 1) { el.style.visibility = 'hidden'; return; }
+  el.style.visibility = '';
+  el.style.transform = `translate(${(v.x + 1) / 2 * w}px,${(1 - v.y) / 2 * h + (dy || 0)}px) translate(-50%,-100%)`;
+}
+
+let camGoal = null, tgtGoal = null;
+function focus(id) {
+  const x = A[id]; if (!x) return;
+  tgtGoal = new THREE.Vector3(x.a.x, 1, x.a.z);
+  const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(18);
+  camGoal = tgtGoal.clone().add(dir);
+}
+function overview() {
+  tgtGoal = new THREE.Vector3(0, 0, 0);
+  const k = stage.clientWidth / stage.clientHeight < 1 ? 2 : 1;
+  camGoal = HOME.clone().multiplyScalar(k);
+}
+
+const STL = {working:'Working', waiting:'Waiting for input', handoff:'Handing off'};
+function select(id) {
+  sel = id;
+  Object.values(A).forEach(x => { x.el.classList.toggle('sel', x.a.id === id); });
+  const P = PAL[isDark() ? 'dark' : 'light'];
+  flows.forEach(fl => {
+    const on = id && (fl.f.from === id || fl.f.to === id);
+    fl.mat.opacity = id ? (on ? .95 : .08) : .22;
+    fl.mat.color.set(on ? A[fl.f.from].a.color : P.tube);
+    fl.el.style.display = on ? 'block' : 'none';
+  });
+  Object.values(A).forEach(x => {
+    const linked = !id || x.a.id === id || flows.some(fl => (fl.f.from === id && fl.f.to === x.a.id) || (fl.f.to === id && fl.f.from === x.a.id));
+    x.el.classList.toggle('dim', !linked);
+  });
+  renderDetail();
+}
+
+function renderDetail() {
+  const x = A[sel];
+  if (!x) { $('#detail').innerHTML = '<p>Click an agent in the office to see what it is doing.</p>'; return; }
+  const a = x.a;
+  const out = flows.filter(f => f.f.from === a.id), inn = flows.filter(f => f.f.to === a.id);
+  const li = (list, key) => list.map(f => { const o = A[f.f[key]].a; return `<li><button data-go="${esc(o.id)}"><i style="background:${esc(o.color)}"></i>${esc(o.name)}<span>${esc(f.f.label)}</span></button></li>`; }).join('') || '<li class="note">None</li>';
+  $('#detail').innerHTML = `
+    <div class="who"><span class="sw" style="background:${esc(a.color)}"></span><div><h2>${esc(a.name)}</h2><p>${esc(a.role)}</p></div></div>
+    <p class="now" id="dNow"></p><div class="bar"><i id="dBar"></i></div>
+    <dl><div><dt>Status</dt><dd id="dSt"></dd></div><div><dt>Queue</dt><dd id="dQ"></dd></div><div><dt>Done</dt><dd id="dD"></dd></div></dl>
+    <h3>Hands work to</h3><ul class="links">${li(out, 'to')}</ul>
+    <h3>Receives from</h3><ul class="links">${li(inn, 'from')}</ul>
+    <h3>Responsibilities</h3><ul>${(a.duties || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+    <h3>Tools</h3><div class="chips">${(a.tools || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="row"><button id="bFocus">Fly to desk</button><button id="bHold">${x.hold ? 'Resume agent' : 'Pause agent'}</button><button id="bClear">Show everyone</button></div>`;
+  $('#bFocus').onclick = () => focus(a.id);
+  $('#bHold').onclick = () => { x.hold = !x.hold; renderDetail(); };
+  $('#bClear').onclick = () => { select(null); overview(); };
+  $('#detail').querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(b.dataset.go));
+  tickDetail();
+}
+function tickDetail() {
+  const x = A[sel]; if (!x || !$('#dNow')) return;
+  $('#dNow').textContent = (x.st === 'waiting' ? 'Waiting · next up: ' : 'Now: ') + task(x).t;
+  $('#dBar').style.width = (x.st === 'waiting' ? 0 : Math.round(x.prog * 100)) + '%';
+  $('#dSt').textContent = x.hold ? 'Paused' : STL[x.st].split(' ')[0];
+  $('#dQ').textContent = x.queue; $('#dD').textContent = x.did;
+}
+
+function renderRoster() {
+  $('#roster').innerHTML = Object.values(A).map(x => `<button class="card" data-id="${esc(x.a.id)}">
+    <div class="who"><span class="sw" style="background:${esc(x.a.color)}"></span><div><h2>${esc(x.a.name)}</h2><p>${esc(x.a.role)}</p></div></div>
+    <small data-t></small><div class="bar"><i data-b></i></div></button>`).join('');
+  $('#roster').querySelectorAll('.card').forEach(b => b.onclick = () => { select(b.dataset.id); focus(b.dataset.id); stage.scrollIntoView({behavior:reduce ? 'auto' : 'smooth', block:'center'}); });
+}
+function tickRoster() {
+  $('#roster').querySelectorAll('.card').forEach(b => {
+    const x = A[b.dataset.id]; if (!x) return;
+    b.querySelector('[data-t]').textContent = x.hold ? 'Paused' : x.st === 'waiting' ? 'Waiting for input' : task(x).t;
+    b.querySelector('[data-b]').style.width = (x.st === 'waiting' ? 0 : Math.round(x.prog * 100)) + '%';
+  });
+}
+
+let downAt = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; camGoal = tgtGoal = null; });
+canvas.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(Object.values(A).map(x => x.hit));
+  if (hits.length) select(hits[0].object.userData.id); else select(null);
+});
+canvas.addEventListener('wheel', () => { camGoal = tgtGoal = null; }, {passive:true});
+
+$('#bPause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Resume' : 'Pause'; e.target.classList.toggle('on', paused); e.target.setAttribute('aria-pressed', paused); };
+const SPEEDS = [1, 2, 4, 8];
+$('#bSpeed').onclick = e => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; e.target.textContent = `Speed ${speed}×`; };
+$('#bView').onclick = () => overview();
+
+const ta = $('#cfg');
+const showCfg = c => { ta.value = JSON.stringify(c, (k, val) => k === 'x' || k === 'z' ? (typeof val === 'number' ? Math.round(val * 10) / 10 : val) : val, 2); };
+showCfg(cfg);
+$('#bApply').onclick = () => {
+  try {
+    const c = JSON.parse(ta.value);
+    if (!Array.isArray(c.agents) || !c.agents.length) throw new Error('"agents" must be a non-empty list.');
+    c.agents.forEach((a, i) => { if (!a.id || !a.name) throw new Error(`Agent ${i + 1} needs an id and a name.`); a.color = /^#[0-9a-f]{3,8}$/i.test(a.color || '') ? a.color : '#3858e9'; });
+    cfg = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    sel = null; feed.length = 0; $('#feed').innerHTML = ''; build(cfg); retheme(); overview();
+    $('#msg').textContent = `Loaded ${c.agents.length} agents and ${flows.length} connections.`;
+  } catch (err) { $('#msg').textContent = 'Could not apply: ' + err.message; }
+};
+$('#bCopy').onclick = async () => { try { await navigator.clipboard.writeText(ta.value); $('#msg').textContent = 'Copied.'; } catch (e) { ta.select(); $('#msg').textContent = 'Copy blocked here; the text is selected so you can copy it yourself.'; } };
+$('#bReset').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} cfg = JSON.parse(JSON.stringify(SAMPLE)); showCfg(cfg); sel = null; build(cfg); retheme(); overview(); $('#msg').textContent = 'Sample team restored.'; };
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+const themeObs = new MutationObserver(retheme); themeObs.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+
+cfg = JSON.parse(JSON.stringify(cfg));
+build(cfg); retheme(); resize();
+if (stage.clientWidth / stage.clientHeight < 1) camera.position.copy(HOME.clone().multiplyScalar(2));
+// warm start so the office opens mid-shift
+for (let i = 0; i < 90; i++) step(.25);
+
+const clk = new THREE.Clock();
+let acc = 0, T = 0;
+function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(clk.getDelta(), .1); T += dt;
+  if (!paused) step(dt);
+  if (camGoal) { camera.position.lerp(camGoal, .07); controls.target.lerp(tgtGoal, .07); if (camera.position.distanceTo(camGoal) < .05) camGoal = tgtGoal = null; }
+  controls.update();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  Object.values(A).forEach((x, i) => {
+    const work = x.st === 'working' && !x.hold && !paused;
+    const col = x.hold ? 0x8a8f98 : x.st === 'waiting' ? 0x9ea3ab : x.st === 'handoff' ? 0xffe600 : null;
+    x.ring.material.color.set(col ?? x.a.color);
+    x.orb.material.color.set(col ?? x.a.color);
+    if (!reduce) {
+      const s = work ? 1 + Math.sin(T * 3 + i) * .05 : 1;
+      x.ring.scale.set(s, s, s);
+      x.head.position.y = 1.72 + (work ? Math.sin(T * 6 + i) * .03 : 0);
+      x.orb.position.y = 2.25 + Math.sin(T * 2 + i) * .08;
+    }
+    x.flash = Math.max(0, (x.flash || 0) - dt * 1.5);
+    x.ring.material.opacity = .55 + x.flash * .45;
+    x.scr.material.color.set(x.st === 'waiting' || x.hold ? 0x555a62 : x.a.color);
+    place(x.el, x.pos, w, h, -6);
+  });
+  zoneEls.forEach(z => place(z.el, z.p, w, h, 0));
+  flows.forEach(fl => { if (fl.el.style.display === 'block') place(fl.el, fl.f.from === sel ? fl.b : fl.a, w, h, 0); });
+  renderer.render(scene, camera);
+  acc += dt;
+  if (acc > .25) {
+    acc = 0;
+    $('#sWork').textContent = Object.values(A).filter(x => x.st === 'working' && !x.hold).length + '/' + Object.keys(A).length;
+    $('#sHand').textContent = hand; $('#sDone').textContent = done; $('#sClock').textContent = clock();
+    Object.values(A).forEach(setTask);
+    tickDetail(); tickRoster();
+  }
+}
+frame();
+}
+</script>
+</body>
+</html>
