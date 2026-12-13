@@ -1,0 +1,13 @@
+Year 1, per account (EUR) — each buyer picks the cheapest option in the model
+segment        migr/yr credits A per migr  B packs     C unlimited                   D hybrid  E seat
+freelancer         1.5     2.1        180      349       299 (Solo)            180 (pay per migration)     399
+small agency       4.0     6.6        584      698       299 (Solo)            392 (Solo)     399
+mid agency        12.0    22.2       2004     1597      1499 (Agency)           1150 (Studio)    1197
+
+100 paying accounts (freelancer 45%, small agency 40%, mid agency 15%)
+model                           year 1   years 1+2  recurring?
+A pay per migration             61,520     100,055          no
+B credit packs                  67,580     108,897          no
+C annual, unlimited             47,900      81,430         yes
+D hybrid (plan + credits)       41,030      68,171         yes
+E unlimited seat                51,870      88,179         yes

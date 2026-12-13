@@ -58,17 +58,17 @@ Scores are judgment on a 1–5 scale, based on the evidence in these reports.
 | **Demand on wordpress.org** | 5 (around 1M installs in adjacent plugins) | 3 (import tools 50–100k; relaunches are occasional) | 4 (Ally alone has 500k) | 4 (570k on the official plugins) | 4 | 2 |
 | **Pain visible in reviews** | 2–3 (complexity yes, variations rarely) | 4 (data loss and broken imports) | 5 (Ally 2.9★) | 5 (2.0★) | 3 | 3 |
 | **Gap left by competitors** | 3 (no agency bundle; but each piece is free) | **5 (nobody does this)** | 3 (Equalize Digital is loved) | 2 (SaaS fills it) | 1 | 1 |
-| **Willingness to pay** | 2 (panel: 1–15% buy) | 4 (one painful job, €49–149 vs days of work) | 4 (compliance budget) | 3 | 1 | 1 |
-| **Recurring revenue** | 4 (yearly agency licences) | 2 (per migration, low frequency) | 4 (yearly, per agency) | 4 | — | — |
+| **Willingness to pay** | 2 (panel: 1–15% buy) | 4 (one painful job: €79–399 against €1,200–4,000 of agency time; agencies can bill it to the client) | 4 (compliance budget) | 3 | 1 | 1 |
+| **Recurring revenue** | 4 (yearly agency licences) | 3 (prepaid credits and agency licences, like WP All Import; renewals depend on repeat use) | 4 (yearly, per agency) | 4 | — | — |
 | **Fit with our agency** | 5 | 5 | 5 | 2 | 2 | 2 |
 | **Status** | Beta, launches 4 January | 0.95, pilot in January | Idea | Idea | Dropped | Dropped |
-| **Biggest risk** | "Free is enough"; WooCommerce core catches up | Small, one-off market; one data error is fatal | Equalize Digital adds EAA features | Can't win on rates; money flows through the plugin | — | — |
+| **Biggest risk** | "Free is enough"; WooCommerce core catches up | Smaller market than generic import tools; one data error is fatal | Equalize Digital adds EAA features | Can't win on rates; money flows through the plugin | — | — |
 
 ## What this says
 
 1. **Relaunch has the strongest gap; Simplified Admin has the biggest market.**
-   Relaunch solves a pain that is visible and unserved, but the market is small
-   and one-off. Simplified Admin addresses a huge audience, but every piece is
+   Relaunch solves a pain that is visible and unserved. Its market is smaller
+   than generic import tools', but each job is worth more. Simplified Admin addresses a huge audience, but every piece is
    already available free and well rated, and reviews barely mention its wedge.
 2. **Neither is weaker than the researched ideas.** Both beat wishlist and forum
    outright. Shipping labels has stronger pain but worse competition and no agency
@@ -79,7 +79,7 @@ Scores are judgment on a 1–5 scale, based on the evidence in these reports.
    Relaunch (the big project moment, high value) and EAA accessibility (a
    compliance duty for every client site) could form **one agency kit with one
    licence**. Relaunch's spec already proposes including migrations in the Agency
-   and Unlimited tiers. That fixes Relaunch's frequency problem and strengthens
+   and Unlimited tiers. That gives Relaunch steady renewals and strengthens
    Simplified Admin's weakest point (Pro extras that don't feel worth a yearly bill).
 4. **Use Relaunch's free scan report as a lead magnet.** "Free store audit" on
    wordpress.org reaches agencies at the moment they start a relaunch, the moment
@@ -88,6 +88,19 @@ Scores are judgment on a 1–5 scale, based on the evidence in these reports.
 ## Recommendation
 
 - Launch both as planned in January: the build cost is mostly spent and the beta will produce the missing proof.
-- Set Relaunch up as a guided pilot inside the agency tiers, not as a standalone product with its own pricing page.
+- Run Relaunch as a guided pilot in January, then sell it both on its own (pay per migration and credit packs) and inside the agency tiers. See `pricing/RELAUNCH-PRICING.md`.
 - For Simplified Admin, measure the board's thresholds in the beta (2× faster setup, fewer support tickets, zero data-loss saves). The review data can't prove this; only the beta can.
 - Keep EAA accessibility as the third module candidate. Test it with the same 40 agencies in the January founding-seat outreach: one question costs nothing.
+
+## Correction (13 December): Relaunch is not a one-off business
+
+The first version of this comparison called Relaunch "small and one-off" and
+scored its recurring revenue 2/5. That was too pessimistic. Agencies already pay
+yearly or lifetime licences for tools they use occasionally (WP All Import; WP
+Migrate is licensed per developer), because they want them ready for the next
+project, with updates and support. Relaunch can do the same.
+
+What still holds: its market is smaller than a generic import tool's, and renewals
+depend on repeat use. Uses between relaunches help: the free scan as a sales audit
+for prospects, staging-to-live sync for big redesigns, merging stores. Pricing
+models are worked out in `pricing/RELAUNCH-PRICING.md`.
