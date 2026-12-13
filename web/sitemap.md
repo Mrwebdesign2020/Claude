@@ -398,3 +398,24 @@ The homepage now has two jobs: install the free plugin, or choose a Pro plan. Ev
   - the comparison table (the Pricing page covers this)
   - FAQ topic tabs
 - The long versions are kept as "Homepage v3 (archive: long version)" (`83:2412`) and its mobile version (`83:3448`). The proof sections can return once real quotes, case studies and numbers exist.
+
+## Features and Pricing: trimmed
+Both pages got the same treatment as the homepage. The long versions are kept as "… v1 (archive: long version)":
+
+| Archive | ID |
+| --- | --- |
+| Pricing | `85:3015` |
+| Features | `85:3462` |
+| Pricing mobile | `85:3850` |
+| Features mobile | `85:4133` |
+
+**Pricing:** 4,571 → 3,183px on desktop, 5,381 → 4,339px on mobile.
+- Removed "Which plan fits?". It repeated the one-line description on each plan card.
+- The comparison table now sits in a closed accordion, "Compare every feature". Tapping the bar opens it.
+  - Desktop component: Web/Compare accordion `85:2921`.
+  - Mobile component: Web/Compare accordion (mobile) `85:3010`. When open, it shows the swipeable plan tabs.
+- The Get started cards are shorter (280px).
+
+**Features:** 5,836 → 4,348px on desktop, 6,573 → 5,661px on mobile.
+- Removed the large screen picture from the hero. The first feature section, right below, shows the same screen.
+- Removed the Get started section. The "Free to start. Pro when you grow." block already gives both choices.
