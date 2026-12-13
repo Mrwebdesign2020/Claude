@@ -419,3 +419,9 @@ Both pages got the same treatment as the homepage. The long versions are kept as
 **Features:** 5,836 → 4,348px on desktop, 6,573 → 5,661px on mobile.
 - Removed the large screen picture from the hero. The first feature section, right below, shows the same screen.
 - Removed the Get started section. The "Free to start. Pro when you grow." block already gives both choices.
+
+### Features mobile: feature slider
+- The four feature sections are now one section, "Features (slider)" (`86:3067`). Each card is 300px wide. You swipe sideways, and slider dots sit underneath.
+- Each card has the feature's picture (fit into a 300×240 area on the panel color), its label, title, short text and "More about…" link.
+- The checklists were left off the cards to keep them short. The full lists are still on desktop and in the archive (`85:4133`).
+- Page length: 5,661 → 3,149px.
