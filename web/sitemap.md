@@ -334,7 +334,7 @@ When these pages exist, the homepage prototype links change:
 Every phase 1 page has a 390px mobile frame in Figma. They sit in a row below the desktop pages (y = 11200), each one under its desktop page, and are named "<page> (mobile)". Prototype start point: "Homepage (mobile)".
 
 **Rules applied to every page:**
-- **Rows:** multi-column rows stack into one column. Small items (pills, footer link columns) wrap instead.
+- **Rows:** rows of similar cards or columns become horizontal sliders (see below). Rows that pair text with a picture, FAQ columns and form fields stack. Small items (pills, footer link columns) wrap.
 - **Type scale:** 72→44, 64→40, 56→36, 48→34, 44→32, 36→28, 28→24. Body text stays 15-17px.
 - **Spacing:** side padding 20px; section padding 40px top and bottom; hero 64px top.
 - **Nav:** the logo, "Get it free" and a menu button. The menu opens the full link list (noted in Figma).
@@ -352,3 +352,20 @@ Every phase 1 page has a 390px mobile frame in Figma. They sit in a row below th
 - Nav and footer links copied from the homepage used to scroll to homepage sections. They now open the matching page: Features, Pricing, For agencies, Docs, Changelog, Support, Compatibility and the legal pages. Links that name no page go to Home.
 - Mobile links go to mobile pages.
 - "Get it free" still has no destination (WordPress.org is external).
+
+**Sliders (mobile):** each one is a horizontal row that scrolls sideways in the prototype:
+- Cards are 280px wide with a 12px gap, so the next card peeks in at the right edge.
+- The row runs to the screen edge, or to the edge of the colored panel it sits in.
+- Dots under the row show how many cards there are; the first is larger.
+- A Figma note on each slider says the cards snap into place.
+
+Where they are:
+- **Home:** the three pillars, the case studies, the stats, the plan cards and the two "Get started" cards.
+- **For agencies:** the three steps, the license plans and "Get started".
+- **Pricing:** the plan cards, "Which plan fits?" and "Get started".
+- **Features:** "What it never changes" (light dots on the dark panel), "Free or Pro" and "Get started".
+- **Compatibility:** "Get started".
+- **Support:** the three ways to get help.
+- **Docs home:** the three "Start here" steps, the eight topic cards (one slider) and "Can't find what you need?".
+
+Kept stacked: the Compatibility conflict-report form, the Docs article previous/next links, the FAQ, the Quick answers and the footer.
