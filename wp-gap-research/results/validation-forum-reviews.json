@@ -1,0 +1,668 @@
+{
+ "bbpress": [
+  {
+   "url": "https://wordpress.org/support/topic/white-3/",
+   "stars": 1,
+   "title": "white",
+   "text": "The screen goes white",
+   "date": "September 21, 2025 at 9:54 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/abandonned-plugin-and-buggy/",
+   "stars": 1,
+   "title": "Abandonned plugin and buggy",
+   "text": "Abandonned plugin and buggy",
+   "date": "May 20, 2025 at 12:18 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/unusable-looks-like-abandoned/",
+   "stars": 1,
+   "title": "Unusable. looks like abandoned.",
+   "text": "Tried to install: keymaster issue (so, cannot work at all). fixed keymaster issue with bbp style plugin (a plugin to fix another plugin looks insane), now blank page. tried to fix also this via bbp plugin, a lot of graphical glitch and shortcode not parsed. atm (from some years now) is really unusable.",
+   "date": "September 14, 2024 at 10:42 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/abandonware-19/",
+   "stars": 1,
+   "title": "Abandonware",
+   "text": "Just use the miriad of forum software that’s still being maintained out there. This hasn’t been touched in 2 years. If automatic don’t bother updating it why would I bother installing it? and don’t tell me the software is already perfect cos it barely works if the planets align.",
+   "date": "July 1, 2024 at 1:13 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/please-support-php8/",
+   "stars": 1,
+   "title": "PLEASE SUPPORT BLOCK THEME!!!!!!!",
+   "text": "I AM DISPOINT WITH DOSEN`T WORK PLUGINS!!!",
+   "date": "April 20, 2024 at 6:15 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-bad-plugin-46/",
+   "stars": 1,
+   "title": "Very bad plugin",
+   "text": "Don’t waste your time with this.",
+   "date": "March 14, 2024 at 6:17 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/abandoned-plugin-and-buggy/",
+   "stars": 1,
+   "title": "Abandoned plugin and buggy",
+   "text": "After 2 years without any update, no programmer in the world can convince me that everything is great and in perfect order! Because now the plugin spits out some forum content at a URL that is supposed to generate a 404 error! what the … I have uninstalled the plugin today and I can only hope that it has not left too much garbage data behind, as I have read in other comments. If anyone knows of a better alternative, please let me know.",
+   "date": "February 21, 2024 at 8:24 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/plugin-does-not-work-anymore-10/",
+   "stars": 1,
+   "title": "Plugin does not work anymore!",
+   "text": "This plugin is not supported for last 2 year and it does not work at all with new WordPress (blank pages). It should be removed from the wordpress plugin list.",
+   "date": "February 8, 2024 at 10:51 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/update-693/",
+   "stars": 1,
+   "title": "update …",
+   "text": "Why don’t you update the plugin? Why aren’t you up to date like wpforo",
+   "date": "December 9, 2023 at 5:42 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/does-not-work-in-latest-wordpress-versions-blank-page/",
+   "stars": 1,
+   "title": "Does Not Work in Latest WordPress versions (blank page)",
+   "text": "Blank white page on latest WordPress version 6.3.",
+   "date": "August 14, 2023 at 6:41 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/old-fashioned-buggy/",
+   "stars": 1,
+   "title": "Old fashioned & buggy",
+   "text": "bbpress is very old fashioned and a bit cumbersome and buggy. The search does not work with the latest wordpress version, you always end up on an archive page with wrong display. The error is not caused by the theme or another plugin, have tried many things. With some themes only a blank page comes up. Also the url structure is not really nice (/forums/forum/..). bbPress urgently needs an overhaul! I spent 2 days with bbPress, before I finally switched to another plugin, because it was not possible to get bbPress to run without errors. There are better free forums for wordpress that look much more modern (Asharos forum worked right away, without problems).",
+   "date": "April 19, 2023 at 11:38 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/blank-page-on-twenty-twenty-three/",
+   "stars": 1,
+   "title": "Blank page on twenty twenty three",
+   "text": "See title, good job !",
+   "date": "March 27, 2023 at 7:58 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/i-wanted-to-go-back-to-bbpress-but-it-doesnt-work-well/",
+   "stars": 2,
+   "title": "I wanted to go back to bbPress, but it doesn’t work well.",
+   "text": "It looks very bare-bones and performs poorly on mobile devices with most themes. Development seems to have stalled over a decade ago. A “BBS style pack” helps a bit, but even that falls short—everything tends to break when you try to give it a more modern look. It’s a shame, because I’d really love to use bbPress for WordPress integration; it would be great to see gradual modernization—not necessarily everything at once. But a forum this Spartan is hardly usable; most people use their phones these days, and it really doesn’t work right on mobile. It’s a pity, because bbPress could be the best option out there, yet it’s practically stagnant in terms of development.",
+   "date": "October 7, 2026 at 9:33 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/so-old-now/",
+   "stars": 2,
+   "title": "so old now",
+   "text": "I am active on french support forum who runs under BBPress. It’s looks so old now, without the features (and rendering) the other forum’s programs have now. I now this forum here is under BBPress, but it’s a reworked version of what you get with the plugin.",
+   "date": "March 25, 2025 at 9:23 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/is-not-trustable/",
+   "stars": 2,
+   "title": "Is not trustable",
+   "text": "bbpress is not trustable and has poor features. Support seems non-existent. I just tried to get help with breadcrumbs that were not showing up on my installation. A technical issue that I presented on their forum (bbpress.org). They didn’t answer me, they deleted my post and now I can’t post anything there anymore, I don’t even know what criteria led to this… well, maybe they are experiencing some technical difficulty, but they could at least let me know, leave a pinned post or send a message on the user profile… it is not safe to create a large forum on a platform whose managers act this way.",
+   "date": "January 23, 2025 at 11:04 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/poor-coding-skills/",
+   "stars": 2,
+   "title": "Poor coding skills",
+   "text": "very useless plugin, they still not release buddypress compatible version . they do not reply in support because of bbpress latest version it destroy my lots of functionality which are based on AJAX method. i hope they solved all issue as soon as possible.",
+   "date": "September 21, 2024 at 5:08 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-raw-and-has-issues/",
+   "stars": 2,
+   "title": "Very raw and has issues",
+   "text": "OOB the forum looks very raw and absolutely DOES NOT follow the active theme. It also produced some artifacts that the dev refused to even look into.",
+   "date": "December 31, 2020 at 3:36 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-is-working-somehow-but/",
+   "stars": 2,
+   "title": "It is working somehow but…",
+   "text": "I think if you’re not really a (coding) professional it’s very hard to make it run propperly, correct misbehavour and costumize it. I wouldn’t recommend bbPress to anybody who is just an average WordPress user.",
+   "date": "March 21, 2020 at 8:52 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/its-working-but-2/",
+   "stars": 2,
+   "title": "It’s working, but…",
+   "text": "It’s unsuitable for a multilingual forum. And it’s default theme/design looks pretty much antique… The later issue can be improved with some third party plugins.",
+   "date": "August 27, 2018 at 6:00 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/grew-to-really-dislike-in-only-two-hours/",
+   "stars": 2,
+   "title": "Grew to really dislike, in only two hours.",
+   "text": "After a couple of hours I developed a strong dislike for this program. Here are some reasons: – When I uninstalled bbPress and reinstalled it, all of the old experimental junk forums and topics came back. And the settings I had changed earlier never reverted to defaults. So it’s not cleaning after itself during uninstall. – It lacks a traditional forum layout with proper categories and sub-forums (like vBulletin and phpBB). A support discussion said this was coming. That support discussion was SIX years ago… – By default there are no visible Register or Login tools. You can add a shortcode to the forum index page, but there doesn’t seem to be any way for visitors to register or login from any Forum or Topic page. – There are no customization options without manually writing CSS code. You can’t change the layout, colors, spacing, text sizes or fonts… Fortunately, bbPress did a good job of using the theme colors and general settings, the one nice thing I can say about it.",
+   "date": "April 30, 2018 at 5:07 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/great-but-91/",
+   "stars": 2,
+   "title": "Great BUT",
+   "text": "The forum installed and works well BUT it wrecked my Users setup on the back end so I was unable to enter wp-admin. Tried to fix it. Called in a contractor to troubleshoot the problem and after 2 hours found the issue was caused by BBPress mucking up user roles. AGH Not happy…an expensive introduction to BBPress",
+   "date": "April 6, 2018 at 12:11 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-but-nobody-uses-it-because-the-text-is-too-small/",
+   "stars": 2,
+   "title": "It works but nobody uses it because the text is too small",
+   "text": "For some reason, the forums are set for a tiny tiny font, and there is no easy way to change it. I tried the hard ways and they either didn’t work or broke my site. So I have these great forums nobody can read without using the old fashioned view-zoom, not once but twice or thrice. There should be something in the normal settings to change the font size. Until then, I suppose my forums will just sit there like a stone, at least until I find a forums plugin that allows more control of the appearance without having to be a programmer.",
+   "date": "August 10, 2017 at 1:20 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/has-this-been-abandoned-2/",
+   "stars": 2,
+   "title": "Has this been abandoned?",
+   "text": "This is causing me so much headache and there is no support. Most posts on the forum go unanswered. Import bbpress from another installation does not work and hasn’t been reliable for a long time – I’ve tried before. Is it ever going to be fixed? Loads of people asking about it and often no help whatsoever. Also try posting on their forum and the post doesn’t appear, perhaps admin has to authorise the topic? Not sure, wasted my time posting a 2nd time in case I didn’t submit the first time, only to find the 2nd topic not appearing either…sigh…such a waste of time.",
+   "date": "March 19, 2017 at 2:01 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fatal-error-2478/",
+   "stars": 2,
+   "title": "Fatal error!!",
+   "text": "It does not work after installing on WordPress 4.7.2 platform with PHP 7.1.0 Error: Fatal error: Uncaught Error: [] operator not supported for strings in /storage/h6/818/965818/public_html/wp-content/plugins/bbpress/includes/forums/functions.php:1800 Stack trace: #0 /storage/h6/818/965818/public_html/wp-includes/class-wp-hook.php(298): bbp_pre_get_posts_normalize_forum_visibility(Object(WP_Query)) #1 /storage/h6/818/965818/public_html/wp-includes/class-wp-hook.php(323): WP_Hook->apply_filters('', Array) #2 /storage/h6/818/965818/public_html/wp-includes/plugin.php(515): WP_Hook->do_action(Array) #3 /storage/h6/818/965818/public_html/wp-includes/class-wp-query.php(1681): do_action_ref_array('pre_get_posts', Array) #4 /storage/h6/818/965818/public_html/wp-includes/class-wp-query.php(3238): WP_Query->get_posts() #5 /storage/h6/818/965818/public_html/wp-includes/class-wp.php(617): WP_Query->query(Array) #6 /storage/h6/818/965818/public_html/wp-includes/class-wp.php(735): WP->query_posts() #7 /storage/h6/818/965818/public_html/wp-includes/functions.php(955): WP->main(Array) #8 /storage/h6/818/965818/public_htm in /storage/h6/818/965818/public_html/wp-content/plugins/bbpress/includes/forums/functions.php on line 1800",
+   "date": "March 5, 2017 at 7:25 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/please-extend-mobile-phone-layout-for-tablets-as-well/",
+   "stars": 3,
+   "title": "Please extend Mobile phone layout for Tablets as well",
+   "text": "On 8 inch tablet, single topic page layout is consisted of 2 columns, this layout is same as BBPress page you see on PC’s bigger screen. BBPress’ 1 column layout you see on mobile phones should be applied on Tablets like iPads as well! You see 1 column layout BBPress topic page on this Official WordPress.org forum pages already. Hope they officially change the BBPress topic page layout to 1 column soon and let us download new version of it.",
+   "date": "August 22, 2024 at 8:32 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/it-works-its-very-basic-and-clunky/",
+   "stars": 3,
+   "title": "It works, it’s very basic, and clunky",
+   "text": "If you’ve ever used other forums software, or especially if you’ve deployed other forums software, it becomes very clear after you install bbpress that this plugin is basic, and clunky. An awful lot of what would be considered standard functionality in forums software simply isn’t present, or if it is, is awkward and clunky to use. Having said that, it is the best forums plugin I am aware of for WordPress, perhaps the only one, and it is FOSS, so hurrah for that, and it mostly does the job. There are also plugins available for it that extend it’s functionality and add features which almost put it on a par with other forums software, but even with those, not quite.",
+   "date": "August 6, 2021 at 2:32 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-plugin-2576/",
+   "stars": 3,
+   "title": "good plugin",
+   "text": "works fine",
+   "date": "December 24, 2017 at 9:34 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/don-t-isolate-wp-dashboard-from-forum/",
+   "stars": 3,
+   "title": "Don’ t isolate WP dashboard from forum",
+   "text": "I would prefer to isolate my main website and forum. I don’t want users of my forum to seen in my dashboard site. If bbpress provides any such option, that would be great.",
+   "date": "May 9, 2017 at 3:19 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/complicated-8/",
+   "stars": 3,
+   "title": "complicated",
+   "text": "it is easy to install but not so easy to customize.",
+   "date": "August 20, 2016 at 10:38 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-although-i-cant-drag-and-drop-images/",
+   "stars": 3,
+   "title": "good, although I can't drag and drop images",
+   "text": "Appears to work as expected. Network install works well. The deal breaker for me is it doesn’t allow drag & drop of images into posts. I use forums to organize posts into hierarchical groups, and images are a required part of postings. Trawled around, don’t see a fix for this. tinyMCE-advanced plugin was mentioned, but just the same basic editor is still present in bbpress forums. if you don’t need images, it is pretty good",
+   "date": "March 26, 2016 at 5:02 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/easy-to-install-and-well-integrated-but-with-limitation/",
+   "stars": 3,
+   "title": "Easy to install and well integrated but with limitation",
+   "text": "Looks like this plugin is a good solution for WordPress with a limitation on our site that is commented several times: * Multisite installation * WP Version 4.4.1 * bbpress Version 1.8.3 * Allow Anonymous Posting * E-mail whenever anyone posts something * Approve Manually or previously approved comment This all works fine for standard comments but does not for bbpress on our site. Settings are made according to this site . You can find this topic several times by others via google, eg here . Most time the answere to this topic is a plugin which was not touched for 2 years and is said to be compatible up to WP version 3.6.1 – not a good basis if you want to setup a professional site. Would be great to see this fixed in a future release.",
+   "date": "December 30, 2015 at 4:48 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/just-the-basicsotherwise-plugins-and-hours-in-configuration/",
+   "stars": 3,
+   "title": "just the basics,otherwise plugins and hours in configuration",
+   "text": "if you just want a basic forum functionality, then bbpress is OK. it’s lightweight and simple. but when people start calling it a “forum” one immediately compares it to dedicated “forum” scripts. and that’s when things become less shiny you need a few other plugins for common things like private messaging and user avatar (that’s when buddypress comes in to the rescue), role management, media attachment, notifications or social login. And each one has a learning curve, and sometimes don’t play along with each other. so the “modular” feature actually becomes “a lot of hours trying to get things right” but where it stays only in three stars (or maybe less) is when it comes to management functions. Simple things like bulk moving topics or creating default “catchall” forum don’t exist and require some extensive knowledge of hooks and actions – and lot’s of hours trying to get the code right. support is not responsive, there are a lot of unanswered questions and sometimes takes ages to get a reply. I know everybody is a volunteer, but actually support is scarse bottom line: if you just need the basics or are willing to spend time configuring, tuning and coding, then bbpress is quite OK. if you need some additional features or are not a geek in WP API (no pun intended), maybe you’ll be better off with another solution",
+   "date": "September 8, 2015 at 9:11 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/its-ok-31/",
+   "stars": 3,
+   "title": "it's ok",
+   "text": "thank you it is working ok but quite slow",
+   "date": "March 23, 2015 at 9:27 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/comments-are-disabled-3/",
+   "stars": 3,
+   "title": "Comments are disabled",
+   "text": "After I click on the name of the forum e.g. Politics it shows the topic then under that you can create a new topic. At the bottom of that it says ( Comments are disabled ). Comments are not disabled. I check by logging out and posting using a different name than my admin user name and had no problem commenting. My website is: http://newspoliticssports.com/",
+   "date": "February 10, 2015 at 5:46 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/excelente-108/",
+   "stars": 3,
+   "title": "excelente",
+   "text": "sencillo y rápido",
+   "date": "August 28, 2014 at 1:24 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-684/",
+   "stars": 3,
+   "title": "good",
+   "text": "Very fast loading",
+   "date": "June 19, 2014 at 8:14 am",
+   "dev_replied": false
+  }
+ ],
+ "wpforo": [
+  {
+   "url": "https://wordpress.org/support/topic/no-import-export-option/",
+   "stars": 1,
+   "title": "NO Import Export Option",
+   "text": "Not Good Plugin No Option of basic Import Export of Forum",
+   "date": "August 27, 2024 at 8:05 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/arrogant-support/",
+   "stars": 1,
+   "title": "Arrogant support",
+   "text": "I’ve used Wpforo for a few years now and bought many of their addons. Unfortunately, there are often issues with the software, especially following updates. They often mess things up with the code and refuse to listen to members when they bring it up. It’s only after more members start complaining that they do something. Support is very arrogant. Even if you report known issues, they just blatantly refuse to look deeper into it. They will just shrug you off like “no one else has reported it and we don’t see the issue”. The forum software is ok, but it’s bloated and the design is a bit strange. The refuse to make it look more like traditional forums (phpbb, Invisionboard) which is just strange to me. You might as well just install one of those forums on a subdomain and then connect the logins between forum and website. But yeah, the support is what I find to be the worst. Far too arrogant.",
+   "date": "December 23, 2023 at 10:30 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/errior/",
+   "stars": 1,
+   "title": "Errior",
+   "text": "Hallo, after uploadin the plugin I had no longer access to my dashboard. After deleting the plugin everything works fine again! David",
+   "date": "March 3, 2023 at 10:10 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/useless-507/",
+   "stars": 1,
+   "title": "Disappointed",
+   "text": "I was going to give these guys the benefit of the doubt, but I am just continuously getting disappointed with their support. I am a paying customer, bought countless plugins and even hired them for custom work. Yet, when I ask for support I am met with arrogance and a treatment as if customers are scum and idiots for having problems. In particular a support agent going under the name “Robert”. Always the same thing, everything is a debate with the is guy, having to prove his superiority. It’s embarrassing. Instead of working towards solving this issue, this guy just leaves you in the cold. They don’t even seem to be interested in figuring out what is wrong so they can optimize their plugins to work for all installs. Even if I wanted to stick to wpforo I can’t, because I cannot trust these people to offer adequate support. Honestly, it’s the worst support I have ever come across running my site and having purchased countless plugins.",
+   "date": "October 3, 2022 at 4:25 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-is-terrible-11/",
+   "stars": 1,
+   "title": "Support is terrible!!!",
+   "text": "I have used this plugin for 2 years, and every time I needed support, I got the runaround with NO answer. I even purchased their expensive Addon’s and still got the runaround when I ran into an issue. The last straw is when I updated their latest version and could no longer reply to a new forum post and I even asked for the previous version, I didn’t receive an answer. Time to get a new forum plugin!",
+   "date": "August 23, 2021 at 11:14 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/spam-bot-magnet-support-no-help/",
+   "stars": 1,
+   "title": "Spam Bot Magnet – Support No Help",
+   "text": "After a few days, WPforo started to get a few new “members” from spam accounts, mostly with Russian e-mail addresses. Within two weeks, the spam bots were signing up at a rate of several dozen a day. By six weeks, we had over 1,000 fake accounts. Contacted WPforo support and they were rude and unhelpful, pretended our problem was impossible even though we now see in the reviews this problem does happen. They then said we needed Akismet to stop the spam bots. We told them we have always had Akismet and WPforo implied we were either lying or didn’t know how to run a site. We uninstalled WPforo and used another forum plugin. Problem solved. We cannot recommend this product.",
+   "date": "May 26, 2021 at 11:32 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/still-has-5-years-old-bug/",
+   "stars": 1,
+   "title": "Still has 5 years old bug/error",
+   "text": "Update: This forum still has 5 years old bug (as I’ve seen post regarding this that are 5 years old) where it gives the error 404 for all links. This is due to mod_rewrite not configured correct on the webserver. My review is still a 1 start as I think it’s very poor that you did not fix an issue that has been known for 5 years. It’s not user friendly and for me that what WP is all about. Note that I’ll be more than happy to change my review once it has been fixed.",
+   "date": "December 21, 2020 at 4:43 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/spam-magnet-2/",
+   "stars": 1,
+   "title": "Spam magnet",
+   "text": "Attracts tons of Russian spam bots that fill my e-mails with notifications. Akismet didn’t work to end them. Had to remove the Plugin.",
+   "date": "May 26, 2020 at 2:03 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-worth-the-effort-10/",
+   "stars": 1,
+   "title": "Not worth the effort",
+   "text": "The user functions on this app are too cumbersome. Quickly creates a total mess trying to separate real from bot users registered. As other reviews mentioned, it attracts gobs of spambots registering wpforo accounts. After having to spend way too long deleting fake wpforo accounts every day, I just gave up and uninstalled it. An app is supposed to make your life easier not harder. I went back to my previous forum app.",
+   "date": "March 4, 2020 at 2:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/cant-turn-off-endless-bot-triggered-notifications/",
+   "stars": 1,
+   "title": "Can’t turn off endless bot-triggered notifications",
+   "text": "Every time a Russian spam bot tries to create a user account in Foro, the plug-in e-mails a new user notification. So I was deluged with dozens of these worthless e-mails every day. No option to turn this off in Foro. Turning on the setting to require e-mail verification of the new user account request does not stop it because the notification is e-mailed when the bot requests. So no spam on the forum but the site administrator gets spammed. Had to uninstall Foro to restore my sanity. Ridiculous to have such a gaping hole in a product.",
+   "date": "February 28, 2020 at 12:58 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/free-for-basics-options-but-really-expensive-for-some-basics-forum-options/",
+   "stars": 1,
+   "title": "Free for basics options but really expensive for some basics forum options",
+   "text": "As with the wpComments extension, WpForo gives a usable but incomplete base forcing so much expensive purchases to have a complete forum. It does not have any deep interaction with plugins like “Woocommerce “, “BuddyPress ” or other. This makes users quickly find themselves discompassing when they manage their account. If you want a real forum, or at least more complete, either you take bbpress (too basic but extensible easily for free) or Asgaroforum which is much more complete and 100% FREE with a reactive developer, listening to notifications and implementing requests The strongest while keeping the WordPress philosophy. ———- Comme pour l’extension wpComments, wpForo donne une base utilisable mais incomplète forçant à de ce fait à des achats très onéreux pour disposer d’un forum complet. Il n’a par contre aucune interaction profonde avec les plugins comme “Woocommerce”, “buddypress” ou autre. Ce qui fait que les utilisateurs se retrouvent vite déboussoler quand à la gestion de leur compte. Si on veut un vrai forum, ou du moins plus complet, soit on prend bbpress (trop basique mais extensible facilement gratuitement) soit Asgaroforum qui est bien plus complet et 100% gratuit avec un développeur réactif, à l’écoute des avis et implémentant les demandes les plus fortes tout en gardant la philosophie wordpress.",
+   "date": "August 21, 2018 at 4:41 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-if-you-can-avoid-the-add-ons-continued-yearly-cost/",
+   "stars": 1,
+   "title": "Good if you can avoid the add-ons continued yearly cost.",
+   "text": "Sadly it’s another case of the add-ons work. You are limited to do anything from embedding content to just adding a custom field to your users profiles unless you dish out the premium money every year. The problem is the contract agreement. You get one year of updates and 1 year of basic support and 1 month of premium support then you must buy it again. I understand the support being cut off but if you have 3+ add-ons this adds up if you get stuck with outdated add-ons. [ link redacted ] With the average $25 price mark 3 addons = $75 a year I am not sure if this is USD but if you live outside USA you are looking at it being a lot rougher. For example if you are Canadian that would be $98.18 (current exchange rate) If you don’t mind the premium add-ons not being included than it’s a good customizable forum that won’t cost anything. If you don’t want to shell out money towards updated add-ons every year that give the forum features stay clear.",
+   "date": "August 14, 2018 at 6:18 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/good-but-added-load-page-is-a-deal-breaker/",
+   "stars": 2,
+   "title": "Good, but added load page is a deal breaker",
+   "text": "I really like this forum plugin. It has all that I could ever ask for. However, having done some testing it confirms that it adds nearly 1.50 seconds to the load time which is a total deal breaker for me.",
+   "date": "February 26, 2020 at 12:38 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/nice-forum-but/",
+   "stars": 2,
+   "title": "Nice forum, but …",
+   "text": "it can not be used with BuddyPress. You have two separate profile, members directory and you can not choose one.",
+   "date": "April 23, 2018 at 10:39 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/grown-ups-clean-up-after-themselves/",
+   "stars": 2,
+   "title": "grown ups clean up after themselves",
+   "text": "Installed in a multisite. Later uninstalled and now I have hundreds of records left in the database.",
+   "date": "May 14, 2017 at 1:06 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/new-user-experience/",
+   "stars": 3,
+   "title": "New user experience",
+   "text": "I compared WPforo to Asgaros and Simple:press. WPforo has an AWESOME importer tool, at least for Asgaros forums. I was able to import ~20 forums with over 400k posts without any problem. However, WPforo has basic functional issues that happened for me on every theme I tested it on (including the default 2023 WordPress theme): 1. The page containing the [wpforo] code only shows “ARCHIVE” when visited. When I made WPforo take over the entry to the site, the forums appeared, but seeing individual posts in the forum never worked. 2. After organizing Group order, trying to save the order resulted in a prompt to Leave the page or cancel. Either choice implies all data will be lost. From a reliability/repeatability/training perspective, WPforo has too many options. I [seriously] doubt the developer is able to test every combination. It seems wonderful on the surface, but it’s overwhelming to someone that needs to troubleshoot a site. I encourage the developer to at least consider settings groups like Simple/Advanced/Expert, to let a new user have success with a thoroughly tested configuration that works in most conditions. As for Asgaros and Simple:Press, Asgaros “just works” and has a low-options approach to settings. Simple:Press has the ugliest UI I have ever seen in WordPress, and their site was crashing when I tried to download their Importer. #1 Asgaros #2 WPforo #3 Simple:Press (I have reviewed most other forum packages, and for my needs, they fall below)",
+   "date": "November 18, 2022 at 8:45 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/almost-the-best-5/",
+   "stars": 3,
+   "title": "Almost the best",
+   "text": "I will admit, as a forum this is the best plugin you will find. Full of features and integrates well with WordPress overall. However, I have to be cynical here and lower the score due to the (in my opinion) over priced addons you have to buy separately in order to get features that other forum software have built in. Don’t get me wrong, some addons are definitely worth the price, like the sync comments-posts across the board. But when you need to buy a addon just to get polls and on top of that renew this every year (yes, ALL addons are yearly subscription based if you want them updated). Again, I know how it sounds, I’m not saying that the developer should not get payed, but there need to be a understanding of useful addons and premium addons. In my opinion, polls, custom fields, private messages and the tags addons should have either a cheaper subscription or be a one time purchase as they are common on All forum software. You can even argue that buying a premium forum software like WoltLab or XenForo and run it from a subdomain would be cheaper than running WPForo on a yearly basis if you want basic features in your forum. Anyway, it is still the best forum plugin for WordPress and the free features works well enough and that is where I’ll stay, it’s just not worth the yearly combined price.",
+   "date": "August 29, 2022 at 1:38 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/missing-features-23/",
+   "stars": 3,
+   "title": "Missing features",
+   "text": "It bothers me that there are many addons that you have to buy to have them. What bothers me more is that you can’t customize the design very well. Transparent colors are not possible in the design and especially for my website they would be essential because we use them for everything else.",
+   "date": "June 18, 2021 at 3:03 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/great-plugin-but-expensive-addons/",
+   "stars": 3,
+   "title": "Great plugin, but expensive addons",
+   "text": "wpForo is a great plugin if you need a forum for your WordPress website. However, its addons are very expensive. I’m talking about addons that give you very basic features, such as video embeds. If you want them to keep working, you have to pay for them EVERY YEAR, and for a single addon the price goes from $11 to $35. I have installed “Blog Cross Posting” and “wpForo Embeds”, therefore I should pay $36 every year in order to have these addons updated. I haven’t been updating them in the past several months, and this is a problem for the “Site Health Status” section of WP, which is signaling a “few critical issues” because of this. I think the basic support for paid addons should be forever.",
+   "date": "August 23, 2020 at 10:04 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/very-frustrating-to-work-with/",
+   "stars": 3,
+   "title": "Very frustrating to work with",
+   "text": "Kudos to these guys for putting out such a robust forum plugin for free. Personally, I feel like giving it 1 star just because of how hard it is to work with and how poor the documentation is and how they have their support forums/add-ons/documentation spread out across 2 domains so it’s really hard to find help when you need it, plus their forum search function doesn’t work very well to find answers when you run into trouble, which you will. But that wouldn’t be fair because it’s not a 1-star plugin – it’s actually a decent plugin that for me is too complicated to use. If I were going to give you any advice, I would say this: 1. If you already have a forum and it’s working reasonably well, don’t change just because you’re in the mood for something new. You may find some nice new features but you’ll also come across new problems. It’s often better to stick with something that’s working okay. I’ve spent a few days moving from SimplePress thinking it would be nice to have something more modern but I actually had fewer problems with SimplePress. 2. If you don’t already have a forum and you’re looking to start one, my guess is that wpForo is just as good as any other. Forums are complicated so you’re bound to run into challenges with any of them.",
+   "date": "March 10, 2020 at 6:19 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/promising-but-user-management-is-not-there-yet/",
+   "stars": 3,
+   "title": "Promising but user management is not there yet",
+   "text": "This forum is promising. It is fast and seams to be a the best forum plugin for WordPress more or less. However, user management is not handled nicely and because of this I will only give the plugin 3 stars. WPForo uses its own user rights system, with access rights attached to a user group. Through the forums user registration, the user can be added to a user group, but only one user group. This limitation makes the plugin unusable with other WordPress plugins that handles user rights, memberships, extended user profiles etc. If you downgrade a users rights in WordPress, the user will continue to have access to the forum, unless you remember to manually change the rights in the forum as well. Moderation can only be handled in the admin. So you cant give another user moderation rights and then keep them out of your admin. Moderation should be able to be handled on the front end of the website, so you can keep the admin for admin tasks. The user profile, handles everything from password reset, to user info. So wpforo will not play nicely with any custom code you have to handle profiles. The best solution would be to be able to control this part with short codes so you can put the forum profil in your membership area or integrate it with whatever user profil page you have created. It is confusing for users that they need to have two separate profile pages. One for WordPress user profile, and one for the forum profile. Because of these user managements limitation, I can’t give the plugin more than 3 stars. These limitation makes the plugin unusable for me, and incompatible with the WordPress user base on my website. And this is really a shame, because the speed and features of the forum, makes the forum the best WordPress forum plugin out there. I find it better than bbpress and other forums like the DW Q&A forum which appears to be abandoned bye the developers. (No updates in almost a year) If you plan to have a forum only website, then this plugin is great and deserves 5 stars. Not so great if it has to play with anything other user related on your WordPress website.",
+   "date": "July 30, 2017 at 11:06 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/don-t-isolate-wp-dashboard-from-forum-2/",
+   "stars": 3,
+   "title": "Don’ t isolate WP dashboard from forum",
+   "text": "I would prefer to isolate my main website and forum. I don’t need users of my forum to seen in my dashboard site. If bbpress provides any such option, that would be great. Hope",
+   "date": "May 9, 2017 at 3:21 pm",
+   "dev_replied": true
+  }
+ ],
+ "asgaros-forum": [
+  {
+   "url": "https://wordpress.org/support/topic/forum-support-does-not-work-registration-failed/",
+   "stars": 1,
+   "title": "Forum support does not work – registration failed",
+   "text": "I would like to get some support form the creater but the forum support deos not work for me. I tried to regioster several times and the link wit password does not come to me,.. 🙁",
+   "date": "February 3, 2024 at 4:52 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/doesnt-work-on-membership-sites-2/",
+   "stars": 1,
+   "title": "Doesn’t work on membership sites.",
+   "text": "Let me start out by saying WOW, this forum plugin has got it all. Skip all the others if you just need a forum. Now for the 1 star – if you have a membership site that controls what viewers see by role – this one isn’t for you. Further, support seems to have no interest in helping with it, so you’ll be on your own. A coworker asked on their support wall several days ago, and it was ignored. Asgaros has it’s own role system which cannot be automated or synced with the core WordPress role function and to date it has been impossible to tie into the Asgaros role system and automate it to work with membership system. Ultimately one must hire a site admin to sit around all day manually changing Asgaros roles for those whose memberships change on the site. Not ideal, and thus Asgaros is a fail.",
+   "date": "February 14, 2023 at 3:11 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/categories-posts-everything-disappeared-on-last-update/",
+   "stars": 1,
+   "title": "Categories, posts, everything disappeared on last update.",
+   "text": "My forums with all the posts disappeared on the last update. I searched the problem, and apparently this happens often. I tried all of the solutions suggested. Nothing worked.",
+   "date": "June 23, 2022 at 10:37 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/mejorar-el-plugin/",
+   "stars": 1,
+   "title": "mejorar el plugin",
+   "text": "esta bien el plugin, le faltaría dos cosas: 1ª que la gente pueda hablar mediante chat en el mismo foro (esto es esencial) 2ª que la gente se pueda calificar positivo/negativo en caso de que sea un foro de negocios o comunidades. Estas dos cosas serian muy importante. dare 5 estrellas si hacen estos cambios.",
+   "date": "May 29, 2022 at 3:22 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/lasst-sich-nicht-richtig-installieren/",
+   "stars": 1,
+   "title": "Lässt sich nicht richtig installieren",
+   "text": "Sehr kompliziert und unausgereift. Schade",
+   "date": "April 11, 2021 at 6:38 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/%d0%bf%d1%80%d0%be%d0%b1%d0%bb%d0%b5%d0%bc%d1%8b-%d1%81-%d0%b1%d0%b5%d0%b7%d0%be%d0%bf%d0%b0%d1%81%d0%bd%d0%be%d1%81%d1%82%d1%8c%d1%8e/",
+   "stars": 2,
+   "title": "Проблемы с безопасностью",
+   "text": "Jatpact выявил: “В установленной версии Asgaros Forum (3.4.0) имеется известная уязвимость.” До разработчика не достучаться.",
+   "date": "October 15, 2026 at 10:37 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/support-inexistant/",
+   "stars": 2,
+   "title": "Support inexistant",
+   "text": "J’ai eu quelques soucis avec les liens, lors de l’édition d’un message ! Aucune réponse du support malgré mes 2 semaines d’attente ! Evitez ce plugin si vous tenez à vos images/liens, car tout disparait, ou des guillemets se mettent sur vos liens/images, ce qui les rend inutilisables !",
+   "date": "December 26, 2023 at 11:40 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/bland-ui-that-does-not-follow-the-site-theme-no-support/",
+   "stars": 2,
+   "title": "Bland UI that does not follow the site theme. No support.",
+   "text": "The forum does not follow/abide by/obey the main theme. Its UI is bland and dated. I found an artifact on the forum page but no one is willing to look into it.",
+   "date": "August 15, 2022 at 12:28 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-working-3643/",
+   "stars": 2,
+   "title": "Not working",
+   "text": "Added posts are not visible. Changing colors changes nothing.",
+   "date": "May 27, 2021 at 7:40 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/3-5-3/",
+   "stars": 3,
+   "title": "3/5",
+   "text": "Very limited in extra perks and sometimes finicky. Not super user-friendly",
+   "date": "June 4, 2024 at 8:50 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/its-ok-but-10/",
+   "stars": 3,
+   "title": "It’s OK but…",
+   "text": "There is a function to add new blog posts to a forum thread. Would be great if there was like a short-code to show latest replies from that thread and also when creating a post from a post there should be a link back to the post. Right now there to much manual work to seamlessly integrate posts to forums. What I essentially want with a function like that is to use the forums as a comment system for blog posts. Otherwise a great forum plugin but I’m going to elsewhere for now. WPforo have a payed plugin doing exactly this, might be worth it.",
+   "date": "January 22, 2022 at 6:05 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/the-forum-is-not-bad-but-there-is-one-big-but/",
+   "stars": 3,
+   "title": "the forum is not bad, but there is one big but!",
+   "text": "After adding smtp yandex.connect via dns. After adding a user, he can add topics and enter the admin panel, although he should not have such permissions. After all, I did not give them to him in the settings. the user can manage everything as an administrator, including wordpress. it is unacceptable!",
+   "date": "February 13, 2021 at 9:15 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/really-had-my-hopes-up/",
+   "stars": 3,
+   "title": "Really had my hopes up",
+   "text": "There is a lot to like about this forum software plugin. For example, I like the custom color choosers, so easy to get the forum design to match the website. And I love the feature for automatically adding WordPress posts to a forum. But I was puzzled by the lack of a “Register” button even though I had checked the box. And the Login button took me to the WP login. So I figured it out, this forum doesn’t have it’s own login or user system, it wants to use my website’s WP user/login system. Well my website is single-user and I have no intention of changing that just to make one plug-in work. If I can figure some solution for this issue, I’ll be back.",
+   "date": "April 30, 2018 at 5:49 am",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/not-bad-but-8/",
+   "stars": 3,
+   "title": "Not bad but…",
+   "text": "It’s lack of redirect support makes this plugin disappointing. I can see there are php workarounds but if you don’t know php then it is not easy to implement especially when instructions are not that forthcoming. Many users will use their own log in design/profile builders etc and redirecting to these has made me move on to another forum plugin. Shame really that attention to details have let the, basically, very good forum design down",
+   "date": "April 11, 2016 at 8:42 pm",
+   "dev_replied": true
+  },
+  {
+   "url": "https://wordpress.org/support/topic/close-but-no-cigar-7/",
+   "stars": 3,
+   "title": "Close But No Cigar",
+   "text": "I think that this is one of the better forum platforms available within the WordPress.org Plugins repository, however, it lacks one of the most basic functionalities, which, in turn, has led me to the point of deleting the useless plugin; User. A forum client MUST have its own user control, guest posting configuration, filters, and much more. Poorly thought-out, but it has a lot of potential.",
+   "date": "February 28, 2016 at 4:47 pm",
+   "dev_replied": true
+  }
+ ],
+ "fluent-community": [
+  {
+   "url": "https://wordpress.org/support/topic/instaluje-sam-inne-dodatki-i-pelno-widokow-pro/",
+   "stars": 1,
+   "title": "Instaluje sam inne dodatki i pełno widoków PRO",
+   "text": "Jak coś jest pro to po co wyświetla się opcja pusta i zakłóca widok w darmowej. Dodatek sam instaluje inne dodatki na stronie. Jak dla mnie wtyczka nieużyteczna, za wiele pro za mało rzeczy przydatnych. Mogła by być dobra, ale nie lubię czystej komercji z małą próbką bez znaczenia.",
+   "date": "October 9, 2026 at 9:29 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/fluent-community-is-not-ready-for-production-sites/",
+   "stars": 1,
+   "title": "Fluent Community Is Not Ready For Production Sites",
+   "text": "As of March 4th, 2025, my experience with Fluent Community has fallen short of expectations. I invested in a lifetime license for 100 sites at nearly $1,000, but the software contains unresolved critical bugs that impact usability. While support acknowledges these issues, there has been minimal communication since early this year. For context, Fluent Community began as an internal communication tool before evolving into a product for sale after generating significant interest. However, since selling lifetime licenses, the team’s engagement within their own community has noticeably decreased, with limited visible progress despite assurances of behind-the-scenes development. Response times for their other plugins have also slowed considerably. Their product roadmap appears to have shifted priorities multiple times. For example, FluentCRM was supposed to include a sales pipeline (announced in 2023), but development seems to have been redirected toward selling Fluent Boards. Fluent Boards is now going to be a requirement for this feature to work inside the CRM product. As of March 2025 the pipeline feature they announced in 2023 does not exist in any form. The current product architecture creates challenges for new users, as Fluent Community requires other Fluent products like FluentCRM, Paymatic, or Fluent Forms for user onboarding. This interdependency complicates adoption for those who haven’t already invested in their ecosystem. In my years using their products, only Fluent Forms has consistently delivered value relative to its cost. The other offerings still lack crucial functionality that would make them fully effective, and Community appears far from being a viable standalone product without their entire suite of plugins. Despite these ongoing issues, they continue developing new products. While they may be expanding their development team, the pace of improvements remains too slow for businesses that need reliable solutions. I had hoped their ecosystem would provide a cost-effective alternative to SaaS solutions, but when factoring in the time spent seeking support and waiting for essential updates, the value proposition becomes increasingly questionable. This feedback is offered as a cautionary perspective for others considering similar investments.",
+   "date": "March 4, 2025 at 1:46 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/suppose-to-be-a-game-changer/",
+   "stars": 2,
+   "title": "Suppose to be a game changer",
+   "text": "So after first excitement I thought this plugin will be my game changer for community. I manage a small 2500 users community and online courses. So I jumped on that and then…. many disappointments, being precise bugs. Big team of developers looks like is not capable of acting fast and solve bugs that exist since a month or so. Development slowed down, and in internal FC community I see many users complain… same like me. On the other hand – FC has a huge potential – see how many people purchased that? Huge demand… and I really believe developers will wake up and spend more time on this plugin to make it shine. Today it’s struggling and imo it’s not a good idea to go live with community on FC. Fingers crossed all bugs will be fixed asap.",
+   "date": "February 26, 2025 at 10:02 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/my-images-wont-upload/",
+   "stars": 3,
+   "title": "My Images won’t upload",
+   "text": "Am I the only one having this problem? I really want to say the plugin is wonderful, and I believe it is. However, images are failing to upload for me. It tried it a second on a fresh install of wordpress, and kept the default theme as I thought there may have been a clash with the theme. But it happened the second time. I do hope this can be resolved so I can give the plugin the stars it deserves.",
+   "date": "December 2, 2024 at 7:12 am",
+   "dev_replied": true
+  }
+ ],
+ "suredash": [
+  {
+   "url": "https://wordpress.org/support/topic/something-always-goes-wrong-the-development-is-slow/",
+   "stars": 1,
+   "title": "Something always goes wrong, the development is slow,",
+   "text": "I’ve given up—that’s it. Something always goes wrong, plus the development is incredibly slow and buggy, and the promises are unreliable. I’ve been struggling for a year and a half, hoping this will amount to something, but aside from the WordPress Influencer hype and promises, we’re still at the beta stage after nearly two years. Don’t believe me? Check out the AI-generated changelog, where they explain nothing at great length, selling this junk as if it were something special 😀 Practically every update screws something up. Layout, settings, etc. Right now, for example, in the SureMembers Access group (Exclude Pages / Posts / Taxonomies, etc.), I’m trying to exclude one SureDash page, but the search function isn’t working properly—nothing from SureDash even shows up. But that’s just one example—there’s ALWAYS something wrong, it’s shoddy, it doesn’t work, and instead of building a community, I constantly have to write to the one-person support team. I actually think the whole “development team” might consist of just one person messing around with AI. I can guarantee they don’t properly test what they’re releasing before a plugin update goes live. Building a community around something like this is suicide. I’ve put up with it for a year and a half—enough is enough. I’ve been struggling with this whole thing for quite some time, while constantly keeping track of what they’re doing with, say, FluentCommunity—and the difference between the two is like night and day. Obviously, there are bugs there too, but they have a NORMAL community—they report the error immediately and fix it within a few hours. In contrast, the Sure Facebook group is censored; it takes weeks for them to approve or reject posts. I could go on at length, but there’s no point.",
+   "date": "September 7, 2026 at 6:26 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/suredash-feels-unfinished/",
+   "stars": 1,
+   "title": "Great potential, but disappointing quality and a serious lack of follow-up",
+   "text": "I really wanted to love SureDash. I own lifetime licenses for SureCart, SureMembers and SureDash, and I had high expectations for the ecosystem. Unfortunately, my experience with SureDash has been extremely disappointing. As a professional WordPress developer, I have spent countless hours working with the product on a real client project. I have submitted numerous support tickets, recorded detailed videos, set up clean WordPress installations to reproduce bugs, and even developed my own workarounds. What concerns me most is the overall quality of the development. Poor accessibility, messy HTML markup, incorrect heading hierarchies, translation issues, inconsistent interfaces and failure to respect basic native WordPress settings. Not necessarily huge, complicated bugs, but many small and obvious mistakes that should have been caught during development and quality assurance. On top of that, there have been far too many security vulnerabilities over the past year. As someone responsible for my clients’ websites, this does not exactly inspire confidence. I want to emphasize that the support staff are genuinely nice people. They are friendly, polite and often helpful. My frustration is not with them personally, but with what happens after an issue is reported. Time and time again, I am told that an issue has been forwarded to the development team, that it will be addressed in an upcoming update, or that someone will get back to me. Yet far too often, nothing happens as far as I can tell. Just recently, support acknowledged that a basic date-formatting issue I reported approximately nine months ago still hadn’t been fixed. How difficult should it be for a WordPress plugin to respect WordPress’s own date-format settings? Back in March, I also wrote a constructive but critical post in the SureCrafted Facebook group. I acknowledged the product’s potential and shared my genuine concerns about its quality. The post was never approved. Some time later, Adam Preiser personally contacted me on Facebook Messenger, apologized and expressed a willingness to look into things. I replied to him, but never heard back. That was particularly disappointing. I understand that software development takes time, that bugs happen and that no product is perfect. But there is a difference between accepting that bugs exist and repeatedly failing to address obvious issues or follow up on promises. As a professional developer, I need to be able to trust the products I build client projects around. I don’t want to spend hours acting as an unpaid quality assurance tester for a commercial plugin. SureDash has a great concept and enormous potential. Unfortunately, potential alone is not enough. I genuinely regret purchasing SureDash Pro. In hindsight, I wish I had invested in FluentCommunity instead. I sincerely hope the team starts prioritizing development quality, security, stability and accountability rather than simply adding more features.",
+   "date": "March 18, 2026 at 9:01 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/disappointed-will-it-ever-deliver/",
+   "stars": 2,
+   "title": "Still waiting for it to deliver",
+   "text": "1.0 is finally out. I really hope this marks a turning point and that the team can start living up to the vision they shared from the beginning. I wanted this to work—I still do—but after all this time, it’s hard not to feel let down. I joined SureDash early with genuine optimism. The idea of a native WordPress solution for communities and directories was compelling, and I was happy to support a product in development—as long as there was clear communication, steady progress, and a sense of direction. But after several months, version 1.0 took much longer than expected. Timelines kept slipping, and at some point, updates stopped altogether. The lack of communication made it difficult to stay confident in the process. If the pace picks up and things improve significantly, I’ll be happy to revise this review. To the SureDash and Brainstorm Force team: Please communicate more. Your early backers believed in your product and your long-term vision—and we still want to. But that requires transparency and consistency. If you want to retain the trust of your early adopters, now’s the time to refocus. Don’t spread yourselves thin launching new tools while others remain half-baked. Suredash can be an amazing plugin. Let’s make it happen.",
+   "date": "June 17, 2025 at 1:17 pm",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/overpromised-and-underdelivered-3/",
+   "stars": 2,
+   "title": "Overpromised and underdelivered",
+   "text": "Almost a year ago, a beautifully packaged but still non-existent product was sold. Everyone must decide for themselves how much they trust “Sure” products from now on.Everyone must decide for themselves how much they trust “Sure” products from now on.",
+   "date": "June 17, 2025 at 5:25 am",
+   "dev_replied": false
+  },
+  {
+   "url": "https://wordpress.org/support/topic/they-developed-my-custom-request-super-plugin-and-team/",
+   "stars": 3,
+   "title": "They developed my custom request, but there are still so many bugs and shortcomi",
+   "text": "In 2025, the plugin had a somewhat bumpy start, but since then it has managed to catch up. I had a specific request, which was developed within a reasonable time frame, so sometimes they do listen to user needs. What I like most is that it is fully compatible with all WordPress pages, posts, and plugins. The course feature is very clean, and SureMembers integration is getting better and better. Unfortunately, however, there are still many fundamental shortcomings. There are a lot of bugs, and minor features aren’t working. To be honest, this still feels more like a beta product than something ready for production, compared to other similar product. My biggest concern is that there’s no roadmap, and the Facebook group doesn’t often answer questions about specific features or future developments. This erodes trust; people are reluctant to build a business around it because they don’t know what to expect. It would be great, but it would require more care.",
+   "date": "February 9, 2026 at 1:10 pm",
+   "dev_replied": false
+  }
+ ]
+}
