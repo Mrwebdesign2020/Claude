@@ -75,7 +75,13 @@ final class Usage {
 		 * @param string $url Endpoint URL.
 		 */
 		$url = (string) apply_filters( 'sawc_usage_endpoint', $url );
-		return wp_http_validate_url( $url ) ? $url : '';
+
+		// A format check only: wp_http_validate_url() looks the host up in DNS on every
+		// page load, and refuses it when the store's server resolves it to an internal
+		// address, for example when both sites are on the same hosting.
+		$parts = wp_parse_url( $url );
+		$valid = is_array( $parts ) && in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) && ! empty( $parts['host'] );
+		return $valid ? $url : '';
 	}
 
 	/**

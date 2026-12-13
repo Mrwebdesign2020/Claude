@@ -1,4 +1,4 @@
-# Beta guide: Simplified Admin for WooCommerce 0.11.1
+# Beta guide: Simplified Admin for WooCommerce 0.11.2
 
 Two weeks on 3–5 client stores before 1.0. This guide is for whoever runs the
 beta on a store: what to install, what to try, what to send back and how to
