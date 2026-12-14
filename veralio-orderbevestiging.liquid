@@ -1,0 +1,629 @@
+{% comment %}
+  =====================================================================
+  VERALIO - Orderbevestiging (Shopify notificatie: Orderbevestiging)
+  ---------------------------------------------------------------------
+  - Regels uit de configurator met dezelfde verborgen eigenschap
+    `_bundle_id` worden samengevoegd tot 1 kaart per configuratie.
+  - Hoofdregel van een configuratie (het maatproduct) wordt bepaald via:
+      1. eigenschap `_bundle_role` = "main" (aanbevolen, zie toelichting)
+      2. anders: de eerste regel met zichtbare eigenschappen (bv. Breedte/Hoogte)
+      3. anders: de eerste regel van de bundel
+  - Losse producten (zonder `_bundle_id`) worden als normale regel getoond.
+  - Eigenschappen die met "_" beginnen worden nooit aan de klant getoond.
+  ---------------------------------------------------------------------
+  Wijzigingen t.o.v. vorige versie:
+  - Subtotaal toont het bedrag voor orderkorting (korting niet meer dubbel)
+  - Verzendkorting wordt verrekend (doorgestreept + nieuw bedrag / Gratis)
+  - Aparte tekst als de betaling nog in behandeling is
+  - Telefoon, openingstijden en beoordeling zijn instellingen; leeg = verborgen
+  - Logo behoudt zijn verhouding (geen vaste hoogte meer)
+  - Btw-regel altijd zichtbaar (ook bij EUR 0,00), zodat fouten opvallen
+  =====================================================================
+{% endcomment %}
+
+{% comment %} ---------- Instellingen: pas hier aan ---------- {% endcomment %}
+{% assign bundle_key = '_bundle_id' %}
+{% assign role_key = '_bundle_role' %}
+{% assign role_main_value = 'main' %}
+{% assign label_key = '_bundle_label' %}
+{% assign show_main_variant_title = false %}
+
+{% assign c_navy = '#1A1E4B' %}
+{% assign c_orange = '#F47B20' %}
+{% assign c_cream = '#FFF5EC' %}
+{% assign c_soft = '#F6F7FB' %}
+{% assign c_border = '#ECE7E1' %}
+{% assign c_muted = '#6B6F8A' %}
+{% assign c_green = '#0EA100' %}
+{% assign font = "'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" %}
+
+{% comment %} Logo's: upload de PNG's via Content > Bestanden en plak de URL's hier {% endcomment %}
+{% assign logo_url = '' %}
+{% assign logo_white_url = '' %}
+{% assign logo_width = 156 %}
+{% if logo_url == blank %}{% assign logo_url = shop.email_logo_url %}{% endif %}
+
+{% comment %}
+  TODO: vul het echte telefoonnummer en de openingstijden in.
+  Laat een veld leeg ('') om het overal in de mail te verbergen.
+  support_phone_link = internationaal formaat zonder spaties, bv. +31501234567
+{% endcomment %}
+{% assign support_phone = '' %}
+{% assign support_phone_link = '' %}
+{% assign support_hours = '' %}
+{% assign showroom = 'Showroom Groningen' %}
+{% comment %} Beoordeling in de bovenbalk; leeg laten om te verbergen {% endcomment %}
+{% assign rating_text = '4,7' %}
+{% assign contact_url = shop.url | append: '/pages/contact' %}
+
+{% assign items_source = subtotal_line_items %}
+{% if items_source == blank %}{% assign items_source = line_items %}{% endif %}
+
+{% comment %} ---------- Kortingen en verzending berekenen ---------- {% endcomment %}
+{% assign total_order_discount_amount = 0 %}
+{% assign shipping_discount_amount = 0 %}
+{% assign has_shipping_discount = false %}
+{% assign shipping_discount_title = '' %}
+{% for discount_application in discount_applications %}
+  {% if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item' %}
+    {% assign total_order_discount_amount = total_order_discount_amount | plus: discount_application.total_allocated_amount %}
+  {% endif %}
+  {% if discount_application.target_type == 'shipping_line' %}
+    {% assign has_shipping_discount = true %}
+    {% assign shipping_discount_amount = shipping_discount_amount | plus: discount_application.total_allocated_amount %}
+    {% assign shipping_discount_title = discount_application.title %}
+  {% endif %}
+{% endfor %}
+{% assign subtotal_before_discount = subtotal_price | plus: total_order_discount_amount %}
+{% assign shipping_final = shipping_price | minus: shipping_discount_amount | at_least: 0 %}
+
+{% comment %} ---------- Stap 1: unieke bundel-ID's verzamelen ---------- {% endcomment %}
+{% assign bundle_ids = '~~' %}
+{% assign has_single = false %}
+{% for line in items_source %}
+  {% assign bid = '' %}
+  {% for p in line.properties %}
+    {% if p.first == bundle_key %}{% assign bid = p.last | strip %}{% endif %}
+  {% endfor %}
+  {% if bid != blank %}
+    {% assign token = '~~' | append: bid | append: '~~' %}
+    {% unless bundle_ids contains token %}
+      {% assign bundle_ids = bundle_ids | append: bid | append: '~~' %}
+    {% endunless %}
+  {% else %}
+    {% assign has_single = true %}
+  {% endif %}
+{% endfor %}
+{% assign bundle_list = bundle_ids | split: '~~' %}
+
+{% assign greeting_name = customer.first_name %}
+{% if greeting_name == blank %}{% assign greeting_name = billing_address.first_name %}{% endif %}
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Bestelling {{ order_name }} {% if has_pending_payment %}ontvangen{% else %}bevestigd{% endif %}</title>
+  <style>
+    body { margin:0; padding:0; background:#F3F1EE; }
+    a { color:{{ c_orange }}; }
+    img { border:0; outline:none; text-decoration:none; }
+    @media only screen and (max-width:620px) {
+      .container { width:100% !important; }
+      .px { padding-left:20px !important; padding-right:20px !important; }
+      .stack { display:block !important; width:100% !important; box-sizing:border-box; }
+      .stack-gap { padding:0 0 10px 0 !important; }
+      .h1 { font-size:26px !important; line-height:32px !important; }
+      .hide-m { display:none !important; }
+      .btn-m { display:block !important; text-align:center !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#F3F1EE;">
+
+  <!-- Preheader -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+    {% if has_pending_payment %}
+      Je bestelling {{ order_name }} is binnen. Zodra je betaling rond is, gaan we voor je aan de slag.
+    {% else %}
+      Je bestelling {{ order_name }} is binnen. We gaan direct voor je aan de slag.
+    {% endif %}
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F1EE;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden;font-family:{{ font }};color:{{ c_navy }};">
+
+          <!-- Top bar -->
+          <tr>
+            <td align="center" style="background:{{ c_navy }};padding:9px 16px;font-size:12px;line-height:16px;color:#FFFFFF;">
+              {% if rating_text != blank %}
+                <span style="color:{{ c_orange }};letter-spacing:1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>&nbsp; Klantbeoordeling {{ rating_text }} &nbsp;|&nbsp;
+              {% endif %}
+              Onze experts staan voor je klaar
+            </td>
+          </tr>
+
+          <!-- Logo -->
+          <tr>
+            <td class="px" style="padding:22px 36px;border-bottom:1px solid {{ c_border }};">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td valign="middle">
+                    <a href="{{ shop.url }}" style="text-decoration:none;">
+                      {% if logo_url != blank %}
+                        <img src="{{ logo_url }}" alt="{{ shop.name | escape }}" width="{{ logo_width }}" style="display:block;width:{{ logo_width }}px;max-width:100%;height:auto;">
+                      {% else %}
+                        <span style="font-size:26px;font-weight:700;color:{{ c_navy }};letter-spacing:-0.5px;"><span style="color:{{ c_orange }};">&#9660;</span> veralio</span>
+                      {% endif %}
+                    </a>
+                  </td>
+                  <td align="right" valign="middle" class="hide-m" style="font-size:13px;color:{{ c_muted }};">
+                    Bestelling <strong style="color:{{ c_navy }};">{{ order_name }}</strong>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Hero -->
+          <tr>
+            <td class="px" style="background:{{ c_cream }};padding:40px 36px 36px;">
+              {% if has_pending_payment %}
+                <span style="display:inline-block;background:#FFFFFF;border:1px solid #F7D9BF;color:{{ c_orange }};font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;">&#9203; Betaling in behandeling</span>
+                <h1 class="h1" style="margin:16px 0 10px;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-0.6px;color:{{ c_navy }};">
+                  {% if greeting_name != blank %}Bedankt {{ greeting_name }}, je bestelling is binnen!{% else %}Bedankt, je bestelling is binnen!{% endif %}
+                </h1>
+                <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:{{ c_muted }};">
+                  {% if buyer_action_required %}
+                    Rond je betaling af om je bestelling <strong style="color:{{ c_navy }};">{{ order_name }}</strong> te bevestigen. Daarna ontvang je een bevestiging en gaan we voor je aan de slag.
+                  {% else %}
+                    Je betaling voor bestelling <strong style="color:{{ c_navy }};">{{ order_name }}</strong> wordt nog verwerkt. Je krijgt een e-mail zodra alles rond is, daarna gaan we voor je aan de slag.
+                  {% endif %}
+                </p>
+                {% for transaction in transactions %}
+                  {% if transaction.show_buyer_pending_payment_instructions? %}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#FFFFFF;border:1px solid #F7D9BF;border-radius:12px;">
+                      <tr><td colspan="2" style="padding:12px 14px 4px;font-size:13px;line-height:19px;color:{{ c_navy }};">{{ transaction.buyer_pending_payment_notice }}</td></tr>
+                      {% for instruction in transaction.buyer_pending_payment_instructions %}
+                        <tr>
+                          <td style="padding:3px 12px 3px 14px;font-size:13px;line-height:19px;color:{{ c_muted }};">{{ instruction.header }}</td>
+                          <td align="right" style="padding:3px 14px 3px 0;font-size:13px;line-height:19px;font-weight:600;color:{{ c_navy }};">{{ instruction.value }}</td>
+                        </tr>
+                      {% endfor %}
+                      <tr>
+                        <td style="padding:3px 12px 12px 14px;font-size:13px;line-height:19px;color:{{ c_muted }};">Bedrag</td>
+                        <td align="right" style="padding:3px 14px 12px 0;font-size:13px;line-height:19px;font-weight:600;color:{{ c_navy }};">{{ transaction.amount | money }}</td>
+                      </tr>
+                    </table>
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                <span style="display:inline-block;background:#FFFFFF;border:1px solid #F7D9BF;color:{{ c_orange }};font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;">&#10003; Bestelling ontvangen</span>
+                <h1 class="h1" style="margin:16px 0 10px;font-size:32px;line-height:38px;font-weight:700;letter-spacing:-0.6px;color:{{ c_navy }};">
+                  {% if greeting_name != blank %}Bedankt {{ greeting_name }}, we gaan voor je aan de slag!{% else %}Bedankt, we gaan voor je aan de slag!{% endif %}
+                </h1>
+                <p style="margin:0 0 24px;font-size:15px;line-height:23px;color:{{ c_muted }};">
+                  Je bestelling <strong style="color:{{ c_navy }};">{{ order_name }}</strong> van {{ created_at | date: "%d-%m-%Y" }} is goed binnengekomen. Hieronder vind je een overzicht van alles wat je hebt besteld.
+                </p>
+              {% endif %}
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td class="stack stack-gap" style="padding-right:10px;">
+                    <a href="{{ order_status_url }}" class="btn-m" style="display:inline-block;background:{{ c_orange }};color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;padding:14px 24px;border-radius:12px;">Bekijk je bestelling</a>
+                  </td>
+                  <td class="stack">
+                    <a href="{{ shop.url }}" class="btn-m" style="display:inline-block;color:{{ c_navy }};font-size:15px;font-weight:600;text-decoration:none;padding:14px 4px;">Verder winkelen</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Wat gebeurt er nu -->
+          <tr>
+            <td class="px" style="padding:32px 36px 8px;">
+              <h2 style="margin:0 0 16px;font-size:20px;line-height:26px;font-weight:700;color:{{ c_navy }};">Wat gebeurt er nu?</h2>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td class="stack stack-gap" width="33%" valign="top" style="padding-right:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_soft }};border-radius:14px;">
+                      <tr><td style="padding:16px;">
+                        <div style="font-size:12px;font-weight:700;color:{{ c_orange }};margin-bottom:6px;">Stap 1</div>
+                        <div style="font-size:14px;font-weight:700;margin-bottom:4px;">We checken je maten</div>
+                        <div style="font-size:13px;line-height:19px;color:{{ c_muted }};">Klopt er iets niet? Dan nemen we contact met je op.</div>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="stack stack-gap" width="33%" valign="top" style="padding:0 4px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_soft }};border-radius:14px;">
+                      <tr><td style="padding:16px;">
+                        <div style="font-size:12px;font-weight:700;color:{{ c_orange }};margin-bottom:6px;">Stap 2</div>
+                        <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Productie op maat</div>
+                        <div style="font-size:13px;line-height:19px;color:{{ c_muted }};">Tot op de millimeter, in jouw kleur en bediening.</div>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="stack" width="33%" valign="top" style="padding-left:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_soft }};border-radius:14px;">
+                      <tr><td style="padding:16px;">
+                        <div style="font-size:12px;font-weight:700;color:{{ c_orange }};margin-bottom:6px;">Stap 3</div>
+                        <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Levering</div>
+                        <div style="font-size:13px;line-height:19px;color:{{ c_muted }};">Je krijgt een track &amp; trace zodra je bestelling onderweg is.</div>
+                      </td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Producten -->
+          <tr>
+            <td class="px" style="padding:28px 36px 8px;">
+              <h2 style="margin:0 0 16px;font-size:20px;line-height:26px;font-weight:700;color:{{ c_navy }};">Jouw bestelling</h2>
+
+              {% comment %} ===== Configuraties (bundels) ===== {% endcomment %}
+              {% for bid in bundle_list %}
+                {% if bid != blank %}
+                  {% assign idx_role = 0 %}
+                  {% assign idx_prop = 0 %}
+                  {% assign idx_first = 0 %}
+                  {% assign bundle_total = 0 %}
+
+                  {% for line in items_source %}
+                    {% assign lbid = '' %}
+                    {% assign lrole = '' %}
+                    {% assign lvisible = false %}
+                    {% for p in line.properties %}
+                      {% assign pfirst_char = p.first | slice: 0 %}
+                      {% if p.first == bundle_key %}{% assign lbid = p.last | strip %}{% endif %}
+                      {% if p.first == role_key %}{% assign lrole = p.last | strip | downcase %}{% endif %}
+                      {% if pfirst_char != '_' and p.last != blank %}{% assign lvisible = true %}{% endif %}
+                    {% endfor %}
+                    {% if lbid == bid %}
+                      {% assign bundle_total = bundle_total | plus: line.final_line_price %}
+                      {% if idx_first == 0 %}{% assign idx_first = forloop.index %}{% assign obj_first = line %}{% endif %}
+                      {% if idx_prop == 0 and lvisible %}{% assign idx_prop = forloop.index %}{% assign obj_prop = line %}{% endif %}
+                      {% if idx_role == 0 and lrole == role_main_value %}{% assign idx_role = forloop.index %}{% assign obj_role = line %}{% endif %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% assign main_idx = idx_role %}
+                  {% if idx_role != 0 %}{% assign main = obj_role %}{% endif %}
+                  {% if main_idx == 0 %}{% assign main_idx = idx_prop %}{% if idx_prop != 0 %}{% assign main = obj_prop %}{% endif %}{% endif %}
+                  {% if main_idx == 0 %}{% assign main_idx = idx_first %}{% assign main = obj_first %}{% endif %}
+
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ c_border }};border-radius:16px;margin:0 0 16px;">
+                    <tr>
+                      <td style="padding:20px;">
+
+                        <!-- Kop van de configuratie -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                          <tr>
+                            {% if main.image %}
+                            <td width="92" valign="top" style="padding-right:16px;">
+                              <img src="{{ main | img_url: 'compact_cropped' }}" alt="{{ main.product.title | escape }}" width="80" height="80" style="display:block;width:80px;height:80px;border-radius:12px;border:1px solid {{ c_border }};">
+                            </td>
+                            {% endif %}
+                            <td valign="top">
+                              <span style="display:inline-block;background:#FFF1E4;color:{{ c_orange }};font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">Op maat gemaakt</span>
+                              <div style="margin:8px 0 6px;font-size:17px;line-height:22px;font-weight:700;color:{{ c_navy }};">
+                                {{ main.product.title | default: main.title }}
+                                {% if show_main_variant_title and main.variant.title != blank and main.variant.title != 'Default Title' %}
+                                  <span style="font-weight:500;color:{{ c_muted }};">({{ main.variant.title }})</span>
+                                {% endif %}
+                              </div>
+                              {% if main.quantity > 1 %}
+                                <div style="margin-top:8px;font-size:13px;color:{{ c_muted }};">Aantal: {{ main.quantity }}</div>
+                              {% endif %}
+                            </td>
+                          </tr>
+                        </table>
+
+                        <!-- Gekozen opties -->
+                        {% assign main_has_props = false %}
+                        {% for p in main.properties %}
+                          {% assign pfirst_char = p.first | slice: 0 %}
+                          {% if pfirst_char != '_' and p.last != blank %}{% assign main_has_props = true %}{% endif %}
+                        {% endfor %}
+                        {% if main_has_props %}
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;background:{{ c_soft }};border-radius:12px;">
+                          <tr><td colspan="2" style="padding:12px 14px 4px;font-size:13px;font-weight:700;color:{{ c_navy }};">Jouw configuratie</td></tr>
+                          {% for p in main.properties %}
+                            {% assign pfirst_char = p.first | slice: 0 %}
+                            {% if pfirst_char != '_' and p.last != blank %}
+                              <tr>
+                                <td valign="top" style="padding:3px 12px 3px 14px;font-size:13px;line-height:19px;color:{{ c_muted }};">{{ p.first }}</td>
+                                <td align="right" valign="top" style="padding:3px 14px 3px 0;font-size:13px;line-height:19px;font-weight:600;color:{{ c_navy }};">{{ p.last }}</td>
+                              </tr>
+                            {% endif %}
+                          {% endfor %}
+                          <tr><td colspan="2" style="padding:0 0 8px;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+                        </table>
+                        {% endif %}
+
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;border-top:1px solid {{ c_border }};">
+                          <tr>
+                            <td style="padding:12px 0 6px;font-size:13px;color:{{ c_muted }};">Maatwerk basisprijs{% if main.quantity > 1 %} <span style="font-size:12px;">({{ main.quantity }}&times;)</span>{% endif %}</td>
+                            <td align="right" style="padding:12px 0 6px;font-size:13px;font-weight:600;color:{{ c_navy }};white-space:nowrap;">{{ main.final_line_price | money }}</td>
+                          </tr>
+                          {% for line in items_source %}
+                            {% if forloop.index != main_idx %}
+                              {% assign lbid = '' %}
+                              {% assign llabel = '' %}
+                              {% for p in line.properties %}
+                                {% if p.first == bundle_key %}{% assign lbid = p.last | strip %}{% endif %}
+                                {% if p.first == label_key %}{% assign llabel = p.last | strip %}{% endif %}
+                              {% endfor %}
+                              {% if llabel == blank %}{% assign llabel = line.product.title %}{% endif %}
+                              {% if lbid == bid %}
+                                <tr>
+                                  <td valign="top" style="padding:6px 12px 6px 0;font-size:13px;line-height:19px;color:{{ c_muted }};">
+                                    {{ llabel }}{% if line.variant.title != blank and line.variant.title != 'Default Title' %}: <strong style="color:{{ c_navy }};font-weight:600;">{{ line.variant.title }}</strong>{% endif %}
+                                    {% for p in line.properties %}
+                                      {% assign pfirst_char = p.first | slice: 0 %}
+                                      {% if pfirst_char != '_' and p.last != blank %}
+                                        <br><span style="font-size:12px;">{{ p.first }}: {{ p.last }}</span>
+                                      {% endif %}
+                                    {% endfor %}
+                                    {% if line.quantity != main.quantity %}<br><span style="font-size:12px;color:{{ c_orange }};font-weight:600;">Aantal: {{ line.quantity }}</span>{% elsif main.quantity > 1 %} <span style="font-size:12px;">({{ line.quantity }}&times;)</span>{% endif %}
+                                  </td>
+                                  <td align="right" valign="top" style="padding:6px 0;font-size:13px;white-space:nowrap;{% if line.final_line_price > 0 %}font-weight:600;color:{{ c_navy }};{% else %}color:{{ c_green }};{% endif %}">
+                                    {% if line.final_line_price > 0 %}+ {{ line.final_line_price | money }}{% else %}Inbegrepen{% endif %}
+                                  </td>
+                                </tr>
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+                        </table>
+
+                        <!-- Totaal configuratie -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:{{ c_cream }};border-radius:12px;">
+                          <tr>
+                            <td style="padding:12px 14px;font-size:14px;font-weight:600;color:{{ c_navy }};">Totaal deze configuratie</td>
+                            <td align="right" style="padding:12px 14px;font-size:16px;font-weight:700;color:{{ c_navy }};white-space:nowrap;">{{ bundle_total | money }}</td>
+                          </tr>
+                        </table>
+
+                      </td>
+                    </tr>
+                  </table>
+                {% endif %}
+              {% endfor %}
+
+              {% comment %} ===== Losse producten ===== {% endcomment %}
+              {% if has_single %}
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ c_border }};border-radius:16px;margin:0 0 16px;">
+                  {% assign single_count = 0 %}
+                  {% for line in items_source %}
+                    {% assign lbid = '' %}
+                    {% for p in line.properties %}
+                      {% if p.first == bundle_key %}{% assign lbid = p.last | strip %}{% endif %}
+                    {% endfor %}
+                    {% if lbid == blank %}
+                      {% assign single_count = single_count | plus: 1 %}
+                      <tr>
+                        <td style="padding:16px 20px;{% if single_count > 1 %}border-top:1px solid {{ c_border }};{% endif %}">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                              {% if line.image %}
+                              <td width="80" valign="top" style="padding-right:14px;">
+                                <img src="{{ line | img_url: 'compact_cropped' }}" alt="{{ line.product.title | escape }}" width="66" height="66" style="display:block;width:66px;height:66px;border-radius:10px;border:1px solid {{ c_border }};">
+                              </td>
+                              {% endif %}
+                              <td valign="top">
+                                <div style="font-size:15px;line-height:20px;font-weight:700;color:{{ c_navy }};">{{ line.product.title | default: line.title }}</div>
+                                {% if line.variant.title != blank and line.variant.title != 'Default Title' %}
+                                  <div style="font-size:13px;line-height:19px;color:{{ c_muted }};">{{ line.variant.title }}</div>
+                                {% endif %}
+                                {% for p in line.properties %}
+                                  {% assign pfirst_char = p.first | slice: 0 %}
+                                  {% if pfirst_char != '_' and p.last != blank %}
+                                    <div style="font-size:12px;line-height:18px;color:{{ c_muted }};">{{ p.first }}: {{ p.last }}</div>
+                                  {% endif %}
+                                {% endfor %}
+                                <div style="font-size:13px;line-height:19px;color:{{ c_muted }};margin-top:2px;">Aantal: {{ line.quantity }}</div>
+                              </td>
+                              <td align="right" valign="top" style="white-space:nowrap;padding-left:12px;">
+                                {% if line.original_line_price > line.final_line_price %}
+                                  <div style="font-size:12px;color:{{ c_muted }};text-decoration:line-through;">{{ line.original_line_price | money }}</div>
+                                {% endif %}
+                                <div style="font-size:15px;font-weight:700;color:{{ c_navy }};">{% if line.final_line_price > 0 %}{{ line.final_line_price | money }}{% else %}Gratis{% endif %}</div>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    {% endif %}
+                  {% endfor %}
+                </table>
+              {% endif %}
+            </td>
+          </tr>
+
+          <!-- Totalen -->
+          <tr>
+            <td class="px" style="padding:4px 36px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_navy }};border-radius:16px;color:#FFFFFF;">
+                <tr>
+                  <td style="padding:22px 22px 6px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:20px;">
+                      <tr>
+                        <td style="padding:4px 0;color:#C9CBE0;">Subtotaal</td>
+                        <td align="right" style="padding:4px 0;">{{ subtotal_before_discount | money }}</td>
+                      </tr>
+                      {% for discount_application in discount_applications %}
+                        {% if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item' %}
+                          <tr>
+                            <td style="padding:4px 0;color:#C9CBE0;">Korting{% if discount_application.title != blank %} ({{ discount_application.title }}){% endif %}</td>
+                            <td align="right" style="padding:4px 0;color:#9BE89A;">-{{ discount_application.total_allocated_amount | money }}</td>
+                          </tr>
+                        {% endif %}
+                      {% endfor %}
+                      {% if requires_shipping %}
+                        <tr>
+                          <td style="padding:4px 0;color:#C9CBE0;">
+                            Verzending{% if shipping_method.title != blank %} ({{ shipping_method.title }}){% endif %}
+                            {% if has_shipping_discount and shipping_discount_title != blank %}<br><span style="font-size:12px;color:#9BE89A;">{{ shipping_discount_title }}</span>{% endif %}
+                          </td>
+                          <td align="right" valign="top" style="padding:4px 0;white-space:nowrap;">
+                            {% if has_shipping_discount and shipping_price > shipping_final %}
+                              <span style="color:#8E91B5;text-decoration:line-through;">{{ shipping_price | money }}</span>&nbsp;
+                            {% endif %}
+                            {% if shipping_final == 0 %}<span style="color:#9BE89A;">Gratis</span>{% else %}{{ shipping_final | money }}{% endif %}
+                          </td>
+                        </tr>
+                      {% endif %}
+                      {% unless taxes_included %}
+                        <tr>
+                          <td style="padding:4px 0;color:#C9CBE0;">Btw</td>
+                          <td align="right" style="padding:4px 0;">{{ tax_price | money }}</td>
+                        </tr>
+                      {% endunless %}
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 22px 22px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #34386A;">
+                      <tr>
+                        <td style="padding:14px 0 0;font-size:16px;font-weight:700;">Totaal</td>
+                        <td align="right" style="padding:14px 0 0;font-size:24px;font-weight:700;color:#FFFFFF;">{{ total_price | money }}</td>
+                      </tr>
+                      {% if taxes_included %}
+                        <tr>
+                          <td colspan="2" align="right" style="padding:2px 0 0;font-size:12px;color:#C9CBE0;">Inclusief {{ tax_price | money }} btw</td>
+                        </tr>
+                      {% endif %}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Adressen & betaling -->
+          <tr>
+            <td class="px" style="padding:0 36px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  {% if requires_shipping and shipping_address %}
+                  <td class="stack stack-gap" width="50%" valign="top" style="padding-right:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_soft }};border-radius:14px;">
+                      <tr><td style="padding:16px 18px;font-size:13px;line-height:20px;color:{{ c_muted }};">
+                        <div style="font-size:14px;font-weight:700;color:{{ c_navy }};margin-bottom:6px;">Bezorgadres</div>
+                        {{ shipping_address.name }}<br>
+                        {% if shipping_address.company != blank %}{{ shipping_address.company }}<br>{% endif %}
+                        {{ shipping_address.address1 }}<br>
+                        {% if shipping_address.address2 != blank %}{{ shipping_address.address2 }}<br>{% endif %}
+                        {{ shipping_address.zip }} {{ shipping_address.city }}<br>
+                        {{ shipping_address.country }}
+                      </td></tr>
+                    </table>
+                  </td>
+                  {% endif %}
+                  <td class="stack" width="50%" valign="top" style="padding-left:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_soft }};border-radius:14px;">
+                      <tr><td style="padding:16px 18px;font-size:13px;line-height:20px;color:{{ c_muted }};">
+                        <div style="font-size:14px;font-weight:700;color:{{ c_navy }};margin-bottom:6px;">Factuurgegevens</div>
+                        {% if billing_address %}
+                          {{ billing_address.name }}<br>
+                          {% if billing_address.company != blank %}{{ billing_address.company }}<br>{% endif %}
+                          {{ billing_address.address1 }}<br>
+                          {% if billing_address.address2 != blank %}{{ billing_address.address2 }}<br>{% endif %}
+                          {{ billing_address.zip }} {{ billing_address.city }}<br>
+                        {% endif %}
+                        {{ email }}
+                        {% assign payment_shown = false %}
+                        {% for transaction in transactions %}
+                          {% unless payment_shown %}
+                            {% if transaction.status == 'success' or transaction.status == 'pending' %}
+                              {% if transaction.kind == 'sale' or transaction.kind == 'capture' or transaction.kind == 'authorization' %}
+                                <div style="margin-top:8px;">{% if transaction.status == 'pending' %}Betaling via{% else %}Betaald met{% endif %} <strong style="color:{{ c_navy }};">{{ transaction.gateway_display_name }}</strong></div>
+                                {% assign payment_shown = true %}
+                              {% endif %}
+                            {% endif %}
+                          {% endunless %}
+                        {% endfor %}
+                      </td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- USP's -->
+          <tr>
+            <td class="px" style="padding:0 36px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid {{ c_border }};border-radius:14px;">
+                <tr>
+                  <td class="stack" width="50%" style="padding:14px 18px 6px;font-size:13px;color:{{ c_navy }};"><span style="color:{{ c_orange }};font-weight:700;">&#10003;</span>&nbsp; Gratis bezorging door heel NL</td>
+                  <td class="stack" width="50%" style="padding:14px 18px 6px;font-size:13px;color:{{ c_navy }};"><span style="color:{{ c_orange }};font-weight:700;">&#10003;</span>&nbsp; 5 jaar garantie op alles</td>
+                </tr>
+                <tr>
+                  <td class="stack" width="50%" style="padding:6px 18px 14px;font-size:13px;color:{{ c_navy }};"><span style="color:{{ c_orange }};font-weight:700;">&#10003;</span>&nbsp; 100% op maat gemaakt</td>
+                  <td class="stack" width="50%" style="padding:6px 18px 14px;font-size:13px;color:{{ c_navy }};"><span style="color:{{ c_orange }};font-weight:700;">&#10003;</span>&nbsp; 30 dagen bedenktijd op standaardproducten</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Hulp -->
+          <tr>
+            <td class="px" style="padding:0 36px 36px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{{ c_orange }};border-radius:16px;">
+                <tr>
+                  <td class="stack" valign="middle" style="padding:22px 24px;color:#FFFFFF;">
+                    <div style="font-size:18px;line-height:24px;font-weight:700;margin-bottom:4px;">Vragen over je bestelling?</div>
+                    <div style="font-size:13px;line-height:19px;color:#FFE9D6;">
+                      {% if support_phone != blank %}
+                        Bel ons op <a href="tel:{{ support_phone_link | default: support_phone }}" style="color:#FFFFFF;font-weight:600;">{{ support_phone }}</a>{% if support_hours != blank %} ({{ support_hours }}){% endif %} of mail naar
+                      {% else %}
+                        Mail ons op
+                      {% endif %}
+                      <a href="mailto:{{ shop.email }}" style="color:#FFFFFF;font-weight:600;">{{ shop.email }}</a>.
+                    </div>
+                  </td>
+                  <td class="stack" align="right" valign="middle" style="padding:0 24px 22px 0;">
+                    <a href="{{ contact_url }}" class="btn-m" style="display:inline-block;background:#FFFFFF;color:{{ c_navy }};font-size:14px;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px;white-space:nowrap;">Neem contact op</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="px" style="background:{{ c_navy }};padding:28px 36px;color:#C9CBE0;font-size:12px;line-height:19px;">
+              {% if logo_white_url != blank %}
+                <img src="{{ logo_white_url }}" alt="{{ shop.name | escape }}" width="132" style="display:block;width:132px;max-width:100%;height:auto;margin-bottom:12px;">
+              {% else %}
+                <div style="font-size:20px;font-weight:700;color:#FFFFFF;margin-bottom:6px;"><span style="color:{{ c_orange }};">&#9660;</span> veralio</div>
+              {% endif %}
+              <div style="margin-bottom:12px;">Eerlijk advies, geen addertjes onder het gras. Zonwering moet gewoon goed zijn.</div>
+              <div style="margin-bottom:12px;">
+                <a href="{{ shop.url }}" style="color:#FFFFFF;text-decoration:none;">Webshop</a> &nbsp;|&nbsp;
+                <a href="{{ shop.url }}/pages/veelgestelde-vragen" style="color:#FFFFFF;text-decoration:none;">Veelgestelde vragen</a> &nbsp;|&nbsp;
+                <a href="{{ contact_url }}" style="color:#FFFFFF;text-decoration:none;">Contact</a>
+              </div>
+              <div>
+                {{ showroom }}
+                {% if support_phone != blank %}&nbsp;|&nbsp; {{ support_phone }}{% endif %}
+                {% if support_hours != blank %}&nbsp;|&nbsp; {{ support_hours }}{% endif %}
+              </div>
+              <div style="margin-top:12px;color:#8E91B5;">Je ontvangt deze e-mail omdat je een bestelling hebt geplaatst bij {{ shop.name }}.</div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
