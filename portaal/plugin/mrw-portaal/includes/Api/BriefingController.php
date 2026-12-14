@@ -37,8 +37,10 @@ final class BriefingController extends Controller {
 				'inhoud_md'    => array( 'type' => 'string', 'required' => true ),
 				'samenvatting' => array( 'type' => 'object', 'default' => array() ),
 				'mailen'       => array( 'type' => 'boolean', 'default' => false ),
+				'dagplan'      => array( 'type' => 'array', 'default' => array() ),
 			)
 		);
+		$this->route( '/briefing/volgorde', 'PUT', array( $this, 'volgorde' ), $this->cap( 'mrw_team_lezen' ), array( 'nummers' => array( 'type' => 'array', 'items' => array( 'type' => 'string' ), 'required' => true ) ) );
 		$this->route( "$nummer/prioriteit-overnemen", 'POST', array( $this, 'neem_over' ), $this->cap( 'mrw_bord_bewerken' ) );
 	}
 
@@ -64,6 +66,11 @@ final class BriefingController extends Controller {
 	public function bewaar( \WP_REST_Request $r ) {
 		$res = Briefing::bewaar( wp_get_current_user(), $r->get_params() );
 		return is_wp_error( $res ) ? $res : new \WP_REST_Response( $res, 201 );
+	}
+
+	public function volgorde( \WP_REST_Request $r ) {
+		$res = Briefing::volgorde( wp_get_current_user(), (array) $r['nummers'] );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( array( 'nummers' => $res ), 200 );
 	}
 
 	public function neem_over( \WP_REST_Request $r ) {

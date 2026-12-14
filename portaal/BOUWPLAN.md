@@ -658,6 +658,91 @@ Versie 0.11.0 actief; database-versie 2, `mail_klant` staat aan voor "Wacht op k
 
 **Getest:** 115 PHPUnit-tests. Nieuw: `BriefingTest`. Lokaal ook via HTTP met een applicatiewachtwoord: context 200, `POST /kaarten` 403.
 
+### Live-controle — 14 december 2026 (na 0.12.0)
+
+Op de live site staat nog versie 0.11.0 (plugin en `mrw_portaal_code_versie`). 0.12.0 is dus nog niet geüpload. Dat hoeft ook niet apart: elke nieuwe zip bevat alle eerdere versies, en de databasemigraties lopen op volgorde.
+
+### Fase 2 — T1 Ochtendbriefing, T3 AI-advies, T15 Ochtendbriefing (versie 0.13.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| T1 Ochtendbriefing `/team/briefing` (Figma 12:1703) | ✅ | `partials/teambriefing.php`, `Briefing::scherm()` |
+| T3 AI-advies | ✅ | `templates/team-kaart.php`, `TeamKaart::voor()['ai']` |
+| T15 Koppelingen → Ochtendbriefing | ✅ | `Instellingen::briefing()` e.v., `/instellingen/briefing/*` |
+| Instructies voor de geplande taak | ✅ | `portaal/briefing/PROMPT.md` |
+| Database versie 3 | ✅ | `Install/Schema.php` |
+
+**T1 Ochtendbriefing**
+- **Kop:**
+  - groet en het aantal uren dat is ingepland;
+  - tellers voor P1, P2, nieuwe tickets sinds gisteren en timers die 's nachts doorliepen;
+  - de knop "Start met #1".
+- **Dagplan:**
+  - per kaart de huidige prioriteit, een inschatting, waarom, en de aanpak in stappen;
+  - "Prioriteit overnemen" als het AI-voorstel afwijkt;
+  - knoppen Start timer en Open kaart;
+  - de volgorde is te slepen en wordt per teamlid per dag bewaard (`PUT /briefing/volgorde`).
+- **Rechts:**
+  - balk met wat is ingepland van de 8 uur;
+  - Projecten: budget ≥ 80%, deadline binnen 7 dagen, of feedback die langer dan 5 dagen stil ligt;
+  - Leads: nieuw sinds gisteren, of langer dan 7 dagen stil;
+  - Wacht op klant: ≥ 7 dagen, vanaf 14 dagen "sluiten?";
+  - Uren gisteren, met doorgelopen timers en "corrigeer".
+- **Zonder briefing van vandaag:**
+  - een melding met de tijd van de laatste run;
+  - is de laatste run meer dan 26 uur geleden: "controleer de geplande taak";
+  - een afgeleid dagplan uit de P1/P2-voorstellen.
+- De volledige briefing staat inklapbaar onderaan.
+
+**T3 AI-advies**
+- Blok in het zijpaneel met het voorstel, de toelichting en wanneer het is gemaakt.
+- "Overnemen" verschijnt als het voorstel afwijkt van de prioriteit.
+
+**T15 Koppelingen → Ochtendbriefing**
+- Status van de laatste run.
+- Account aanmaken: gebruiker `ochtendbriefing` met rol Briefing en een willekeurig wachtwoord. Inloggen met een wachtwoord kan dit account niet.
+- Een sleutel (applicatiewachtwoord) maken:
+  - de sleutel is één keer te zien, met een knop Kopiëren;
+  - er zijn maximaal 5 sleutels;
+  - een sleutel is in te trekken.
+- Ontvangers van E4 kiezen. Staat er niemand aangevinkt, dan gaat de mail naar alle beheerders.
+
+**`POST /briefings`**
+- Neemt nu ook `dagplan` aan:
+  - maximaal 25 kaarten;
+  - een geldig kaartnummer per item;
+  - `minuten` 0–600;
+  - `waarom` maximaal 600 tekens, platte tekst;
+  - `aanpak` maximaal 6 stappen.
+- Dubbele kaarten vallen weg.
+- Zonder `minuten_ingepland` in de samenvatting telt het portaal de minuten zelf op.
+
+**Database versie 3:** nieuwe kolom `briefings.dagplan` (via dbDelta).
+
+**Afwijkingen**
+- In de briefingsessie is de timer niet per persoon ingepland: "X uur ingepland" geldt voor het hele team.
+- Het dagplan toont ook projecten en leads uit het plan. Alleen tickets hebben een timerknop, want de timer werkt in deze fase alleen op tickets.
+- "Corrigeer" gaat naar je eigen Uren. Een timer van een collega corrigeert die collega zelf.
+- Applicatiewachtwoorden blijven voor andere accounts toegestaan, omdat de WPVibe-koppeling ze mogelijk gebruikt.
+
+**Getest**
+- 118 PHPUnit-tests. Nieuw:
+  - dagplan en scherm;
+  - afgeleid plan;
+  - eigen volgorde;
+  - de koppeling: account, sleutel aanmaken, authenticatie en intrekken, ontvangers.
+- Playwright:
+  - leeg scherm;
+  - scherm met briefing;
+  - overnemen;
+  - slepen, dat na herladen bewaard blijft;
+  - Start met #1;
+  - mobiel 390 px zonder horizontaal scrollen;
+  - T15: met een nieuwe sleutel geeft `GET /briefing/context` 200, na intrekken 401;
+  - ontvangers blijven bewaard;
+  - AI-advies in het zijpaneel.
+- Regressies: k34, t2, t10, t11, t13, t16, k8, e2e en t15 zijn OK.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

@@ -214,4 +214,41 @@ final class InstellingenTest extends TestCase {
 		$this->assertSame( array(), \WP_Session_Tokens::get_instance( $mw->ID )->get_all() );
 		$this->assertSame( 404, $this->rest( 'POST', '/instellingen/team/' . $this->gebruiker( Roles::KLANT )->ID . '/uitloggen' )->get_status() );
 	}
+
+	public function test_briefing_koppeling(): void {
+		wp_set_current_user( $this->gebruiker( Roles::MEDEWERKER )->ID );
+		$this->assertSame( 403, $this->rest( 'GET', '/instellingen/briefing' )->get_status() );
+		$this->assertSame( 403, $this->rest( 'POST', '/instellingen/briefing/sleutels' )->get_status() );
+
+		$this->beheerder();
+		$res = $this->rest( 'POST', '/instellingen/briefing/account' );
+		$this->assertSame( 201, $res->get_status() );
+		$account = $res->get_data()['account'];
+		$this->assertNotNull( $account );
+		$this->assertSame( $account, $this->rest( 'POST', '/instellingen/briefing/account' )->get_data()['account'], 'Een tweede keer maakt geen nieuw account.' );
+		$u = get_userdata( $account['id'] );
+		$this->assertTrue( in_array( Roles::BRIEFING, $u->roles, true ) );
+
+		$voor = count( $this->rest( 'GET', '/instellingen/briefing' )->get_data()['sleutels'] );
+		$res  = $this->rest( 'POST', '/instellingen/briefing/sleutels' );
+		$this->assertSame( 201, $res->get_status() );
+		$nieuw = $res->get_data()['nieuw'];
+		$this->assertSame( 24, strlen( str_replace( ' ', '', $nieuw['wachtwoord'] ) ) );
+		$this->assertCount( $voor + 1, $res->get_data()['sleutels'] );
+		$_SERVER['REMOTE_ADDR'] = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+		add_filter( 'application_password_is_api_request', '__return_true' );
+		$this->assertInstanceOf( \WP_User::class, wp_authenticate_application_password( null, $nieuw['login'], $nieuw['wachtwoord'] ) );
+		remove_filter( 'application_password_is_api_request', '__return_true' );
+		$uuid = end( $res->get_data()['sleutels'] )['uuid'];
+		$this->assertCount( $voor, $this->rest( 'DELETE', '/instellingen/briefing/sleutels/' . $uuid )->get_data()['sleutels'] );
+		$this->assertSame( 404, $this->rest( 'DELETE', '/instellingen/briefing/sleutels/' . $uuid )->get_status() );
+
+		$mw = $this->gebruiker( Roles::MEDEWERKER );
+		$d  = $this->rest( 'PUT', '/instellingen/briefing/ontvangers', array( 'ids' => array( $mw->ID ) ) )->get_data();
+		$this->assertFalse( $d['standaard'] );
+		$this->assertSame( array( $mw->ID ), array_map( static fn( $u ) => $u->ID, \MrwPortaal\Services\Briefing::ontvangers() ) );
+		$klant = $this->gebruiker( Roles::KLANT );
+		$this->assertSame( 400, $this->rest( 'PUT', '/instellingen/briefing/ontvangers', array( 'ids' => array( $klant->ID ) ) )->get_status() );
+		$this->assertTrue( $this->rest( 'PUT', '/instellingen/briefing/ontvangers', array( 'ids' => array() ) )->get_data()['standaard'] );
+	}
 }

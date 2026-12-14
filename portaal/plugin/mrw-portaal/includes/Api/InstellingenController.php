@@ -83,6 +83,12 @@ final class InstellingenController extends Controller {
 
 		$this->route( '/instellingen/beveiliging', 'GET', array( $this, 'beveiliging' ), $b );
 		$this->route( '/instellingen/beveiliging', 'PATCH', array( $this, 'zet_2fa' ), $b, array( 'verplicht' => array( 'type' => 'boolean', 'required' => true ) ) );
+
+		$this->route( '/instellingen/briefing', 'GET', array( $this, 'briefing' ), $b );
+		$this->route( '/instellingen/briefing/account', 'POST', array( $this, 'briefing_account' ), $b );
+		$this->route( '/instellingen/briefing/sleutels', 'POST', array( $this, 'briefing_sleutel' ), $b );
+		$this->route( '/instellingen/briefing/sleutels/(?P<uuid>[a-f0-9-]{36})', 'DELETE', array( $this, 'briefing_intrekken' ), $b );
+		$this->route( '/instellingen/briefing/ontvangers', 'PUT', array( $this, 'briefing_ontvangers' ), $b, array( 'ids' => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ), 'required' => true ) ) );
 	}
 
 	private function ik(): \WP_User {
@@ -190,5 +196,32 @@ final class InstellingenController extends Controller {
 	public function zet_2fa( \WP_REST_Request $r ) {
 		$res = Instellingen::zet_2fa_verplicht( $this->ik(), (bool) $r['verplicht'] );
 		return $this->antwoord( $res, fn() => Instellingen::beveiliging( $this->ik() ) );
+	}
+
+	public function briefing() {
+		return $this->antwoord( true, fn() => Instellingen::briefing( $this->ik() ) );
+	}
+
+	public function briefing_account() {
+		return $this->antwoord( Instellingen::maak_briefing_account( $this->ik() ), fn() => Instellingen::briefing( $this->ik() ), 201 );
+	}
+
+	/** Het nieuwe wachtwoord staat alleen in dit antwoord. */
+	public function briefing_sleutel() {
+		$res = Instellingen::nieuwe_briefing_sleutel( $this->ik() );
+		if ( is_wp_error( $res ) ) {
+			return $res;
+		}
+		$antwoord = new \WP_REST_Response( array( 'nieuw' => $res ) + Instellingen::briefing( $this->ik() ), 201 );
+		$antwoord->header( 'Cache-Control', 'no-store' );
+		return $antwoord;
+	}
+
+	public function briefing_intrekken( \WP_REST_Request $r ) {
+		return $this->antwoord( Instellingen::trek_briefing_sleutel_in( $this->ik(), (string) $r['uuid'] ), fn() => Instellingen::briefing( $this->ik() ) );
+	}
+
+	public function briefing_ontvangers( \WP_REST_Request $r ) {
+		return $this->antwoord( Instellingen::bewaar_ontvangers( $this->ik(), (array) $r['ids'] ), fn() => Instellingen::briefing( $this->ik() ) );
 	}
 }

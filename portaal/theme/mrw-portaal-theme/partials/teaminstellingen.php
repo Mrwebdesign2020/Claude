@@ -22,7 +22,7 @@ $nav   = array(
 	),
 	'Koppelingen'  => array(
 		'scan'        => array( 'Scanformulier', 'bliksem', true ),
-		'briefing'    => array( 'Ochtendbriefing', 'zon', true ),
+		'briefing'    => array( 'Ochtendbriefing', 'zon' ),
 		'email'       => array( 'E-mails & meldingen', 'mail' ),
 		'beveiliging' => array( 'Beveiliging', 'slot' ),
 	),
@@ -212,6 +212,77 @@ $rollen = Instellingen::ROLLEN;
 				<p class="tekst-s secundair">WordPress-beheerders beheer je in WordPress zelf. Intrekken haalt de toegang weg en logt overal uit; geschreven uren blijven bewaard.</p>
 			</div>
 
+		<?php elseif ( 'briefing' === $tab ) : ?>
+			<div x-data="mrwBriefingKoppeling(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" class="instellingen__vorm">
+				<h2 id="i-titel" class="kop-h2">Ochtendbriefing</h2>
+				<p class="instellingen__uitleg">Elke ochtend om 05:00 leest een geplande Claude-taak het portaal, beoordeelt de tickets en zet de briefing klaar op <a href="<?php echo esc_url( home_url( '/team/briefing' ) ); ?>">Briefing</a>. De taak mag alleen lezen, voorstellen doen en de briefing opslaan.</p>
+
+				<div class="briefingstatus" :class="{ 'briefingstatus--let': !d.laatste || d.laatste.te_laat }" role="status">
+					<template x-if="d.laatste">
+						<p><strong>Laatste briefing:</strong> <span x-text="d.laatste.label"></span><span x-show="d.laatste.gemaild" x-text="' · ' + d.laatste.gemaild + (d.laatste.gemaild === 1 ? ' mail' : ' mails') + ' verstuurd'"></span><span x-show="d.laatste.te_laat">. Dat is meer dan een dag geleden: controleer de geplande taak.</span></p>
+					</template>
+					<template x-if="!d.laatste"><p><strong>Nog geen briefing ontvangen.</strong> Volg de stappen hieronder.</p></template>
+				</div>
+
+				<section class="koppelstap" aria-labelledby="ks-1">
+					<h3 id="ks-1" class="kop-h3"><span class="koppelstap__nr">1</span> Account voor de briefing</h3>
+					<template x-if="!d.account">
+						<div>
+							<p class="secundair">Een apart account met de rol Briefing. Het kan niet inloggen met een wachtwoord en niets wijzigen behalve AI-voorstellen en de briefing.</p>
+							<button type="button" class="knop knop--secundair" :disabled="bezig" @click="maakAccount()">Account aanmaken</button>
+						</div>
+					</template>
+					<template x-if="d.account"><p>Account <code x-text="d.account.login"></code> staat klaar.</p></template>
+				</section>
+
+				<section class="koppelstap" aria-labelledby="ks-2" :class="{ 'koppelstap--uit': !d.account }">
+					<h3 id="ks-2" class="kop-h3"><span class="koppelstap__nr">2</span> Sleutel (applicatiewachtwoord)</h3>
+					<p class="secundair" x-show="d.account && !d.beschikbaar">Applicatiewachtwoorden werken alleen via https. Op deze site staan ze uit.</p>
+					<template x-if="nieuw">
+						<div class="sleutelnieuw">
+							<p><strong>Kopieer deze sleutel nu.</strong> Je ziet hem maar één keer.</p>
+							<div class="sleutelnieuw__regel"><code x-ref="sleutel" x-text="nieuw.wachtwoord"></code><button type="button" class="knop knop--spook" @click="kopieer()" x-text="gekopieerd ? 'Gekopieerd' : 'Kopiëren'"></button></div>
+							<p class="tekst-s secundair">Bewaar hem als geheim bij de geplande taak: host <code x-text="host"></code>, gebruikersnaam <code x-text="nieuw.login"></code>, wachtwoord deze sleutel (Basic-authenticatie). Plak hem nergens anders.</p>
+						</div>
+					</template>
+					<div class="instellingen__tabel" x-show="d.sleutels.length">
+						<table class="lijst__tabel">
+							<thead><tr><th scope="col" class="cel">Sleutel</th><th scope="col" class="cel">Gemaakt</th><th scope="col" class="cel">Laatst gebruikt</th><th scope="col" class="cel"><span class="sr-only">Intrekken</span></th></tr></thead>
+							<tbody>
+								<template x-for="s in d.sleutels" :key="s.uuid">
+									<tr :data-sleutel="s.naam">
+										<td x-text="s.naam"></td><td x-text="s.gemaakt"></td><td x-text="s.gebruikt"></td>
+										<td class="lijst__getal"><button type="button" class="knop knop--spook" :disabled="bezig" @click="trekIn(s)">Intrekken</button></td>
+									</tr>
+								</template>
+							</tbody>
+						</table>
+					</div>
+					<button type="button" class="knop knop--secundair" x-show="d.account" :disabled="bezig || !d.beschikbaar" @click="nieuweSleutel()">Nieuwe sleutel maken</button>
+				</section>
+
+				<section class="koppelstap" aria-labelledby="ks-3">
+					<h3 id="ks-3" class="kop-h3"><span class="koppelstap__nr">3</span> Wie krijgt de briefing per mail?</h3>
+					<p class="secundair">Niemand aangevinkt: alle beheerders. De mail gaat alleen naar het team, nooit naar klanten.</p>
+					<fieldset class="ontvangers">
+						<legend class="sr-only">Ontvangers</legend>
+						<template x-for="u in d.team" :key="u.id">
+							<label class="ontvangers__rij"><input type="checkbox" :value="u.id" :checked="!d.standaard && d.ontvangers.includes(u.id)" @change="wisselOntvanger(u.id, $event.target.checked)"> <span x-text="u.naam"></span> <span class="tekst-s secundair" x-show="u.beheer">beheerder</span></label>
+						</template>
+					</fieldset>
+					<p class="tekst-s secundair" x-text="'Nu: ' + d.team.filter((u) => d.ontvangers.includes(u.id)).map((u) => u.naam).join(', ')"></p>
+				</section>
+
+				<section class="koppelstap" aria-labelledby="ks-4">
+					<h3 id="ks-4" class="kop-h3"><span class="koppelstap__nr">4</span> De geplande taak</h3>
+					<p class="secundair">Maak in Claude Code een geplande taak voor elke dag om 05:00 (Europe/Amsterdam) met de instructies uit <code>portaal/briefing/PROMPT.md</code> in de repository. De taak gebruikt deze API:</p>
+					<p><code x-text="d.api"></code></p>
+				</section>
+
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
+			</div>
+
 		<?php elseif ( 'email' === $tab ) : ?>
 			<form x-data="mrwMailInstellingen(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" @submit.prevent="bewaar()" novalidate class="instellingen__vorm">
 				<h2 id="i-titel" class="kop-h2">E-mails &amp; meldingen</h2>
@@ -296,8 +367,8 @@ $rollen = Instellingen::ROLLEN;
 			</ul>
 		</section>
 		<section class="kaartvak kaartvak--ruim teamvak teamvak--later">
-			<h2 class="dossiervak__titel">Scanformulier en ochtendbriefing</h2>
-			<p class="secundair">Deze koppelingen stel je hier in vanaf fase 2.</p>
+			<h2 class="dossiervak__titel">Scanformulier</h2>
+			<p class="secundair">De koppeling met het scanformulier op de hoofdsite stel je hier in vanaf fase 4.</p>
 		</section>
 	</aside>
 

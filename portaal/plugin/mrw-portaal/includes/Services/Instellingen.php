@@ -21,6 +21,7 @@ final class Instellingen {
 		'borden'      => 'Borden & kolommen',
 		'contracten'  => 'Contracten & uren',
 		'team'        => 'Gebruikers & rollen',
+		'briefing'    => 'Ochtendbriefing',
 		'email'       => 'E-mails & meldingen',
 		'beveiliging' => 'Beveiliging',
 	);
@@ -685,6 +686,149 @@ final class Instellingen {
 			$tokens->destroy_others( wp_get_session_token() );
 		} else {
 			$tokens->destroy_all();
+		}
+		return true;
+	}
+
+	/* ------------------------------------------------------------------ Koppelingen → Ochtendbriefing */
+
+	public const BRIEFING_LOGIN = 'ochtendbriefing';
+
+	/** Het briefing-account (rol mrw_briefing), als het er is. */
+	public static function briefing_account(): ?\WP_User {
+		$users = get_users( array( 'role' => Roles::BRIEFING, 'number' => 1, 'orderby' => 'ID' ) );
+		return $users[0] ?? null;
+	}
+
+	/** @return array<string,mixed>|null */
+	public static function briefing( \WP_User $user ): ?array {
+		if ( ! self::mag( $user ) ) {
+			return null;
+		}
+		$account   = self::briefing_account();
+		$sleutels  = array();
+		if ( $account ) {
+			foreach ( \WP_Application_Passwords::get_user_application_passwords( $account->ID ) as $item ) {
+				$sleutels[] = array(
+					'uuid'       => $item['uuid'],
+					'naam'       => $item['name'],
+					'gemaakt'    => $item['created'] ? Tijd::datum( wp_date( 'Y-m-d', (int) $item['created'] ) ) : '',
+					'gebruikt'   => $item['last_used'] ? Tijd::relatief( gmdate( 'Y-m-d H:i:s', (int) $item['last_used'] ) ) : 'nog niet',
+				);
+			}
+		}
+		$laatste   = Briefing::laatste_status();
+		$gekozen   = array_map( 'intval', (array) get_option( Briefing::OPTIE_ONTVANGERS, array() ) );
+		$ontvangers = array_map( static fn( $u ) => $u->ID, Briefing::ontvangers() );
+		return array(
+			'account'    => $account ? array( 'id' => $account->ID, 'login' => $account->user_login ) : null,
+			'beschikbaar' => $account ? wp_is_application_passwords_available_for_user( $account ) : wp_is_application_passwords_available(),
+			'sleutels'   => $sleutels,
+			'site'       => home_url( '/' ),
+			'api'        => rest_url( 'mrw/v1/' ),
+			'laatste'    => $laatste ? array(
+				'label'   => Tijd::datum( Tijd::lokaal( $laatste['tijd'] ) ) . ' om ' . Tijd::uur( $laatste['tijd'] ),
+				'datum'   => $laatste['datum'],
+				'gemaild' => (int) $laatste['gemaild'],
+				'te_laat' => ( time() - strtotime( $laatste['tijd'] . ' UTC' ) ) > Briefing::UREN_TE_LAAT * HOUR_IN_SECONDS,
+			) : null,
+			'standaard'  => ! $gekozen,
+			'ontvangers' => $ontvangers,
+			'team'       => array_map( static fn( \WP_User $u ) => array( 'id' => $u->ID, 'naam' => $u->display_name, 'beheer' => $u->has_cap( 'mrw_beheer' ) ), self::teamleden() ),
+		);
+	}
+
+	/** Maakt het briefing-account aan (zonder bruikbaar wachtwoord: inloggen kan alleen met een applicatiewachtwoord). @return true|\WP_Error */
+	public static function maak_briefing_account( \WP_User $user ) {
+		if ( ! self::mag( $user ) ) {
+			return self::verboden();
+		}
+		if ( self::briefing_account() ) {
+			return true;
+		}
+		if ( username_exists( self::BRIEFING_LOGIN ) ) {
+			return self::weiger( 'mrw_briefing_bestaat', 'Er bestaat al een gebruiker "' . self::BRIEFING_LOGIN . '" zonder briefing-rol. Pas die in WordPress aan of verwijder hem.' );
+		}
+		$host  = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$email = 'briefing@' . ( str_contains( $host, '.' ) ? $host : $host . '.local' );
+		if ( email_exists( $email ) ) {
+			$email = 'briefing+' . wp_generate_password( 6, false, false ) . '@' . ( str_contains( $host, '.' ) ? $host : $host . '.local' );
+		}
+		$id = wp_insert_user(
+			array(
+				'user_login'   => self::BRIEFING_LOGIN,
+				'user_pass'    => wp_generate_password( 64, true, true ),
+				'user_email'   => $email,
+				'display_name' => 'Ochtendbriefing',
+				'first_name'   => 'Ochtendbriefing',
+				'role'         => Roles::BRIEFING,
+			)
+		);
+		if ( is_wp_error( $id ) ) {
+			return self::weiger( 'mrw_briefing_account', 'Het account kon niet worden aangemaakt: ' . $id->get_error_message(), 500 );
+		}
+		update_user_meta( $id, 'show_admin_bar_front', 'false' );
+		return true;
+	}
+
+	/**
+	 * Nieuw applicatiewachtwoord voor het briefing-account. Het wachtwoord komt één keer terug en wordt niet bewaard.
+	 *
+	 * @return array{wachtwoord:string, login:string}|\WP_Error
+	 */
+	public static function nieuwe_briefing_sleutel( \WP_User $user ) {
+		if ( ! self::mag( $user ) ) {
+			return self::verboden();
+		}
+		$account = self::briefing_account();
+		if ( ! $account ) {
+			return self::weiger( 'mrw_geen_account', 'Maak eerst het briefing-account aan.' );
+		}
+		if ( ! wp_is_application_passwords_available_for_user( $account ) ) {
+			return self::weiger( 'mrw_geen_app_wachtwoorden', 'Applicatiewachtwoorden staan uit op deze site (ze werken alleen via https). Zet ze aan of gebruik https.', 400 );
+		}
+		if ( count( \WP_Application_Passwords::get_user_application_passwords( $account->ID ) ) >= 5 ) {
+			return self::weiger( 'mrw_te_veel_sleutels', 'Er zijn al 5 sleutels. Trek eerst een oude in.' );
+		}
+		$res = \WP_Application_Passwords::create_new_application_password( $account->ID, array( 'name' => 'Ochtendbriefing ' . current_time( 'Y-m-d H:i' ) ) );
+		if ( is_wp_error( $res ) ) {
+			return self::weiger( 'mrw_sleutel', $res->get_error_message(), 500 );
+		}
+		return array( 'wachtwoord' => \WP_Application_Passwords::chunk_password( $res[0] ), 'login' => $account->user_login );
+	}
+
+	/** @return true|\WP_Error */
+	public static function trek_briefing_sleutel_in( \WP_User $user, string $uuid ) {
+		if ( ! self::mag( $user ) ) {
+			return self::verboden();
+		}
+		$account = self::briefing_account();
+		if ( ! $account || ! \WP_Application_Passwords::get_user_application_password( $account->ID, $uuid ) ) {
+			return self::niet_gevonden( 'Deze sleutel' );
+		}
+		\WP_Application_Passwords::delete_application_password( $account->ID, $uuid );
+		return true;
+	}
+
+	/**
+	 * Wie krijgt de briefing per mail (E4)? Leeg = alle beheerders.
+	 *
+	 * @param int[] $ids
+	 * @return true|\WP_Error
+	 */
+	public static function bewaar_ontvangers( \WP_User $user, array $ids ) {
+		if ( ! self::mag( $user ) ) {
+			return self::verboden();
+		}
+		$team = array_map( static fn( $u ) => $u->ID, self::teamleden() );
+		$ids  = array_values( array_unique( array_map( 'intval', $ids ) ) );
+		if ( array_diff( $ids, $team ) ) {
+			return self::ongeldig( array( 'ontvangers' => 'Kies alleen mensen uit het team.' ) );
+		}
+		if ( $ids ) {
+			update_option( Briefing::OPTIE_ONTVANGERS, $ids, false );
+		} else {
+			delete_option( Briefing::OPTIE_ONTVANGERS );
 		}
 		return true;
 	}

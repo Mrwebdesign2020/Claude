@@ -1363,3 +1363,110 @@ a.instellingen__link:hover { background: var(--creme-200); }
 	.instellingen__rollen { flex-wrap: wrap; }
 }
 .teamvak__rij .filterkeuze { flex: none; width: auto; }
+
+/* ---------------------------------------------------------------- 0.13.0 — T1 Ochtendbriefing, T3 AI-advies, T15 Koppelingen */
+.briefingkop { display: flex; justify-content: space-between; gap: 24px; padding: 28px 40px 30px; background: var(--teal-800); color: var(--tekst-op-donker); }
+.briefingkop__meta { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--tekst-op-donker-zacht); }
+.briefingkop__meta .icoon { color: var(--lime); }
+.briefingkop__titel { margin: 0; font: 700 30px/1.2 var(--font-kop); letter-spacing: -.015em; color: var(--creme-100); }
+.briefingkop__sub { margin: 4px 0 0; font: 600 18px/1.4 var(--font-tekst); color: var(--lime); }
+.briefingkop__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.briefingkop__chips li { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 14px; border-radius: var(--r-rond); background: var(--teal-700); font-size: 13px; color: var(--tekst-op-donker-zacht); }
+.briefingkop__chips strong { font: 600 15px/1 var(--font-mono); color: var(--creme-100); }
+.briefingkop__chip--let strong { color: var(--lime); }
+.briefingkop__acties { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; flex: none; }
+.briefingkop__acties .knop--primair { min-height: 48px; padding: 0 24px; }
+.briefing__raster { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; padding: 28px 40px 48px; align-items: start; }
+.briefing__plankop { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.briefing__plankop p { margin: 0; }
+.dagplan { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.plankaart { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; padding: 20px 22px; border-radius: var(--r-l); background: var(--wit); border: 1.5px solid transparent; box-shadow: var(--schaduw); }
+.plankaart--p1 { border-color: var(--roest); }
+.plankaart--loopt { border-color: var(--teal-500); }
+.plankaart--schim { opacity: .4; }
+.plankaart__nr { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-800); color: var(--creme-100); font: 600 14px/1 var(--font-mono); cursor: grab; }
+.plankaart__body { min-width: 0; }
+.plankaart__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 8px; font-size: 13px; }
+.plankaart__schat { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--tekst-secundair); font-size: 13px; }
+.plankaart__wacht { padding: 2px 8px; border-radius: var(--r-rond); background: var(--amber-zacht); color: var(--p2-tekst); font-size: 12px; font-weight: 600; }
+.plankaart__titel { margin: 0; font: 600 18px/1.3 var(--font-kop); }
+.plankaart__titel a { color: var(--teal-800); text-decoration: none; }
+.plankaart__titel a:hover { text-decoration: underline; }
+.plankaart__waarom { margin: 8px 0 0; color: var(--tekst-secundair); font-size: 14px; }
+.plankaart__aanpak { display: flex; gap: 8px; margin: 8px 0 0; font-size: 14px; }
+.plankaart__aanpak strong { flex: none; font-size: 13px; }
+.plankaart__stappen { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; counter-reset: stap; }
+.plankaart__stappen li { counter-increment: stap; }
+.plankaart__stappen li::before { content: counter(stap) ". "; }
+.plankaart__voorstel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; padding: 8px 8px 8px 12px; border-radius: var(--r-m); background: var(--creme-100); font-size: 13px; }
+.plankaart__voorstel .knop { margin-left: auto; text-decoration: underline; }
+.plankaart__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.plankaart__acties .knop > span { display: inline-flex; align-items: center; gap: 8px; }
+.plankaart__acties .knop--spook .icoon { width: 14px; height: 14px; }
+.briefingmelding { margin: 0 0 14px; padding: 16px 18px; border-radius: var(--r-l); background: var(--wit); border-left: 4px solid var(--teal-500); }
+.briefingmelding--let { border-left-color: var(--amber); background: var(--amber-zacht); }
+.briefingmelding p { margin: 0; }
+.briefingmelding p + p { margin-top: 6px; }
+.briefingtekst { margin-top: 20px; border-radius: var(--r-l); background: var(--wit); }
+.briefingtekst summary { padding: 16px 20px; cursor: pointer; font-weight: 600; }
+.briefingtekst__inhoud { padding: 0 24px 20px; font-size: 14px; }
+.briefingtekst__inhoud h2, .briefingtekst__inhoud h3, .briefingtekst__inhoud h4 { margin: 18px 0 6px; font: 600 16px/1.3 var(--font-kop); }
+.briefingtekst__inhoud ul, .briefingtekst__inhoud ol { padding-left: 20px; }
+.briefing__zij { display: grid; gap: 14px; }
+.zijblok { padding: 18px 20px; border-radius: var(--r-l); background: var(--wit); box-shadow: var(--schaduw); }
+.zijblok--donker { background: var(--teal-800); color: var(--tekst-op-donker-zacht); }
+.zijblok__regel { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 12px; font-size: 13px; }
+.zijblok__regel strong { font-size: 16px; color: var(--lime); }
+.planbalk { display: flex; gap: 4px; height: 10px; }
+.planbalk__deel { flex: 1 1 0; min-width: 6px; border-radius: var(--r-rond); background: var(--teal-500); }
+.planbalk__deel--p1 { background: var(--roest); }
+.planbalk__deel--p2 { background: var(--amber); }
+.planbalk__deel--vrij { background: var(--creme-300); }
+.zijblok__kop { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 600 14px/1.3 var(--font-tekst); }
+.zijlijst { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.zijlijst li { display: flex; justify-content: space-between; gap: 12px; }
+.zijlijst li > :first-child { min-width: 0; }
+.zijlijst li > :last-child { flex: none; text-align: right; }
+.zijlijst a { color: var(--teal-800); text-decoration: none; }
+.zijlijst a:hover { text-decoration: underline; }
+.zijlijst__let, a.zijlijst__let { color: var(--roest-donker); font-weight: 600; }
+@media (max-width: 1100px) {
+	.briefing__raster { grid-template-columns: minmax(0, 1fr); }
+	.briefing__zij { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 700px) {
+	.briefingkop { flex-direction: column; padding: 20px 16px; }
+	.briefingkop__acties { align-items: stretch; }
+	.briefingkop__acties .toptimer { display: none; }
+	.briefing__raster { padding: 18px 16px 96px; }
+	.plankaart { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 10px; }
+	.plankaart__nr { width: 28px; height: 28px; }
+	.plankaart__aanpak { flex-direction: column; gap: 2px; }
+	.briefing__plankop { flex-direction: column; gap: 2px; }
+}
+
+.aiadvies { display: grid; gap: 6px; margin: 16px 0 0; padding: 14px 16px; border-radius: var(--r-m); background: var(--creme-100); border: var(--rand); }
+.aiadvies--anders { border-color: var(--teal-500); }
+.aiadvies__kop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-weight: 600; font-size: 14px; }
+.aiadvies__kop .icoon { color: var(--teal-500); }
+.aiadvies__kop .tekst-s { margin-left: auto; font-weight: 400; }
+.aiadvies__tekst { margin: 0; font-size: 14px; color: var(--tekst-secundair); white-space: pre-line; }
+.aiadvies__knop { justify-self: start; min-height: 36px; padding: 0 16px; font-size: 13px; }
+
+.briefingstatus { padding: 12px 16px; border-radius: var(--r-m); background: var(--succes-zacht); }
+.briefingstatus--let { background: var(--amber-zacht); }
+.briefingstatus p { margin: 0; font-size: 14px; }
+.koppelstap { display: grid; gap: 8px; justify-items: start; padding-top: 18px; border-top: var(--rand); }
+.koppelstap > * { margin: 0; }
+.koppelstap .instellingen__tabel { justify-self: stretch; }
+.koppelstap--uit { opacity: .55; }
+.koppelstap h3 { display: flex; align-items: center; gap: 10px; }
+.koppelstap__nr { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--teal-800); color: var(--creme-100); font: 600 12px/1 var(--font-mono); }
+.koppelstap code, .sleutelnieuw code { padding: 1px 6px; border-radius: 6px; background: var(--creme-200); font: 400 13px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.sleutelnieuw { display: grid; gap: 8px; justify-self: stretch; padding: 14px 16px; border-radius: var(--r-m); border: 1.5px solid var(--teal-500); background: var(--creme-100); }
+.sleutelnieuw p { margin: 0; }
+.sleutelnieuw__regel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sleutelnieuw__regel code { font-size: 15px; padding: 6px 10px; background: var(--wit); }
+.ontvangers { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
+.ontvangers__rij { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.aiadvies + .kaarttimer { margin-top: 12px; }

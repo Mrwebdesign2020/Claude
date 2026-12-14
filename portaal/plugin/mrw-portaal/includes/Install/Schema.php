@@ -228,6 +228,7 @@ final class Schema {
   datum date NOT NULL,
   inhoud_md longtext NOT NULL,
   samenvatting longtext,
+  dagplan longtext,
   aangemaakt_op datetime NOT NULL,
   PRIMARY KEY  (id),
   UNIQUE KEY datum (datum)

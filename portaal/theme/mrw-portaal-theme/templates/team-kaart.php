@@ -1,7 +1,7 @@
 <?php
 /**
  * T3 — Kaart geopend (Figma 9:514): paneel rechts over het gedimde bord.
- * Timer (1D), AI-advies (fase 2), Tijd en Checklist komen later.
+ * Met timer (1D), AI-advies (fase 2) en tabs Gesprek, Tijd, Bestanden en Logboek.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -107,6 +107,16 @@ get_template_part( 'partials/kop' );
 				</dd>
 			</div>
 		</dl>
+
+		<?php if ( $k['ai'] ) : ?>
+			<section class="aiadvies<?php echo $k['ai']['anders'] ? ' aiadvies--anders' : ''; ?>" aria-labelledby="ai-kop">
+				<p class="aiadvies__kop" id="ai-kop"><?php echo mrw_icoon( 'zon' ); // phpcs:ignore ?> AI-advies <span class="prio prio--<?php echo esc_attr( strtolower( $k['ai']['prio'] ) ); ?>"><?php echo esc_html( $k['ai']['prio'] . ' · ' . $k['ai']['label'] ); ?></span><?php if ( $k['ai']['op'] ) : ?><span class="tekst-s secundair"><?php echo esc_html( $k['ai']['op'] ); ?></span><?php endif; ?></p>
+				<?php if ( '' !== $k['ai']['toelichting'] ) : ?><p class="aiadvies__tekst"><?php echo esc_html( $k['ai']['toelichting'] ); ?></p><?php endif; ?>
+				<?php if ( $k['ai']['anders'] && current_user_can( 'mrw_bord_bewerken' ) ) : ?>
+					<button type="button" class="knop knop--secundair aiadvies__knop" :disabled="bezig" @click="neemAdviesOver()">Overnemen</button>
+				<?php endif; ?>
+			</section>
+		<?php endif; ?>
 
 		<?php $nr = esc_attr( wp_json_encode( $k['nummer'] ) ); ?>
 		<section class="kaarttimer" :class="{ 'kaarttimer--loopt': $store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>) }" aria-label="Timer">

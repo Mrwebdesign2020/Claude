@@ -28,6 +28,7 @@ if ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
 		'team'        => array(),
 		'email'       => Instellingen::email( $user ),
 		'beveiliging' => Instellingen::beveiliging( $user ),
+		'briefing'    => Instellingen::briefing( $user ),
 		default       => null,
 	};
 	if ( null === $data ) {

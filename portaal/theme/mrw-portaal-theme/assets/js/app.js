@@ -705,6 +705,10 @@
 				window.location.assign(cfg.sluiten);
 			},
 
+			async neemAdviesOver() {
+				if (await this.opslaan('kaarten/' + cfg.nummer + '/prioriteit-overnemen', 'POST')) window.location.reload();
+			},
+
 			async opslaan(pad, methode, data) {
 				if (this.bezig) return false;
 				this.bezig = true; this.fout = '';
@@ -788,6 +792,35 @@
 				} catch (e) {
 					this.teamFout = e.bericht;
 				}
+			},
+		}));
+
+		/* T1 — Ochtendbriefing: volgorde slepen, prioriteit overnemen */
+		window.Alpine.data('mrwBriefing', (cfg) => ({
+			prio: { ...cfg.prio }, bezig: false, fout: '',
+			init() {
+				if (!window.Sortable || !this.$refs.plan) return;
+				window.Sortable.create(this.$refs.plan, {
+					animation: 150, draggable: '.plankaart', handle: '.plankaart__nr', ghostClass: 'plankaart--schim',
+					onEnd: () => {
+						const kaarten = [...this.$refs.plan.querySelectorAll('.plankaart')];
+						kaarten.forEach((k, i) => { k.querySelector('.plankaart__nr').textContent = i + 1; });
+						api('briefing/volgorde', { methode: 'PUT', data: { nummers: kaarten.map((k) => k.dataset.nummer) } })
+							.catch((e) => { this.fout = e.bericht; });
+					},
+				});
+			},
+			label(p) { return p ? p + ' · ' + ({ P1: 'Nu', P2: 'Vandaag', P3: 'Week', P4: 'Later' })[p] : 'Geen prioriteit'; },
+			async neemOver(nummer, voorstel) {
+				if (this.bezig) return;
+				this.bezig = true; this.fout = '';
+				try {
+					const r = await api('kaarten/' + nummer + '/prioriteit-overnemen', { methode: 'POST' });
+					this.prio[nummer] = r.prioriteit || voorstel;
+				} catch (e) {
+					this.fout = e.bericht;
+				}
+				this.bezig = false;
 			},
 		}));
 
@@ -902,6 +935,47 @@
 					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
 				}
 				this.bezig = false;
+			},
+		}));
+
+		/* T15 — Koppelingen → Ochtendbriefing: account, sleutels, ontvangers */
+		window.Alpine.data('mrwBriefingKoppeling', (start) => ({
+			d: start, nieuw: null, gekopieerd: false, fout: '', ok: '', bezig: false,
+			get host() { try { return new URL(this.d.site).host; } catch (e) { return ''; } },
+			async doe(pad, methode, data, melding) {
+				if (this.bezig) return null;
+				this.bezig = true; this.fout = ''; this.ok = '';
+				try {
+					const r = await api(pad, { methode, data });
+					this.d = r; if (melding) this.ok = melding;
+					return r;
+				} catch (e) {
+					this.fout = Object.values(e.velden || {})[0] || e.bericht;
+					return null;
+				} finally {
+					this.bezig = false;
+				}
+			},
+			maakAccount() { return this.doe('instellingen/briefing/account', 'POST', undefined, 'Het account is aangemaakt.'); },
+			async nieuweSleutel() {
+				const r = await this.doe('instellingen/briefing/sleutels', 'POST');
+				if (r && r.nieuw) { this.nieuw = r.nieuw; this.gekopieerd = false; }
+			},
+			trekIn(s) {
+				if (!window.confirm('Sleutel "' + s.naam + '" intrekken? De geplande taak met deze sleutel werkt daarna niet meer.')) return;
+				this.nieuw = null;
+				return this.doe('instellingen/briefing/sleutels/' + s.uuid, 'DELETE', undefined, 'De sleutel is ingetrokken.');
+			},
+			async kopieer() {
+				try { await navigator.clipboard.writeText(this.nieuw.wachtwoord); this.gekopieerd = true; } catch (e) {
+					const r = document.createRange(); r.selectNodeContents(this.$refs.sleutel);
+					const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+				}
+			},
+			wisselOntvanger(id, aan) {
+				let ids = this.d.standaard ? [] : [...this.d.ontvangers];
+				ids = aan ? [...new Set([...ids, id])] : ids.filter((x) => x !== id);
+				return this.doe('instellingen/briefing/ontvangers', 'PUT', { ids }, 'Opgeslagen.');
 			},
 		}));
 

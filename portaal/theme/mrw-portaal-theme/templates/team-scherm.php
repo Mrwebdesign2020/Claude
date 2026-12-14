@@ -1,10 +1,11 @@
 <?php
 /**
- * T2 — Supportbord. De andere teamschermen tonen in de teamschil dat ze nog komen.
+ * T2 Supportbord, T1 Briefing, T6 Mijn werk en T7 Uren. Wat nog niet bestaat toont dat het eraan komt.
  */
 defined( 'ABSPATH' ) || exit;
 
 use MrwPortaal\Services\Bord;
+use MrwPortaal\Services\Briefing;
 use MrwPortaal\Services\MijnWerk;
 use MrwPortaal\Services\Uren;
 
@@ -34,6 +35,8 @@ get_template_part( 'partials/kop' );
 		<?php
 		if ( 'support' === $scherm && $bord ) {
 			get_template_part( 'partials/teambord', null, array( 'bord' => $bord ) );
+		} elseif ( 'briefing' === $scherm && ( $briefing = Briefing::scherm( $user ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
+			get_template_part( 'partials/teambriefing', null, array( 'b' => $briefing ) );
 		} elseif ( 'mijn-werk' === $scherm && $bord ) {
 			get_template_part( 'partials/teammijnwerk', null, array( 'werk' => MijnWerk::voor( $user, sanitize_key( (string) ( $_GET['sortering'] ?? 'prioriteit' ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen sortering.
 		} elseif ( 'uren' === $scherm && $user->has_cap( 'mrw_tijd_schrijven' ) ) {

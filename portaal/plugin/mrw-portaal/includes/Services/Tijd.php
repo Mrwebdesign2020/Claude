@@ -78,6 +78,12 @@ final class Tijd {
 	private const DAGEN_LANG = array( 'Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag' );
 	private const MAANDEN_LANG = array( 1 => 'januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december' );
 
+	/** "maandag 14 december" (lokale datum, Y-m-d). */
+	public static function lang( string $datum ): string {
+		$d = new \DateTimeImmutable( $datum, wp_timezone() );
+		return mb_strtolower( self::DAGEN_LANG[ (int) $d->format( 'w' ) ] ) . ' ' . $d->format( 'j' ) . ' ' . self::MAANDEN_LANG[ (int) $d->format( 'n' ) ];
+	}
+
 	public static function lokaal( string $utc ): \DateTimeImmutable {
 		return ( new \DateTimeImmutable( $utc, new \DateTimeZone( 'UTC' ) ) )->setTimezone( wp_timezone() );
 	}

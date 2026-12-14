@@ -82,6 +82,13 @@ final class TeamKaart {
 				return $t && (int) $t->kaart_id === (int) $kaart->id ? Timer::weergave( $t ) : null;
 			} )(),
 			'open'       => ! $kaart->gesloten_op,
+			'ai'         => in_array( (string) $kaart->ai_prioriteit, Briefing::PRIOS, true ) ? array(
+				'prio'        => $kaart->ai_prioriteit,
+				'label'       => Bord::PRIO[ $kaart->ai_prioriteit ],
+				'toelichting' => (string) $kaart->ai_toelichting,
+				'op'          => $kaart->ai_beoordeeld_op ? Tijd::kort( $kaart->ai_beoordeeld_op ) : '',
+				'anders'      => $kaart->ai_prioriteit !== $kaart->prioriteit,
+			) : null,
 		);
 	}
 

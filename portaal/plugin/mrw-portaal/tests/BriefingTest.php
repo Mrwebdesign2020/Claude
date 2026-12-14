@@ -168,4 +168,62 @@ final class BriefingTest extends TestCase {
 		$this->assertLessThan( 2.0, microtime( true ) - $start );
 		$this->assertGreaterThanOrEqual( 150, count( $data['tickets'] ) );
 	}
+
+	public function test_dagplan_en_scherm(): void {
+		$a  = $this->klant( 'Bakkerij Dagplan' );
+		$t1 = $this->ticket( $a['klant_id'], 'Checkout kapot' );
+		$t2 = $this->ticket( $a['klant_id'], 'Formulier stuk' );
+		global $wpdb;
+		$wpdb->update( Schema::tabel( 'kaarten' ), array( 'prioriteit' => 'P3' ), array( 'id' => $t1->id ) );
+		$this->briefing();
+		$this->rest( 'PUT', '/kaarten/' . $t1->nummer . '/beoordeling', array( 'ai_prioriteit' => 'P1', 'ai_toelichting' => 'Omzet stopt.' ) );
+
+		$this->assertSame( 400, $this->rest( 'POST', '/briefings', array( 'inhoud_md' => 'x', 'dagplan' => array( array( 'nummer' => 'X-1' ) ) ) )->get_status() );
+		$this->assertSame( 400, $this->rest( 'POST', '/briefings', array( 'inhoud_md' => 'x', 'dagplan' => array( 'a' => array( 'nummer' => $t1->nummer ) ) ) )->get_status() );
+		$plan = array(
+			array( 'nummer' => $t2->nummer, 'minuten' => 30, 'waarom' => 'Leads <b>stoppen</b>', 'aanpak' => 'Testinzending' ),
+			array( 'nummer' => $t1->nummer, 'minuten' => 9999, 'aanpak' => array( 'Log', 'Sleutel', '', 'Mails' ) ),
+			array( 'nummer' => 'T-99999', 'minuten' => 10 ),
+			array( 'nummer' => $t2->nummer, 'minuten' => 5 ),
+		);
+		$this->assertSame( 201, $this->rest( 'POST', '/briefings', array( 'inhoud_md' => '## Vandaag', 'dagplan' => $plan ) )->get_status() );
+		$this->assertSame( 640, json_decode( Briefing::van( Briefing::vandaag() )->samenvatting, true )['minuten_ingepland'], 'Begrensd op 600 per kaart.' );
+
+		$this->assertNull( Briefing::scherm( $this->gebruiker( Roles::KLANT ) ) );
+		$this->assertNull( Briefing::scherm( $this->gebruiker( Roles::BRIEFING ) ) );
+		$mw = $this->gebruiker( Roles::MEDEWERKER );
+		wp_set_current_user( $mw->ID );
+		$s = Briefing::scherm( $mw );
+		$this->assertFalse( $s['afgeleid'] );
+		$this->assertSame( array( $t2->nummer, $t1->nummer ), array_column( $s['plan'], 'nummer' ), 'Onbekende en dubbele kaarten vallen weg.' );
+		$this->assertSame( 'Leads stoppen', $s['plan'][0]['waarom'] );
+		$this->assertSame( array( 'Log', 'Sleutel', 'Mails' ), $s['plan'][1]['aanpak'] );
+		$this->assertSame( array( 'P3', 'P1' ), array( $s['plan'][1]['prio'], $s['plan'][1]['voorstel'] ) );
+		$this->assertSame( 630, $s['minuten'] );
+		$this->assertNotNull( $s['briefing'] );
+
+		// Eigen volgorde, alleen voor het team.
+		$res = $this->rest( 'PUT', '/briefing/volgorde', array( 'nummers' => array( $t1->nummer, $t2->nummer, 'onzin' ) ) );
+		$this->assertSame( 200, $res->get_status() );
+		$this->assertSame( array( $t1->nummer, $t2->nummer ), $res->get_data()['nummers'] );
+		$this->assertSame( array( $t1->nummer, $t2->nummer ), array_column( Briefing::scherm( $mw )['plan'], 'nummer' ) );
+		$this->briefing();
+		$this->assertSame( 403, $this->rest( 'PUT', '/briefing/volgorde', array( 'nummers' => array() ) )->get_status() );
+		wp_set_current_user( $a['user']->ID );
+		$this->assertSame( 403, $this->rest( 'PUT', '/briefing/volgorde', array( 'nummers' => array() ) )->get_status() );
+	}
+
+	public function test_scherm_zonder_briefing_leidt_af_uit_voorstellen(): void {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Schema::tabel( 'briefings' ) . ' WHERE datum = %s', Briefing::vandaag() ) ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$a  = $this->klant( 'Bakkerij Afleiding' );
+		$t1 = $this->ticket( $a['klant_id'] );
+		$wpdb->update( Schema::tabel( 'kaarten' ), array( 'ai_prioriteit' => 'P1', 'prioriteit' => 'P4' ), array( 'id' => $t1->id ) );
+		$mw = $this->gebruiker( Roles::MEDEWERKER );
+		$s  = Briefing::scherm( $mw );
+		$this->assertNull( $s['briefing'] );
+		$this->assertTrue( $s['afgeleid'] );
+		$this->assertContains( $t1->nummer, array_column( $s['plan'], 'nummer' ) );
+		$this->assertSame( 'P1', $s['plan'][0]['voorstel'], 'P1-voorstellen staan bovenaan.' );
+	}
 }
