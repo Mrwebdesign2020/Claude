@@ -33,7 +33,7 @@ get_template_part( 'partials/kop' );
 	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => $scherm, 'aantallen' => 'support' === ( $bord['bord']['sleutel'] ?? '' ) ? $bord['aantallen'] : null ) ); ?>
 	<main id="inhoud" class="teamhoofd">
 		<?php
-		if ( in_array( $scherm, array( 'support', 'projecten' ), true ) && $bord ) {
+		if ( in_array( $scherm, array( 'support', 'projecten', 'leads' ), true ) && $bord ) {
 			get_template_part( 'partials/teambord', null, array( 'bord' => $bord ) );
 		} elseif ( 'briefing' === $scherm && ( $briefing = Briefing::scherm( $user ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
 			get_template_part( 'partials/teambriefing', null, array( 'b' => $briefing ) );

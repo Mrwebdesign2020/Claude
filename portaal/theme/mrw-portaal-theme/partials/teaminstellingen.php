@@ -1,7 +1,6 @@
 <?php
 /**
- * T15 — Instellingen, fase 1 (Figma 26:4001). Links de tabs, midden de tab, rechts het team.
- * Checklist-sjablonen, Scanformulier en Ochtendbriefing komen in fase 2.
+ * T15 — Instellingen (Figma 26:4001). Links de tabs, midden de tab, rechts het team.
  *
  * @var array $args tab, data (de gegevens van de tab), team (Instellingen::team)
  */
@@ -21,7 +20,7 @@ $nav   = array(
 		'team'       => array( 'Gebruikers & rollen', 'gebruikers' ),
 	),
 	'Koppelingen'  => array(
-		'scan'        => array( 'Scanformulier', 'bliksem', true ),
+		'scanformulier' => array( 'Scanformulier', 'bliksem' ),
 		'briefing'    => array( 'Ochtendbriefing', 'zon' ),
 		'email'       => array( 'E-mails & meldingen', 'mail' ),
 		'beveiliging' => array( 'Beveiliging', 'slot' ),
@@ -225,6 +224,89 @@ $rollen = Instellingen::ROLLEN;
 				<p class="instellingen__ok" role="status" x-text="ok"></p>
 			</div>
 
+		<?php elseif ( 'scanformulier' === $tab ) : ?>
+			<div x-data="mrwScanformulier(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" class="instellingen__vorm scanformulier">
+				<div class="instellingen__kopregel">
+					<div>
+						<h2 id="i-titel" class="kop-h2">Scanformulier</h2>
+						<p class="instellingen__uitleg">Het gratis-scanformulier op de hoofdsite stuurt elke inzending hierheen. Er komt dan een lead in Nieuw binnen en het team krijgt een mail. Elk verzoek is ondertekend met een geheim; zonder geldige handtekening gebeurt er niets.</p>
+					</div>
+				</div>
+
+				<section class="scanblok" aria-labelledby="sf-adres">
+					<h3 id="sf-adres" class="kop-h3">Adres voor de hoofdsite</h3>
+					<div class="scanblok__regel">
+						<code class="scanblok__code" x-text="d.endpoint"></code>
+						<button type="button" class="knop knop--spook" @click="kopieer(d.endpoint, 'Adres gekopieerd.')">Kopiëren</button>
+					</div>
+				</section>
+
+				<section class="scanblok" aria-labelledby="sf-geheim">
+					<h3 id="sf-geheim" class="kop-h3">Geheim</h3>
+					<template x-if="geheim">
+						<div class="scanblok__nieuw" role="status">
+							<p><strong>Kopieer dit geheim nu.</strong> Je ziet het maar één keer. Zet het op de hoofdsite in wp-config.php als <code>MRW_LEAD_GEHEIM</code>.</p>
+							<div class="scanblok__regel">
+								<code class="scanblok__code" x-text="geheim"></code>
+								<button type="button" class="knop knop--secundair" @click="kopieer(geheim, 'Geheim gekopieerd.')">Kopiëren</button>
+							</div>
+						</div>
+					</template>
+					<p class="secundair" x-show="!geheim && d.heeft_geheim">Ingesteld <span x-show="d.sinds" x-text="'op ' + d.sinds"></span> · eindigt op <code x-text="'…' + d.geheim_eind"></code></p>
+					<p class="secundair" x-show="!geheim && !d.heeft_geheim">Nog geen geheim. Maak er een aan; daarna kan de hoofdsite leads sturen.</p>
+					<button type="button" class="knop" :class="d.heeft_geheim ? 'knop--spook' : 'knop--primair'" @click="nieuwGeheim()" :disabled="bezig" x-text="d.heeft_geheim ? 'Nieuw geheim maken' : 'Geheim aanmaken'"></button>
+					<p class="tekst-s secundair" x-show="d.heeft_geheim">Een nieuw geheim maakt het oude meteen ongeldig. Zet het nieuwe daarna direct op de hoofdsite.</p>
+				</section>
+
+				<section class="scanblok" aria-labelledby="sf-koppeling">
+					<h3 id="sf-koppeling" class="kop-h3">Velden koppelen</h3>
+					<p class="tekst-s secundair">Welk veld uit het formulier hoort bij welk gegeven? Gebruik een punt voor een veld binnen een veld, bijvoorbeeld <code>scan.score</code>. Laat leeg om niet over te nemen.</p>
+					<form class="koppeling" @submit.prevent="bewaarKoppeling()" novalidate>
+						<template x-for="(label, veld) in d.velden" :key="veld">
+							<div class="koppeling__rij">
+								<label class="koppeling__label" :for="'sf-' + veld" x-text="label"></label>
+								<span class="koppeling__pijl" aria-hidden="true">←</span>
+								<div>
+									<input :id="'sf-' + veld" class="veld__invoer veld__invoer--mono" x-model.trim="koppeling[veld]" @input="delete velden[veld]" :aria-invalid="velden[veld] ? 'true' : 'false'" placeholder="niet overnemen">
+									<p class="veld__fout" x-show="velden[veld]" x-text="velden[veld]"></p>
+								</div>
+							</div>
+						</template>
+						<button type="submit" class="knop knop--primair" :disabled="bezig">Koppeling opslaan</button>
+					</form>
+				</section>
+
+				<section class="scanblok" aria-labelledby="sf-laatste">
+					<h3 id="sf-laatste" class="kop-h3">Laatste inzendingen</h3>
+					<div class="instellingen__tabel" x-show="d.inzendingen.length">
+						<table class="lijst__tabel">
+							<thead><tr><th scope="col" class="cel">Ontvangen</th><th scope="col" class="cel">Wie</th><th scope="col" class="cel">Status</th><th scope="col" class="cel">Lead</th></tr></thead>
+							<tbody>
+								<template x-for="i in d.inzendingen" :key="i.id">
+									<tr>
+										<td class="cel tekst-s" x-text="i.wanneer"></td>
+										<td class="cel" x-text="i.wie"></td>
+										<td class="cel"><span class="inzendingstatus" :class="'inzendingstatus--' + i.status" x-text="i.label"></span></td>
+										<td class="cel"><a x-show="i.url" :href="i.url" x-text="i.nummer"></a></td>
+									</tr>
+								</template>
+							</tbody>
+						</table>
+					</div>
+					<p class="secundair" x-show="!d.inzendingen.length">Nog geen inzendingen ontvangen.</p>
+				</section>
+
+				<section class="scanblok" aria-labelledby="sf-code">
+					<h3 id="sf-code" class="kop-h3">Code voor de hoofdsite</h3>
+					<p class="tekst-s secundair">Zet deze functie in een plugin of in functions.php van de hoofdsite en roep <code>mrw_stuur_lead()</code> aan na het verwerken van het scanformulier. Het geheim staat niet in de code, maar in wp-config.php.</p>
+					<pre class="scanblok__pre"><code x-text="d.snippet"></code></pre>
+					<button type="button" class="knop knop--spook" @click="kopieer(d.snippet, 'Code gekopieerd.')">Code kopiëren</button>
+				</section>
+
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
+			</div>
+
 		<?php elseif ( 'team' === $tab ) : ?>
 			<div>
 				<div class="instellingen__kopregel">
@@ -409,10 +491,6 @@ $rollen = Instellingen::ROLLEN;
 					</li>
 				</template>
 			</ul>
-		</section>
-		<section class="kaartvak kaartvak--ruim teamvak teamvak--later">
-			<h2 class="dossiervak__titel">Scanformulier</h2>
-			<p class="secundair">De koppeling met het scanformulier op de hoofdsite stel je hier in vanaf fase 4.</p>
 		</section>
 	</aside>
 

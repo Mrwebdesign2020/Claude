@@ -590,7 +590,7 @@ final class Klanten {
 	}
 
 	/** E3-variant: uitnodiging. Bevat geen inlogtoken: de link opent het inlogscherm met het adres al ingevuld. */
-	private static function stuur_uitnodiging( \WP_User $door, \WP_User $contact, string $klantnaam ): void {
+	public static function stuur_uitnodiging( \WP_User $door, \WP_User $contact, string $klantnaam ): void {
 		Mailer::stuur(
 			$contact->user_email,
 			'Je bent uitgenodigd voor het Mr. Webdesign Portaal',

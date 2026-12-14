@@ -1,6 +1,6 @@
 <?php
 /**
- * T2 Supportbord (Figma 7:2) en T4 Projectbord (Figma 11:1012): kop, filters en kolommen met kaarten. Slepen via SortableJS (mrwBord).
+ * T2 Supportbord (Figma 7:2), T4 Projectbord (Figma 11:1012) en T5 Leadbord (Figma 11:1407): kop, filters en kolommen met kaarten. Slepen via SortableJS (mrwBord).
  *
  * @var array $args bord (uit Bord::voor), open (nummer van de geopende kaart of '')
  */
@@ -14,7 +14,9 @@ $chips  = $b['filters'];
 $sleutel_bord = $b['bord']['sleutel'];
 $basis  = home_url( '/team/' . $sleutel_bord );
 $is_p   = 'projecten' === $sleutel_bord;
-$lijst  = $lijst && ! $is_p; // De lijstweergave is er voor tickets.
+$is_l   = 'leads' === $sleutel_bord;
+$lijst  = $lijst && ! $is_p && ! $is_l; // De lijstweergave is er voor tickets.
+$nieuw  = $is_p ? 'project' : ( $is_l ? 'lead' : 'ticket' );
 $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url );
 ?>
 <div class="teambord<?php echo $lijst ? ' teambord--lijst' : ''; ?>" x-data="mrwBord('<?php echo $lijst ? 'lijst' : 'bord'; ?>')" <?php echo $open ? 'inert' : ''; ?>>
@@ -38,7 +40,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <?php echo $lijst ? 'Tip: klik op een kolomkop om te sorteren' : 'Tip: sleep een kaart naar een andere kolom'; ?>
 			<button type="button" @click="verbergTip" aria-label="Tip verbergen"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
 		</p>
-		<?php if ( ! $is_p ) : ?>
+		<?php if ( ! $is_p && ! $is_l ) : ?>
 		<nav class="segment" aria-label="Weergave">
 			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? '' : ' aria-current="true"'; ?>>Bord</a>
 			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
@@ -58,7 +60,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 					<?php echo mrw_icoon( 'check' ); // phpcs:ignore ?>
 					<h2 class="kolom__naam"><?php echo esc_html( $k['naam'] ); ?></h2>
 					<span class="kolom__aantal" data-aantal><?php echo (int) $k['aantal']; ?></span>
-					<span class="tekst-s secundair">deze week</span>
+					<span class="tekst-s secundair"><?php echo $is_l ? 'deze maand' : 'deze week'; ?></span>
 					<div class="kolom__kaarten kolom__kaarten--eind" data-kolom="<?php echo esc_attr( $k['sleutel'] ); ?>" data-eind aria-hidden="true"></div>
 				</section>
 			<?php else : ?>
@@ -70,21 +72,41 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 					</header>
 					<ul class="kolom__kaarten" role="list" data-kolom="<?php echo esc_attr( $k['sleutel'] ); ?>">
 						<?php foreach ( $k['kaarten'] as $c ) : ?>
-							<li class="bordkaart<?php echo $c['nummer'] === $open ? ' bordkaart--open' : ''; ?><?php echo $c['prio'] && 'P1' === $c['prio']['code'] ? ' bordkaart--p1' : ''; ?><?php echo $is_p ? ' bordkaart--project' : ''; ?>" data-nummer="<?php echo esc_attr( $c['nummer'] ); ?>">
+							<li class="bordkaart<?php echo $c['nummer'] === $open ? ' bordkaart--open' : ''; ?><?php echo $c['prio'] && 'P1' === $c['prio']['code'] ? ' bordkaart--p1' : ''; ?><?php echo $is_p ? ' bordkaart--project' : ''; ?><?php echo $is_l ? ' bordkaart--lead' . ( $c['lead']['stil'] ? ' bordkaart--stil' : '' ) : ''; ?>" data-nummer="<?php echo esc_attr( $c['nummer'] ); ?>">
 								<div class="bordkaart__kop">
 									<span class="bordkaart__nr"><?php echo esc_html( $c['nummer'] ); ?></span>
 									<?php if ( $is_p && $c['deadline'] ) : ?>
 										<span class="bordkaart__deadline bordkaart__deadline--<?php echo esc_attr( $c['deadline']['soort'] ); ?>"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> <?php echo esc_html( $c['deadline']['tekst'] ); ?></span>
+									<?php endif; ?>
+									<?php if ( $is_l && $c['lead']['bron_label'] ) : ?>
+										<span class="bronchip bronchip--<?php echo esc_attr( $c['lead']['bron'] ); ?>"><?php echo esc_html( $c['lead']['bron_label'] ); ?></span>
 									<?php endif; ?>
 									<?php if ( $c['prio'] ) : ?>
 										<span class="prio prio--<?php echo esc_attr( strtolower( $c['prio']['code'] ) ); ?>"><?php echo esc_html( $c['prio']['code'] . ' · ' . $c['prio']['label'] ); ?></span>
 									<?php endif; ?>
 								</div>
 								<a class="bordkaart__titel" href="<?php echo esc_url( $met_filter( $c['url'] ) ); ?>"><?php echo esc_html( $c['titel'] ); ?></a>
-								<?php if ( $c['klant'] ) : ?>
+								<?php if ( $is_l ) : ?>
+									<?php $l = $c['lead']; ?>
+									<?php if ( $l['website'] ) : ?>
+										<p class="bordkaart__klant"><?php echo mrw_icoon( 'wereld' ); // phpcs:ignore ?> <?php echo esc_html( $l['website'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( null !== $l['score'] ) : ?>
+										<p class="scanscore"><span>Scan-score</span> <strong class="scanscore__getal scanscore__getal--<?php echo $l['score'] < 50 ? 'laag' : ( $l['score'] < 75 ? 'midden' : 'hoog' ); ?>"><?php echo (int) $l['score']; ?><span>/100</span></strong></p>
+									<?php endif; ?>
+									<?php if ( $l['naam'] || $l['email'] ) : ?>
+										<p class="bordkaart__klant"><?php echo mrw_icoon( 'mail' ); // phpcs:ignore ?> <?php echo esc_html( $l['naam'] ?: $l['email'] ); ?></p>
+									<?php endif; ?>
+									<?php if ( $l['stil'] ) : ?>
+										<p class="bordkaart__stil"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $l['dagen_stil'] . ' dagen geen reactie' ); ?></p>
+									<?php else : ?>
+										<p class="bordkaart__meta"><span><?php echo esc_html( 'Binnen ' . $l['binnen'] ); ?></span></p>
+									<?php endif; ?>
+								<?php elseif ( $c['klant'] ) : ?>
 									<p class="bordkaart__klant"><?php echo mrw_icoon( 'wereld' ); // phpcs:ignore ?> <?php echo esc_html( $c['klant'] ); ?></p>
 								<?php endif; ?>
-								<?php if ( $is_p ) : ?>
+								<?php if ( $is_l ) : ?>
+								<?php elseif ( $is_p ) : ?>
 									<?php $bu = $c['budget']; ?>
 									<?php if ( $bu['begroot'] ) : ?>
 										<div class="bordkaart__budget">
@@ -111,7 +133,9 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 										<?php endforeach; ?>
 										<?php if ( ! $c['toegewezen'] ) : ?><span class="avatar avatar--klein avatar--leeg" title="Nog niemand">–</span><?php endif; ?>
 									</span>
-									<?php if ( $is_p ) : ?>
+									<?php if ( $is_l ) : ?>
+										<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"<?php echo $c['minuten'] ? '' : ' hidden'; ?>><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $c['tijd'] ); ?></span>
+									<?php elseif ( $is_p ) : ?>
 										<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"<?php echo $c['checklist']['totaal'] ? '' : ' hidden'; ?>><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> <?php echo (int) $c['checklist']['klaar'] . '/' . (int) $c['checklist']['totaal']; ?><span class="sr-only"> checklistpunten af</span></span>
 									<?php else : ?>
 									<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $c['tijd'] ); ?><span class="sr-only"> geschreven</span></span>
@@ -127,7 +151,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 							</li>
 						<?php endforeach; ?>
 					</ul>
-					<button type="button" class="kolom__toevoegen" x-data @click="$store.nieuw.<?php echo $is_p ? 'project' : 'ticket'; ?>({ kolom: '<?php echo esc_attr( $k['sleutel'] ); ?>' })"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kaart toevoegen</button>
+					<button type="button" class="kolom__toevoegen" x-data @click="$store.nieuw.<?php echo esc_attr( $nieuw ); ?>({ kolom: '<?php echo esc_attr( $k['sleutel'] ); ?>' })"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kaart toevoegen</button>
 				</section>
 			<?php endif; ?>
 		<?php endforeach; ?>

@@ -30,6 +30,7 @@ $basis   = home_url( '/team/' . $k['bord'] );
 $sluiten = 'alles' === $bord['filter'] ? $basis : add_query_arg( 'filter', $bord['filter'], $basis );
 $is_t    = 'ticket' === $k['type'];
 $p       = $k['project'];
+$ld      = $k['lead'];
 $wie_ids = array_column( $k['toegewezen'], 'id' );
 $config  = array(
 	'nummer'     => $k['nummer'],
@@ -85,7 +86,7 @@ get_template_part( 'partials/kop' );
 		<label for="kaart-titel" class="sr-only">Titel</label>
 		<input id="kaart-titel" class="paneel__titel" value="<?php echo esc_attr( $k['titel'] ); ?>" maxlength="200" @change="wijzig({ titel: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
 
-		<dl class="paneel__feiten">
+		<dl class="paneel__feiten<?php echo $ld ? ' paneel__feiten--lead' : ''; ?>"<?php if ( $ld ) : ?> x-data="mrwLead(<?php echo esc_attr( wp_json_encode( array( 'nummer' => $k['nummer'] ) ) ); ?>)"<?php endif; ?>>
 			<?php if ( $k['klant'] ) : ?>
 				<div><dt><?php echo mrw_icoon( 'gebruiker' ); // phpcs:ignore ?> Klant</dt><dd><?php echo esc_html( $k['klant'] ); ?></dd></div>
 			<?php endif; ?>
@@ -93,7 +94,7 @@ get_template_part( 'partials/kop' );
 				<div><dt><?php echo mrw_icoon( 'wereld' ); // phpcs:ignore ?> Website</dt><dd><a href="<?php echo esc_url( 'https://' . $k['website'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $k['website'] ); ?></a></dd></div>
 			<?php endif; ?>
 			<div>
-				<dt><label for="kaart-deadline"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> Deadline</label></dt>
+				<dt><label for="kaart-deadline"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> <?php echo $ld ? 'Opvolgen op' : 'Deadline'; ?></label></dt>
 				<dd><input type="date" id="kaart-deadline" class="paneel__datum" value="<?php echo esc_attr( $k['deadline']['datum'] ); ?>" @change="wijzig({ deadline: $event.target.value })"></dd>
 			</div>
 			<?php if ( $k['contract'] ) : ?>
@@ -111,6 +112,45 @@ get_template_part( 'partials/kop' );
 				<div class="feiten__breed">
 					<dt><label for="kaart-stap"><?php echo mrw_icoon( 'pijl-rechts' ); // phpcs:ignore ?> Volgende stap</label></dt>
 					<dd><input id="kaart-stap" class="paneel__datum paneel__stap" maxlength="200" value="<?php echo esc_attr( $p['volgende_stap'] ); ?>" placeholder="<?php echo $p['zichtbaar'] ? 'De klant ziet dit in het overzicht' : 'Zichtbaar zodra de klant het project ziet'; ?>" @change="wijzig({ volgende_stap: $event.target.value })" @keydown.enter.prevent="$event.target.blur()"></dd>
+				</div>
+			<?php elseif ( $ld ) : ?>
+				<?php
+				$lv = array(
+					'bedrijf'  => array( 'Bedrijf', 'gebruikers', 'text', $ld['bedrijf'] ),
+					'naam'     => array( 'Contactpersoon', 'gebruiker', 'text', $ld['naam'] ),
+					'email'    => array( 'E-mail', 'mail', 'email', $ld['email'] ),
+					'telefoon' => array( 'Telefoon', 'telefoon', 'tel', $ld['telefoon'] ),
+					'website'  => array( 'Website', 'wereld', 'text', $ld['website'] ),
+					'score'    => array( 'Scanscore', 'grafiek', 'text', null === $ld['score'] ? '' : (string) $ld['score'] ),
+					'waarde'   => array( 'Waarde (€)', 'doel', 'text', $ld['waarde'] ),
+				);
+				foreach ( $lv as $veld => $def ) :
+					?>
+					<div>
+						<dt><label for="<?php echo esc_attr( 'lead-' . $veld ); ?>"><?php echo mrw_icoon( $def[1] ); // phpcs:ignore ?> <?php echo esc_html( $def[0] ); ?></label></dt>
+						<dd>
+							<input id="<?php echo esc_attr( 'lead-' . $veld ); ?>" type="<?php echo esc_attr( $def[2] ); ?>" class="paneel__datum paneel__leadveld<?php echo in_array( $veld, array( 'score', 'waarde' ), true ) ? ' paneel__uren' : ''; ?>" value="<?php echo esc_attr( $def[3] ); ?>" placeholder="–"
+								<?php echo in_array( $veld, array( 'score', 'waarde' ), true ) ? 'inputmode="decimal"' : ''; ?>
+								@change="zet('<?php echo esc_attr( $veld ); ?>', $event.target.value)" @keydown.enter.prevent="$event.target.blur()"
+								:aria-invalid="fouten.<?php echo esc_attr( $veld ); ?> ? 'true' : 'false'">
+							<?php if ( 'email' === $veld && $def[3] ) : ?><a class="paneel__actie" href="<?php echo esc_url( 'mailto:' . $def[3] ); ?>" aria-label="Mail sturen"><?php echo mrw_icoon( 'versturen' ); // phpcs:ignore ?></a><?php endif; ?>
+							<?php if ( 'telefoon' === $veld && $def[3] ) : ?><a class="paneel__actie" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $def[3] ) ); ?>" aria-label="Bellen"><?php echo mrw_icoon( 'bel' ); // phpcs:ignore ?></a><?php endif; ?>
+							<?php if ( 'website' === $veld && $def[3] ) : ?><a class="paneel__actie" href="<?php echo esc_url( 'https://' . $def[3] ); ?>" target="_blank" rel="noopener" aria-label="Website openen"><?php echo mrw_icoon( 'pijl-rechts' ); // phpcs:ignore ?></a><?php endif; ?>
+							<span class="paneel__bewaard" x-show="bewaard === '<?php echo esc_attr( $veld ); ?>'" x-cloak><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?><span class="sr-only">Opgeslagen</span></span>
+							<p class="veld__fout" x-show="fouten.<?php echo esc_attr( $veld ); ?>" x-text="fouten.<?php echo esc_attr( $veld ); ?>" x-cloak></p>
+						</dd>
+					</div>
+				<?php endforeach; ?>
+				<div>
+					<dt><label for="lead-bron"><?php echo mrw_icoon( 'filter' ); // phpcs:ignore ?> Bron</label></dt>
+					<dd>
+						<select id="lead-bron" class="paneel__keuze" @change="zet('bron', $event.target.value)">
+							<?php foreach ( $ld['bronnen'] as $sleutel => $label ) : ?>
+								<option value="<?php echo esc_attr( $sleutel ); ?>"<?php selected( $sleutel, $ld['bron'] ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<?php if ( $ld['utm'] ) : ?><span class="tekst-s secundair"><?php echo esc_html( $ld['utm'] ); ?></span><?php endif; ?>
+					</dd>
 				</div>
 			<?php elseif ( $is_t ) : ?>
 				<div>
@@ -145,6 +185,20 @@ get_template_part( 'partials/kop' );
 			</div>
 		</dl>
 
+		<?php if ( $ld && $ld['project'] ) : ?>
+			<p class="omgezet"><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> Omgezet naar project <a href="<?php echo esc_url( $ld['project']['url'] ); ?>"><?php echo esc_html( $ld['project']['nummer'] . ( $ld['project']['titel'] ? ' · ' . $ld['project']['titel'] : '' ) ); ?></a></p>
+		<?php elseif ( $ld && current_user_can( 'mrw_bord_bewerken' ) ) : ?>
+			<?php
+			$oz = $ld['omzetten'] + array(
+				'nummer' => $k['nummer'],
+				'ik'     => in_array( $user->ID, array_column( $k['team'], 'id' ), true ) ? $user->ID : 0,
+			);
+			?>
+			<div class="omzetten" x-data="mrwOmzetten(<?php echo esc_attr( wp_json_encode( $oz ) ); ?>)">
+				<button type="button" class="knop knop--primair omzetten__knop" @click="open()"><?php echo mrw_icoon( 'pijl-rechts' ); // phpcs:ignore ?> Omzetten naar project</button>
+				<?php get_template_part( 'partials/omzetten', null, array( 'k' => $k, 'ld' => $ld ) ); ?>
+			</div>
+		<?php endif; ?>
 		<?php if ( $p && $p['budget']['begroot'] ) : ?>
 			<section class="budgetvak budgetvak--<?php echo esc_attr( $p['budget']['soort'] ); ?>" aria-label="Budget">
 				<p class="budgetvak__regel"><span>Budget gebruikt<?php echo $p['tickets'] ? ' (incl. tickets)' : ''; ?></span><strong><?php echo esc_html( $p['budget']['label'] ); ?> · <?php echo (int) $p['budget']['procent']; ?>%</strong></p>

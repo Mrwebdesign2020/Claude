@@ -22,6 +22,7 @@ final class Instellingen {
 		'contracten'  => 'Contracten & uren',
 		'checklists'  => 'Checklist-sjablonen',
 		'team'        => 'Gebruikers & rollen',
+		'scanformulier' => 'Scanformulier',
 		'briefing'    => 'Ochtendbriefing',
 		'email'       => 'E-mails & meldingen',
 		'beveiliging' => 'Beveiliging',

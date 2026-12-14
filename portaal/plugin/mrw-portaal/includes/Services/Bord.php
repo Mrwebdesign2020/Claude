@@ -21,7 +21,7 @@ final class Bord {
 	public const FILTERS_PER = array(
 		'support'   => array( 'alles' => 'Alles', 'mijn' => 'Mijn kaarten', 'p12' => 'P1 + P2', 'deadline' => 'Deadline deze week' ),
 		'projecten' => array( 'alles' => 'Alles', 'mijn' => 'Mijn projecten', 'budget' => 'Bijna over budget', 'deadline' => 'Deadline < 30 dagen' ),
-		'leads'     => array( 'alles' => 'Alles', 'mijn' => 'Mijn leads', 'nieuw' => 'Nieuw deze week', 'stil' => 'Stil > 7 dagen' ),
+		'leads'     => array( 'alles' => 'Alles', 'mijn' => 'Mijn leads', 'nieuw' => 'Nieuw binnen', 'stil' => 'Opvolgen', 'scan' => 'Bron: gratis scan' ),
 	);
 
 	public const TITELS = array( 'support' => 'Supportbord', 'projecten' => 'Projectbord', 'leads' => 'Leadbord' );
@@ -59,6 +59,8 @@ final class Bord {
 		$k       = Schema::tabel( 'kaarten' );
 		$kolommen = $wpdb->get_results( $wpdb->prepare( 'SELECT id, sleutel, naam, is_eindstatus FROM ' . Schema::tabel( 'kolommen' ) . ' WHERE bord_id = %d ORDER BY volgorde', $b->id ) );
 		$week_start = gmdate( 'Y-m-d H:i:s', ( new \DateTimeImmutable( 'monday this week', wp_timezone() ) )->getTimestamp() );
+		// Leads: de eindkolommen (gewonnen/verloren) tellen deze maand, de andere borden deze week.
+		$sinds      = 'leads' === $bord ? gmdate( 'Y-m-d H:i:s', ( new \DateTimeImmutable( 'first day of this month 00:00', wp_timezone() ) )->getTimestamp() ) : $week_start;
 		$week_eind  = ( new \DateTimeImmutable( 'sunday this week', wp_timezone() ) )->format( 'Y-m-d' );
 
 		// phpcs:disable WordPress.DB.PreparedSQL -- tabellen zijn vast, waarden voorbereid.
@@ -74,7 +76,7 @@ final class Bord {
 				WHERE k.bord_id = %d AND (k.gesloten_op IS NULL OR k.gesloten_op >= %s)
 				ORDER BY k.volgorde, k.id",
 				$b->id,
-				$week_start
+				$sinds
 			)
 		);
 		// phpcs:enable
@@ -110,6 +112,7 @@ final class Bord {
 			'budget'   => static fn( $r ) => ( $extra[ (int) $r->id ]['budget']['procent'] ?? 0 ) >= 80,
 			'nieuw'    => static fn( $r ) => $r->aangemaakt_op >= $week_ago,
 			'stil'     => static fn( $r ) => $r->gewijzigd_op < $week_ago,
+			'scan'     => static fn( $r ) => 'scanformulier' === ( $extra[ (int) $r->id ]['lead']['bron'] ?? '' ),
 		);
 		$test      = array_intersect_key( $test, self::FILTERS_PER[ $bord ] ?? self::FILTERS_PER['support'] );
 		$aantallen = array_map( static fn( $t ) => count( array_filter( $open, $t ) ), $test );

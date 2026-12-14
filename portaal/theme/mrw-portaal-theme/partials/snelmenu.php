@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 $keuzes = array(
 	'ticket'  => array( 'Ticket', 'Namens een klant of intern', 'bord', 'T', true ),
 	'project' => array( 'Project', 'Met budget en checklist', 'map', 'P', true ),
-	'lead'    => array( 'Lead', 'Komt met het leadbord', 'doel', 'L', false ),
+	'lead'    => array( 'Lead', 'Contact uit telefoon of mail', 'doel', 'L', true ),
 	'tijd'    => array( 'Tijd', 'Achteraf uren invoeren', 'clock', 'U', true ),
 	'klant'   => array( 'Klant', 'Nieuwe klant met uitnodiging', 'gebruikers', 'K', current_user_can( 'mrw_beheer' ) ),
 );
@@ -194,6 +194,87 @@ $p_sjablonen = array_map( static fn( $s ) => array( 'id' => $s['id'], 'naam' => 
 			<span class="tekst-s secundair t10__toetsen">Er gaat geen mail naar de klant</span>
 			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
 			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Project aanmaken</button>
+		</footer>
+	</form>
+</dialog>
+
+<?php
+$l_kolommen = array();
+foreach ( \MrwPortaal\Services\Bord::kolommen( 'leads' ) as $c ) {
+	if ( ! $c['eind'] ) {
+		$l_kolommen[] = array( 'sleutel' => $c['sleutel'], 'naam' => $c['naam'] );
+	}
+}
+?>
+<dialog class="t10 nieuwticket nieuwelead" x-data="mrwNieuweLead(<?php echo esc_attr( wp_json_encode( array( 'kolommen' => $l_kolommen ) ) ); ?>)" x-ref="dialog" @mrw-nieuwe-lead.window="open($event.detail)" @cancel.prevent="sluit()" aria-labelledby="nl-titel">
+	<form class="t10__vorm" @submit.prevent="opslaan" novalidate>
+		<header class="t10__kop">
+			<h2 id="nl-titel" class="kop-h2">Nieuwe lead</h2>
+			<button type="button" class="paneel__sluit" @click="sluit()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+		</header>
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="nl-bedrijf">Bedrijf</label>
+				<input id="nl-bedrijf" class="veld__invoer" x-ref="eerste" x-model="form.bedrijf" @input="delete velden.bedrijf" maxlength="120" autocomplete="off" :aria-invalid="velden.bedrijf ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.bedrijf" x-text="velden.bedrijf"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nl-naam">Contactpersoon</label>
+				<input id="nl-naam" class="veld__invoer" x-model="form.naam" maxlength="120" autocomplete="off">
+				<p class="veld__fout" x-show="velden.naam" x-text="velden.naam"></p>
+			</div>
+		</div>
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="nl-email">E-mailadres</label>
+				<input id="nl-email" type="email" class="veld__invoer" x-model.trim="form.email" @input="delete velden.email" autocomplete="off" :aria-invalid="velden.email ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.email" x-text="velden.email"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nl-telefoon">Telefoon</label>
+				<input id="nl-telefoon" type="tel" class="veld__invoer" x-model.trim="form.telefoon" autocomplete="off">
+				<p class="veld__fout" x-show="velden.telefoon" x-text="velden.telefoon"></p>
+			</div>
+		</div>
+		<div class="nieuwticket__rij nieuwticket__rij--drie">
+			<div class="veld">
+				<label class="veld__label" for="nl-website">Website</label>
+				<input id="nl-website" class="veld__invoer" x-model.trim="form.website" @input="delete velden.website" placeholder="bakkerij.nl" autocomplete="off" :aria-invalid="velden.website ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.website" x-text="velden.website"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nl-bron">Bron</label>
+				<select id="nl-bron" class="veld__invoer" x-model="form.bron">
+					<?php foreach ( \MrwPortaal\Services\Leads::BRONNEN as $sleutel => $label ) : ?>
+						<option value="<?php echo esc_attr( $sleutel ); ?>"><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<p class="veld__fout" x-show="velden.bron" x-text="velden.bron"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nl-waarde">Verwachte waarde (€)</label>
+				<input id="nl-waarde" class="veld__invoer veld__invoer--mono" x-model.trim="form.waarde" @input="delete velden.waarde" inputmode="decimal" placeholder="2500" :aria-invalid="velden.waarde ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.waarde" x-text="velden.waarde"></p>
+			</div>
+		</div>
+		<div class="veld">
+			<label class="veld__label" for="nl-notitie">Notitie</label>
+			<textarea id="nl-notitie" class="veld__invoer" rows="3" maxlength="5000" x-model="form.notitie" placeholder="Waar gaat het over? Hoe kwam het contact binnen?"></textarea>
+			<p class="veld__fout" x-show="velden.notitie" x-text="velden.notitie"></p>
+		</div>
+		<div class="veld">
+			<label class="veld__label" for="nl-kolom">Kolom</label>
+			<select id="nl-kolom" class="veld__invoer" x-model="form.kolom">
+				<template x-for="c in kolommen" :key="c.sleutel"><option :value="c.sleutel" x-text="c.naam" :selected="c.sleutel === form.kolom"></option></template>
+			</select>
+			<p class="veld__fout" x-show="velden.kolom" x-text="velden.kolom"></p>
+		</div>
+		<label class="vinkje"><input type="checkbox" x-model="form.aan_mij"> Wijs aan mij toe</label>
+		<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+		<footer class="t10__voet">
+			<span class="tekst-s secundair t10__toetsen">De lead komt op het leadbord</span>
+			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
+			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Lead aanmaken</button>
 		</footer>
 	</form>
 </dialog>

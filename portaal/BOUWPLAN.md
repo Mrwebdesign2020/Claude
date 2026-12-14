@@ -877,6 +877,112 @@ Op de live site staat nog versie 0.11.0 (plugin en `mrw_portaal_code_versie`). 0
   - mobiel 390 px zonder horizontaal scrollen.
 - Regressies: t1, t2, t4, t10, t11, t13, t15, t15b, t16, k34, k8 en e2e zijn OK.
 
+### Fase 4 — Leads: scanformulier, T5 Leadbord, T14 omzetten, T11 Lead (versie 0.16.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Webhook `POST /leads/inbound` (HMAC) | ✅ | `Services/Leads.php`, `Api/LeadController.php` |
+| T15 Scanformulier | ✅ | `partials/teaminstellingen.php`, `/instellingen/scanformulier` |
+| T5 Leadbord | ✅ | `partials/teambord.php` (leadvariant), `Bord::voor()` |
+| T3 lead geopend | ✅ | `templates/team-kaart.php`, `PATCH /kaarten/{L-nr}/lead` |
+| T14 Lead omzetten naar project | ✅ | `partials/omzetten.php`, `POST /kaarten/{L-nr}/omzetten` |
+| T11 Lead (snelmenu) | ✅ | `partials/snelmenu.php`, `POST /leads` |
+| T1 leadsblok | ✅ | ongewijzigd; werkt met de echte leadvelden |
+
+**Webhook van de hoofdsite**
+- `POST /api/mrw/v1/leads/inbound`, zonder login.
+- Headers: `X-MRW-Timestamp` (Unix-tijd) en `X-MRW-Signature: sha256=HMAC-SHA256(timestamp + "." + body, geheim)`.
+- Handtekening fout, geen geheim ingesteld of tijd ouder dan 5 minuten: 401. Er wordt dan niets opgeslagen.
+- Elke geldige inzending komt ruw in `lead_inzendingen` met status:
+  - `verwerkt`;
+  - `dubbel`: zelfde e-mail en website binnen 24 uur, geen nieuwe kaart;
+  - `fout`: geen e-mail en geen website (422), of geen geldige JSON.
+- Een verwerkte inzending:
+  - wordt een leadkaart in Nieuw binnen, met bron "Gratis scan";
+  - de velden komen uit de koppeling (score begrensd op 0–100, website opgeschoond tot `domein.nl`);
+  - de overige formuliervelden staan als "scanrapport" in de omschrijving;
+  - het logboek zegt "kwam binnen via het scanformulier";
+  - het team krijgt een mail (`team-nieuwe-lead`, naar dezelfde adressen als bij nieuwe tickets).
+- Body groter dan 64 kB: 413.
+
+**T15 Scanformulier**
+- Adres van de webhook om te kopiëren.
+- **Geheim** aanmaken of vernieuwen. Het geheim is één keer leesbaar; daarna zie je alleen de laatste vier tekens. Vernieuwen vraagt eerst om bevestiging, want het oude werkt meteen niet meer.
+- **Velden koppelen:** naam, bedrijf, e-mail, telefoon, website, scanscore en bron/UTM aan een formulierveld. Een punt leest een veld binnen een veld (`scan.score`). Minstens e-mail of website is verplicht.
+- **Laatste 20 inzendingen** met tijd, wie, status en de lead.
+- **Code voor de hoofdsite:** een functie `mrw_stuur_lead()` met `wp_remote_post` en de headers. Het geheim staat niet in de code; dat komt in wp-config.php als `MRW_LEAD_GEHEIM`.
+- Het label "later" en de tekst "vanaf fase 4" zijn weg.
+
+**T5 Leadbord**
+- Kolommen: Nieuw binnen, Contact gelegd, Offerte verstuurd. Gewonnen en Verloren tonen het aantal **deze maand**.
+- Kaart:
+  - L-nummer en bron-chip (Gratis scan, Contactformulier, Doorverwijzing, Telefoon, Anders);
+  - bedrijf, website, scanscore (kleur naar hoogte);
+  - contactpersoon en hoe lang geleden binnen.
+- Een lead die 7 dagen of langer niet is aangeraakt, krijgt een rode rand en "N dagen geen reactie".
+- Filters: Alles, Mijn leads, Nieuw binnen (deze week), Opvolgen (> 7 dagen stil), Bron: gratis scan.
+- Kop: "N open leads · N nieuwe scans deze week · N offertes wachten op reactie".
+- Slepen, timer en "Kaart toevoegen" werken zoals op de andere borden.
+
+**T3 lead geopend**
+- Leadgegevens zijn velden die opslaan bij verlaten (met vinkje of foutmelding): bedrijf, contactpersoon, e-mail (met mailknop), telefoon (met belknop), website, scanscore, waarde en bron.
+- "Deadline" heet hier "Opvolgen op".
+- Het scanrapport staat bovenaan de notities, met als afzender "Scanformulier".
+- Knop **Omzetten naar project**. Na het omzetten staat er "Omgezet naar project P-…" met een link.
+
+**T14 omzetten** (één transactie: lukt iets niet, dan verandert er niets)
+- Klant: **nieuw** (naam en e-mail van de lead staan al ingevuld) of **bestaand** (keuzelijst).
+- Een e-mailadres van een teamaccount of van een contact bij een andere klant wordt geweigerd.
+- Bij een nieuwe klant:
+  - de website van de lead wordt de website van de klant;
+  - het project krijgt die website.
+- Velden:
+  - projectnaam (voorstel: "Bedrijf — nieuwe website");
+  - soort project (= checklist-sjabloon);
+  - urenbudget;
+  - gewenste oplevering;
+  - projectleider (wordt toegewezen).
+- Vinkjes:
+  - startchecklist toevoegen;
+  - scanrapport en notities meenemen: de omschrijving en interne notities gaan mee, met "Overgenomen uit lead L-…";
+  - klantaccount aanmaken en inloglink sturen;
+  - lead archiveren als Gewonnen.
+- Het project staat in Intake met `parent_id` = de lead.
+- Logboek: in het project "maakte het project aan vanuit lead L-…", in de lead "zette de lead om naar project P-…".
+- Je komt direct in het nieuwe project. Een lead kan maar één keer worden omgezet (409).
+
+**T11 Lead:** in het snelmenu (N, L):
+- velden: bedrijf, contactpersoon, e-mail, telefoon, website, bron, verwachte waarde, notitie, kolom;
+- vinkje "Wijs aan mij toe";
+- bedrijf of naam is verplicht.
+
+**Afwijkingen**
+- Bijlagen van de lead worden bij het omzetten niet gekopieerd. Ze blijven op de lead staan, en het project verwijst ernaar via "Overgenomen uit lead L-…". Zo bestaat elk bestand maar één keer.
+- Ongeldige JSON wordt al door WordPress geweigerd (400) voordat de handtekening wordt gecontroleerd. Zo'n verzoek komt niet in de lijst inzendingen. De hoofdsite stuurt altijd JSON via de code hierboven.
+- Het geheim staat leesbaar in de database (`wp_options`, niet automatisch geladen). Dat moet, want het portaal moet de handtekening zelf kunnen narekenen.
+- Dubbel = zelfde e-mail **en** zelfde website. Een tweede scan van hetzelfde adres met een andere website wordt een nieuwe lead.
+
+**Getest**
+- 133 PHPUnit-tests. Nieuw in `LeadsTest`:
+  - handtekening fout, verlopen tijd en gewijzigde body (niets opgeslagen);
+  - een geldige inzending (kaart, velden, kolom, mail);
+  - dubbel, fout;
+  - koppeling met veld-in-veld en score-grens;
+  - instellingen alleen voor beheer, geheim niet in de weergave;
+  - handmatige lead met validatie en wijzigen;
+  - omzetten naar nieuwe klant (klant, contact, website, checklist, leider, notities, uitnodiging, Gewonnen, 409);
+  - omzetten naar bestaande klant zonder winnen;
+  - rechten van de klant.
+- Playwright (t5):
+  - geheim maken en een echte ondertekende POST (401, 201, dubbel);
+  - inzendingen en een koppelfout;
+  - leadbord met chips, eindkolommen en filter;
+  - lead openen en velden wijzigen, met validatie;
+  - omzetten met fout en opslaan → project met budget, checklist en logboek → lead staat op Gewonnen;
+  - handmatige lead via N L;
+  - mobiel 390 px zonder horizontaal scrollen.
+- Regressies: k34, t1, t2, t4, t4b, t4c, t9, t10, t11 (Lead is nu actief), t13, t15, t15b, t16, k8 en e2e zijn OK.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

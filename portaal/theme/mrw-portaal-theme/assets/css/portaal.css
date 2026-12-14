@@ -1561,3 +1561,79 @@ a.instellingen__link:hover { background: var(--creme-200); }
 .dossiertabel__balk .budgetbalk { display: block; }
 a.dossier__tab { text-decoration: none; }
 a.dossier__tab:hover { color: var(--teal-800); }
+
+/* ===================================================================== 0.16.0 — leadbord, lead openen, omzetten, scanformulier */
+.kolom--contact_gelegd .kolom__stip, .pilkeuze--contact_gelegd .kolom__stip { background: var(--teal-500); }
+.kolom--offerte_verstuurd .kolom__stip, .pilkeuze--offerte_verstuurd .kolom__stip { background: var(--amber); }
+.pilkeuze--gewonnen .kolom__stip { background: var(--succes); }
+.pilkeuze--verloren .kolom__stip { background: var(--tekst-secundair); }
+.bronchip { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: var(--r-rond); background: var(--creme-200); color: var(--teal-800); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bronchip--scanformulier { background: var(--lime); }
+.bronchip--doorverwijzing { background: var(--succes-zacht); color: var(--succes); }
+.bronchip--contactformulier { background: var(--amber-zacht); color: var(--p2-tekst); }
+.bordkaart--lead .bordkaart__kop { flex-wrap: wrap; }
+.bordkaart--stil { border-color: var(--roest); }
+.bordkaart__stil { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--roest-donker); }
+.bordkaart__stil .icoon { width: 14px; height: 14px; }
+.scanscore { margin: 2px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: var(--r-s); background: var(--creme-100); font-size: 12px; color: var(--tekst-secundair); }
+.scanscore__getal { font: 700 15px/1 var(--font-mono); color: var(--tekst-primair); }
+.scanscore__getal span { font-size: 11px; font-weight: 500; color: var(--tekst-secundair); }
+.scanscore__getal--laag { color: var(--roest-donker); }
+.scanscore__getal--midden { color: var(--p2-tekst); }
+.scanscore__getal--hoog { color: var(--succes); }
+
+.paneel__feiten--lead dd { position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.paneel__leadveld { min-width: 0; width: 190px; text-align: left; font-weight: 500; }
+.paneel__leadveld.paneel__uren { width: 80px; }
+.paneel__leadveld[aria-invalid="true"] { border-color: var(--roest); }
+.paneel__feiten--lead .veld__fout { flex-basis: 100%; margin: 2px 0 0; }
+.paneel__actie { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-s); color: var(--teal-800); }
+.paneel__actie:hover { background: var(--creme-200); }
+.paneel__actie .icoon, .paneel__bewaard .icoon { width: 16px; height: 16px; }
+.paneel__bewaard { color: var(--succes); display: inline-flex; }
+.omzetten { margin: 4px 0 16px; }
+.omzetten__knop { width: 100%; justify-content: center; }
+.omgezet { margin: 4px 0 16px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r-m); background: var(--succes-zacht); color: var(--succes); font-weight: 600; font-size: 14px; }
+.omgezet a { color: var(--teal-800); }
+.omgezet .icoon { width: 16px; height: 16px; flex: none; }
+
+.omzetdialoog__nr { margin: 0 0 2px; font: 600 13px/1.2 var(--font-mono); color: var(--tekst-secundair); }
+.omzetdialoog__lead { display: grid; gap: 4px; justify-items: start; padding: 12px 14px; border-radius: var(--r-m); background: var(--creme-100); }
+.omzetdialoog__lead p { margin: 0; }
+.omzetdialoog__klant { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+.omzetdialoog__klant legend { margin-bottom: 8px; padding: 0; }
+.segment--knoppen .segment__optie { cursor: pointer; }
+.segment--knoppen .segment__optie:has(input:checked) { background: var(--wit); color: var(--teal-800); font-weight: 600; box-shadow: 0 1px 2px rgba(13, 59, 59, .08); }
+.segment--knoppen .segment__optie:has(input:focus-visible) { box-shadow: var(--focus); }
+.omzetdialoog__opties { display: grid; gap: 6px; padding-top: 4px; border-top: var(--rand); }
+
+.scanformulier { display: grid; gap: 4px; }
+.scanblok { display: grid; gap: 10px; padding: 18px 0; border-top: var(--rand); justify-items: start; }
+.scanblok .kop-h3 { margin: 0; }
+.scanblok__regel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
+.scanblok__code { padding: 8px 12px; border-radius: var(--r-s); background: var(--creme-100); font: 500 13px/1.4 var(--font-mono); word-break: break-all; }
+.scanblok__nieuw { display: grid; gap: 8px; padding: 14px; border-radius: var(--r-m); background: var(--lime); max-width: 100%; }
+.scanblok__nieuw p { margin: 0; }
+.scanblok__pre { margin: 0; max-width: 100%; overflow-x: auto; padding: 14px; border-radius: var(--r-m); background: var(--teal-900); color: var(--tekst-op-donker); font: 500 12px/1.55 var(--font-mono); white-space: pre; tab-size: 3; }
+.koppeling { display: grid; gap: 8px; width: 100%; max-width: 560px; }
+.koppeling__rij { display: grid; grid-template-columns: 140px 20px 1fr; align-items: center; gap: 8px; }
+.koppeling__label { font-size: 14px; font-weight: 600; }
+.koppeling__pijl { color: var(--tekst-secundair); text-align: center; }
+.koppeling .knop { justify-self: start; margin-top: 6px; }
+.inzendingstatus { display: inline-flex; padding: 2px 8px; border-radius: var(--r-rond); font-size: 12px; font-weight: 600; background: var(--creme-200); }
+.inzendingstatus--verwerkt { background: var(--succes-zacht); color: var(--succes); }
+.inzendingstatus--dubbel { background: var(--amber-zacht); color: var(--p2-tekst); }
+.inzendingstatus--fout { background: var(--roest-zacht); color: var(--roest-donker); }
+@media (max-width: 640px) {
+	.koppeling__rij { grid-template-columns: 1fr; gap: 4px; }
+	.koppeling__pijl { display: none; }
+	.paneel__leadveld { width: 100%; }
+}
+.paneel__feiten--lead { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 6px; max-width: 520px; }
+.paneel__feiten--lead > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.paneel__feiten--lead > div > dt { flex: none; width: 136px; }
+.paneel__feiten--lead > div > dd { flex: 1; min-width: 0; margin: 0; }
+.paneel__feiten--lead .paneel__leadveld { flex: 1; width: auto; }
+.paneel__feiten--lead .paneel__leadveld.paneel__uren { flex: 0 0 80px; }
+.paneel__feiten--lead .paneel__keuze { flex: 1; min-width: 0; }
+.paneel__feiten--lead > .paneel__wie { grid-column: 1 / -1; }

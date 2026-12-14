@@ -43,6 +43,7 @@ final class TeamKaart {
 		'zichtbaar_gewijzigd'  => 'wijzigde of de klant het project ziet',
 		'omgezet'              => 'zette de lead om naar project %s',
 		'volgende_stap'        => 'zette de volgende stap voor de klant op "%s"',
+		'lead_gewijzigd'       => 'wijzigde de leadgegevens',
 	);
 
 	public static function kaart( \WP_User $user, string $nummer ): ?object {
@@ -103,6 +104,7 @@ final class TeamKaart {
 				'zichtbaar' => (bool) (int) $kaart->zichtbaar_voor_klant,
 				'volgende_stap' => (string) ( ( (array) json_decode( (string) $kaart->velden, true ) )['volgende_stap'] ?? '' ),
 			) : null,
+			'lead'       => 'lead' === $kaart->type ? Leads::voor_kaart( $kaart ) + array( 'omzetten' => Leads::omzet_info( $kaart ) ) : null,
 			'parent'     => 'ticket' === $kaart->type && $kaart->parent_id ? ( static function () use ( $kaart ) {
 				$p = KaartRepository::vind( (int) $kaart->parent_id );
 				return $p ? array( 'nummer' => $p->nummer, 'titel' => $p->titel, 'url' => Bord::url( $p->nummer ) ) : null;
@@ -151,7 +153,12 @@ final class TeamKaart {
 		}
 		$uit = array();
 		if ( '' !== trim( wp_strip_all_tags( (string) $kaart->omschrijving ) ) || ! empty( $per[0] ) ) {
-			$uit[] = array_merge( TicketWeergave::bericht( $user, (int) $kaart->aangemaakt_door, (string) $kaart->aangemaakt_op, (string) $kaart->omschrijving, $per[0] ?? array(), 'melding' ), array( 'intern' => false, 'dag_uur' => Tijd::dag_uur( (string) $kaart->aangemaakt_op ) ) );
+			$melding = array_merge( TicketWeergave::bericht( $user, (int) $kaart->aangemaakt_door, (string) $kaart->aangemaakt_op, (string) $kaart->omschrijving, $per[0] ?? array(), 'melding' ), array( 'intern' => false, 'dag_uur' => Tijd::dag_uur( (string) $kaart->aangemaakt_op ) ) );
+			if ( ! (int) $kaart->aangemaakt_door && 'lead' === $kaart->type ) {
+				// Binnengekomen via het scanformulier: geen persoon als afzender.
+				$melding = array_merge( $melding, array( 'naam' => 'Scanformulier', 'volledig' => 'Scanformulier', 'initialen' => 'SF', 'team' => true ) );
+			}
+			$uit[] = $melding;
 		}
 		foreach ( BerichtRepository::voor_kaart( $user, (int) $kaart->id ) as $b ) {
 			$uit[] = array_merge(

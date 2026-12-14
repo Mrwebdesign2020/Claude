@@ -35,9 +35,10 @@ if ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
 		'beveiliging' => Instellingen::beveiliging( $user ),
 		'briefing'    => Instellingen::briefing( $user ),
 		'checklists'  => Instellingen::checklists( $user ),
+		'scanformulier' => \MrwPortaal\Services\Leads::scherm( $user ),
 		default       => null,
 	};
-	if ( null === $data ) {
+	if ( null === $data || is_wp_error( $data ) ) {
 		status_header( 404 );
 	} else {
 		$instelling = array( 'tab' => $tab, 'data' => $data, 'team' => Instellingen::team( $user ) );

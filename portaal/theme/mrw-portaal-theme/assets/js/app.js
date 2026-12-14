@@ -475,6 +475,7 @@
 				this.menu = false;
 				if (keuze === 'ticket') this.ticket();
 				if (keuze === 'project') this.project();
+				if (keuze === 'lead') this.lead();
 				if (keuze === 'tijd') window.location.href = (window.MRW.thuis || '/') + 'team/uren/?toevoegen=1';
 				if (keuze === 'klant') this.klant();
 			},
@@ -489,6 +490,10 @@
 			project(voorkeur = {}) {
 				this.menu = false;
 				window.dispatchEvent(new CustomEvent('mrw-nieuw-project', { detail: voorkeur }));
+			},
+			lead(voorkeur = {}) {
+				this.menu = false;
+				window.dispatchEvent(new CustomEvent('mrw-nieuwe-lead', { detail: voorkeur }));
 			},
 		});
 		if (document.querySelector('.snelmenu')) {
@@ -562,6 +567,109 @@
 				this.bezig = true;
 				try {
 					const res = await api('projecten', { methode: 'POST', data: this.form });
+					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
+				}
+			},
+		}));
+
+		/* T15 — Scanformulier: geheim (één keer zichtbaar), koppeling, inzendingen */
+		window.Alpine.data('mrwScanformulier', (d) => ({
+			d, geheim: '', koppeling: { ...d.koppeling }, velden: {}, fout: '', ok: '', bezig: false,
+			melding(tekst) { this.ok = tekst; setTimeout(() => { if (this.ok === tekst) this.ok = ''; }, 3000); },
+			async kopieer(tekst, ok) {
+				try { await navigator.clipboard.writeText(tekst); this.melding(ok); } catch (e) { this.fout = 'Kopiëren lukte niet. Selecteer de tekst en kopieer hem zelf.'; }
+			},
+			async nieuwGeheim() {
+				if (this.d.heeft_geheim && !window.confirm('Een nieuw geheim maakt het oude meteen ongeldig. De hoofdsite kan pas weer leads sturen als je het nieuwe daar instelt. Doorgaan?')) return;
+				this.bezig = true; this.fout = '';
+				try {
+					const res = await api('instellingen/scanformulier/geheim', { methode: 'POST' });
+					this.geheim = res.geheim;
+					this.d = { ...this.d, heeft_geheim: true, geheim_eind: res.geheim_eind, sinds: 'zojuist' };
+				} catch (e) { this.fout = e.bericht; }
+				this.bezig = false;
+			},
+			async bewaarKoppeling() {
+				this.bezig = true; this.fout = ''; this.velden = {};
+				try {
+					this.d = await api('instellingen/scanformulier/koppeling', { methode: 'PUT', data: { koppeling: this.koppeling } });
+					this.koppeling = { ...this.d.koppeling };
+					this.melding('Koppeling opgeslagen.');
+				} catch (e) { this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht; }
+				this.bezig = false;
+			},
+		}));
+
+		/* T11 — nieuwe lead (handmatig: telefoon, mail, doorverwijzing) */
+		window.Alpine.data('mrwNieuweLead', (cfg = {}) => ({
+			form: {}, velden: {}, fout: '', bezig: false,
+			kolommen: cfg.kolommen || [],
+			open(voorkeur = {}) {
+				this.form = { bedrijf: '', naam: '', email: '', telefoon: '', website: '', bron: 'telefoon', waarde: '', notitie: '', kolom: (this.kolommen[0] || {}).sleutel || 'nieuw_binnen', aan_mij: true, ...voorkeur };
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$nextTick(() => { if (!this.$refs.dialog.open) this.$refs.dialog.showModal(); this.$refs.eerste.focus(); });
+			},
+			sluit() { this.$refs.dialog.close(); },
+			async opslaan() {
+				if (this.bezig) return;
+				const v = {};
+				if (!this.form.bedrijf.trim() && !this.form.naam.trim()) v.bedrijf = 'Vul een bedrijf of een naam in.';
+				this.velden = v; this.fout = '';
+				if (Object.keys(v).length) { this.$nextTick(() => this.$el.querySelector('[aria-invalid="true"]')?.focus()); return; }
+				this.bezig = true;
+				try {
+					const res = await api('leads', { methode: 'POST', data: this.form });
+					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
+				}
+			},
+		}));
+
+		/* T3 leads — gegevens bijwerken (opslaan bij verlaten van een veld) */
+		window.Alpine.data('mrwLead', (cfg) => ({
+			nummer: cfg.nummer, fouten: {}, bewaard: '',
+			async zet(veld, waarde) {
+				delete this.fouten[veld];
+				try {
+					await api('kaarten/' + this.nummer + '/lead', { methode: 'PATCH', data: { [veld]: waarde } });
+					this.bewaard = veld;
+					setTimeout(() => { if (this.bewaard === veld) this.bewaard = ''; }, 1500);
+				} catch (e) {
+					this.fouten = { ...this.fouten, ...(e.velden || { [veld]: e.bericht }) };
+				}
+			},
+		}));
+
+		/* T14 — lead omzetten naar klant + project, in één keer */
+		window.Alpine.data('mrwOmzetten', (cfg) => ({
+			cfg, form: {}, velden: {}, fout: '', bezig: false,
+			open() {
+				this.form = {
+					klant: 'nieuw', klant_id: 0, klantnaam: cfg.klantnaam || '', email: cfg.email || '',
+					titel: cfg.titel || '', sjabloon: (cfg.sjablonen[0] || {}).id || 0, uren_begroot: '', deadline: '', leider: cfg.ik || 0,
+					checklist: true, meenemen: true, uitnodigen: !!cfg.email, winnen: true,
+				};
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$nextTick(() => { this.$refs.dialog.showModal(); this.$refs.titel.focus(); });
+			},
+			sluit() { this.$refs.dialog.close(); },
+			async opslaan() {
+				if (this.bezig) return;
+				const v = {};
+				if (!this.form.titel.trim()) v.titel = 'Geef het project een naam.';
+				if (this.form.klant === 'nieuw' && !this.form.klantnaam.trim()) v.klantnaam = 'Geef de klant een naam.';
+				if (this.form.klant === 'bestaand' && !this.form.klant_id) v.klant_id = 'Kies een klant uit de lijst.';
+				if (this.form.klant === 'nieuw' && this.form.uitnodigen && !this.form.email.trim()) v.email = 'Vul een e-mailadres in om een inloglink te sturen.';
+				this.velden = v; this.fout = '';
+				if (Object.keys(v).length) { this.$nextTick(() => this.$el.querySelector('[aria-invalid="true"]')?.focus()); return; }
+				this.bezig = true;
+				try {
+					const res = await api('kaarten/' + cfg.nummer + '/omzetten', { methode: 'POST', data: this.form });
 					window.location.href = res.url;
 				} catch (e) {
 					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
