@@ -323,6 +323,8 @@ final class Briefing {
 		}
 		$leads = array(
 			'nieuw' => count( array_filter( $g['leads'], static fn( $l ) => $l['nieuw'] ) ),
+			'scans' => count( array_filter( $g['leads'], static fn( $l ) => $l['nieuw'] && 'scanformulier' === ( ( (array) $l['velden'] )['bron'] ?? '' ) ) ),
+			'offertes' => count( array_filter( $g['leads'], static fn( $l ) => 'offerte_verstuurd' === $l['kolom'] ) ),
 			'stil'  => array_values(
 				array_map(
 					static fn( $l ) => array( 'nummer' => $l['nummer'], 'tekst' => $l['nummer'] . ' ' . ( $l['klant'] ?: $l['titel'] ) . ' — ' . $l['dagen_stil'] . ' dagen stil' ),

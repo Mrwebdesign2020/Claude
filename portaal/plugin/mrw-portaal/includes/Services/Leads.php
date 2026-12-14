@@ -146,6 +146,12 @@ final class Leads {
 		);
 	}
 
+	/** Aantal open leads (voor de chip in T16). */
+	public static function open_aantal(): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . Schema::tabel( 'kaarten' ) . ' k JOIN ' . Schema::tabel( 'kolommen' ) . " c ON c.id = k.kolom_id WHERE k.type = 'lead' AND c.is_eindstatus = 0 AND k.gesloten_op IS NULL" ); // phpcs:ignore WordPress.DB.PreparedSQL
+	}
+
 	/** Lead-gegevens voor de geopende kaart (T3). @return array<string,mixed> */
 	public static function voor_kaart( object $kaart ): array {
 		$v = self::lees_velden( $kaart );
@@ -802,7 +808,7 @@ PHP;
 			$v['project_id'] = $project_id;
 			$wpdb->update( Schema::tabel( 'kaarten' ), array( 'velden' => wp_json_encode( $v ), 'klant_id' => $klant_id, 'gewijzigd_op' => current_time( 'mysql', true ) ), array( 'id' => $kaart->id ) );
 			Tickets::log( (int) $kaart->id, $user->ID, 'omgezet', array( 'project' => $project->nummer ) );
-			if ( ! empty( $d['winnen'] ) ) {
+			if ( ! empty( $d['winnen'] ) && 'gewonnen' !== Gesprek::kolom_sleutel( $kaart ) ) {
 				$res = Bord::verplaats( $user, KaartRepository::vind( (int) $kaart->id ), 'gewonnen' );
 				if ( is_wp_error( $res ) ) {
 					throw new \RuntimeException( $res->get_error_message() );

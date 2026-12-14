@@ -983,6 +983,16 @@ Op de live site staat nog versie 0.11.0 (plugin en `mrw_portaal_code_versie`). 0
   - mobiel 390 px zonder horizontaal scrollen.
 - Regressies: k34, t1, t2, t4, t4b, t4c, t9, t10, t11 (Lead is nu actief), t13, t15, t15b, t16, k8 en e2e zijn OK.
 
+### Fase 4 — afronding (versie 0.16.1)
+
+De laatste punten uit §8 voor fase 4:
+
+- **T14 na slepen naar Gewonnen**: wie een lead op het leadbord naar Gewonnen sleept, komt direct op de leadkaart met het venster "Omzetten naar project" open (`?omzetten=1`). Staat de lead al in Gewonnen, dan verplaatst het omzetten hem niet nog een keer (één regel in het logboek).
+- **T1 Leads-blok**: naast het aantal nieuwe leads (met "via de scan" als die erbij zitten) staat nu ook "N offertes wachten op reactie".
+- **T16**: de klantenlijst heeft een chip "Leads" met het aantal open leads, die naar het leadbord gaat.
+
+Getest: PHPUnit 133 tests OK; Playwright t5b (slepen → venster open → omgezet, lead blijft in Gewonnen, chip en briefingregels) en alle eerdere regressies, met alleen de verwachte 4xx.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

@@ -192,6 +192,7 @@ get_template_part( 'partials/kop' );
 			$oz = $ld['omzetten'] + array(
 				'nummer' => $k['nummer'],
 				'ik'     => in_array( $user->ID, array_column( $k['team'], 'id' ), true ) ? $user->ID : 0,
+				'auto'   => ! empty( $_GET['omzetten'] ), // phpcs:ignore WordPress.Security.NonceVerification -- opent alleen het venster.
 			);
 			?>
 			<div class="omzetten" x-data="mrwOmzetten(<?php echo esc_attr( wp_json_encode( $oz ) ); ?>)">

@@ -455,6 +455,10 @@
 				try {
 					await api('kaarten/' + kaart.dataset.nummer + '/verplaats', { methode: 'POST', data });
 					if (this.tip) this.verbergTip();
+					// T14: een lead naar Gewonnen slepen opent meteen het omzetten naar een project.
+					if (data.kolom === 'gewonnen' && kaart.dataset.nummer.startsWith('L-')) {
+						window.location.href = (window.MRW.thuis || '/') + 'team/leads/' + kaart.dataset.nummer + '/?omzetten=1';
+					}
 				} catch (err) {
 					// Terugzetten kan alleen betrouwbaar door opnieuw te laden.
 					this.fout = err.bericht + ' Het bord wordt opnieuw geladen.';
@@ -648,6 +652,7 @@
 		/* T14 — lead omzetten naar klant + project, in één keer */
 		window.Alpine.data('mrwOmzetten', (cfg) => ({
 			cfg, form: {}, velden: {}, fout: '', bezig: false,
+			init() { if (cfg.auto) this.open(); },
 			open() {
 				this.form = {
 					klant: 'nieuw', klant_id: 0, klantnaam: cfg.klantnaam || '', email: cfg.email || '',

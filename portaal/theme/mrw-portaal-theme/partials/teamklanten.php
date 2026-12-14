@@ -35,6 +35,7 @@ $chips = array(
 					<?php echo esc_html( $label ); ?> <span class="chip__aantal"><?php echo (int) $l['aantallen'][ $sleutel ]; ?></span>
 				</a>
 			<?php endforeach; ?>
+			<a class="chip" href="<?php echo esc_url( home_url( '/team/leads' ) ); ?>">Leads <span class="chip__aantal"><?php echo (int) \MrwPortaal\Services\Leads::open_aantal(); ?></span></a>
 		</nav>
 		<button type="button" class="knop knop--primair klanten__toevoegen" @click="$store.nieuw.klant()"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Klant toevoegen</button>
 	</div>

@@ -161,7 +161,10 @@ $kleur   = static fn( ?string $p ) => $p ? strtolower( $p ) : 'geen';
 			<section class="zijblok">
 				<h2 class="zijblok__kop"><?php echo mrw_icoon( 'doel' ); // phpcs:ignore ?> Leads</h2>
 				<ul class="zijlijst" role="list">
-					<li><span><?php echo (int) $b['leads']['nieuw']; ?> <?php echo 1 === $b['leads']['nieuw'] ? 'nieuwe lead' : 'nieuwe leads'; ?> sinds gisteren</span><a class="secundair" href="<?php echo esc_url( home_url( '/team/leads' ) ); ?>">bekijk</a></li>
+					<li><span><?php echo (int) $b['leads']['nieuw']; ?> <?php echo 1 === $b['leads']['nieuw'] ? 'nieuwe lead' : 'nieuwe leads'; ?> sinds gisteren<?php echo ! empty( $b['leads']['scans'] ) ? esc_html( ' (' . (int) $b['leads']['scans'] . ' via de scan)' ) : ''; ?></span><a class="secundair" href="<?php echo esc_url( home_url( '/team/leads?filter=nieuw' ) ); ?>">bekijk</a></li>
+					<?php if ( ! empty( $b['leads']['offertes'] ) ) : ?>
+						<li><span><?php echo (int) $b['leads']['offertes']; ?> <?php echo 1 === $b['leads']['offertes'] ? 'offerte wacht' : 'offertes wachten'; ?> op reactie</span><a class="secundair" href="<?php echo esc_url( home_url( '/team/leads' ) ); ?>">bekijk</a></li>
+					<?php endif; ?>
 					<?php foreach ( $b['leads']['stil'] as $l ) : ?>
 						<li><a href="<?php echo esc_url( home_url( '/team/leads/' . $l['nummer'] ) ); ?>"><?php echo esc_html( $l['tekst'] ); ?></a><span class="zijlijst__let">bel vandaag</span></li>
 					<?php endforeach; ?>
