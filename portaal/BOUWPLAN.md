@@ -443,8 +443,32 @@ Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de 
 - De band zegt niet "Je hoort vandaag nog van ons": geen termijnen naar klanten (§4).
 - De routes gebruiken het ticketnummer (`/tickets/T-1042/…`) in plaats van `/kaarten/{id}`: de klant ziet nooit interne id's.
 - Reageren op een opgelost ticket zet het weer open; er is geen aparte knop "Heropenen".
-- "← Mijn tickets" gaat naar K7, dat nog "binnenkort" toont tot sprint 1E af is.
+- "← Mijn tickets" gaat naar K7 (af in 0.4.0).
 - Op mobiel staat de knop "Nieuw ticket" nog in de kop (Figma toont alleen de avatar).
+
+### Live-controle — 14 december 2026 (versie 0.3.0)
+
+✅ Plugin en thema 0.3.0, `mrw_portaal_code_versie` = 0.3.0, K5-CSS en `mrwTicket` worden geserveerd, `/portaal/tickets/T-1042` stuurt zonder inlog door naar inloggen, `/api/mrw/v1/tickets/T-1042` geeft 401.
+
+### Sprint 1E (deel) — K7 Mijn tickets (versie 0.4.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Filters | ✅ Lopend (alle open tickets, wat op de klant wacht bovenaan), Wacht op jou, Afgerond; aantallen per filter (met de zoekopdracht erin verwerkt) | `templates/portaal-tickets.php`, `Services/MijnTickets.php`, `GET /portaal/tickets?status=&q=&pagina=` |
+| Zoeken | ✅ Server-side op titel en nummer (`LIKE` met `esc_like`, dus `%` is letterlijk), werkt zonder JavaScript, wisknop | idem |
+| Rij | ✅ Type-icoon, titel, "Nieuwe reactie", nummer · type · ingediend, wat er nu gebeurt ("We zijn ermee bezig · Daan", "Wij wachten op jouw antwoord" in roest, "Gepland voor do 17 dec" als er een deadline is, "Afgerond op …"), laatste update, status | idem |
+| Nieuwe reactie | ✅ Een klantzichtbaar bericht van iemand anders dat nieuwer is dan het moment waarop de klant het ticket laatst opende (user-meta `mrw_gelezen`, max. 300 tickets). Openen van K5 zet het op gelezen | `MijnTickets::markeer_gelezen()` vanuit `TicketWeergave::voor()` |
+| Lege toestanden | ✅ Geen tickets → "Nog geen tickets. Iets aan de hand met je website? Meld het hier." + Nieuw ticket; niets gevonden → wis-knop; niets wacht → geruststellende tekst | |
+| Pagina's | ✅ 25 per pagina, Vorige/Volgende | |
+| "Zo werkt het" | ✅ Vier stappen + spoednummer | |
+| Mobiel / tablet | ✅ Zoekveld bovenaan, filters horizontaal scrollbaar, rij in twee regels | `portaal.css` |
+
+**Getest:** 63 PHPUnit-tests (595 controles). Nieuw (`MijnTicketsTest`): filters en aantallen alleen voor eigen tickets, onbekend filter 400, uitgelogd 401, zoeken op titel en nummer, `%` en SQL-injectie onschadelijk, "Nieuwe reactie" (niet bij interne of eigen berichten, weg na openen), geen interne velden in de API, paginering. Playwright op 1440, 900 en 390 breed: geen horizontale scroll, geen JS-fouten, zoeken op "1042", filter wisselen met behoud van zoekterm.
+
+**Bewuste afwijkingen**
+- "Gepland voor …" verschijnt alleen als het team een deadline heeft gezet; dat is een planningsdatum, geen reactietermijn.
+- Bij Afgerond staat geen "Laatste update" (dubbel met "Afgerond op …").
+- Voor K7 is er geen mobiel ontwerp in Figma; de mobiele versie volgt K3/K6.
 
 ### Installeren op portaal.mrwebdesign.nl
 

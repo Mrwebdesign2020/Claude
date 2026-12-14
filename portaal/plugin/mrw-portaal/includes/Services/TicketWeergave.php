@@ -43,6 +43,9 @@ final class TicketWeergave {
 		$velden = (array) json_decode( (string) $kaart->velden, true );
 
 		$bijlagen = array_map( array( self::class, 'bijlage' ), BijlageRepository::voor_kaart( $user, (int) $kaart->id ) );
+		if ( Rechten::klant_id_van( $user ) ) {
+			MijnTickets::markeer_gelezen( $user, (int) $kaart->id ); // "Nieuwe reactie" in K7 verdwijnt.
+		}
 
 		return array(
 			'nummer'       => $kaart->nummer,
