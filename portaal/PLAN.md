@@ -2,6 +2,8 @@
 
 > Klantportaal, supporttickets, projectbord, leads en tijdregistratie in één eigen WordPress-omgeving op `support.mrwebdesign.nl`.
 > Status: **concept v1** — 14 december 2026
+>
+> **Ontwerp:** [Figma — Mr. Webdesign Portaal, ontwerp v1](https://www.figma.com/design/AOBsY1qtBCKRPCobAWUzzg) — 12 teamschermen, 6 klantschermen, 2 mobiel, stijlgids en navigatiekaart (max. 3 klikken). Huisstijl overgenomen van mrwebdesign.nl: petrol `#0D3B3B`, crème `#F5F3EB`, lime `#E7EFB1`, roest `#C94A28`; Neue Montreal (koppen), Manrope (tekst), Libre Baskerville cursief (accent).
 
 ---
 
