@@ -13,9 +13,9 @@
 		if (!antwoord) {
 			throw { code: 'netwerk', bericht: 'Geen verbinding. Controleer je internet en probeer het opnieuw.', velden: {} };
 		}
-		const json = await antwoord.json().catch(() => ({}));
+		const json = antwoord.status === 204 ? {} : await antwoord.json().catch(() => ({}));
 		if (!antwoord.ok) {
-			throw { code: json.code || 'fout', bericht: json.bericht || 'Er ging iets mis. Probeer het opnieuw.', velden: json.velden || {} };
+			throw { code: json.code || 'fout', bericht: json.bericht || 'Er ging iets mis. Probeer het opnieuw.', velden: json.velden || {}, timer: json.timer || null };
 		}
 		return json;
 	}
@@ -276,6 +276,134 @@
 			},
 		}));
 
+		/* 1D — timer: één per persoon, de starttijd staat op de server; hier loopt alleen de klok */
+		const duur = (min) => Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0');
+		const leesDuur = (tekst) => {
+			const t = String(tekst || '').trim().replace(',', '.');
+			let m = t.match(/^(\d{1,2}):([0-5]\d)$/);
+			if (m) return Number(m[1]) * 60 + Number(m[2]);
+			if (/^\d+(\.\d+)?$/.test(t)) return t.includes('.') ? Math.round(Number(t) * 60) : Number(t);
+			return null;
+		};
+		window.Alpine.store('timer', {
+			actief: null, startMs: 0, nu: Date.now(), volgende: null,
+			init() {
+				this.zet(window.MRW.timer || null);
+				setInterval(() => { this.nu = Date.now(); }, 1000);
+				// Terug naar dit tabblad: de timer kan op een ander apparaat gestopt of gestart zijn.
+				document.addEventListener('visibilitychange', () => {
+					if (document.visibilityState === 'visible' && window.MRW.timer !== undefined) {
+						api('timer').then((r) => this.zet(r.timer)).catch(() => {});
+					}
+				});
+			},
+			zet(t) { this.actief = t; this.startMs = t ? Date.now() - t.seconden * 1000 : 0; this.nu = Date.now(); },
+			get seconden() { return this.actief ? Math.max(0, Math.floor((this.nu - this.startMs) / 1000)) : 0; },
+			get klok() {
+				const s = this.seconden;
+				return Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+			},
+			isOp(nummer) { return !!this.actief && this.actief.nummer === nummer; },
+			wissel(nummer) { return this.isOp(nummer) ? this.vraagStop() : this.start(nummer); },
+			async start(nummer) {
+				try {
+					const r = await api('timer/start', { methode: 'POST', data: { kaart: nummer } });
+					this.zet(r.timer);
+				} catch (e) {
+					if (e.code === 'mrw_timer_loopt' && e.timer) {
+						// Eerst de lopende tijd wegschrijven (T10), daarna start deze kaart.
+						this.zet(e.timer); this.volgende = nummer; this.vraagStop();
+					} else {
+						window.alert(e.bericht);
+					}
+				}
+			},
+			vraagStop() { window.dispatchEvent(new CustomEvent('mrw-timer-stop')); },
+		});
+
+		/* T10 — timer stoppen */
+		window.Alpine.data('mrwTimerStop', () => ({
+			timer: null, tijd: '', omschrijving: '', factureerbaar: true, kolom: '', kolommen: window.MRW.kolommen || [],
+			velden: {}, fout: '', bezig: false,
+			open() {
+				const store = window.Alpine.store('timer');
+				if (!store.actief) return;
+				this.timer = store.actief;
+				this.tijd = duur(Math.max(1, Math.floor(store.seconden / 60)));
+				this.factureerbaar = !!this.timer.voorstel.factureerbaar;
+				this.kolom = this.timer.status;
+				this.omschrijving = ''; this.velden = {}; this.fout = ''; this.bezig = false;
+				// Pas openen als de inhoud zichtbaar is, anders krijgt de dialog zelf de focus en niet het tekstvak.
+				this.$nextTick(() => { if (!this.$refs.dialog.open) this.$refs.dialog.showModal(); this.$refs.omschrijving.focus(); });
+			},
+			get bereik() {
+				if (!this.timer) return '';
+				const min = leesDuur(this.tijd);
+				const [u, m] = this.timer.start_uur.split(':').map(Number);
+				if (min === null) return this.timer.start_uur + ' – ?';
+				const eind = (u * 60 + m + min) % 1440;
+				return this.timer.start_uur + ' – ' + String(Math.floor(eind / 60)).padStart(2, '0') + ':' + String(eind % 60).padStart(2, '0');
+			},
+			sluit() { this.$refs.dialog.close(); window.Alpine.store('timer').volgende = null; },
+			async opslaan() {
+				if (this.bezig) return;
+				this.velden = {}; this.fout = '';
+				const minuten = leesDuur(this.tijd);
+				if (minuten === null || minuten < 1) { this.velden = { minuten: 'Schrijf de tijd als uren:minuten, bijvoorbeeld 0:42.' }; return; }
+				if (!this.omschrijving.trim()) { this.velden = { omschrijving: 'Schrijf kort op wat je hebt gedaan.' }; this.$refs.omschrijving.focus(); return; }
+				this.bezig = true;
+				const store = window.Alpine.store('timer');
+				try {
+					await api('timer/stop', { methode: 'POST', data: { minuten, omschrijving: this.omschrijving, factureerbaar: this.factureerbaar, kolom: this.kolom } });
+					const volgende = store.volgende;
+					store.zet(null); store.volgende = null;
+					if (volgende) await store.start(volgende);
+					window.location.reload();
+				} catch (e) {
+					this.fout = e.bericht; this.velden = e.velden || {}; this.bezig = false;
+				}
+			},
+		}));
+
+		/* T7 — uren: regels toevoegen, aanpassen, verwijderen, factureerbaar wisselen */
+		window.Alpine.data('mrwUren', (cfg) => ({
+			bewerk: null, form: {}, fouten: {}, fout: '', bezig: false,
+			init() { if (cfg.nieuw) this.open('nieuw'); },
+			open(id) {
+				this.fouten = {}; this.fout = '';
+				this.form = id === 'nieuw'
+					? { kaart: cfg.nieuw || '', datum: cfg.dag, van: cfg.van, tot: '', duur: '', omschrijving: '', factureerbaar: true, factGeraakt: false }
+					: { ...cfg.regels[id], factGeraakt: true };
+				this.bewerk = id;
+			},
+			dicht() { this.bewerk = null; },
+			async opslaan() {
+				if (this.bezig) return;
+				this.fouten = {}; this.fout = '';
+				const f = this.form;
+				const data = { kaart: f.kaart.trim().toUpperCase(), datum: f.datum, van: f.van, omschrijving: f.omschrijving, factureerbaar: f.factGeraakt ? f.factureerbaar : null };
+				if (f.tot) data.tot = f.tot; else data.duur = f.duur;
+				this.bezig = true;
+				try {
+					await api(this.bewerk === 'nieuw' ? 'tijdregels' : 'tijdregels/' + this.bewerk, { methode: this.bewerk === 'nieuw' ? 'POST' : 'PATCH', data });
+					const url = new URL(window.location.href);
+					url.searchParams.delete('nieuw'); url.searchParams.set('week', f.datum); url.searchParams.set('dag', f.datum);
+					window.location.assign(url);
+				} catch (e) {
+					this.fout = Object.keys(e.velden || {}).length ? '' : e.bericht; this.fouten = e.velden || {}; this.bezig = false;
+				}
+			},
+			async verwijder() {
+				if (this.bezig || !window.confirm('Deze tijdregel verwijderen?')) return;
+				this.bezig = true;
+				try { await api('tijdregels/' + this.bewerk, { methode: 'DELETE' }); window.location.reload(); } catch (e) { this.fout = e.bericht; this.bezig = false; }
+			},
+			async wissel(id, aan) {
+				this.fout = '';
+				try { await api('tijdregels/' + id, { methode: 'PATCH', data: { factureerbaar: aan } }); window.location.reload(); } catch (e) { this.fout = e.bericht; }
+			},
+		}));
+
 		/* T2 — supportbord: kaarten slepen tussen en binnen kolommen */
 		window.Alpine.data('mrwBord', () => ({
 			fout: '', tip: false,
@@ -288,6 +416,7 @@
 						group: 'bord', animation: 150, draggable: '.bordkaart',
 						ghostClass: 'bordkaart--schim', dragClass: 'bordkaart--sleept',
 						delay: 150, delayOnTouchOnly: true,
+						filter: 'button', preventOnFilter: false, // de afspeelknop start geen sleepbeweging
 						onEnd: (e) => this.verplaats(e),
 					});
 				});

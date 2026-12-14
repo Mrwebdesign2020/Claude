@@ -21,12 +21,14 @@ final class Router {
 		TicketController::class,
 		BijlageController::class,
 		KaartController::class,
+		TijdController::class,
 	);
 
 	public static function registreer(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_filter( 'rest_request_after_callbacks', array( self::class, 'foutformaat' ), 10, 3 );
 		add_action( 'mrw_portaal_opruimen', array( BijlageController::class, 'ruim_concepten_op' ) );
+		add_action( 'mrw_portaal_opruimen', array( \MrwPortaal\Services\Timer::class, 'controleer_lange' ) );
 	}
 
 	public static function routes(): void {
@@ -70,13 +72,14 @@ final class Router {
 			500 => 'Er ging iets mis. Probeer het opnieuw.',
 		);
 		$bericht = str_starts_with( $code, 'rest_' ) ? ( $standaard[ $status ] ?? $standaard[500] ) : $antwoord->get_error_message();
-		return new \WP_REST_Response(
-			array(
-				'code'    => $code,
-				'bericht' => $bericht,
-				'velden'  => (object) $velden,
-			),
-			$status
+		$uit = array(
+			'code'    => $code,
+			'bericht' => $bericht,
+			'velden'  => (object) $velden,
 		);
+		if ( isset( $data['timer'] ) ) {
+			$uit['timer'] = $data['timer']; // 409 bij starten: de timer die nog loopt (T10 opent ermee).
+		}
+		return new \WP_REST_Response( $uit, $status );
 	}
 }

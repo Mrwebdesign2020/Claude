@@ -23,6 +23,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 			<h1 class="kop-h1 teamkop__titel">Supportbord</h1>
 			<p class="teamkop__sub"><?php echo esc_html( $b['samenvatting'] ); ?></p>
 		</div>
+		<?php get_template_part( 'partials/teamtimer' ); ?>
 	</header>
 
 	<div class="bordbalk">
@@ -77,14 +78,24 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 									<?php endif; ?>
 									<span title="Bestanden"><?php echo mrw_icoon( 'paperclip' ); // phpcs:ignore ?> <?php echo (int) $c['bijlagen']; ?><span class="sr-only"> bestanden</span></span>
 									<span title="Berichten"><?php echo mrw_icoon( 'bericht' ); // phpcs:ignore ?> <?php echo (int) $c['berichten']; ?><span class="sr-only"> berichten</span></span>
-									<?php if ( $c['toegewezen'] ) : ?>
-										<span class="avatars">
-											<?php foreach ( $c['toegewezen'] as $w ) : ?>
-												<span class="avatar avatar--klein avatar--team" title="<?php echo esc_attr( $w['naam'] ); ?>"><?php echo esc_html( $w['initialen'] ); ?></span>
-											<?php endforeach; ?>
-										</span>
-									<?php endif; ?>
 								</p>
+								<?php $nr = wp_json_encode( $c['nummer'] ); ?>
+								<div class="bordkaart__voet" :class="{ 'bordkaart__voet--loopt': $store.timer.isOp(<?php echo esc_attr( $nr ); ?>) }">
+									<span class="avatars">
+										<?php foreach ( $c['toegewezen'] as $w ) : ?>
+											<span class="avatar avatar--klein avatar--team" title="<?php echo esc_attr( $w['naam'] ); ?>"><?php echo esc_html( $w['initialen'] ); ?></span>
+										<?php endforeach; ?>
+										<?php if ( ! $c['toegewezen'] ) : ?><span class="avatar avatar--klein avatar--leeg" title="Nog niemand">–</span><?php endif; ?>
+									</span>
+									<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $c['tijd'] ); ?><span class="sr-only"> geschreven</span></span>
+									<span class="bordkaart__klok" x-show="$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)" x-text="$store.timer.klok" x-cloak></span>
+									<button type="button" class="speelknop" :class="{ 'speelknop--stop': $store.timer.isOp(<?php echo esc_attr( $nr ); ?>) }"
+										@click.prevent.stop="$store.timer.wissel(<?php echo esc_attr( $nr ); ?>)"
+										:aria-label="$store.timer.isOp(<?php echo esc_attr( $nr ); ?>) ? 'Timer stoppen' : 'Timer starten op <?php echo esc_attr( $c['nummer'] ); ?>'">
+										<span x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"><?php echo mrw_icoon( 'afspelen' ); // phpcs:ignore ?></span>
+										<span x-show="$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)" x-cloak><?php echo mrw_icoon( 'stop' ); // phpcs:ignore ?></span>
+									</button>
+								</div>
 							</li>
 						<?php endforeach; ?>
 					</ul>

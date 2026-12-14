@@ -492,6 +492,36 @@ Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de 
 - Lijstweergave (T13), "Kaart toevoegen" en de knop Nieuw (T11), Meer filters, zoeken in de zijbalk, meldingenbel.
 - Het bord ververst niet vanzelf; herladen toont wijzigingen van collega's.
 
+### Live-controle — 14 december 2026 (versie 0.5.0)
+
+Versie 0.5.0 actief (plugin en thema), SortableJS wordt geserveerd. Testticket T-1001 heeft de hele route doorlopen: aangemaakt, bericht klant, interne notitie, bericht naar klant, toegewezen, statussen Nieuw → Ingepland → Bezig → Wacht op klant → Opgelost, prioriteit P3, `gesloten_op` gezet.
+
+### Sprint 1D — Timer, T10 Timer stoppen, T7 Uren (versie 0.6.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Timer | ✅ Eén lopende timer per persoon (uniek in de database, niet alleen in de code). De starttijd staat op de server, dus herladen, een ander tabblad of een andere computer laat de klok gewoon doorlopen. Kop van elk teamscherm: kaart + klok + stopknop, of "Geen timer actief" | `Services/Timer.php`, `GET /timer`, `POST /timer/start`, `partials/teamtimer.php` |
+| Op het bord | ✅ Onder elke kaart: wie, totaal geschreven tijd of de lopende klok, afspeel-/stopknop. Een timer starten terwijl er al een loopt opent eerst T10 voor de lopende kaart; na opslaan start de nieuwe | `partials/teambord.php`, `Alpine.store('timer')` |
+| T10 Timer stoppen | ✅ Tijd aanpasbaar (h:mm, met van – tot), "Wat heb je gedaan?" verplicht (Enter = opslaan, Esc = annuleren), Factureerbaar met voorstel en uitleg, kaart verplaatsen naar een andere kolom | `partials/timerstop.php`, `POST /timer/stop` |
+| Factureerbaar-voorstel | ✅ Interne kaart → niet; klant zonder contracturen → wel; binnen het contracttegoed van deze maand → niet ("binnen contracttegoed (0:28 / 2:00 gebruikt)"); daarbuiten → wel. Altijd zelf om te zetten | `Timer::voorstel()` |
+| T3 | ✅ Timerblok (loopt sinds / totaal op kaart / Start of Stop), "Tijd handmatig toevoegen", tab Tijd met alle regels | `templates/team-kaart.php` |
+| T7 Uren | ✅ Weeknavigatie, vier tellers (deze week van doel, factureerbaar %, contracturen, vandaag), dagtabs met totaal, regels met tijden, kaart, omschrijving en schakelaar Factureerbaar. Toevoegen en aanpassen in de regel zelf (kaart, datum, van, tot óf duur, omschrijving). Gefactureerde regels zitten op slot (behalve voor beheer) | `partials/teamuren.php`, `partials/urenvorm.php`, `Services/Uren.php`, `/tijdregels` |
+| CSV-export | ✅ Per week, Excel-vriendelijk (BOM, puntkomma, decimale komma), lopende timers niet mee, cellen die met = + - @ beginnen worden onschadelijk gemaakt | `Uren::csv()` |
+| Lange timer | ✅ Loopt een timer langer dan 4 uur, dan één mail "Loopt je timer nog terecht?" | `Timer::controleer_lange()`, `templates/emails/timer-lang.php` |
+| Logboek | ✅ "schreef 0:45 tijd", "paste een tijdregel aan", "verwijderde een tijdregel" | `TeamKaart::ACTIES` |
+
+**Afwijkingen van het plan**
+- De controle op lange timers draait elk uur (met de bestaande opruimtaak), niet elke 5 minuten.
+- De teller Vandaag toont "van 8:00" (weekdoel ÷ 5) in plaats van "ingepland": er is nog geen planning.
+- Tijd hoort altijd bij een kaart. Intern overleg schrijf je op een interne kaart; tijd zonder kaart komt niet in de export.
+- Uren op mobiel (T12) volgt met Mijn werk; T7 werkt wel op 390 breed.
+
+**Getest:** 78 PHPUnit-tests (700 controles). Nieuw (`TijdTest`): klant 403 en uitgelogd 401; starten, stoppen en verplaatsen naar Opgelost; tweede timer geeft 409, ook rechtstreeks in de database; factureerbaar volgens contract; handmatig schrijven, corrigeren, weekoverzicht; een collega krijgt 404; gefactureerd zit op slot, beheer mag verwijderen; CSV zonder formule-injectie en zonder lopende timer; lange-timermail één keer. Playwright als teamlid op 1440 en 390 breed: timer starten vanaf het bord, klok in de kop, tweede kaart → T10 voor de lopende kaart → opslaan start de tweede, lege omschrijving geeft een melding, stoppen vanuit T3 met verplaatsen naar Bezig, logboek, T7 toevoegen/valideren/aanpassen/schakelaar, CSV-download; geen horizontale scroll, geen onverwachte JS-fouten.
+
+**Later (bewust nog niet)**
+- Lijstweergave (T13), Mijn werk (T6/T12), snelmenu Nieuw (T11), beheer (1F).
+- Facturen markeren (`gefactureerd_op`) gebeurt nog niet vanuit het portaal.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

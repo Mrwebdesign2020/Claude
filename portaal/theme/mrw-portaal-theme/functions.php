@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MRW_THEMA_VERSIE = '0.5.0';
+const MRW_THEMA_VERSIE = '0.6.0';
 
 add_action(
 	'after_setup_theme',
@@ -63,14 +63,16 @@ add_action(
 			$afh[] = 'sortable';
 		}
 		wp_enqueue_script( 'alpine', "$uri/js/alpine.min.js", $afh, null, array( 'strategy' => 'defer', 'in_footer' => true ) );
-		wp_localize_script(
-			'mrw-app',
-			'MRW',
-			array(
-				'api'   => esc_url_raw( rest_url( 'mrw/v1/' ) ),
-				'nonce' => wp_create_nonce( 'wp_rest' ),
-			)
+		$mrw = array(
+			'api'   => esc_url_raw( rest_url( 'mrw/v1/' ) ),
+			'nonce' => wp_create_nonce( 'wp_rest' ),
 		);
+		if ( mrw_is_team_scherm() && class_exists( '\MrwPortaal\Services\Timer' ) ) {
+			// De timer loopt lokaal verder vanaf de servertijd (1D); de kolommen zijn voor "Kaart verplaatsen naar" in T10.
+			$mrw['timer']    = \MrwPortaal\Services\Timer::weergave( \MrwPortaal\Services\Timer::loopt( get_current_user_id() ) );
+			$mrw['kolommen'] = \MrwPortaal\Services\Bord::kolommen( 'support' );
+		}
+		wp_localize_script( 'mrw-app', 'MRW', $mrw );
 	}
 );
 

@@ -46,7 +46,8 @@ final class Bord {
 			$wpdb->prepare(
 				"SELECT k.id, k.nummer, k.titel, k.kolom_id, k.volgorde, k.prioriteit, k.deadline, k.gesloten_op, kl.naam AS klant,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'bijlagen' ) . " a WHERE a.kaart_id = k.id) AS bijlagen,
-					(SELECT COUNT(*) FROM " . Schema::tabel( 'berichten' ) . " m WHERE m.kaart_id = k.id) AS berichten
+					(SELECT COUNT(*) FROM " . Schema::tabel( 'berichten' ) . " m WHERE m.kaart_id = k.id) AS berichten,
+					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten
 				FROM $k k LEFT JOIN " . Schema::tabel( 'klanten' ) . " kl ON kl.id = k.klant_id
 				WHERE k.bord_id = %d AND (k.gesloten_op IS NULL OR k.gesloten_op >= %s)
 				ORDER BY k.volgorde, k.id",
@@ -92,6 +93,13 @@ final class Bord {
 		);
 	}
 
+	/** Kolommen van een bord, voor keuzelijsten (T10). @return array<int, array{sleutel:string, naam:string}> */
+	public static function kolommen( string $bord = 'support' ): array {
+		global $wpdb;
+		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT c.sleutel, c.naam FROM ' . Schema::tabel( 'kolommen' ) . ' c JOIN ' . Schema::tabel( 'borden' ) . ' b ON b.id = c.bord_id WHERE b.sleutel = %s ORDER BY c.volgorde', $bord ) );
+		return array_map( static fn( $c ) => array( 'sleutel' => $c->sleutel, 'naam' => $c->naam ), $rijen );
+	}
+
 	/** @param array<int, array<string,mixed>> $wie */
 	private static function kaart( object $r, array $wie ): array {
 		return array(
@@ -103,6 +111,8 @@ final class Bord {
 			'bijlagen'   => (int) $r->bijlagen,
 			'berichten'  => (int) $r->berichten,
 			'toegewezen' => $wie,
+			'minuten'    => (int) $r->minuten,
+			'tijd'       => Uren::duur( (int) $r->minuten ),
 			'url'        => home_url( '/team/support/' . $r->nummer ),
 		);
 	}

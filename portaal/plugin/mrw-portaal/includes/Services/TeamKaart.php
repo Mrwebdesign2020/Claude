@@ -29,6 +29,9 @@ final class TeamKaart {
 		'prioriteit_gewijzigd' => 'zette de prioriteit op %s',
 		'deadline_gewijzigd'   => 'zette de deadline op %s',
 		'toegewezen'           => 'wijzigde wie eraan werkt',
+		'tijd_geschreven'      => 'schreef %s tijd',
+		'tijd_gewijzigd'       => 'paste een tijdregel aan (%s)',
+		'tijd_verwijderd'      => 'verwijderde een tijdregel (%s)',
 	);
 
 	public static function kaart( \WP_User $user, string $nummer ): ?object {
@@ -72,6 +75,12 @@ final class TeamKaart {
 			'gesprek'    => self::gesprek( $user, $kaart, $bijlagen ),
 			'bestanden'  => $bijlagen,
 			'logboek'    => self::logboek( (int) $kaart->id, $kolommen ),
+			'tijd'       => Uren::op_kaart( $user, (int) $kaart->id ),
+			'totaal'     => Uren::duur( Uren::totaal_op_kaart( (int) $kaart->id ) ),
+			'timer'      => ( static function () use ( $user, $kaart ) {
+				$t = Timer::loopt( $user->ID );
+				return $t && (int) $t->kaart_id === (int) $kaart->id ? Timer::weergave( $t ) : null;
+			} )(),
 			'open'       => ! $kaart->gesloten_op,
 		);
 	}
@@ -133,6 +142,7 @@ final class TeamKaart {
 				'status_gewijzigd'     => self::naam_van( $kolommen, (string) ( $data['naar'] ?? '' ) ),
 				'prioriteit_gewijzigd' => (string) ( $data['naar'] ?: 'geen' ),
 				'deadline_gewijzigd'   => $data['naar'] ? Tijd::datum( (string) $data['naar'] ) : 'geen',
+				'tijd_geschreven', 'tijd_gewijzigd', 'tijd_verwijderd' => Uren::duur( (int) ( $data['minuten'] ?? 0 ) ),
 				default                => '',
 			};
 			$u     = $r->user_id ? get_userdata( (int) $r->user_id ) : null;

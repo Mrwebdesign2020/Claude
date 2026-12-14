@@ -108,10 +108,28 @@ get_template_part( 'partials/kop' );
 			</div>
 		</dl>
 
+		<?php $nr = esc_attr( wp_json_encode( $k['nummer'] ) ); ?>
+		<section class="kaarttimer" :class="{ 'kaarttimer--loopt': $store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>) }" aria-label="Timer">
+			<div class="kaarttimer__links">
+				<p class="kaarttimer__stand">
+					<span class="toptimer__stip" aria-hidden="true" x-show="$store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>)"></span>
+					<span x-text="$store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>) ? 'Timer loopt · sinds ' + $store.timer.actief.start_uur : 'Geen timer op deze kaart'"></span>
+				</p>
+				<p class="kaarttimer__klok" role="timer" x-text="$store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>) ? $store.timer.klok : '0:00:00'"></p>
+			</div>
+			<p class="kaarttimer__totaal"><span>Totaal op kaart</span><strong><?php echo esc_html( $k['totaal'] ); ?> u</strong></p>
+			<button type="button" class="kaarttimer__knop" @click="$store.timer.wissel(<?php echo $nr; // phpcs:ignore ?>)">
+				<span x-show="!$store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>)"><?php echo mrw_icoon( 'afspelen' ); // phpcs:ignore ?> Start</span>
+				<span x-show="$store.timer.isOp(<?php echo $nr; // phpcs:ignore ?>)" x-cloak><?php echo mrw_icoon( 'stop' ); // phpcs:ignore ?> Stop</span>
+			</button>
+		</section>
+		<a class="kaarttimer__hand" href="<?php echo esc_url( add_query_arg( 'nieuw', $k['nummer'], home_url( '/team/uren' ) ) ); ?>"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Tijd handmatig toevoegen</a>
+
 		<div class="tabs" role="tablist" aria-label="Onderdelen">
 			<?php
 			$tabs = array(
 				'gesprek'   => array( 'Gesprek', $berichten ),
+				'tijd'      => array( 'Tijd', count( $k['tijd'] ) ),
 				'bestanden' => array( 'Bestanden', count( $k['bestanden'] ) ),
 				'logboek'   => array( 'Logboek', null ),
 			);
@@ -162,6 +180,23 @@ get_template_part( 'partials/kop' );
 			<?php endforeach; ?>
 			<?php if ( ! $k['gesprek'] ) : ?>
 				<p class="secundair">Nog geen berichten.</p>
+			<?php endif; ?>
+		</div>
+
+		<div id="vak-tijd" role="tabpanel" aria-labelledby="tab-tijd" x-show="tab === 'tijd'" x-cloak>
+			<?php if ( $k['tijd'] ) : ?>
+				<ul class="kaarttijd" role="list">
+					<?php foreach ( $k['tijd'] as $r ) : ?>
+						<li>
+							<span class="avatar avatar--klein avatar--team" title="<?php echo esc_attr( $r['wie'] ); ?>"><?php echo esc_html( $r['initialen'] ); ?></span>
+							<span class="kaarttijd__wanneer"><?php echo esc_html( $r['datum'] . ' · ' . $r['van'] . ( $r['tot'] ? ' – ' . $r['tot'] : ' – …' ) ); ?></span>
+							<span class="kaarttijd__wat"><?php echo esc_html( $r['loopt'] ? 'Timer loopt nog' : $r['omschrijving'] ); ?></span>
+							<span class="kaarttijd__duur"><?php echo esc_html( $r['duur'] ); ?><?php echo $r['factureerbaar'] || $r['loopt'] ? '' : ' <small>contract</small>'; // phpcs:ignore ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php else : ?>
+				<p class="secundair">Nog geen tijd op deze kaart. Start de timer of voeg tijd handmatig toe.</p>
 			<?php endif; ?>
 		</div>
 
