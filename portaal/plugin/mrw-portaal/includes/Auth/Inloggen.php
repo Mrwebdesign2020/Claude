@@ -127,6 +127,9 @@ final class Inloggen {
 		set_transient( $sleutel, $aantal + 1, 15 * MINUTE_IN_SECONDS );
 
 		$user = wp_authenticate( $email, $wachtwoord );
+		if ( ! is_wp_error( $user ) && in_array( Roles::BRIEFING, (array) $user->roles, true ) ) {
+			$user = new \WP_Error( 'mrw_briefing' ); // Het briefing-account logt alleen in met een applicatiewachtwoord (PLAN.md §4).
+		}
 		if ( is_wp_error( $user ) ) {
 			return new \WP_Error( 'mrw_inloggen_mislukt', 'E-mailadres of wachtwoord klopt niet.', array( 'status' => 401 ) );
 		}

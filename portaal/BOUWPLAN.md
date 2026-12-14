@@ -642,6 +642,22 @@ Alleen voor beheerders (`mrw_beheer`): `/team/instellingen/{tab}`, ook via je na
 
 **Getest:** 107 PHPUnit-tests (961 controles). Nieuw: `InstellingenTest` (alleen beheer, standaard klantmail, kolom toevoegen met unieke sleutel, hernoemen, klantmail vraagt een label, systeemkolom en kolom met kaarten niet weg, volgorde met eindkolom achteraan, statusmail volgt de kolom en stap "In behandeling", contract valideren/bewaren/bijwerken/beëindigen, uren zichtbaar, rollen met eigen account en WordPress-beheerder buiten schot, teamlid uitnodigen met wachtwoordlink, toegang intrekken, e-mailopties en afzendernaam, 2FA niet aan zonder plugin, sessies tellen en uitloggen). Playwright op 1440 en iPhone 13: kolom toevoegen, hernoemen, label en mail, omhoog en slepen (blijft na herladen), verwijderen; contract met fout en opslaan; uren zichtbaar; teamlid uitnodigen, rol wijzigen, intrekken; e-mailinstellingen; tweede apparaat uitloggen; alle tabs zonder horizontale scroll, alleen verwachte 4xx. K4, T2, T10, T11, T13, T16, K8/T8 en de klantflow opnieuw gedraaid.
 
+### Live-controle — 14 december 2026 (versie 0.11.0)
+
+Versie 0.11.0 actief; database-versie 2, `mail_klant` staat aan voor "Wacht op klant" en "Opgelost".
+
+### Fase 2 — API voor de ochtendbriefing (versie 0.12.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| `GET /briefing/context` | ✅ Eén aanroep: open tickets (velden, omschrijving en laatste 5 berichten ingekort, van klant of team, uren, contract met reactietijd en prioriteitsgewicht, dagen open/wachtend/stil, AI-voorstel), projecten (begroot, besteed %), leads, lopende timers (ook "liep vannacht door"), uren van gisteren per persoon, het beoordelingskader en de vorige run. 150 kaarten < 2 s | `Services/Briefing.php`, `Api/BriefingController.php` |
+| `PUT /kaarten/{nummer}/beoordeling` | ✅ Schrijft alleen `ai_prioriteit`, `ai_toelichting`, `ai_beoordeeld_op`; logboekregel `ai_voorstel` | |
+| `POST /briefings` | ✅ Eén per datum (opnieuw draaien overschrijft), samenvatting met alleen tellers, optioneel mailen (E4) naar alle beheerders | `emails/briefing.php` |
+| `POST /kaarten/{nummer}/prioriteit-overnemen` | ✅ Team: prioriteit = voorstel, logboek `prioriteit_gezet` met bron briefing | |
+| Briefing-account | ✅ Rol `mrw_briefing`; werkt met een applicatiewachtwoord; kan via het inlogscherm niet inloggen; elke schrijfactie buiten beoordeling/briefing geeft 403 (test) | `Auth/Inloggen.php` |
+
+**Getest:** 115 PHPUnit-tests. Nieuw: `BriefingTest`. Lokaal ook via HTTP met een applicatiewachtwoord: context 200, `POST /kaarten` 403.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
