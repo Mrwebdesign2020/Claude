@@ -23,6 +23,10 @@ final class WhiteLabel {
 		add_filter( 'rest_pre_dispatch', array( self::class, 'beperk_rest' ), 10, 3 );
 		add_filter( 'rest_index', array( self::class, 'lege_rest_index' ) );
 
+		// Sporen die de webserver zelf serveert: weghalen, ook na een core-update.
+		add_action( '_core_updated_successfully', array( self::class, 'verwijder_core_bestanden' ) );
+		add_action( 'mrw_portaal_opruimen', array( self::class, 'herstel_assets_alias' ) );
+
 		// HTML-head.
 		remove_action( 'wp_head', 'wp_generator' );
 		remove_action( 'wp_head', 'rsd_link' );
@@ -111,9 +115,44 @@ final class WhiteLabel {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/misc.php';
 		flush_rewrite_rules( true );
-		$bestand = get_home_path() . '.htaccess';
-		$staat   = is_readable( $bestand ) && str_contains( (string) file_get_contents( $bestand ), self::HTACCESS_MARKER ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		update_option( 'mrw_assets_alias', $staat ? 1 : 0, true );
+		self::controleer_assets_alias();
+	}
+
+	/**
+	 * Werkt /assets/ echt? Gecontroleerd met een verzoek naar de site zelf, niet door .htaccess te lezen:
+	 * op SiteGround gaf het bestand lezen een vals "nee" terwijl de regel werkte (controle 0.1.1).
+	 */
+	public static function controleer_assets_alias(): bool {
+		$antwoord = wp_remote_head(
+			home_url( '/assets/css/tokens.css' ),
+			array( 'timeout' => 5, 'redirection' => 0, 'sslverify' => false )
+		);
+		$type = (string) wp_remote_retrieve_header( $antwoord, 'content-type' );
+		$werkt = 200 === (int) wp_remote_retrieve_response_code( $antwoord ) && str_contains( $type, 'css' );
+		update_option( 'mrw_assets_alias', $werkt ? 1 : 0, true );
+		set_transient( 'mrw_assets_gecontroleerd', 1, DAY_IN_SECONDS );
+		return $werkt;
+	}
+
+	/** Staat de alias uit, probeer het eens per dag opnieuw (bijv. na een hostingwijziging). */
+	public static function herstel_assets_alias(): void {
+		if ( get_option( 'mrw_assets_alias' ) || get_transient( 'mrw_assets_gecontroleerd' ) ) {
+			return;
+		}
+		self::controleer_assets_alias();
+	}
+
+	/**
+	 * readme.html en license.txt verraden WordPress. Op SiteGround serveert nginx ze vóór .htaccess,
+	 * dus een rewrite-regel helpt niet: weghalen. Een core-update zet ze terug, daarom ook na elke update.
+	 */
+	public static function verwijder_core_bestanden(): void {
+		foreach ( array( 'readme.html', 'license.txt', 'wp-config-sample.php' ) as $bestand ) {
+			$pad = ABSPATH . $bestand;
+			if ( is_file( $pad ) && is_writable( $pad ) ) {
+				wp_delete_file( $pad );
+			}
+		}
 	}
 
 	/** @param string[] $klassen */

@@ -60,6 +60,8 @@ final class Plugin {
 		Install\Roles::installeer();
 		Install\Activator::standaard_borden();
 		WhiteLabel\WhiteLabel::schrijf_htaccess();
+		WhiteLabel\WhiteLabel::verwijder_core_bestanden();
+		Services\Bestanden::bereid_opslag_voor();
 		update_option( 'mrw_portaal_code_versie', MRW_PORTAAL_VERSIE, true );
 	}
 

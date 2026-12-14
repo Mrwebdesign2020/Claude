@@ -384,6 +384,37 @@ Plugin en thema actief, 18 tabellen aangemaakt (prefix `msd_`), 3 borden met 5/7
 
 Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de WordPress-administrator ook "ticket indienen". De rollentest ving dit; de live site had het probleem nog niet.
 
+### Live-controle — 14 december 2026 (versie 0.1.1)
+
+| Controle | Uitkomst |
+|---|---|
+| HTML van `/inloggen` | ✅ `lang="nl"`, `body class="mrw scherm-inloggen"`, geen `global-styles` |
+| Rollen en versie | ✅ `mrw_portaal_code_versie` = 0.1.1, rollen bijgewerkt |
+| `/assets/css/tokens.css` | ✅ 200 `text/css`: de regel in .htaccess werkt |
+| Asset-URL's in de HTML | ❌ nog via `wp-content/themes/…`: de controle las .htaccess en zei ten onrechte "nee" → **0.2.0** controleert met een echt verzoek naar `/assets/` en probeert het dagelijks opnieuw |
+| `/readme.html` | ❌ nog 200: SiteGround-nginx serveert statische bestanden vóór .htaccess → **0.2.0** verwijdert `readme.html`, `license.txt` en `wp-config-sample.php`, ook na elke core-update |
+
+### Sprint 1B — K3, K4, K6, E1 (versie 0.2.0)
+
+| Scherm | Stand | Waar |
+|---|---|---|
+| K3 Overzicht | ✅ Begroeting, vier starttegels (openen K4 met het type al gekozen), "Wacht op jou" alleen als er iets wacht, lopende tickets met klantlabel en "laatst bijgewerkt", projectfasen als er een zichtbaar project is, contract + websites + spoednummer | `templates/portaal.php`, `Services/Overzicht.php`, `GET /portaal/overzicht` |
+| K4 Nieuw ticket | ✅ Typekeuze, velden per type uit PLAN.md §7, slepen/plakken (Ctrl+V)/kiezen met voortgang per bestand, controle vóór upload (soort, 25 MB), browser en schermgrootte automatisch mee, concept blijft bewaard bij herladen, bevestiging zonder termijn | `templates/portaal-nieuw.php`, `Services/Tickets.php`, `POST /tickets` |
+| K6 Mobiel | ✅ Zelfde template: terugpijl + titel in de kop, 2×2 typeknoppen, één kolom, vaste verstuurknop onderin, knop "Maak een foto" op touchscreens | `portaal.css` |
+| Bijlagen | ✅ Privé-opslag met willekeurige bestandsnaam; MIME op de inhoud (finfo), Office-bestanden moeten echt Office zijn; SVG, uitvoerbare bestanden en vermomde bestanden geweigerd; concepten die na 24 uur niet aan een ticket hangen worden opgeruimd | `Services/Bestanden.php`, `Api/BijlageController.php` |
+| E1 + teammelding | ✅ Samenvatting voor de klant zonder termijn; het team krijgt elk nieuw ticket, "alles ligt stil" met onderwerp `STORING – …`. Eén vast adres kan via de optie `mrw_portaal_team_melding` | `templates/emails/ticket-ontvangen.php`, `team-nieuw-ticket.php` |
+| Klant aanmaken | ✅ `wp mrw klant --naam=… --email=… --domein=… --contract=…` (tot het Klanten-scherm er is) | `Cli/Commands.php` |
+
+**Getest:** 50 PHPUnit-tests (492 controles). Nieuw: ticket per type (verplichte velden, ongeldige keuzes, website van een andere klant, alleen eigen conceptbijlagen koppelen, mails), uploads (png ok; svg, svg-als-png, exe, php-als-jpg, nep-docx en 26 MB geweigerd; concept alleen voor de uploader) en het overzicht (alleen eigen open tickets, geen enkele verboden sleutel zoals `prioriteit`, `ai_*`, `reactietijd_uren`, interne berichten of uren). Playwright: K3 → tegel → K4 storing invullen met screenshot → bevestiging T-1053 met 2 klikken na het invullen (last kiezen, versturen); svg en 26 MB geweigerd vóór upload; mobiel een vraag indienen zonder titel.
+
+**Bewuste afwijkingen**
+- Uploaden gaat via `POST /bijlagen` (concept, nog zonder kaart) in plaats van `/kaarten/concept/bijlagen`; bij het indienen worden alleen eigen concepten gekoppeld.
+- Eén website: geen keuzelijst (PLAN.md), dus "Op welke pagina?" staat dan over de hele breedte.
+- Op mobiel vraagt het formulier geen titel (zoals K6); de server maakt er een van de eerste zin. Op de computer blijft de titel verplicht.
+- In de kop van K4 staat geen "Nieuw ticket"-knop: één gevulde knop per scherm.
+- Het contractblok op K3 zegt "Je site valt onder je onderhoudscontract" in plaats van "up-to-date en veilig · laatste update": die gegevens hebben we nog niet, en we beloven niets wat we niet meten.
+- Statuslabels komen uit `kolommen.klant_label` ("In behandeling" waar Figma "Bezig" toont).
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
@@ -396,3 +427,4 @@ WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen
 6. SiteGround Security: de eigen "Custom login URL" uit laten (het portaal heeft `/inloggen`). SiteGround Speed Optimizer: `/portaal`, `/team`, `/inloggen` en `/api` uitsluiten van de cache.
 7. SMTP instellen (bijv. Postmark) met SPF/DKIM/DMARC voor `mrwebdesign.nl`, anders komen de inloglinks in de spam.
 8. Eerste teamaccount: je eigen WordPress-beheerder heeft automatisch alle portaalrechten.
+9. Eerste klant: `wp mrw klant --naam="…" --email=… --domein=… --contract="…"`. Een vast adres voor teammeldingen: optie `mrw_portaal_team_melding`.

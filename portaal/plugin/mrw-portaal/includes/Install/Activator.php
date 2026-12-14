@@ -57,6 +57,7 @@ final class Activator {
 		\MrwPortaal\Plugin::registreer_routes();
 		\MrwPortaal\WhiteLabel\WhiteLabel::oude_rest_route();
 		\MrwPortaal\WhiteLabel\WhiteLabel::schrijf_htaccess();
+		\MrwPortaal\WhiteLabel\WhiteLabel::verwijder_core_bestanden();
 		update_option( 'mrw_portaal_code_versie', MRW_PORTAAL_VERSIE, true );
 	}
 

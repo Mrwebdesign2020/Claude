@@ -11,5 +11,7 @@ if ( ! $wp || ! is_file( $wp . '/wp-load.php' ) ) {
 $_SERVER['HTTP_HOST']   = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $_SERVER['REQUEST_URI'] = '/';
 define( 'WP_USE_THEMES', false );
+define( 'MRW_PORTAAL_TESTS', true );
 require $wp . '/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
 require __DIR__ . '/TestCase.php';

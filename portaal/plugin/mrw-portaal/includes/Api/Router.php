@@ -17,11 +17,15 @@ final class Router {
 	public const CONTROLLERS = array(
 		AuthController::class,
 		IkController::class,
+		PortaalController::class,
+		TicketController::class,
+		BijlageController::class,
 	);
 
 	public static function registreer(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_filter( 'rest_request_after_callbacks', array( self::class, 'foutformaat' ), 10, 3 );
+		add_action( 'mrw_portaal_opruimen', array( BijlageController::class, 'ruim_concepten_op' ) );
 	}
 
 	public static function routes(): void {
@@ -45,7 +49,7 @@ final class Router {
 		$code   = (string) $antwoord->get_error_code();
 		$data   = (array) $antwoord->get_error_data();
 		$status = (int) ( $data['status'] ?? 500 );
-		$velden = array();
+		$velden = is_array( $data['velden'] ?? null ) ? $data['velden'] : array();
 		if ( in_array( $code, array( 'rest_invalid_param', 'rest_missing_callback_param' ), true ) ) {
 			foreach ( (array) ( $data['params'] ?? array() ) as $veld => $melding ) {
 				if ( is_int( $veld ) ) {
@@ -60,6 +64,8 @@ final class Router {
 			401 => 'Je bent niet (meer) ingelogd.',
 			403 => 'Dit mag je niet doen.',
 			404 => 'Niet gevonden.',
+			413 => 'Dit bestand is groter dan 25 MB. Maak het kleiner of stuur een link.',
+			429 => 'Even rustig aan. Probeer het over een paar minuten opnieuw.',
 			500 => 'Er ging iets mis. Probeer het opnieuw.',
 		);
 		$bericht = str_starts_with( $code, 'rest_' ) ? ( $standaard[ $status ] ?? $standaard[500] ) : $antwoord->get_error_message();

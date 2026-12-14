@@ -57,4 +57,42 @@ final class Commands {
 		$telling = ( new Seeder() )->ontwerp();
 		\WP_CLI::success( sprintf( 'Seed klaar: %d klanten, %d gebruikers, %d kaarten.', $telling['klanten'], $telling['gebruikers'], $telling['kaarten'] ) );
 	}
+
+	/**
+	 * Maakt een klant met website, contract en contactpersoon. De contactpersoon logt in met een link per mail.
+	 *
+	 * ## OPTIONS
+	 *
+	 * --naam=<naam>
+	 * : Bedrijfsnaam.
+	 *
+	 * --email=<email>
+	 * : E-mailadres van de contactpersoon.
+	 *
+	 * [--voornaam=<voornaam>]
+	 * : Voornaam van de contactpersoon.
+	 *
+	 * [--achternaam=<achternaam>]
+	 * : Achternaam van de contactpersoon.
+	 *
+	 * [--domein=<domein>]
+	 * : Bijvoorbeeld bakkerijjansen.nl.
+	 *
+	 * [--contract=<contract>]
+	 * : Bijvoorbeeld "Onderhoud Plus".
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp mrw klant --naam="Bakkerij Jansen" --email=marieke@example.nl --voornaam=Marieke --achternaam=Jansen --domein=bakkerijjansen.nl --contract="Onderhoud Plus"
+	 *
+	 * @param string[]             $args
+	 * @param array<string,string> $opties
+	 */
+	public function klant( array $args, array $opties ): void {
+		$res = KlantRepository::maak_compleet( $opties );
+		if ( is_wp_error( $res ) ) {
+			\WP_CLI::error( $res->get_error_message() );
+		}
+		\WP_CLI::success( sprintf( 'Klant %d aangemaakt, contactpersoon %d kan inloggen op %s', $res['klant_id'], $res['user_id'], home_url( '/inloggen' ) ) );
+	}
 }
