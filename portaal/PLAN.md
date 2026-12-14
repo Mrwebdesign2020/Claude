@@ -1,7 +1,9 @@
 # Mr. Webdesign Portaal — Plan
 
-> Klantportaal, supporttickets, projectbord, leads en tijdregistratie in één eigen WordPress-omgeving op `support.mrwebdesign.nl`.
+> Klantportaal, supporttickets, projectbord, leads en tijdregistratie in één eigen WordPress-omgeving op `portaal.mrwebdesign.nl`.
 > Status: **concept v1** — 14 december 2026
+>
+> **Bouwplan:** [BOUWPLAN.md](BOUWPLAN.md) — per ontworpen scherm de route, rol, componenten, endpoints en tabellen, met bouwvolgorde, acceptatiecriteria en planning.
 >
 > **Ontwerp:** [Figma — Mr. Webdesign Portaal, ontwerp v3](https://www.figma.com/design/AOBsY1qtBCKRPCobAWUzzg) — 16 teamschermen (o.a. lijstweergave, klantenlijst, lead omzetten, instellingen), 9 klantschermen (o.a. mijn tickets, gegevens), 3 mobiel (o.a. ticket bekijken), 4 e-mails (ticket ontvangen, reactie, inloglink, ochtendbriefing), stijlgids en navigatiekaart (max. 3 klikken). Huisstijl overgenomen van mrwebdesign.nl: petrol `#0D3B3B`, crème `#F5F3EB`, lime `#E7EFB1`, roest `#C94A28`; Neue Montreal (koppen), Manrope (tekst), Libre Baskerville cursief (accent). Ontwerpregels: roest alleen voor de hoofdactie en P1, kleur hoort bij prioriteit (status is neutraal), alle tekst minimaal 4,5:1 contrast, labels zonder hoofdletters, geen reactietermijn beloven aan klanten.
 
@@ -52,7 +54,7 @@
 ## 3. Architectuur
 
 ```
-support.mrwebdesign.nl  (losse WordPress-installatie, geen multisite)
+portaal.mrwebdesign.nl  (losse WordPress-installatie, geen multisite)
 │
 ├── wp-content/plugins/mrw-portaal/      ← alle logica
 │   ├── mrw-portaal.php                   bootstrap, versiebeheer, activatie
@@ -322,7 +324,7 @@ Alleen voor beheerders, voor plugin-instellingen, updates en noodherstel. Niet n
 ## 11. Leads uit het scanformulier
 
 ```
-Website (scanformulier)  ──POST + HMAC──>  support.mrwebdesign.nl/api/mrw/v1/leads/inbound
+Website (scanformulier)  ──POST + HMAC──>  portaal.mrwebdesign.nl/api/mrw/v1/leads/inbound
                                              │
                                              ├─ handtekening controleren (gedeeld geheim)
                                              ├─ ruwe payload opslaan in mrw_lead_inzendingen
@@ -343,7 +345,7 @@ Website (scanformulier)  ──POST + HMAC──>  support.mrwebdesign.nl/api/mr
 4. De briefing wordt opgeslagen in `mrw_briefings` (zichtbaar op `/team/briefing`) en per e-mail verstuurd.
 5. **Het team beslist.** De definitieve `prioriteit` verandert alleen als iemand op "overnemen" klikt of de prioriteit zelf aanpast.
 
-**Benodigd bij de inrichting:** de host `support.mrwebdesign.nl` toegestaan in het netwerk van de cloud-omgeving, het applicatiewachtwoord als netwerkgeheim (nooit in de code of de repo), en een e-mailkanaal (Gmail-connector of de mailfunctie van het portaal zelf).
+**Benodigd bij de inrichting:** de host `portaal.mrwebdesign.nl` toegestaan in het netwerk van de cloud-omgeving, het applicatiewachtwoord als netwerkgeheim (nooit in de code of de repo), en een e-mailkanaal (Gmail-connector of de mailfunctie van het portaal zelf).
 
 ### Beoordelingskader
 

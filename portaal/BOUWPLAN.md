@@ -1,0 +1,338 @@
+# Mr. Webdesign Portaal — Bouwplan
+
+> Hoe we het portaal op `portaal.mrwebdesign.nl` bouwen, uitgaande van de ontworpen schermen.
+> Status: **v1** — 14 december 2026 · hoort bij [PLAN.md](PLAN.md) (wat en waarom). Dit document beschrijft **hoe en in welke volgorde**.
+> Ontwerp: [Figma — ontwerp v3](https://www.figma.com/design/AOBsY1qtBCKRPCobAWUzzg). Schermcodes (T1, K3, E2 …) komen overeen met de framenamen in Figma.
+
+---
+
+## Inhoud
+
+1. [Werkwijze](#1-werkwijze)
+2. [Schermen → bouwblokken (overzicht)](#2-schermen--bouwblokken-overzicht)
+3. [Fundament (sprint 0)](#3-fundament-sprint-0)
+4. [Designsystem in code](#4-designsystem-in-code)
+5. [Fase 1 — Klantportaal, support en timer](#5-fase-1--klantportaal-support-en-timer)
+6. [Fase 2 — Ochtendbriefing](#6-fase-2--ochtendbriefing)
+7. [Fase 3 — Projecten, klanten en rapportage](#7-fase-3--projecten-klanten-en-rapportage)
+8. [Fase 4 — Leads](#8-fase-4--leads)
+9. [Toestanden per scherm (leeg, laden, fout)](#9-toestanden-per-scherm-leeg-laden-fout)
+10. [Mobiel](#10-mobiel)
+11. [Testen en kwaliteit](#11-testen-en-kwaliteit)
+12. [Uitrol en omgevingen](#12-uitrol-en-omgevingen)
+13. [Planning en volgorde](#13-planning-en-volgorde)
+14. [Definition of done](#14-definition-of-done)
+
+---
+
+## 1. Werkwijze
+
+- **Per scherm bouwen, van onder naar boven.** Elk scherm heeft een schermkaart (§5–§8) met: route, rol, componenten, API, tabellen en acceptatiecriteria. Eerst de data en de API met tests, dan het scherm.
+- **Figma is de bron voor het uiterlijk, PLAN.md voor het gedrag.** Botsen ze, dan wint PLAN.md en passen we Figma aan.
+- **Voorbeelddata = de data uit het ontwerp.** De seeder (`wp mrw seed`) maakt exact de situatie uit Figma: maandag 14 december 2026, Supportbord met 10 open kaarten (T-1031 t/m T-1052), Bakkerij Jansen met 3 open tickets, P-0087 Kapsalon Noor, L-0311. Zo kun je elk gebouwd scherm direct naast het ontwerp leggen. Alle namen zijn verzonnen.
+- **Kleine stappen naar staging.** Elk scherm gaat afzonderlijk naar staging; productie pas aan het eind van een fase.
+
+## 2. Schermen → bouwblokken (overzicht)
+
+| Code | Scherm | Route | Rol | Fase | Belangrijkste endpoints | Tabellen |
+|---|---|---|---|:-:|---|---|
+| K1 | Inloggen | `/inloggen` | iedereen | 1 | `POST /auth/link`, `POST /auth/wachtwoord` | wp_users, `mrw_inlogtokens` |
+| K2 | Check je mail | `/inloggen/verstuurd` | iedereen | 1 | `POST /auth/code` | `mrw_inlogtokens` |
+| K3 | Overzicht | `/portaal` | klant | 1 (projectfase: 3) | `GET /portaal/overzicht` | kaarten, kolommen |
+| K4 | Nieuw ticket | `/portaal/nieuw` | klant | 1 | `POST /tickets`, `POST /kaarten/{id}/bijlagen` | kaarten, bijlagen, websites |
+| K5 | Ticket bekijken | `/portaal/tickets/{nummer}` | klant | 1 | `GET /kaarten/{id}`, `GET/POST /kaarten/{id}/berichten` | kaarten, berichten, bijlagen |
+| K6 | Mobiel nieuw ticket | = K4 | klant | 1 | = K4 | = K4 |
+| K7 | Mijn tickets | `/portaal/tickets` | klant | 1 | `GET /portaal/tickets?status=&q=` | kaarten |
+| K8 | Gegevens | `/portaal/gegevens` | klant | 1 | `GET/PATCH /portaal/gegevens`, `POST /portaal/collegas` | klant_contacten, klanten |
+| K9 | Mobiel ticket bekijken | = K5 | klant | 1 | = K5 | = K5 |
+| T1 | Ochtendbriefing | `/team/briefing` | team | 2 | `GET /briefings/vandaag`, `POST /kaarten/{id}/prioriteit-overnemen` | briefings, kaarten |
+| T2 | Supportbord | `/team/support` | team | 1 | `GET /kaarten?bord=support`, `POST /kaarten/{id}/verplaats` | kaarten, kolommen, toewijzingen |
+| T3 | Kaart geopend (zijpaneel) | `/team/support/{nummer}` | team | 1 (checklist: 3) | `GET/PATCH /kaarten/{id}`, berichten, bijlagen, `tijdregels`, `activiteit`, `checklist` | alle kaarttabellen |
+| T4 | Projectbord | `/team/projecten` | team | 3 | `GET /kaarten?bord=projecten` | kaarten, tijdregels |
+| T5 | Leadbord | `/team/leads` | team | 4 | `GET /kaarten?bord=leads` | kaarten, lead_inzendingen |
+| T6 | Mijn werk | `/team/mijn-werk` | team | 1 | `GET /kaarten?toegewezen=mij&open=1` | kaarten, toewijzingen |
+| T7 | Uren | `/team/uren` | team | 1 | `GET/POST/PATCH/DELETE /tijdregels` | tijdregels |
+| T8 | Rapportage | `/team/rapportage` | beheerder | 3 (basis-CSV: 1) | `GET /rapportage/uren`, `GET /rapportage/uren.csv` | tijdregels, contracten |
+| T9 | Klantdossier | `/team/klanten/{id}` | beheerder | 3 (basis: 1) | `GET/PATCH /klanten/{id}`, websites, contracten | klanten, websites, contracten |
+| T10 | Timer stoppen | modal, overal in `/team` | team | 1 | `POST /timer/stop` | tijdregels |
+| T11 | Snelmenu Nieuw (toets N) | overlay, overal in `/team` | team | 1 (lead/project: 3–4) | `POST /tickets`, `POST /kaarten` | kaarten |
+| T12 | Mobiel mijn werk + timer | = T6 | team | 1 | = T6 + `/timer` | = T6 |
+| T13 | Lijstweergave | `/team/support?weergave=lijst` | team | 1 | = T2 (+ sortering) | = T2 |
+| T14 | Lead omzetten | modal op T5 | team | 4 | `POST /kaarten/{id}/omzetten` | klanten, kaarten, klant_contacten |
+| T15 | Instellingen | `/team/instellingen/{tab}` | beheerder | 1 (deels), 2–4 | `/instellingen/*` | borden, kolommen, contracten, users, opties |
+| T16 | Klanten | `/team/klanten` | beheerder | 1 | `GET /klanten?q=` | klanten (+ aggregaten) |
+| E1 | Ticket ontvangen | e-mail | klant | 1 | — | — |
+| E2 | Reactie team | e-mail | klant | 1 | — | — |
+| E3 | Inloglink | e-mail | iedereen | 1 | — | — |
+| E4 | Ochtendbriefing | e-mail | team | 2 | — | — |
+
+**Nieuw ten opzichte van PLAN.md §13** (voortgekomen uit de schermen): `/auth/*`, `/portaal/*` (klantgerichte samenvattingen zonder interne velden), `/kaarten/{id}/prioriteit-overnemen` (T1), `/kaarten/{id}/checklist` en `/activiteit` (T3), `/klanten` (T16/T9), `/instellingen/*` (T15), `/rapportage/uren.csv` (T8). De tabel `mrw_inlogtokens` (hash van de token + 6-cijferige code, vervaltijd, gebruikt_op, ip) komt bij het datamodel.
+
+## 3. Fundament (sprint 0)
+
+Pas daarna zijn schermen zinvol te bouwen.
+
+| # | Taak | Klaar als |
+|---|---|---|
+| 0.1 | Hosting: productie + staging op EU-hosting, DNS `portaal.mrwebdesign.nl` en `staging.portaal.mrwebdesign.nl` (staging achter basic auth), SSL | Beide omgevingen tonen een lege WordPress over HTTPS |
+| 0.2 | Repo-indeling: `plugin/mrw-portaal`, `theme/mrw-portaal-theme`, `composer.json`, `.github/workflows/ci.yml`, lokaal via `wp-env` | `composer install && npm ci` en `wp-env start` werken |
+| 0.3 | `wp-config`: `DISALLOW_FILE_EDIT`, `DISABLE_WP_CRON`, debug uit, pad voor privé-opslag buiten de webroot; geheimen alleen via omgevingsvariabelen, nooit in Git | Config-check in CI slaagt; `.env` staat in `.gitignore` |
+| 0.4 | `Install/Schema.php` met alle tabellen uit PLAN.md §5 + `mrw_inlogtokens`; migratieversie in een optie | Activeren maakt alle tabellen; opnieuw activeren verandert niets |
+| 0.5 | `Install/Roles.php`: vier rollen + capabilities (`mrw_ticket_indienen`, `mrw_bord_bewerken`, `mrw_tijd_schrijven`, `mrw_beheer`, `mrw_beoordeling_schrijven`) | Unit test per rol op de rechtentabel uit PLAN.md §4 |
+| 0.6 | `Services/Rechten`: één plek die bepaalt of gebruiker X kaart/bericht/bijlage Y mag zien of wijzigen | Isolatietest klant A ↔ klant B is groen (zie §11) |
+| 0.7 | API-basis: prefix `/api`, namespace `mrw/v1`, gedeelde controller met nonce-check, rechten-check, foutformaat `{code, bericht, velden}` | Een testendpoint geeft 401/403/422 in het afgesproken formaat |
+| 0.8 | White-label (PLAN.md §16): routes `/inloggen`, doorsturen van `wp-login.php`/`wp-admin`, geen generator/emoji/RSD, standaardmails uit, `noindex`, eigen 403/404 | Scanner-check (§11) vindt geen WordPress-sporen in de HTML van K1, K3 en T2 |
+| 0.9 | Seeder `wp mrw seed --scenario=ontwerp` met de voorbeelddata uit Figma | Na seeden toont de database exact de aantallen uit T2 (10 open, chips 10/2/5) |
+| 0.10 | Mail: SMTP-dienst met SPF/DKIM/DMARC, basis-mailsjabloon (`templates/emails/basis.php`) | Testmail komt aan zonder spam-markering |
+
+## 4. Designsystem in code
+
+De Figma-variabelen en tekststijlen worden één-op-één CSS-variabelen in `theme/assets/css/tokens.css`. Componenten krijgen dezelfde naam als in Figma.
+
+### Tokens
+
+```css
+:root {
+  /* kleur */
+  --teal-900:#082525; --teal-800:#0D3B3B; --teal-700:#124343; --teal-600:#1F5552; --teal-500:#2F7D74;
+  --creme-100:#F5F3EB; --creme-200:#ECE9DE; --creme-300:#DDD9CB; --wit:#FFFFFF;
+  --lime:#E7EFB1; --roest:#C94A28; --roest-donker:#A93B1E; --roest-zacht:#F6E1D9;
+  --tekst-primair:#0D3B3B; --tekst-secundair:#5B6B68; --tekst-zacht:#616D69;
+  --succes:#2E7048; --p2-tekst:#8A560B;
+  /* typografie */
+  --font-kop:"Neue Montreal","Hanken Grotesk",system-ui,sans-serif;
+  --font-tekst:"Manrope",system-ui,sans-serif;
+  --font-accent:"Libre Baskerville",Georgia,serif;
+  --font-mono:"Geist Mono",ui-monospace,monospace;
+}
+```
+
+- **Lettertypen zelf hosten** (geen Google Fonts-verzoek, AVG). Neue Montreal alleen als de licentie webgebruik dekt; anders Hanken Grotesk, zoals in het ontwerp.
+- Tekststijlen als utility-klassen: `.display-xl`, `.kop-h1` (30/bold/-1,5%), `.kop-h2`, `.kop-h3`, `.tekst-m`, `.tekst-m-vet`, `.tekst-s`, `.tekst-s-vet`, `.label-s` (12/semibold, geen hoofdletters), `.accent-serif`, `.timer` (Geist Mono, `font-variant-numeric: tabular-nums`).
+
+### Ontwerpregels die de code afdwingt
+
+| Regel | Hoe in code |
+|---|---|
+| Roest alleen voor hoofdactie en P1 | Alleen `.knop--primair` en `.prio--p1` gebruiken `--roest`. Een stylelint-regel weigert `--roest` in andere bestanden. |
+| Eén gevulde knop per scherm | Review-checklist + Playwright-check: per pagina maximaal één zichtbare `.knop--primair` |
+| Kleur hoort bij prioriteit, status is neutraal | Component `status` heeft geen kleurvarianten, alleen een gekleurde stip uit een vaste lijst |
+| Alle tekst ≥ 4,5:1 | axe-core in de E2E-tests (§11) |
+| Labels zonder hoofdletters | Geen `text-transform: uppercase` in de codebase (stylelint) |
+| Getallen rechts uitgelijnd | Tabelcel-klasse `.getal` (rechts, tabular-nums) voor uren, aantallen, bedragen |
+| Geen reactietermijn naar klanten | Klanttemplates en e-mails tonen nooit `reactietijd_uren`; de klant-API geeft dat veld niet terug (test) |
+| Tips inline en wegklikbaar | Component `tip` bewaart "weggeklikt" per gebruiker in user meta |
+
+### Componenten (PHP-partial + Alpine-component)
+
+| Figma-component | Code | Gebruikt in |
+|---|---|---|
+| Knop (Primair, Secundair, Donker, Spook, Op donker) | `partials/knop.php` | overal |
+| Prio (P1–P4) | `partials/prio.php` | T1–T6, T13 |
+| Status | `partials/status.php` (stip + label; klantlabel via `kolommen.klant_label`) | K3, K5, K7, T2, T13 |
+| Avatar | `partials/avatar.php` (initialen, geen externe Gravatar) | T2–T6 |
+| Invoerveld | `partials/veld.php` (label, hulptekst, foutmelding, `aria-describedby`) | K1, K4, K8, T10, T14, T15 |
+| Kaart | `partials/kaart.php` + `kaart.js` | T2, T4, T5 |
+| Projectkaart / Leadkaart | varianten van Kaart | T4 / T5 |
+| Zijbalk team | `partials/zijbalk-team.php` (badges uit één tel-endpoint) | alle T-schermen |
+| Topbalk (met lopende timer) | `partials/topbalk.php` + `timer.js` | alle T-schermen |
+| Klantheader | `partials/klantheader.php` | alle K-schermen |
+| Iconen | één SVG-sprite `assets/icons.svg` (export uit Figma) | overal |
+
+## 5. Fase 1 — Klantportaal, support en timer
+
+Volgorde binnen de fase: **inloggen → klant meldt een ticket → team behandelt het → tijd → e-mails → beheer**. Na elke stap is er iets bruikbaars op staging.
+
+### 1A — Inloggen (K1, K2, E3)
+
+**K1 Inloggen** — `/inloggen`
+- Eén veld (e-mail) + knop "Stuur inloglink". Link "Inloggen met wachtwoord" opent wachtwoord + 2FA (verplicht voor het team).
+- `POST /auth/link`: antwoordt **altijd** hetzelfde ("Als dit adres bekend is, staat er een mail klaar") om te voorkomen dat iemand kan testen welke adressen bestaan. Limiet: 5 aanvragen per uur per e-mail en per IP.
+- Token: 32 bytes random, alleen de hash in `mrw_inlogtokens`, 15 minuten geldig, één keer bruikbaar. Daarnaast een 6-cijferige code voor wie de mail op een ander apparaat leest.
+- Acceptatie: klant logt in zonder wachtwoord; teamaccount kan niet zonder 2FA; een tweede klik op dezelfde link geeft een nette "Deze link is al gebruikt"-pagina met een knop voor een nieuwe.
+
+**K2 Check je mail** — toont het adres, de code-invoer (6 vakjes, plakken werkt) en "Opnieuw sturen" (na 60 s actief).
+
+**E3 Inloglink** — mailsjabloon met knop en code. Geen tracking-pixels.
+
+### 1B — Klant meldt een ticket (K3, K4, K6, E1)
+
+**K3 Overzicht** — `/portaal`
+- Blok "Wacht op jou" bovenaan (alleen als er tickets in die kolom staan), daarna open tickets, daarna (fase 3) projectfase.
+- `GET /portaal/overzicht` geeft een klantveilige weergave: nummer, titel, klantlabel van de status, laatste activiteit. Nooit `prioriteit`, `ai_*`, interne berichten of reactietermijn.
+- Acceptatie: met de seed ziet Bakkerij Jansen T-1042, T-1043, T-1044.
+
+**K4 Nieuw ticket** — `/portaal/nieuw`
+- Stap 1: type kiezen (Storing / Wijziging / Nieuw verzoek / Vraag), tegels met icoon. Stap 2: de velden per type uit PLAN.md §7. Website-keuze verborgen als de klant er maar één heeft.
+- Bijlagen: slepen, plakken met Ctrl+V, kiezen. Upload start direct (`POST /kaarten/concept/bijlagen` met een concept-id), met voortgang per bestand; het ticket wacht niet op het indienen.
+- Automatisch meegestuurd: browser, schermgrootte, verwijzende pagina (in `velden.context`).
+- Bevestigingsscherm: "Ticket T-1053 is binnen" + wat er nu gebeurt, **zonder termijn**.
+- Acceptatie: storing met screenshot indienen kost ≤ 3 klikken na het openen van het formulier; een SVG of .exe wordt geweigerd met een begrijpelijke melding; 26 MB wordt geweigerd vóór het uploaden.
+
+**K6 Mobiel** — zelfde template, één kolom, cameraknop (`accept="image/*" capture`).
+
+**E1 Ticket ontvangen** — samenvatting van wat de klant invulde + knop naar het ticket.
+
+### 1C — Team behandelt het (T2, T3, T13, T6, T12, T11)
+
+**T2 Supportbord** — `/team/support`
+- Vijf kolommen uit `mrw_kolommen`. Kaart toont nummer, titel, klant, prio, deadline, avatars, lopende timer.
+- Slepen met SortableJS → `POST /kaarten/{id}/verplaats {kolom_id, voor_id, na_id}`; de server berekent de fractionele `volgorde`. Optimistisch bijwerken, bij een fout terugzetten met een melding.
+- Filterchips "Alles 10 · Mijn kaarten 2 · P1+P2 5" en filters (klant, toegewezen, label, prio, deadline) in de URL, zodat een gefilterd bord deelbaar is.
+- Toetsenbord: pijltjes tussen kaarten, Enter opent, `N` opent het snelmenu.
+- Verversen: elke 30 s `GET /kaarten?...&sinds=` (alleen wijzigingen). Websockets zijn niet nodig voor 2–5 mensen.
+- Acceptatie: met de seed exact de verdeling uit Figma; slepen naar "Wacht op klant" zet `wacht_op_klant_sinds` en mailt de klant.
+
+**T3 Kaart geopend** — zijpaneel op `/team/support/{nummer}` (eigen URL, terug-knop werkt)
+- Kop: nummer, titel (inline bewerkbaar), prio, status, toegewezen, timerknop.
+- AI-advies-blok (leeg in fase 1, gevuld vanaf fase 2).
+- Tabs: **Gesprek** (berichten + bijlagen, schakelaar Intern / Naar klant, standaard **Intern**, intern duidelijk anders gekleurd), **Tijd** (tijdregels van deze kaart), **Bestanden**, **Checklist** (fase 3), **Logboek** (`mrw_activiteit`, alleen lezen).
+- Versturen "Naar klant" vraagt geen extra bevestiging maar de knop wisselt van tekst ("Stuur naar klant") zodat het een bewuste keuze is.
+- Acceptatie: een intern bericht verschijnt nooit in K5 of in een e-mail (test); bewerken kan 15 minuten.
+
+**T13 Lijstweergave** — zelfde data als T2 als tabel; sorteren op kolomkop; getallen rechts. Schakelaar bord/lijst wordt per gebruiker onthouden.
+
+**T6 Mijn werk** — mijn open kaarten van alle borden, gesorteerd op prio en deadline; groepen "Vandaag", "Deze week", "Later".
+
+**T12 Mobiel mijn werk** — T6 in één kolom met de timer onderaan vast.
+
+**T11 Snelmenu Nieuw** — toets `N` of de plusknop: Ticket (fase 1), Project (3), Lead (4), Tijd schrijven. Ticket namens een klant aanmaken kiest eerst de klant.
+
+### 1D — Tijd (Topbalk-timer, T10, T7)
+
+- **Timer in de topbalk**: `GET /timer` bij het laden, daarna loopt de klok lokaal vanaf `start_op` van de server. Start op een andere kaart → de vorige wordt gestopt en T10 opent voor de omschrijving.
+- **T10 Timer stoppen** — modal: verstreken tijd (aanpasbaar), omschrijving (verplicht), factureerbaar (standaard volgens contract). `POST /timer/stop`.
+- **T7 Uren** — weekoverzicht per dag, regels toevoegen/aanpassen/verwijderen; gefactureerde regels zijn op slot; totalen rechts uitgelijnd.
+- Cron (elke 5 min): timers > 4 uur → mail aan de eigenaar.
+- Acceptatie: timer starten op laptop, pagina sluiten, op telefoon openen → loopt door; twee timers tegelijk is onmogelijk (ook bij gelijktijdige requests: unieke index op `user_id` waar `eind_op IS NULL`, via een gegenereerde kolom).
+
+### 1E — Klant volgt het (K5, K9, K7, E2)
+
+**K5 Ticket bekijken** — gesprek (alleen `zichtbaarheid = klant`), status met klantlabel, reageren met bijlagen, knop "Dit is opgelost" (sluit het ticket).
+- Reageert de klant terwijl het ticket in "Wacht op klant" staat → automatisch naar "Ingepland" + melding aan toegewezen personen.
+
+**K9 Mobiel** — K5 met de invoer onderaan vast.
+
+**K7 Mijn tickets** — open en gesloten tickets, filter op status, zoeken op titel/nummer (server-side, `LIKE` op titel en nummer).
+
+**E2 Reactie team** — tekst van het bericht + knop "Bekijk en reageer". In de MVP geen antwoorden per mail (zie PLAN.md §14).
+
+### 1F — Beheer basis (K8, T16, T9-basis, T15-deels, T8-basis)
+
+- **K8 Gegevens** — eigen naam, e-mailvoorkeuren; het hoofdcontact nodigt collega's uit (E3-variant "uitnodiging").
+- **T16 Klanten** — lijst met zoeken, aantal open tickets, uren deze maand (rechts uitgelijnd), contract.
+- **T9 Klantdossier (basis)** — contactpersonen, websites (met link naar de wachtwoordmanager, nooit wachtwoorden), contract, open kaarten. De rest in fase 3.
+- **T15 Instellingen (fase 1-tabs)** — Borden & kolommen (naam, volgorde, klantlabel, eindstatus), Contracten, Gebruikers & rollen, E-mails (afzender, onderwerpen), Beveiliging (2FA-status, actieve sessies).
+- **T8 Rapportage (basis)** — alleen uren per klant per maand + CSV-export (afgerond per 15 min in de export, ruwe minuten in de database).
+
+**Fase 1 is klaar** volgens PLAN.md §18, plus: alle K-schermen en T2, T3, T6, T7, T10–T13, T16 komen visueel overeen met Figma (schermafdrukvergelijking op 1440 px en 390 px).
+
+## 6. Fase 2 — Ochtendbriefing
+
+| Onderdeel | Taak | Klaar als |
+|---|---|---|
+| Briefing-gebruiker | Rol `mrw_briefing`, applicatiewachtwoord, alleen de nodige capabilities | Kan lezen en `beoordeling`/`briefings` schrijven; elke andere schrijfactie geeft 403 (test) |
+| `GET /briefing/context` | Alle open kaarten met velden, laatste berichten (ingekort), uren, contract, `wacht_op_klant_sinds`, lopende timers, nieuwe leads | Eén aanroep, < 2 s met 500 open kaarten |
+| `PUT /kaarten/{id}/beoordeling` | Schrijft `ai_prioriteit`, `ai_toelichting`, `ai_beoordeeld_op`; nooit `prioriteit` | Logboekregel "AI-voorstel" |
+| `POST /briefings` | Slaat `inhoud_md` + `samenvatting` op; optioneel mailen (E4) | Eén briefing per datum (UNIQUE) |
+| **T1 Ochtendbriefing** | Dagplan in volgorde, per kaart voorstel + toelichting + knop "Prioriteit overnemen" (`POST /kaarten/{id}/prioriteit-overnemen`), blokken Projecten, Leads, Openstaand bij klanten, Uren gisteren | Overnemen kost één klik en verschijnt in het logboek |
+| **T3 AI-advies** | Het blok in het zijpaneel toont voorstel + toelichting | Verschilt het voorstel van de prio, dan staat er "Overnemen" |
+| **E4** | Mailsjabloon met dezelfde inhoud als T1 | Om 05:00 in de inbox |
+| **T15 Koppelingen → Ochtendbriefing** | Status van de laatste run, applicatiewachtwoord intrekken/vernieuwen | Intrekken stopt de volgende run direct |
+| Geplande taak | Claude Code-taak om 05:00 Europe/Amsterdam; host `portaal.mrwebdesign.nl` in de netwerkinstellingen, applicatiewachtwoord als netwerkgeheim | Twee weken schaduwdraaien zonder fouten |
+
+Tickettekst is onbetrouwbare invoer: de briefing-sessie kan niets naar klanten sturen en niets verwijderen (PLAN.md §15).
+
+## 7. Fase 3 — Projecten, klanten en rapportage
+
+- **T4 Projectbord** — kolommen Intake → Afgerond; Projectkaart met budgetbalk (besteed / begroot, rood vanaf 100%), deadline, fase. Meldingen bij 80% en 100%.
+- **T3 voor projecten** — zelfde zijpaneel, extra tab **Tickets** (tickets met `parent_id`) en **Checklist** actief (sjablonen uit T15).
+- **K3 projectfase** — voor projecten met `zichtbaar_voor_klant`: fase als stappenbalk, zonder uren tenzij de klant uren mag zien.
+- **T9 Klantdossier volledig** — interne notities, alle kaarten, uren totaal en per maand, contractverbruik.
+- **T8 Rapportage volledig** — uren per klant / project / medewerker / periode, begroot tegenover besteed, contractverbruik, CSV per weergave.
+- **T15** — tab Checklist-sjablonen; zichtbaarheid uren per klant.
+- **T11** — "Project" actief.
+
+## 8. Fase 4 — Leads
+
+- **Webhook** `POST /api/mrw/v1/leads/inbound`: HMAC-SHA256 over de ruwe body met tijdstempel-header (max. 5 minuten oud, tegen herhaalde verzoeken); ruwe payload opslaan; dubbel = zelfde e-mail + URL binnen 24 uur.
+- **T15 Koppelingen → Scanformulier** — geheim genereren/roteren, veldkoppeling formulierveld → kaartveld, laatste 20 inzendingen met status (verwerkt / dubbel / fout).
+- **T5 Leadbord** — Leadkaart met bedrijf, gescande URL, scanscore, bron, leeftijd; kolommen Nieuw binnen → Gewonnen/Verloren.
+- **T14 Lead omzetten** — modal na slepen naar "Gewonnen" of via de knop: nieuwe klant of bestaande koppelen (zoeken), projectnaam, begrote uren, uitnodiging voor het portaal aan/uit. Eén transactie: klant + contact + projectkaart (`parent_id` = lead) + notities en bijlagen meenemen.
+- **T1** — blok Leads (nieuwe scans, offertes zonder reactie).
+- **T11** — "Lead" actief.
+- Acceptatie: een scan op de website staat binnen een minuut op het leadbord; een verzoek met een foute handtekening geeft 401 en maakt niets aan.
+
+## 9. Toestanden per scherm (leeg, laden, fout)
+
+Elk scherm krijgt deze vier toestanden; ze zijn onderdeel van de acceptatie.
+
+| Scherm | Leeg | Laden | Fout | Geen toegang |
+|---|---|---|---|---|
+| K3 / K7 | "Nog geen tickets. Iets aan de hand met je website? Meld het hier." + knop Nieuw ticket | Skelet van 3 regels | Melding bovenaan + "Opnieuw proberen" | Doorsturen naar `/inloggen` |
+| K4 | — | Upload-voortgang per bestand | Velden blijven bewaard (localStorage-concept); fout per veld | — |
+| K5 / K9 | Gesprek: "Nog geen reacties" | Skelet | Bericht blijft in het invoerveld staan | 404 (niet 403: verraadt niet dat het ticket bestaat) |
+| T2 / T4 / T5 | Per kolom grijze tekst "Leeg"; heel bord leeg: korte uitleg + knop | Skelet-kaarten | Slepen mislukt → kaart terug + melding | Klant → 404 |
+| T3 | Per tab een korte zin | Paneel opent direct met kop, tabs laden apart | Fout per tab, rest werkt door | — |
+| T1 | "De briefing van vandaag is nog niet klaar" + tijd van de laatste run | — | "De briefing is vannacht niet gelukt" + link naar T15 | Alleen team |
+| T6 / T12 | "Niets aan jou toegewezen. Kijk op het supportbord." | Skelet | Melding | — |
+| T7 / T8 | "Nog geen uren in deze periode" | Skelet-tabel | Melding | T8 alleen beheerder |
+| T16 / T9 | "Nog geen klanten" + knop | Skelet | Melding | Alleen beheerder |
+
+## 10. Mobiel
+
+- Breekpunten: 390 px (ontwerp K6, K9, T12), 768 px, 1440 px (ontwerp desktop).
+- **Klant**: alle K-schermen volledig mobiel; K4 en K5 zijn ontworpen voor één hand (invoer onderaan, grote tikvlakken ≥ 44 px).
+- **Team**: op mobiel alleen T6/T12, T3 (volledig scherm), timer en T11. Borden tonen op mobiel één kolom tegelijk met tabs per kolom; slepen wordt "Verplaats naar…" in een menu.
+- Geen aparte app; wel een webmanifest zodat het portaal op het beginscherm kan.
+
+## 11. Testen en kwaliteit
+
+| Soort | Wat | Waar |
+|---|---|---|
+| **Isolatie (blokkerend)** | Klant A kan geen kaart, bericht, bijlage, website of tijdregel van klant B ophalen via welk endpoint dan ook; klant ziet nooit `zichtbaarheid = intern`, `prioriteit`, `ai_*`, `reactietijd_uren` | PHPUnit, draait bij elke push |
+| Rechten | De volledige tabel uit PLAN.md §4 als data-gedreven test | PHPUnit |
+| Domein | Timer (één per persoon, door herladen heen), fractionele volgorde, automatische statusovergangen, budgetmeldingen, dubbele leads, HMAC | PHPUnit |
+| API | Elk endpoint: 401 zonder login, 403 verkeerde rol, 422 foute invoer, 200 goed | PHPUnit (REST-server in tests) |
+| E2E | Kernflows: inloggen met magic link → ticket met screenshot → team sleept, reageert, schrijft tijd → klant ziet reactie; lead → project | Playwright op staging |
+| Visueel | Schermafdruk per scherm met seed-data, vergeleken met de vorige versie; eerste keer handmatig naast Figma | Playwright |
+| Toegankelijkheid | axe-core op elk scherm (contrast ≥ 4,5:1, labels, focus); toetsenbordbediening van het bord | Playwright + axe |
+| White-label | Script dat de HTML, headers en bekende paden (`/wp-json`, `/wp-login.php`, `/readme.html`, `/xmlrpc.php`) controleert | CI tegen staging |
+| Statische analyse | PHPStan level 6, WordPress Coding Standards, stylelint (regels uit §4), ESLint | CI |
+| Beveiliging | Upload-tests (MIME-spoofing, SVG, te groot), CSRF zonder nonce, rate-limit op `/auth/link`; vóór livegang een korte pentest-ronde | PHPUnit + handmatig |
+
+## 12. Uitrol en omgevingen
+
+- **Lokaal** (`wp-env`) → **staging** (`staging.portaal.mrwebdesign.nl`, automatisch bij push naar de hoofdbranch, seed-data) → **productie** (`portaal.mrwebdesign.nl`, handmatig met een tag).
+- Uitrol = `rsync` van plugin en thema + `wp mrw migrate` + cache legen. Terugrollen = vorige tag uitrollen; migraties zijn alleen toevoegend tot een fase is afgerond.
+- Geheimen (SMTP, HMAC-geheim, applicatiewachtwoord) staan in de omgeving van de server en in de netwerkgeheimen van de briefing-taak, nooit in de repo.
+- Back-ups en hersteltest volgens PLAN.md §15, eerste hersteltest vóór de livegang van fase 1.
+- **Overstap van WhatsApp:** livegang van fase 1 met 2–3 proefklanten, twee weken later alle klanten met een uitnodigingsmail (E3-variant) en een vaste reactie voor WhatsApp: "Meld het in je portaal, dan staat het direct bij ons op het bord."
+
+## 13. Planning en volgorde
+
+Indicatie voor 1 ontwikkelaar, inclusief tests. Weken lopen door.
+
+| Week | Werk | Op staging |
+|---|---|---|
+| 1 | Sprint 0 (fundament, tokens, componenten, seeder) | Lege huisstijl-pagina's, white-label-check groen |
+| 2 | 1A inloggen + 1B overzicht en nieuw ticket | Klant kan inloggen en een ticket met screenshot melden |
+| 3 | 1C supportbord, zijpaneel, lijst | Team behandelt tickets op het bord |
+| 4 | 1C mijn werk + snelmenu, 1D timer en uren | Tijd schrijven werkt overal |
+| 5 | 1E klantkant + e-mails, 1F beheer basis | Fase 1 compleet |
+| 6 | Testronde, pentest, proefklanten live | **Livegang fase 1** |
+| 7 | Fase 2 API + T1 + E4 + geplande taak | Schaduwdraaien start |
+| 8–9 | Fase 3 projectbord, dossier, rapportage (schaduwdraaien loopt) | **Fase 2 live** eind week 8 |
+| 10 | Fase 3 afronden | **Fase 3 live** |
+| 11 | Fase 4 webhook, leadbord, omzetten | **Fase 4 live** |
+
+## 14. Definition of done
+
+Een scherm is af als:
+
+1. Het overeenkomt met Figma op 1440 px en (waar ontworpen) 390 px.
+2. Leeg, laden, fout en geen toegang zijn gebouwd (§9).
+3. Alle endpoints die het gebruikt rechten-, isolatie- en invoertests hebben.
+4. axe-core geen fouten geeft en het met alleen het toetsenbord te bedienen is.
+5. Er nergens WordPress zichtbaar is (white-label-check).
+6. Het op staging staat met seed-data en iemand van het team het heeft doorgeklikt.
