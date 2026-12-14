@@ -596,6 +596,67 @@
 			},
 		}));
 
+		/* K8 — Gegevens: eigen naam en factuurgegevens, meldingen, collega's, overal uitloggen */
+		window.Alpine.data('mrwGegevens', (start) => ({
+			d: start, form: {}, velden: {}, fout: '', bezig: false, collega: '', collegaFout: '', melding: '',
+			openWijzig() {
+				this.form = { voornaam: this.d.ik.voornaam, achternaam: this.d.ik.achternaam };
+				if (this.d.hoofd) Object.assign(this.form, { factuur_email: this.d.bedrijf.factuur_email, kvk: this.d.bedrijf.kvk, btw: this.d.bedrijf.btw });
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$refs.wijzig.showModal();
+				this.$nextTick(() => this.$refs.voornaam.focus());
+			},
+			async bewaar() {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = '';
+				try {
+					this.d = await api('portaal/gegevens', { methode: 'PATCH', data: this.form });
+					this.$refs.wijzig.close();
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+				}
+				this.bezig = false;
+			},
+			async zet(m, aan) {
+				try {
+					this.d = await api('portaal/meldingen', { methode: 'PATCH', data: { [m.sleutel]: aan } });
+				} catch (e) {
+					m.aan = !aan; window.alert(e.bericht);
+				}
+			},
+			async nodigUit(email = null) {
+				if (this.bezig) return;
+				const adres = email || this.collega;
+				this.collegaFout = ''; this.melding = '';
+				if (!/^\S+@\S+\.\S+$/.test(adres)) { this.collegaFout = 'Vul een geldig e-mailadres in.'; this.$refs.collega.focus(); return; }
+				this.bezig = true;
+				try {
+					this.d = await api('portaal/collegas', { methode: 'POST', data: { email: adres } });
+					this.melding = 'Uitnodiging gestuurd naar ' + adres + '.';
+					if (!email) this.collega = '';
+				} catch (e) {
+					this.collegaFout = (e.velden && (e.velden.email || e.velden.contact)) || e.bericht;
+				}
+				this.bezig = false;
+			},
+			opnieuw(p, e) { e.target.closest('details').open = false; this.nodigUit(p.email); },
+			async weg(p, e) {
+				e.target.closest('details').open = false;
+				if (!window.confirm((p.naam || p.email) + ' kan daarna niet meer inloggen. Tickets en berichten blijven bewaard. Doorgaan?')) return;
+				try {
+					this.d = await api('portaal/collegas/' + p.id, { methode: 'DELETE' });
+					this.melding = (p.naam || p.email) + ' heeft geen toegang meer.';
+				} catch (err) { this.collegaFout = err.bericht; }
+			},
+			async overalUit() {
+				if (!window.confirm('Je wordt op al je apparaten uitgelogd, ook hier. Doorgaan?')) return;
+				try {
+					const res = await api('portaal/uitloggen-overal', { methode: 'POST' });
+					window.location.assign(res.doorsturen);
+				} catch (e) { window.alert(e.bericht); }
+			},
+		}));
+
 		/* T13 — lijstweergave: sorteren op een kolomkop (zonder herladen), rij openen met een klik */
 		window.Alpine.data('mrwLijst', () => ({
 			sleutel: 'prio', op: true,

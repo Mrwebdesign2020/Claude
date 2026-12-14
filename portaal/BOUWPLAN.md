@@ -590,6 +590,33 @@ Eerste deel van sprint 1F. Alleen voor beheer (`mrw_beheer`); medewerkers zien K
 
 **Getest:** 90 PHPUnit-tests (808 controles). Nieuw (`KlantenTest`): uitgelogd 401, klant 403, medewerker 403 op alle vijf endpoints; lijst met aantallen, contract, open kaarten en P1, tegoed met en zonder apart gefactureerde tijd; dossier met contract, wachtwoordlink, laatst ingelogd, jaaroverzicht; notities opslaan en te lang; nieuwe klant met validatie, domein opgeschoond, contracturen, hoofdcontact en uitnodigingsmail zonder token; teamadres en contact van een andere klant geweigerd; contact uitnodigen en opnieuw uitnodigen; login bewaart laatst ingelogd. Playwright op 1440 en iPhone 13: lijst, zoeken, geen resultaat, filter Inactief, Klant toevoegen met lege velden en daarna volledig, dossier, notities na herladen, teamadres geweigerd bij uitnodigen, tweede contact, Nieuw ticket met klant en website gekozen, N + K, onbekende klant; geen horizontale scroll, geen JS-fouten. K4 (klant dient ticket in), T2, T10, T11, T13 en de klantflow opnieuw gedraaid.
 
+### Live-controle — 14 december 2026 (versie 0.9.0)
+
+Versie 0.9.0 actief (plugin en thema); `/team/klanten` stuurt uitgelogde bezoekers naar het inlogscherm.
+
+### K8 Gegevens en T8 Rapportage (basis) (versie 0.10.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| K8 Bedrijf | ✅ Naam, website, factuur-e-mail, KvK, btw en je eigen naam. "Wijzigen": iedereen past de eigen naam aan; alleen het hoofdcontact de factuur-e-mail, KvK (8 cijfers) en btw. Bedrijfsnaam en websites past het team aan | `templates/portaal-gegevens.php`, `Services/Gegevens.php`, `GET/PATCH /portaal/gegevens` |
+| K8 Contract | ✅ Naam van het contract. Uren per maand, verbruik en "Nog … deze maand · vernieuwt op 1 …" alleen als de klant uren mag zien (`uren_zichtbaar`, standaard uit). Nooit de reactietermijn | `Gegevens::contract()` |
+| K8 Wie mag inloggen | ✅ Iedereen van het bedrijf met Jij, Hoofdcontact/Collega en "Uitnodiging verstuurd" zolang iemand nog niet inlogde. Het hoofdcontact nodigt collega's uit met alleen een e-mailadres (max. 10 per dag), stuurt een uitnodiging opnieuw of haalt een collega weg ("Geen toegang meer": koppeling en klantrol weg, sessies beëindigd; tickets en berichten blijven) | `POST /portaal/collegas`, `DELETE /portaal/collegas/{id}` |
+| K8 E-mailmeldingen | ✅ Ticket ontvangen, Reactie van ons, Status gewijzigd: per persoon aan/uit; de mails houden er rekening mee. De inloglink gaat altijd. Maandoverzicht staat er grijs bij (komt later) | `PATCH /portaal/meldingen`, `Gegevens::wil()`, `KlantMail`, `Tickets` |
+| K8 Inloggen | ✅ Uitleg over de inloglink en "Uitloggen op alle apparaten" (alle sessies, ook deze) | `POST /portaal/uitloggen-overal` |
+| T8 Filters | ✅ Periode (laatste 12 maanden), medewerker, klant; wisselen laadt direct | `partials/teamrapportage.php` |
+| T8 Totalen | ✅ Totaal (met aantal medewerkers), factureerbaar (met %), contracturen (verbruik / tegoed, aantal contracten), buiten contract (roest als er iets te factureren is) | `Services/Rapportage.php`, `GET /rapportage/uren` |
+| T8 Uren per klant | ✅ Gestapelde balk factureerbaar / niet factureerbaar, meeste uren eerst, Intern onderaan | |
+| T8 Contracten | ✅ Per klant verbruik tegen tegoed in die maand, met +overschrijding; klik opent het klantdossier | |
+| T8 CSV | ✅ Per klant: maand, factureerbaar, niet factureerbaar, totaal, contract, tegoed, buiten contract. Uren als decimaal (1,50) afgerond op een kwartier; puntkomma's en BOM zodat Excel het meteen goed opent; formules worden onschadelijk gemaakt | `/team/rapportage?export=csv` |
+
+**Afwijkingen van het plan**
+- T8: Projectbudgetten ontbreken nog; die komen met het projectenbord (fase 2). De contracten tellen altijd alle medewerkers, ook als je op één medewerker filtert.
+- T8: de CSV rondt de totalen per klant af op het dichtstbijzijnde kwartier (52 min → 0,75). Liever per regel naar boven? Dat is één regel code.
+- K8: in plaats van "Eigenaar" staat er "Hoofdcontact", zoals in het klantdossier. Geen factuuradres: dat veld bestaat nog niet in het datamodel; wel factuur-e-mail en btw.
+- K8: een uitgenodigde collega zonder naam staat met het e-mailadres in de lijst tot die de eigen naam invult.
+
+**Getest:** 98 PHPUnit-tests (880 controles). Nieuw: `GegevensTest` (toegang, geen interne velden of reactietermijn, uren alleen met uren_zichtbaar, naam door collega, bedrijfsgegevens alleen hoofdcontact, validatie KvK/btw/e-mail, meldingen uit en E2 alleen naar wie ze aan heeft, collega uitnodigen, contact van andere klant geweigerd, weghalen met rol en koppeling weg, niet jezelf, maximum per dag) en `RapportageTest` (alleen beheer, uren per klant met Intern onderaan, totalen, medewerkers, filters, contract met overschrijding, CSV-regels met kwartierafronding, formule-injectie). Playwright op 1440 en iPhone 13: K8 wijzigen met fout en opslaan, melding uit na herladen, collega uitnodigen en weghalen, overal uitloggen (ook op het tweede apparaat); T8 totalen, filter klant, CSV-download; geen horizontale scroll, alleen verwachte 4xx. K4, T2, T10, T11, T13, T16 en de klantflow opnieuw gedraaid.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

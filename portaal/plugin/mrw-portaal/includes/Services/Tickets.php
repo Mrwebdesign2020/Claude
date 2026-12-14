@@ -259,7 +259,7 @@ final class Tickets {
 			'klant'    => $klant ? $klant->naam : '',
 		);
 
-		if ( self::ontvangt_mail( $user->ID ) ) {
+		if ( self::ontvangt_mail( $user->ID ) && Gegevens::wil( $user->ID, 'ontvangen' ) ) {
 			$data['link'] = home_url( '/portaal/tickets/' . $kaart->nummer );
 			Mailer::stuur( $user->user_email, "We hebben je melding ontvangen ({$kaart->nummer})", 'ticket-ontvangen', $data );
 		}

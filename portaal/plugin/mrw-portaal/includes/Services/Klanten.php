@@ -346,8 +346,19 @@ final class Klanten {
 		if ( ! $klant ) {
 			return new \WP_Error( 'mrw_niet_gevonden', 'Deze klant bestaat niet.', array( 'status' => 404 ) );
 		}
-		$fouten  = array();
-		$contact = self::controleer_contact( $d, $fouten );
+		return self::contact_toevoegen( $user, $klant, $d );
+	}
+
+	/**
+	 * Gedeeld door T9 (beheer) en K8 (hoofdcontact): account aanmaken of hergebruiken, koppelen en uitnodigen.
+	 * Rechten controleert de aanroeper.
+	 *
+	 * @return array{email:string}|\WP_Error
+	 */
+	public static function contact_toevoegen( \WP_User $user, object $klant, array $d, bool $naam_verplicht = true ) {
+		$klant_id = (int) $klant->id;
+		$fouten   = array();
+		$contact  = self::controleer_contact( $d, $fouten, $naam_verplicht );
 		if ( $fouten ) {
 			return self::ongeldig( $fouten );
 		}
@@ -383,13 +394,13 @@ final class Klanten {
 	}
 
 	/** @return array{email:string, voornaam:string, achternaam:string} */
-	private static function controleer_contact( array $d, array &$fouten ): array {
+	private static function controleer_contact( array $d, array &$fouten, bool $naam_verplicht = true ): array {
 		$email = strtolower( trim( sanitize_email( (string) ( $d['email'] ?? '' ) ) ) );
 		if ( ! is_email( $email ) ) {
 			$fouten['email'] = 'Vul een geldig e-mailadres in.';
 		}
 		$naam = trim( sanitize_text_field( (string) ( $d['contact'] ?? '' ) ) );
-		if ( '' === $naam ) {
+		if ( '' === $naam && $naam_verplicht ) {
 			$fouten['contact'] = 'Vul de naam van de contactpersoon in.';
 		}
 		$delen = preg_split( '/\s+/', $naam, 2 ) ?: array( '' );
@@ -403,7 +414,7 @@ final class Klanten {
 			'Je bent uitgenodigd voor het Mr. Webdesign Portaal',
 			'uitnodiging',
 			array(
-				'naam'  => $contact->first_name ?: $contact->display_name,
+				'naam'  => $contact->first_name ?: ( is_email( $contact->display_name ) ? '' : $contact->display_name ),
 				'door'  => $door->first_name ?: $door->display_name,
 				'klant' => $klantnaam,
 				'link'  => add_query_arg( 'email', rawurlencode( $contact->user_email ), home_url( '/inloggen/' ) ),

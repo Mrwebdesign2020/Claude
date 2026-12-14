@@ -5,6 +5,7 @@
 defined( 'ABSPATH' ) || exit;
 
 use MrwPortaal\Services\Klanten;
+use MrwPortaal\Services\Rapportage;
 
 $scherm  = sanitize_key( (string) get_query_var( 'mrw_a' ) );
 $sub     = sanitize_key( (string) get_query_var( 'mrw_b' ) );
@@ -16,6 +17,23 @@ if ( 'klanten' === $scherm && '' !== $sub ) {
 		status_header( 404 );
 	}
 }
+// phpcs:disable WordPress.Security.NonceVerification -- alleen filters en een export voor beheer.
+$filters = array(
+	'periode'    => sanitize_text_field( wp_unslash( $_GET['periode'] ?? '' ) ),
+	'medewerker' => absint( $_GET['medewerker'] ?? 0 ),
+	'klant'      => absint( $_GET['klant'] ?? 0 ),
+);
+if ( 'rapportage' === $scherm && 'csv' === ( $_GET['export'] ?? '' ) ) {
+	$csv = Rapportage::csv( $user, $filters );
+	if ( null !== $csv ) {
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="uren-per-klant-' . ( Rapportage::voor( $user, $filters )['filters']['periode'] ) . '.csv"' );
+		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput -- CSV, geen HTML.
+		exit;
+	}
+}
+// phpcs:enable
 get_template_part( 'partials/kop' );
 ?>
 <div class="teamschil">
@@ -26,6 +44,8 @@ get_template_part( 'partials/kop' );
 			get_template_part( 'partials/teamklant', null, array( 'dossier' => $dossier ) );
 		} elseif ( 'klanten' === $scherm && '' === $sub ) {
 			get_template_part( 'partials/teamklanten', null, array( 'lijst' => Klanten::lijst( $user, sanitize_key( (string) ( $_GET['filter'] ?? 'actief' ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
+		} elseif ( 'rapportage' === $scherm && '' === $sub && ( $rapport = Rapportage::voor( $user, $filters ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
+			get_template_part( 'partials/teamrapportage', null, array( 'rapport' => $rapport, 'keuzes' => Rapportage::keuzes() ) );
 		} elseif ( 'klanten' === $scherm ) {
 			?>
 			<header class="teamkop"><h1 class="kop-h1 teamkop__titel">Klant niet gevonden</h1><?php get_template_part( 'partials/teamtimer' ); ?></header>

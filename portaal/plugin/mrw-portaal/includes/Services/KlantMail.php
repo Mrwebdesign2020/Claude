@@ -25,6 +25,7 @@ final class KlantMail {
 		$wie   = $auteur->first_name ?: $auteur->display_name;
 		set_transient( 'mrw_e2_' . (int) $kaart->id, time(), self::STILTE );
 		self::stuur(
+			'reactie',
 			$kaart,
 			"$wie heeft gereageerd op je ticket {$kaart->nummer}",
 			'reactie-team',
@@ -51,13 +52,16 @@ final class KlantMail {
 			default          => '',
 		};
 		if ( $onderwerp ) {
-			self::stuur( $kaart, $onderwerp, 'status-klant', array( 'status' => $status ) );
+			self::stuur( 'status', $kaart, $onderwerp, 'status-klant', array( 'status' => $status ) );
 		}
 	}
 
 	/** @param array<string,mixed> $data */
-	private static function stuur( object $kaart, string $onderwerp, string $sjabloon, array $data ): void {
+	private static function stuur( string $soort, object $kaart, string $onderwerp, string $sjabloon, array $data ): void {
 		foreach ( self::ontvangers( (int) $kaart->klant_id ) as $contact ) {
+			if ( ! Gegevens::wil( $contact->ID, $soort ) ) {
+				continue; // K8: deze melding staat uit.
+			}
 			Mailer::stuur(
 				$contact->user_email,
 				$onderwerp,
