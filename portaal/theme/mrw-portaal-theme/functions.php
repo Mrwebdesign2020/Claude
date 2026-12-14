@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MRW_THEMA_VERSIE = '0.6.0';
+const MRW_THEMA_VERSIE = '0.7.0';
 
 add_action(
 	'after_setup_theme',
@@ -91,6 +91,19 @@ add_filter(
 		return $klassen;
 	}
 );
+
+/**
+ * T13 — bord of lijst. Een keuze via ?weergave= wordt per gebruiker onthouden.
+ */
+function mrw_bord_weergave(): string {
+	$user = get_current_user_id();
+	$keus = isset( $_GET['weergave'] ) ? sanitize_key( wp_unslash( $_GET['weergave'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavevoorkeur.
+	if ( $user && in_array( $keus, array( 'bord', 'lijst' ), true ) ) {
+		update_user_meta( $user, 'mrw_bord_weergave', $keus );
+		return $keus;
+	}
+	return 'lijst' === get_user_meta( $user, 'mrw_bord_weergave', true ) ? 'lijst' : 'bord';
+}
 
 /** Icoon uit de sprite (assets/icons.svg, export uit Figma). */
 function mrw_icoon( string $naam, string $klasse = '' ): string {

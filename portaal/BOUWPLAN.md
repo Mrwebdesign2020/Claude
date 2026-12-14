@@ -519,8 +519,29 @@ Versie 0.5.0 actief (plugin en thema), SortableJS wordt geserveerd. Testticket T
 **Getest:** 78 PHPUnit-tests (700 controles). Nieuw (`TijdTest`): klant 403 en uitgelogd 401; starten, stoppen en verplaatsen naar Opgelost; tweede timer geeft 409, ook rechtstreeks in de database; factureerbaar volgens contract; handmatig schrijven, corrigeren, weekoverzicht; een collega krijgt 404; gefactureerd zit op slot, beheer mag verwijderen; CSV zonder formule-injectie en zonder lopende timer; lange-timermail één keer. Playwright als teamlid op 1440 en 390 breed: timer starten vanaf het bord, klok in de kop, tweede kaart → T10 voor de lopende kaart → opslaan start de tweede, lege omschrijving geeft een melding, stoppen vanuit T3 met verplaatsen naar Bezig, logboek, T7 toevoegen/valideren/aanpassen/schakelaar, CSV-download; geen horizontale scroll, geen onverwachte JS-fouten.
 
 **Later (bewust nog niet)**
-- Lijstweergave (T13), Mijn werk (T6/T12), snelmenu Nieuw (T11), beheer (1F).
+- Snelmenu Nieuw (T11), beheer (1F).
 - Facturen markeren (`gefactureerd_op`) gebeurt nog niet vanuit het portaal.
+
+### Live-controle — 14 december 2026 (versie 0.6.0)
+
+Versie 0.6.0 actief (plugin en thema). De unieke index "één timer per persoon" staat in de database en de uurlijkse taak (lange timers) is ingepland. Nog geen tijdregels live.
+
+### T13 Lijstweergave, T6 Mijn werk, T12 Mijn werk mobiel (versie 0.7.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| T13 Lijst | ✅ Schakelaar Bord / Lijst op het supportbord, per gebruiker onthouden. Tabel met prioriteit, nummer, titel en klant, status, wie, deadline (vandaag/verlopen in roest), geschreven tijd of lopende klok, laatste activiteit ("Daan · 9 min", "Klant · gisteren") en timerknop. Sorteren door op een kolomkop te klikken (nog eens = omgekeerd, lege waarden onderaan). Klik op een rij opent de kaart; de lijst blijft erachter staan. Dezelfde filters als het bord | `partials/teamlijst.php`, `mrwLijst`, `Bord::voor()['lijst']` |
+| T6 Mijn werk | ✅ Alle open kaarten die aan jou hangen, van alle borden. Bovenaan "Nu bezig" (de kaart van je lopende timer, ook als die niet aan jou hangt). Sorteren Op prioriteit (Vandaag = P1/P2 of deadline vandaag of eerder, Deze week = P3 of deadline deze week, Later), Op deadline (Te laat, Vandaag, Deze week, Later, Zonder deadline) of Per klant. Per kaart soort (Ticket/Project/Lead), status, deadline, tijd en timerknop | `partials/teammijnwerk.php`, `Services/MijnWerk.php` |
+| T12 mobiel | ✅ Lopende timer groot bovenaan met "Stop & beschrijf" (opent T10), kaarten als blokken met grote timerknop en begrote tijd ("± 45 min") als die er is | idem, CSS ≤ 700 px |
+| Onderbalk mobiel | ✅ Op telefoons vervangt een vaste onderbalk (Briefing, Borden, Mijn werk, Uren) het menu; logo en uitloggen blijven bovenaan | `partials/teamonder.php` |
+
+**Afwijkingen van het plan**
+- Geen eigen REST-route voor Mijn werk: het scherm wordt op de server opgebouwd. Volgt als de app of het snelmenu het nodig heeft.
+- De ronde knop "+" in de onderbalk (T12) en de knop Nieuw in de kop wachten op T11.
+- Op mobiel zijn de groepskoppen gebleven (Vandaag, Deze week) in plaats van één lijst "Daarna"; "Nu bezig" staat daar als groot timerblok.
+- Projecten en leads hebben nog geen eigen kaartscherm; in Mijn werk zijn ze (zodra ze bestaan) zichtbaar maar nog niet aan te klikken.
+
+**Getest:** 81 PHPUnit-tests (730 controles). Nieuw (`MijnWerkTest`): lijstvolgorde op prioriteit en deadline, status en laatste activiteit (team-voornaam of "Klant"), opgelost niet in de lijst, filter P1 + P2; korte tijdsaanduiding; Mijn werk alleen eigen open kaarten, drie sorteringen, lopende timer als "Nu bezig", klant krijgt niets. Playwright op 1440 en iPhone 13: sorteren op nummer heen en terug en op deadline, voorkeur Lijst onthouden, filter, rij openen met paneel, timer starten vanuit de lijst, terug naar bord; Mijn werk met groepen en sorteringen; mobiel timerblok, onderbalk, T10 vanaf mobiel; geen horizontale scroll, geen JS-fouten. Oude flows (T2/T3, T10/T7, inloggen) opnieuw gedraaid.
 
 ### Installeren op portaal.mrwebdesign.nl
 

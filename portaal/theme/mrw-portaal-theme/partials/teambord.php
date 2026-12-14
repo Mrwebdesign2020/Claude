@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 $b      = $args['bord'];
 $open   = $args['open'] ?? '';
+$lijst  = 'lijst' === ( $args['weergave'] ?? mrw_bord_weergave() );
 $filter = $b['filter'];
 $chips  = array(
 	'alles'    => 'Alles',
@@ -17,7 +18,7 @@ $chips  = array(
 );
 $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url );
 ?>
-<div class="teambord" x-data="mrwBord" <?php echo $open ? 'inert' : ''; ?>>
+<div class="teambord<?php echo $lijst ? ' teambord--lijst' : ''; ?>" x-data="mrwBord('<?php echo $lijst ? 'lijst' : 'bord'; ?>')" <?php echo $open ? 'inert' : ''; ?>>
 	<header class="teamkop">
 		<div>
 			<h1 class="kop-h1 teamkop__titel">Supportbord</h1>
@@ -35,13 +36,20 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 			<?php endforeach; ?>
 		</nav>
 		<p class="bordbalk__tip" x-show="tip" x-cloak>
-			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> Tip: sleep een kaart naar een andere kolom
+			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <?php echo $lijst ? 'Tip: klik op een kolomkop om te sorteren' : 'Tip: sleep een kaart naar een andere kolom'; ?>
 			<button type="button" @click="verbergTip" aria-label="Tip verbergen"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
 		</p>
+		<nav class="segment" aria-label="Weergave">
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( home_url( '/team/support' ) ) ) ); ?>"<?php echo $lijst ? '' : ' aria-current="true"'; ?>>Bord</a>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( home_url( '/team/support' ) ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
+		</nav>
 	</div>
 
 	<p class="bordmelding" role="alert" x-show="fout" x-text="fout" x-cloak></p>
 
+	<?php if ( $lijst ) : ?>
+		<?php get_template_part( 'partials/teamlijst', null, array( 'bord' => $b, 'open' => $open, 'met_filter' => $met_filter ) ); ?>
+	<?php else : ?>
 	<div class="kolommen" style="--n: <?php echo count( array_filter( $b['kolommen'], static fn( $c ) => ! $c['eind'] ) ); ?>">
 		<?php foreach ( $b['kolommen'] as $k ) : ?>
 			<?php if ( $k['eind'] ) : ?>
@@ -103,4 +111,5 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 			<?php endif; ?>
 		<?php endforeach; ?>
 	</div>
+<?php endif; ?>
 </div>

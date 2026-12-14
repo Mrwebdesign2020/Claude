@@ -47,7 +47,8 @@ final class Bord {
 				"SELECT k.id, k.nummer, k.titel, k.kolom_id, k.volgorde, k.prioriteit, k.deadline, k.gesloten_op, kl.naam AS klant,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'bijlagen' ) . " a WHERE a.kaart_id = k.id) AS bijlagen,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'berichten' ) . " m WHERE m.kaart_id = k.id) AS berichten,
-					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten
+					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten,
+					(SELECT CONCAT(COALESCE(a.user_id, 0), '|', a.aangemaakt_op) FROM " . Schema::tabel( 'activiteit' ) . " a WHERE a.kaart_id = k.id ORDER BY a.id DESC LIMIT 1) AS laatst
 				FROM $k k LEFT JOIN " . Schema::tabel( 'klanten' ) . " kl ON kl.id = k.klant_id
 				WHERE k.bord_id = %d AND (k.gesloten_op IS NULL OR k.gesloten_op >= %s)
 				ORDER BY k.volgorde, k.id",
@@ -68,6 +69,12 @@ final class Bord {
 		);
 		$aantallen = array_map( static fn( $t ) => count( array_filter( $open, $t ) ), $test );
 
+		$statussen = array();
+		foreach ( $kolommen as $c ) {
+			$statussen[ (int) $c->id ] = array( 'sleutel' => $c->sleutel, 'naam' => $c->naam );
+		}
+		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null );
+
 		$kol_uit = array();
 		foreach ( $kolommen as $c ) {
 			$hier = array_values( array_filter( $rijen, static fn( $r ) => (int) $r->kolom_id === (int) $c->id ) );
@@ -78,7 +85,7 @@ final class Bord {
 				'eind'    => $eind,
 				'aantal'  => count( $hier ),
 				// Een eindkolom toont alleen het aantal van deze week, geen kaarten.
-				'kaarten' => $eind ? array() : array_map( static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array() ), array_values( array_filter( $hier, $test[ $filter ] ) ) ),
+				'kaarten' => $eind ? array() : array_map( $maak, array_values( array_filter( $hier, $test[ $filter ] ) ) ),
 			);
 		}
 
@@ -90,6 +97,8 @@ final class Bord {
 			'aantallen' => $aantallen,
 			'samenvatting' => sprintf( '%d open · %d %s op klant · %d opgelost deze week', count( $open ), $wacht, 1 === $wacht ? 'wacht' : 'wachten', $klaar ),
 			'kolommen'  => $kol_uit,
+			// T13: dezelfde open kaarten als tabel, standaard op prioriteit en deadline.
+			'lijst'     => self::sorteer( array_map( $maak, array_values( array_filter( $open, $test[ $filter ] ) ) ) ),
 		);
 	}
 
@@ -100,9 +109,46 @@ final class Bord {
 		return array_map( static fn( $c ) => array( 'sleutel' => $c->sleutel, 'naam' => $c->naam ), $rijen );
 	}
 
-	/** @param array<int, array<string,mixed>> $wie */
-	private static function kaart( object $r, array $wie ): array {
+	/** Rang voor sorteren: P1 eerst, geen prioriteit als laatste. */
+	public static function prio_rang( ?string $prio ): int {
+		return $prio && isset( self::PRIO[ $prio ] ) ? (int) substr( $prio, 1 ) : 9;
+	}
+
+	/**
+	 * Op prioriteit, dan deadline (zonder deadline achteraan), dan nummer.
+	 *
+	 * @param array<int, array<string,mixed>> $kaarten
+	 * @return array<int, array<string,mixed>>
+	 */
+	public static function sorteer( array $kaarten ): array {
+		usort(
+			$kaarten,
+			static fn( $a, $b ) => array( $a['prio_rang'], $a['deadline_datum'] ?: '9999', $a['nummer'] ) <=> array( $b['prio_rang'], $b['deadline_datum'] ?: '9999', $b['nummer'] )
+		);
+		return $kaarten;
+	}
+
+	/** "Daan · 9 min", "Klant · gisteren" — wie het laatst iets deed op de kaart. @return array{wie:string, wanneer:string, op:string}|null */
+	public static function laatst( ?string $ruw ): ?array {
+		if ( ! $ruw || ! str_contains( $ruw, '|' ) ) {
+			return null;
+		}
+		list( $uid, $op ) = explode( '|', $ruw, 2 );
+		$u   = (int) $uid ? get_userdata( (int) $uid ) : null;
+		$wie = ! $u ? 'Portaal' : ( Roles::is_team( $u ) ? ( $u->first_name ?: $u->display_name ) : 'Klant' );
+		return array( 'wie' => $wie, 'wanneer' => Tijd::kort( $op ), 'op' => $op );
+	}
+
+	/**
+	 * @param array<int, array<string,mixed>> $wie
+	 * @param array{sleutel:string, naam:string}|null $status
+	 */
+	private static function kaart( object $r, array $wie, ?array $status = null ): array {
 		return array(
+			'status'     => $status,
+			'prio_rang'  => self::prio_rang( $r->prioriteit ),
+			'deadline_datum' => (string) $r->deadline,
+			'laatst'     => self::laatst( $r->laatst ?? null ),
 			'nummer'     => $r->nummer,
 			'titel'      => $r->titel,
 			'klant'      => $r->klant ?: '',

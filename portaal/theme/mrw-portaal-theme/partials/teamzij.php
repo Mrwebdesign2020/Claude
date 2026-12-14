@@ -55,4 +55,5 @@ $groepen   = array(
 		<a class="teamzij__uit" href="<?php echo esc_url( wp_logout_url() ); ?>" title="Uitloggen"><?php echo mrw_icoon( 'uitloggen' ); // phpcs:ignore ?><span class="sr-only">Uitloggen</span></a>
 	</div>
 </aside>
+<?php get_template_part( 'partials/teamonder', null, array( 'actief' => $actief ) ); ?>
 <?php get_template_part( 'partials/timerstop' ); ?>

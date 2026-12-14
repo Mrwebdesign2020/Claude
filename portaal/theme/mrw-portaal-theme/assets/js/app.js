@@ -405,11 +405,11 @@
 		}));
 
 		/* T2 — supportbord: kaarten slepen tussen en binnen kolommen */
-		window.Alpine.data('mrwBord', () => ({
-			fout: '', tip: false,
+		window.Alpine.data('mrwBord', (soort = 'bord') => ({
+			fout: '', tip: false, tipSleutel: soort === 'lijst' ? 'mrw-lijsttip' : 'mrw-bordtip',
 
 			init() {
-				try { this.tip = !localStorage.getItem('mrw-bordtip'); } catch (e) { this.tip = true; }
+				try { this.tip = !localStorage.getItem(this.tipSleutel); } catch (e) { this.tip = true; }
 				if (!window.Sortable) return;
 				this.$root.querySelectorAll('[data-kolom]').forEach((lijst) => {
 					window.Sortable.create(lijst, {
@@ -424,7 +424,7 @@
 
 			verbergTip() {
 				this.tip = false;
-				try { localStorage.setItem('mrw-bordtip', '1'); } catch (e) { /* niets */ }
+				try { localStorage.setItem(this.tipSleutel, '1'); } catch (e) { /* niets */ }
 			},
 
 			tel() {
@@ -460,6 +460,31 @@
 					this.fout = err.bericht + ' Het bord wordt opnieuw geladen.';
 					setTimeout(() => window.location.reload(), 1800);
 				}
+			},
+		}));
+
+		/* T13 — lijstweergave: sorteren op een kolomkop (zonder herladen), rij openen met een klik */
+		window.Alpine.data('mrwLijst', () => ({
+			sleutel: 'prio', op: true,
+
+			sorteer(sleutel) {
+				this.op = this.sleutel === sleutel ? !this.op : true;
+				this.sleutel = sleutel;
+				const tekst = ['titel', 'wie', 'deadline'].includes(sleutel);
+				const rijen = [...this.$refs.rijen.children];
+				const waarde = (r) => r.dataset[sleutel] ?? '';
+				rijen.sort((a, b) => {
+					const x = waarde(a); const y = waarde(b);
+					if (x === '' || y === '') return (x === '') - (y === ''); // leeg altijd onderaan
+					const v = tekst ? x.localeCompare(y, 'nl') : Number(x) - Number(y);
+					return (this.op ? v : -v) || Number(a.dataset.nr) - Number(b.dataset.nr);
+				});
+				rijen.forEach((r) => this.$refs.rijen.appendChild(r));
+			},
+
+			open(e, url) {
+				if (e.target.closest('a, button')) return;
+				window.location.href = url;
 			},
 		}));
 

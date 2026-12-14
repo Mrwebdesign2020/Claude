@@ -44,6 +44,28 @@ final class Tijd {
 		return self::datum( $dan );
 	}
 
+	/** Kort, voor tabellen: "nu", "9 min", "2 u", "gisteren", "5 d". @param string|null $utc MySQL-datum in UTC. */
+	public static function kort( ?string $utc, ?int $nu = null ): string {
+		if ( ! $utc ) {
+			return '';
+		}
+		$zone = wp_timezone();
+		$nu   = ( new \DateTimeImmutable( '@' . ( $nu ?? time() ) ) )->setTimezone( $zone );
+		$dan  = ( new \DateTimeImmutable( $utc, new \DateTimeZone( 'UTC' ) ) )->setTimezone( $zone );
+		$sec  = max( 0, $nu->getTimestamp() - $dan->getTimestamp() );
+		if ( $sec < 60 ) {
+			return 'nu';
+		}
+		if ( $sec < HOUR_IN_SECONDS ) {
+			return intdiv( $sec, 60 ) . ' min';
+		}
+		$dagen = (int) $nu->setTime( 0, 0 )->diff( $dan->setTime( 0, 0 ) )->days;
+		if ( 0 === $dagen ) {
+			return intdiv( $sec, HOUR_IN_SECONDS ) . ' u';
+		}
+		return 1 === $dagen ? 'gisteren' : $dagen . ' d';
+	}
+
 	/** "vr 11 dec" (en met jaartal als het niet dit jaar is). */
 	public static function datum( \DateTimeInterface|string $datum ): string {
 		if ( is_string( $datum ) ) {

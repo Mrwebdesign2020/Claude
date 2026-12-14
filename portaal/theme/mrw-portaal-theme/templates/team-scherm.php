@@ -5,6 +5,7 @@
 defined( 'ABSPATH' ) || exit;
 
 use MrwPortaal\Services\Bord;
+use MrwPortaal\Services\MijnWerk;
 use MrwPortaal\Services\Uren;
 
 $scherm = sanitize_key( (string) get_query_var( 'mrw_a' ) );
@@ -33,6 +34,8 @@ get_template_part( 'partials/kop' );
 		<?php
 		if ( 'support' === $scherm && $bord ) {
 			get_template_part( 'partials/teambord', null, array( 'bord' => $bord ) );
+		} elseif ( 'mijn-werk' === $scherm && $bord ) {
+			get_template_part( 'partials/teammijnwerk', null, array( 'werk' => MijnWerk::voor( $user, sanitize_key( (string) ( $_GET['sortering'] ?? 'prioriteit' ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen sortering.
 		} elseif ( 'uren' === $scherm && $user->has_cap( 'mrw_tijd_schrijven' ) ) {
 			get_template_part( 'partials/teamuren', null, array( 'uren' => Uren::week( $user, $week, $dag ), 'nieuw' => strtoupper( sanitize_text_field( wp_unslash( $_GET['nieuw'] ?? '' ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 		} else {
