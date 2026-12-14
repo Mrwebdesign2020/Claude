@@ -78,7 +78,7 @@ final class WhiteLabel {
 		add_filter( 'robots_txt', static fn() => "User-agent: *\nDisallow: /\n", 99 );
 
 		// E-mail: eigen afzender, geen standaardmails van WordPress.
-		add_filter( 'wp_mail_from_name', static fn() => self::AFZENDER_NAAM );
+		add_filter( 'wp_mail_from_name', static fn() => (string) get_option( 'mrw_portaal_afzender_naam', '' ) ?: self::AFZENDER_NAAM ); // T15.
 		add_filter( 'wp_mail_from', array( self::class, 'afzender' ) );
 		add_filter( 'send_password_change_email', '__return_false' );
 		add_filter( 'send_email_change_email', '__return_false' );

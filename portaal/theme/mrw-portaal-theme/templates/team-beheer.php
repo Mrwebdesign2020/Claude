@@ -1,9 +1,10 @@
 <?php
 /**
- * Beheer (1F): T16 Klanten en T9 Klantdossier. Rapportage en instellingen tonen nog "komt eraan".
+ * Beheer (1F): T16 Klanten, T9 Klantdossier, T8 Rapportage en T15 Instellingen.
  */
 defined( 'ABSPATH' ) || exit;
 
+use MrwPortaal\Services\Instellingen;
 use MrwPortaal\Services\Klanten;
 use MrwPortaal\Services\Rapportage;
 
@@ -15,6 +16,24 @@ if ( 'klanten' === $scherm && '' !== $sub ) {
 	$dossier = ctype_digit( $sub ) ? Klanten::dossier( $user, (int) $sub ) : null;
 	if ( ! $dossier ) {
 		status_header( 404 );
+	}
+}
+$instelling = null;
+if ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
+	$tab = '' === $sub ? 'borden' : $sub;
+	// phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavekeuze.
+	$data = match ( $tab ) {
+		'borden'      => Instellingen::borden( $user, sanitize_key( (string) ( $_GET['bord'] ?? 'support' ) ) ),
+		'contracten'  => Instellingen::contracten( $user ),
+		'team'        => array(),
+		'email'       => Instellingen::email( $user ),
+		'beveiliging' => Instellingen::beveiliging( $user ),
+		default       => null,
+	};
+	if ( null === $data ) {
+		status_header( 404 );
+	} else {
+		$instelling = array( 'tab' => $tab, 'data' => $data, 'team' => Instellingen::team( $user ) );
 	}
 }
 // phpcs:disable WordPress.Security.NonceVerification -- alleen filters en een export voor beheer.
@@ -46,6 +65,13 @@ get_template_part( 'partials/kop' );
 			get_template_part( 'partials/teamklanten', null, array( 'lijst' => Klanten::lijst( $user, sanitize_key( (string) ( $_GET['filter'] ?? 'actief' ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
 		} elseif ( 'rapportage' === $scherm && '' === $sub && ( $rapport = Rapportage::voor( $user, $filters ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
 			get_template_part( 'partials/teamrapportage', null, array( 'rapport' => $rapport, 'keuzes' => Rapportage::keuzes() ) );
+		} elseif ( $instelling ) {
+			get_template_part( 'partials/teaminstellingen', null, $instelling );
+		} elseif ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
+			?>
+			<header class="teamkop"><h1 class="kop-h1 teamkop__titel">Instellingen</h1><?php get_template_part( 'partials/teamtimer' ); ?></header>
+			<section class="kaartvak kaartvak--ruim teamleeg"><p class="secundair">Deze instelling bestaat niet. <a href="<?php echo esc_url( home_url( '/team/instellingen' ) ); ?>">Naar de instellingen</a></p></section>
+			<?php
 		} elseif ( 'klanten' === $scherm ) {
 			?>
 			<header class="teamkop"><h1 class="kop-h1 teamkop__titel">Klant niet gevonden</h1><?php get_template_part( 'partials/teamtimer' ); ?></header>

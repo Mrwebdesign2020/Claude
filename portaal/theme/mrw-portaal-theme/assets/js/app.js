@@ -752,6 +752,180 @@
 				}
 			},
 		}));
+		/* T15 — Instellingen: het team (rechts en tab Gebruikers & rollen) en de uitnodiging */
+		window.Alpine.data('mrwInstellingen', ({ team }) => ({
+			team, uit: { naam: '', email: '', rol: 'mrw_medewerker' }, velden: {}, fout: '', teamFout: '', bezig: false,
+			uitnodigen() {
+				this.uit = { naam: '', email: '', rol: 'mrw_medewerker' }; this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$refs.uitnodiging.showModal();
+				this.$nextTick(() => this.$refs.uitNaam.focus());
+			},
+			async stuurUitnodiging() {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = '';
+				try {
+					this.team = (await api('instellingen/team', { methode: 'POST', data: this.uit })).team;
+					this.$refs.uitnodiging.close();
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+				}
+				this.bezig = false;
+			},
+			async zetRol(u, select) {
+				this.teamFout = '';
+				const oud = u.rol;
+				try {
+					this.team = (await api('instellingen/team/' + u.id, { methode: 'PATCH', data: { rol: select.value } })).team;
+				} catch (e) {
+					select.value = oud; this.teamFout = e.bericht; window.alert(e.bericht);
+				}
+			},
+			async trekIn(u) {
+				if (!window.confirm(u.naam + ' kan dan niet meer inloggen en wordt overal uitgelogd. Doorgaan?')) return;
+				this.teamFout = '';
+				try {
+					this.team = (await api('instellingen/team/' + u.id, { methode: 'DELETE' })).team;
+				} catch (e) {
+					this.teamFout = e.bericht;
+				}
+			},
+		}));
+
+		/* T15 — Borden & kolommen: hernoemen, klantlabel, klantmail, slepen, eigen kolommen */
+		window.Alpine.data('mrwKolommen', (start) => ({
+			bord: start.bord, mail: start.mail, kolommen: start.kolommen, nieuw: null, fout: '', bezig: false,
+			get labels() { return [...new Set(this.kolommen.map((k) => k.klant_label).filter(Boolean))]; },
+			init() {
+				if (!window.Sortable) return;
+				window.Sortable.create(this.$refs.rijen, {
+					animation: 150, draggable: '.kolomrij', handle: '.kolomrij__greep', filter: '.kolomrij--eind', ghostClass: 'kolomrij--schim',
+					onMove: (e) => !e.related.classList.contains('kolomrij--eind'),
+					onEnd: () => {
+						const ids = [...this.$refs.rijen.querySelectorAll('.kolomrij')].map((r) => Number(r.dataset.id));
+						this.bewaarVolgorde(ids);
+					},
+				});
+			},
+			kleur(k) {
+				if (k.eind) return 'eind';
+				if (k.sleutel === 'wacht_op_klant' || k.sleutel === 'feedback_klant') return 'wacht';
+				if (k.sleutel === 'bezig' || k.sleutel.startsWith('eigen_')) return 'bezig';
+				return 'open';
+			},
+			async ververs(belofte) {
+				this.fout = '';
+				try {
+					const res = await belofte;
+					this.kolommen = [];
+					await this.$nextTick();
+					this.kolommen = res.kolommen;
+					return true;
+				} catch (e) {
+					this.fout = (e.velden && Object.values(e.velden)[0]) || e.bericht;
+					const k = this.kolommen; this.kolommen = []; await this.$nextTick(); this.kolommen = k;
+					return false;
+				}
+			},
+			wijzig(k, data) {
+				return this.ververs(api('instellingen/kolommen/' + k.id, { methode: 'PATCH', data }));
+			},
+			bewaarVolgorde(ids) {
+				return this.ververs(api('instellingen/borden/' + this.bord + '/volgorde', { methode: 'PUT', data: { ids } }));
+			},
+			schuif(i, richting) {
+				const ids = this.kolommen.map((k) => k.id);
+				const j = i + richting;
+				if (j < 0 || j >= ids.length) return;
+				[ids[i], ids[j]] = [ids[j], ids[i]];
+				this.bewaarVolgorde(ids);
+			},
+			async voegToe() {
+				if (this.bezig) return;
+				if (!this.nieuw.trim()) { this.fout = 'Geef de kolom een naam.'; this.$refs.nieuw.focus(); return; }
+				this.bezig = true;
+				if (await this.ververs(api('instellingen/borden/' + this.bord + '/kolommen', { methode: 'POST', data: { naam: this.nieuw } }))) this.nieuw = null;
+				this.bezig = false;
+			},
+			verwijder(k) {
+				if (!window.confirm('Kolom “' + k.naam + '” verwijderen?')) return;
+				this.ververs(api('instellingen/kolommen/' + k.id, { methode: 'DELETE' }));
+			},
+		}));
+
+		/* T15 — Contracten & uren */
+		window.Alpine.data('mrwContracten', (start) => ({
+			d: start, klant: null, form: {}, velden: {}, fout: '', bezig: false,
+			datum(iso) { const [j, m, dag] = iso.split('-'); return Number(dag) + '-' + Number(m) + '-' + j; },
+			open(k) {
+				this.klant = k;
+				const c = k.contract;
+				this.form = c ? { naam: c.naam, uren: c.uren, reactietijd: c.reactietijd, start: c.start, eind: c.eind } : { naam: '', uren: '', reactietijd: '', start: new Date().toISOString().slice(0, 10), eind: '' };
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$refs.dialoog.showModal();
+				this.$nextTick(() => this.$refs.naam.focus());
+			},
+			async opslaan(belofte) {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = '';
+				try {
+					this.d = await belofte();
+					this.$refs.dialoog.close();
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+				}
+				this.bezig = false;
+			},
+			bewaar() { return this.opslaan(() => api('instellingen/contracten/' + this.klant.id, { methode: 'PUT', data: this.form })); },
+			beeindig() {
+				if (!window.confirm('Het contract van ' + this.klant.naam + ' stopt dan per vandaag. Doorgaan?')) return;
+				return this.opslaan(() => api('instellingen/contracten/' + this.klant.id, { methode: 'DELETE' }));
+			},
+			async zichtbaar(k, vak) {
+				try {
+					this.d = await api('instellingen/contracten/' + k.id + '/zichtbaar', { methode: 'PUT', data: { aan: vak.checked } });
+				} catch (e) {
+					vak.checked = !vak.checked; window.alert(e.bericht);
+				}
+			},
+		}));
+
+		/* T15 — E-mails & meldingen */
+		window.Alpine.data('mrwMailInstellingen', (start) => ({
+			d: start, form: { ...start.waarden }, velden: {}, fout: '', ok: '', bezig: false,
+			async bewaar() {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = ''; this.ok = '';
+				try {
+					this.d = await api('instellingen/email', { methode: 'PATCH', data: this.form });
+					this.form = { ...this.d.waarden }; this.ok = 'Opgeslagen.';
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+				}
+				this.bezig = false;
+			},
+		}));
+
+		/* T15 — Beveiliging: 2FA verplicht, sessies per teamlid */
+		window.Alpine.data('mrwBeveiliging', (start) => ({
+			d: start, fout: '', ok: '',
+			async zet2fa(vak) {
+				this.fout = ''; this.ok = '';
+				try {
+					this.d = await api('instellingen/beveiliging', { methode: 'PATCH', data: { verplicht: vak.checked } });
+				} catch (e) {
+					vak.checked = !vak.checked; this.fout = e.bericht;
+				}
+			},
+			async logUit(u) {
+				this.fout = ''; this.ok = '';
+				try {
+					this.d = await api('instellingen/team/' + u.id + '/uitloggen', { methode: 'POST' });
+					this.ok = u.ik ? 'Je andere apparaten zijn uitgelogd.' : u.naam + ' is overal uitgelogd.';
+				} catch (e) {
+					this.fout = e.bericht;
+				}
+			},
+		}));
 	});
 
 	window.mrwMetTerug = metTerug;

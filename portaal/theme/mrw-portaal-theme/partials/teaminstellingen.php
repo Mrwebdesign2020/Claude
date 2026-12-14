@@ -1,0 +1,334 @@
+<?php
+/**
+ * T15 — Instellingen, fase 1 (Figma 26:4001). Links de tabs, midden de tab, rechts het team.
+ * Checklist-sjablonen, Scanformulier en Ochtendbriefing komen in fase 2.
+ *
+ * @var array $args tab, data (de gegevens van de tab), team (Instellingen::team)
+ */
+defined( 'ABSPATH' ) || exit;
+
+use MrwPortaal\Services\Instellingen;
+
+$tab   = $args['tab'];
+$data  = $args['data'];
+$team  = $args['team'];
+$basis = home_url( '/team/instellingen/' );
+$nav   = array(
+	'Werkomgeving' => array(
+		'borden'     => array( 'Borden & kolommen', 'bord' ),
+		'contracten' => array( 'Contracten & uren', 'clock' ),
+		'checklists' => array( 'Checklist-sjablonen', 'checklist', true ),
+		'team'       => array( 'Gebruikers & rollen', 'gebruikers' ),
+	),
+	'Koppelingen'  => array(
+		'scan'        => array( 'Scanformulier', 'bliksem', true ),
+		'briefing'    => array( 'Ochtendbriefing', 'zon', true ),
+		'email'       => array( 'E-mails & meldingen', 'mail' ),
+		'beveiliging' => array( 'Beveiliging', 'slot' ),
+	),
+);
+$rollen = Instellingen::ROLLEN;
+?>
+<header class="teamkop">
+	<div>
+		<h1 class="kop-h1 teamkop__titel">Instellingen</h1>
+		<p class="teamkop__sub">Alleen zichtbaar voor beheerders · via je naam linksonder</p>
+	</div>
+	<?php get_template_part( 'partials/teamtimer' ); ?>
+</header>
+
+<div class="instellingen" x-data="mrwInstellingen(<?php echo esc_attr( wp_json_encode( array( 'team' => $team ) ) ); ?>)">
+	<nav class="instellingen__nav" aria-label="Instellingen">
+		<?php foreach ( $nav as $groep => $items ) : ?>
+			<p class="instellingen__groep"><?php echo esc_html( $groep ); ?></p>
+			<ul role="list">
+				<?php foreach ( $items as $sleutel => $item ) : ?>
+					<li>
+						<?php if ( ! empty( $item[2] ) ) : ?>
+							<span class="instellingen__link instellingen__link--later" title="Komt in fase 2"><?php echo mrw_icoon( $item[1] ); // phpcs:ignore ?><span><?php echo esc_html( $item[0] ); ?></span><span class="instellingen__later">later</span></span>
+						<?php else : ?>
+							<a class="instellingen__link" href="<?php echo esc_url( $basis . $sleutel ); ?>"<?php echo $sleutel === $tab ? ' aria-current="page"' : ''; ?>><?php echo mrw_icoon( $item[1] ); // phpcs:ignore ?><span><?php echo esc_html( $item[0] ); ?></span></a>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endforeach; ?>
+	</nav>
+
+	<section class="kaartvak instellingen__hoofd" aria-labelledby="i-titel">
+		<?php if ( 'borden' === $tab ) : ?>
+			<div x-data="mrwKolommen(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)">
+				<h2 id="i-titel" class="kop-h2">Borden &amp; kolommen</h2>
+				<p class="instellingen__uitleg">Sleep de kolommen om de volgorde te wijzigen. Klanten zien alleen wat bij “Klant ziet” staat.</p>
+				<nav class="segment instellingen__borden" aria-label="Bord">
+					<?php foreach ( Instellingen::BORDEN as $sleutel => $naam ) : ?>
+						<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'bord', $sleutel, $basis . 'borden' ) ); ?>" aria-current="<?php echo $sleutel === $data['bord'] ? 'true' : 'false'; ?>"><?php echo esc_html( $naam ); ?></a>
+					<?php endforeach; ?>
+				</nav>
+				<div class="kolomtabel" role="table" aria-label="Kolommen">
+					<div class="kolomtabel__kop" role="row">
+						<span role="columnheader"><span class="sr-only">Volgorde</span></span>
+						<span role="columnheader">Kolom</span>
+						<span role="columnheader">Klant ziet</span>
+						<span role="columnheader" x-show="mail">Mail klant</span>
+						<span role="columnheader"><span class="sr-only">Meer</span></span>
+					</div>
+					<div class="kolomtabel__rijen" x-ref="rijen" role="rowgroup">
+						<template x-for="(k, i) in kolommen" :key="k.id">
+							<div class="kolomrij" role="row" :data-id="k.id" :data-naam="k.naam" :class="{ 'kolomrij--eind': k.eind }">
+								<span role="cell" class="kolomrij__greep" :class="{ 'kolomrij__greep--vast': k.eind }" :title="k.eind ? 'Eindkolommen staan altijd achteraan' : 'Sleep om te verplaatsen'" aria-hidden="true">⋮⋮</span>
+								<span role="cell" class="kolomrij__naam">
+									<span class="kolom__stip" :class="'kolom__stip--' + kleur(k)" aria-hidden="true"></span>
+									<input class="kolomrij__invoer" :value="k.naam" maxlength="40" :aria-label="'Naam van kolom ' + k.naam" @change="wijzig(k, { naam: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
+								</span>
+								<span role="cell">
+									<input class="kolomrij__label" list="i-labels" :value="k.klant_label" maxlength="40" placeholder="Niet zichtbaar" :aria-label="'Wat de klant ziet bij ' + k.naam" @change="wijzig(k, { klant_label: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
+								</span>
+								<span role="cell" x-show="mail">
+									<input type="checkbox" class="schakelaar" :checked="k.mail_klant" :aria-label="'Klant mailen bij ' + k.naam" @change="wijzig(k, { mail_klant: $event.target.checked }, $event.target)">
+								</span>
+								<span role="cell" class="kolomrij__meer">
+									<details class="menu" @keydown.escape="$el.open = false" @click.outside="$el.open = false">
+										<summary class="knop knop--spook" :aria-label="'Meer voor ' + k.naam">···</summary>
+										<div class="menu__lijst">
+											<button type="button" @click="schuif(i, -1); $el.closest('details').open = false" :disabled="k.eind || i === 0">Omhoog</button>
+											<button type="button" @click="schuif(i, 1); $el.closest('details').open = false" :disabled="k.eind || !kolommen[i + 1] || kolommen[i + 1].eind">Omlaag</button>
+											<button type="button" class="menu__gevaar" x-show="k.eigen" @click="verwijder(k); $el.closest('details').open = false">Verwijderen</button>
+											<p class="menu__noot" x-show="!k.eigen">Standaardkolom: hernoemen kan, verwijderen niet.</p>
+										</div>
+									</details>
+								</span>
+							</div>
+						</template>
+					</div>
+					<form class="kolomtabel__nieuw" @submit.prevent="voegToe()" x-show="nieuw !== null">
+						<input class="veld__invoer" x-ref="nieuw" x-model="nieuw" maxlength="40" placeholder="Naam van de kolom, bijv. Controle" aria-label="Naam van de nieuwe kolom">
+						<button type="submit" class="knop knop--donker" :disabled="bezig">Toevoegen</button>
+						<button type="button" class="knop knop--spook" @click="nieuw = null">Annuleren</button>
+					</form>
+					<button type="button" class="kolomtabel__toevoegen" x-show="nieuw === null" @click="nieuw = ''; $nextTick(() => $refs.nieuw.focus())"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kolom toevoegen</button>
+				</div>
+				<datalist id="i-labels"><template x-for="l in labels" :key="l"><option :value="l"></option></template></datalist>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__noot" x-show="mail"><?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <span>Automatisch: reageert de klant op een kaart in “Wacht op klant”, dan gaat die terug naar “Ingepland”. Staat “Mail klant” aan, dan krijgt de klant een mail als een ticket naar die kolom gaat.</span></p>
+			</div>
+
+		<?php elseif ( 'contracten' === $tab ) : ?>
+			<div x-data="mrwContracten(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)">
+				<h2 id="i-titel" class="kop-h2">Contracten &amp; uren</h2>
+				<p class="instellingen__uitleg"><span x-text="d.aantal"></span> van de <span x-text="d.klanten.length"></span> actieve klanten hebben een contract. Uren per maand tellen mee in Rapportage.</p>
+				<div class="instellingen__tabel">
+					<table class="lijst__tabel">
+						<thead><tr><th scope="col" class="cel">Klant</th><th scope="col" class="cel">Contract</th><th scope="col" class="cel lijst__getal">Uren/mnd</th><th scope="col" class="cel">Klant ziet uren</th><th scope="col" class="cel"><span class="sr-only">Wijzigen</span></th></tr></thead>
+						<tbody>
+							<template x-for="k in d.klanten" :key="k.id">
+								<tr :data-klant="k.id">
+									<td><span class="instellingen__wie"><span class="avatar avatar--klein avatar--klant" aria-hidden="true" x-text="k.initialen"></span><span x-text="k.naam"></span></span></td>
+									<td><span x-text="k.contract ? k.contract.naam : 'Geen contract'" :class="{ secundair: !k.contract }"></span><span class="instellingen__klein" x-show="k.contract && k.contract.eind" x-text="k.contract && k.contract.eind ? 't/m ' + datum(k.contract.eind) : ''"></span></td>
+									<td class="lijst__getal lijst__tijd" x-text="k.contract ? k.contract.uren : '—'"></td>
+									<td><input type="checkbox" class="schakelaar" :checked="k.uren_zichtbaar" :aria-label="'Uren zichtbaar voor ' + k.naam" @change="zichtbaar(k, $event.target)"></td>
+									<td class="lijst__getal"><button type="button" class="knop knop--spook" @click="open(k)" x-text="k.contract ? 'Wijzig' : 'Contract toevoegen'"></button></td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
+				<p class="lijst__leeg" x-show="!d.klanten.length">Nog geen actieve klanten.</p>
+
+				<dialog class="t10 nieuwticket" x-ref="dialoog" @cancel.prevent="$refs.dialoog.close()" aria-labelledby="ic-titel">
+					<form class="t10__vorm" @submit.prevent="bewaar()" novalidate>
+						<header class="t10__kop">
+							<h2 id="ic-titel" class="kop-h2" x-text="'Contract · ' + (klant ? klant.naam : '')"></h2>
+							<button type="button" class="paneel__sluit" @click="$refs.dialoog.close()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+						</header>
+						<div class="veld">
+							<label class="veld__label" for="ic-naam">Naam</label>
+							<input id="ic-naam" class="veld__invoer" x-ref="naam" x-model="form.naam" maxlength="100" placeholder="Onderhoud Plus" :aria-invalid="velden.naam ? 'true' : 'false'">
+							<p class="veld__fout" x-show="velden.naam" x-text="velden.naam"></p>
+						</div>
+						<div class="nieuwticket__rij">
+							<div class="veld">
+								<label class="veld__label" for="ic-uren">Uren per maand</label>
+								<input id="ic-uren" class="veld__invoer veld__invoer--mono" x-model.trim="form.uren" placeholder="3:00" inputmode="numeric" :aria-invalid="velden.uren ? 'true' : 'false'">
+								<p class="veld__fout" x-show="velden.uren" x-text="velden.uren"></p>
+							</div>
+							<div class="veld">
+								<label class="veld__label" for="ic-reactie">Reactietijd (uren, intern)</label>
+								<input id="ic-reactie" class="veld__invoer veld__invoer--mono" x-model.trim="form.reactietijd" placeholder="Leeg" inputmode="numeric" :aria-invalid="velden.reactietijd ? 'true' : 'false'">
+								<p class="veld__fout" x-show="velden.reactietijd" x-text="velden.reactietijd"></p>
+							</div>
+						</div>
+						<div class="nieuwticket__rij">
+							<div class="veld">
+								<label class="veld__label" for="ic-start">Start</label>
+								<input id="ic-start" type="date" class="veld__invoer" x-model="form.start" :aria-invalid="velden.start ? 'true' : 'false'">
+								<p class="veld__fout" x-show="velden.start" x-text="velden.start"></p>
+							</div>
+							<div class="veld">
+								<label class="veld__label" for="ic-eind">Einde (optioneel)</label>
+								<input id="ic-eind" type="date" class="veld__invoer" x-model="form.eind" :aria-invalid="velden.eind ? 'true' : 'false'">
+								<p class="veld__fout" x-show="velden.eind" x-text="velden.eind"></p>
+							</div>
+						</div>
+						<p class="tekst-s secundair">De reactietijd is alleen voor de prioriteit in de briefing. Klanten zien geen termijnen.</p>
+						<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+						<footer class="t10__voet">
+							<button type="button" class="knop knop--spook instellingen__stop" x-show="klant && klant.contract" @click="beeindig()">Contract beëindigen</button>
+							<button type="button" class="knop knop--spook" @click="$refs.dialoog.close()">Annuleren</button>
+							<button type="submit" class="knop knop--primair" :disabled="bezig">Opslaan</button>
+						</footer>
+					</form>
+				</dialog>
+			</div>
+
+		<?php elseif ( 'team' === $tab ) : ?>
+			<div>
+				<div class="instellingen__kopregel">
+					<div>
+						<h2 id="i-titel" class="kop-h2">Gebruikers &amp; rollen</h2>
+						<p class="instellingen__uitleg">Medewerkers werken op de borden en schrijven uren. Beheerders zien ook rapportage, klanten en deze instellingen.</p>
+					</div>
+					<button type="button" class="knop knop--donker" @click="uitnodigen()"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Uitnodigen</button>
+				</div>
+				<div class="instellingen__tabel">
+					<table class="lijst__tabel">
+						<thead><tr><th scope="col" class="cel">Naam</th><th scope="col" class="cel">Rol</th><th scope="col" class="cel">Laatst ingelogd</th><th scope="col" class="cel"><span class="sr-only">Toegang</span></th></tr></thead>
+						<tbody>
+							<template x-for="u in team" :key="u.id">
+								<tr :data-teamlid="u.id">
+									<td><span class="instellingen__wie"><span class="avatar avatar--klein" aria-hidden="true" x-text="u.initialen"></span><span><strong x-text="u.naam + (u.ik ? ' (jij)' : '')"></strong><span class="instellingen__klein" x-text="u.email"></span></span></span></td>
+									<td>
+										<template x-if="!u.vast"><label class="filterkeuze filterkeuze--klein"><span class="sr-only" x-text="'Rol van ' + u.naam"></span><select :value="u.rol" @change="zetRol(u, $event.target)"><?php foreach ( $rollen as $slug => $naam ) : ?><option value="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $naam ); ?></option><?php endforeach; ?></select></label></template>
+										<template x-if="u.vast"><span class="secundair" x-text="u.rolnaam"></span></template>
+									</td>
+									<td class="lijst__laatst" x-text="u.laatst || 'Nog niet'"></td>
+									<td class="lijst__getal"><button type="button" class="knop knop--spook instellingen__stop" x-show="!u.vast" @click="trekIn(u)">Toegang intrekken</button></td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
+				<p class="veld__fout" role="alert" x-show="teamFout" x-text="teamFout"></p>
+				<p class="tekst-s secundair">WordPress-beheerders beheer je in WordPress zelf. Intrekken haalt de toegang weg en logt overal uit; geschreven uren blijven bewaard.</p>
+			</div>
+
+		<?php elseif ( 'email' === $tab ) : ?>
+			<form x-data="mrwMailInstellingen(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" @submit.prevent="bewaar()" novalidate class="instellingen__vorm">
+				<h2 id="i-titel" class="kop-h2">E-mails &amp; meldingen</h2>
+				<p class="instellingen__uitleg">Leeg laten betekent: de standaard (grijs) gebruiken.</p>
+				<div class="nieuwticket__rij">
+					<div class="veld">
+						<label class="veld__label" for="ie-naam">Naam afzender</label>
+						<input id="ie-naam" class="veld__invoer" x-model="form.afzender_naam" maxlength="60" :placeholder="d.standaard.afzender_naam" :aria-invalid="velden.afzender_naam ? 'true' : 'false'">
+						<p class="veld__fout" x-show="velden.afzender_naam" x-text="velden.afzender_naam"></p>
+					</div>
+					<div class="veld">
+						<label class="veld__label" for="ie-adres">Adres afzender</label>
+						<input id="ie-adres" type="email" class="veld__invoer" x-model.trim="form.afzender" :placeholder="d.standaard.afzender" :aria-invalid="velden.afzender ? 'true' : 'false'">
+						<p class="veld__fout" x-show="velden.afzender" x-text="velden.afzender"></p>
+					</div>
+				</div>
+				<p class="tekst-s secundair">Gebruik een adres op een domein met SPF en DKIM voor deze server, anders komen mails in de spam.</p>
+				<div class="veld">
+					<label class="veld__label" for="ie-team">Meldingen voor het team naar</label>
+					<input id="ie-team" type="email" class="veld__invoer" x-model.trim="form.team_melding" placeholder="Iedereen in het team" :aria-invalid="velden.team_melding ? 'true' : 'false'">
+					<p class="veld__fout" x-show="velden.team_melding" x-text="velden.team_melding"></p>
+					<p class="tekst-s secundair">Nieuwe tickets en reacties van klanten. Bijvoorbeeld support@. Leeg: iedereen in het team krijgt ze.</p>
+				</div>
+				<div class="veld">
+					<label class="veld__label" for="ie-tel">Telefoonnummer in het portaal</label>
+					<input id="ie-tel" type="tel" class="veld__invoer" x-model.trim="form.telefoon" :placeholder="d.standaard.telefoon" :aria-invalid="velden.telefoon ? 'true' : 'false'">
+					<p class="veld__fout" x-show="velden.telefoon" x-text="velden.telefoon"></p>
+				</div>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
+				<div><button type="submit" class="knop knop--primair" :disabled="bezig">Opslaan</button></div>
+			</form>
+
+		<?php elseif ( 'beveiliging' === $tab ) : ?>
+			<div x-data="mrwBeveiliging(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)">
+				<h2 id="i-titel" class="kop-h2">Beveiliging</h2>
+				<p class="instellingen__uitleg">Klanten loggen in met een inloglink, zonder wachtwoord. Het team logt in met een wachtwoord.</p>
+				<label class="melding-regel instellingen__2fa" :class="{ 'melding-regel--later': !d.plugin || (!d.ik && !d.verplicht) }">
+					<span><strong>Tweestapsverificatie verplicht voor het team</strong>
+						<span x-show="!d.plugin">Installeer eerst de plugin Two Factor in WordPress. Zonder die plugin zet je dit niet aan, anders kan het team niet meer inloggen.</span>
+						<span x-show="d.plugin && !d.ik && !d.verplicht">Stel eerst voor je eigen account tweestapsverificatie in (WordPress → Profiel).</span>
+						<span x-show="d.plugin && (d.ik || d.verplicht)">Teamleden zonder tweestapsverificatie kunnen dan niet meer inloggen.</span>
+					</span>
+					<input type="checkbox" class="schakelaar" :checked="d.verplicht" :disabled="!d.plugin || (!d.ik && !d.verplicht)" @change="zet2fa($event.target)">
+				</label>
+				<div class="instellingen__tabel">
+					<table class="lijst__tabel">
+						<thead><tr><th scope="col" class="cel">Teamlid</th><th scope="col" class="cel">Tweestaps</th><th scope="col" class="cel lijst__getal">Sessies</th><th scope="col" class="cel"><span class="sr-only">Uitloggen</span></th></tr></thead>
+						<tbody>
+							<template x-for="u in d.team" :key="u.id">
+								<tr :data-sessie="u.id">
+									<td><strong x-text="u.naam + (u.ik ? ' (jij)' : '')"></strong></td>
+									<td><span class="statuspil" :class="u.twee_stap ? 'statuspil--actief' : 'statuspil--inactief'"><span class="kolom__stip" aria-hidden="true"></span><span x-text="u.twee_stap ? 'Aan' : 'Uit'"></span></span></td>
+									<td class="lijst__getal lijst__tijd" x-text="u.sessies"></td>
+									<td class="lijst__getal"><button type="button" class="knop knop--spook" :disabled="u.sessies === 0 || (u.ik && u.sessies < 2)" @click="logUit(u)" x-text="u.ik ? 'Andere apparaten uitloggen' : 'Overal uitloggen'"></button></td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
+			</div>
+		<?php endif; ?>
+	</section>
+
+	<aside class="instellingen__zij">
+		<section class="kaartvak kaartvak--ruim teamvak" aria-labelledby="i-team">
+			<div class="teamvak__kop">
+				<h2 id="i-team" class="dossiervak__titel">Team</h2>
+				<button type="button" class="knop knop--spook" @click="uitnodigen()"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Uitnodigen</button>
+			</div>
+			<ul class="teamvak__lijst" role="list">
+				<template x-for="u in team" :key="u.id">
+					<li class="teamvak__rij">
+						<span class="avatar avatar--klein" aria-hidden="true" x-text="u.initialen"></span>
+						<span class="teamvak__naam" x-text="u.naam"></span>
+						<template x-if="!u.vast"><label class="filterkeuze filterkeuze--klein"><span class="sr-only" x-text="'Rol van ' + u.naam"></span><select :value="u.rol" @change="zetRol(u, $event.target)"><?php foreach ( $rollen as $slug => $naam ) : ?><option value="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $naam ); ?></option><?php endforeach; ?></select></label></template>
+						<template x-if="u.vast"><span class="teamvak__rol" x-text="u.rolnaam"></span></template>
+					</li>
+				</template>
+			</ul>
+		</section>
+		<section class="kaartvak kaartvak--ruim teamvak teamvak--later">
+			<h2 class="dossiervak__titel">Scanformulier en ochtendbriefing</h2>
+			<p class="secundair">Deze koppelingen stel je hier in vanaf fase 2.</p>
+		</section>
+	</aside>
+
+	<dialog class="t10 nieuwticket" x-ref="uitnodiging" @cancel.prevent="$refs.uitnodiging.close()" aria-labelledby="iu-titel">
+		<form class="t10__vorm" @submit.prevent="stuurUitnodiging()" novalidate>
+			<header class="t10__kop">
+				<h2 id="iu-titel" class="kop-h2">Teamlid uitnodigen</h2>
+				<button type="button" class="paneel__sluit" @click="$refs.uitnodiging.close()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+			</header>
+			<div class="veld">
+				<label class="veld__label" for="iu-naam">Naam</label>
+				<input id="iu-naam" class="veld__invoer" x-ref="uitNaam" x-model="uit.naam" autocomplete="off" :aria-invalid="velden.naam ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.naam" x-text="velden.naam"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="iu-email">E-mailadres</label>
+				<input id="iu-email" type="email" class="veld__invoer" x-model.trim="uit.email" autocomplete="off" :aria-invalid="velden.email ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.email" x-text="velden.email"></p>
+			</div>
+			<fieldset class="veld instellingen__rollen">
+				<legend class="veld__label">Rol</legend>
+				<?php foreach ( $rollen as $slug => $naam ) : ?>
+					<label class="keuze"><input type="radio" name="iu-rol" value="<?php echo esc_attr( $slug ); ?>" x-model="uit.rol"> <span><?php echo esc_html( $naam ); ?></span></label>
+				<?php endforeach; ?>
+			</fieldset>
+			<p class="tekst-s secundair">Het nieuwe teamlid krijgt een mail met een link om zelf een wachtwoord te kiezen.</p>
+			<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+			<footer class="t10__voet">
+				<button type="button" class="knop knop--spook" @click="$refs.uitnodiging.close()">Annuleren</button>
+				<button type="submit" class="knop knop--primair" :disabled="bezig">Uitnodiging sturen</button>
+			</footer>
+		</form>
+	</dialog>
+</div>

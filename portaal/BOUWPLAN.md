@@ -617,6 +617,31 @@ Versie 0.9.0 actief (plugin en thema); `/team/klanten` stuurt uitgelogde bezoeke
 
 **Getest:** 98 PHPUnit-tests (880 controles). Nieuw: `GegevensTest` (toegang, geen interne velden of reactietermijn, uren alleen met uren_zichtbaar, naam door collega, bedrijfsgegevens alleen hoofdcontact, validatie KvK/btw/e-mail, meldingen uit en E2 alleen naar wie ze aan heeft, collega uitnodigen, contact van andere klant geweigerd, weghalen met rol en koppeling weg, niet jezelf, maximum per dag) en `RapportageTest` (alleen beheer, uren per klant met Intern onderaan, totalen, medewerkers, filters, contract met overschrijding, CSV-regels met kwartierafronding, formule-injectie). Playwright op 1440 en iPhone 13: K8 wijzigen met fout en opslaan, melding uit na herladen, collega uitnodigen en weghalen, overal uitloggen (ook op het tweede apparaat); T8 totalen, filter klant, CSV-download; geen horizontale scroll, alleen verwachte 4xx. K4, T2, T10, T11, T13, T16 en de klantflow opnieuw gedraaid.
 
+### Live-controle — 14 december 2026 (versie 0.10.0)
+
+Versie 0.10.0 actief (plugin en thema); `/portaal/gegevens` stuurt uitgelogde bezoekers naar het inlogscherm.
+
+### T15 Instellingen, fase 1 (versie 0.11.0)
+
+Alleen voor beheerders (`mrw_beheer`): `/team/instellingen/{tab}`, ook via je naam linksonder in de zijbalk. Database-versie 2: kolom `mail_klant` op `kolommen`; bij de update staat die aan voor "Wacht op klant" en "Opgelost", dus de mails blijven zoals ze waren.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Borden & kolommen | ✅ Per bord (Support, Projecten, Leads): kolom hernoemen, "Klant ziet" (klantlabel, met suggesties), "Mail klant" aan/uit (alleen Support, en alleen met een klantlabel), slepen of Omhoog/Omlaag via het ··· menu. Eindkolommen (Opgelost, Afgerond…) blijven altijd achteraan. Eigen kolommen toevoegen (komen vóór de eindkolom, max. 12 per bord) en weer verwijderen als ze leeg zijn; standaardkolommen kun je hernoemen maar niet verwijderen | `partials/teaminstellingen.php`, `Services/Instellingen.php`, `/instellingen/borden/…`, `/instellingen/kolommen/{id}` |
+| Klantmail per kolom | ✅ `KlantMail::status()` kijkt naar `mail_klant` van de doelkolom. Wacht op klant en Opgelost houden hun eigen mail; een eigen kolom krijgt "Je ticket … staat op: {klantlabel}". De klant ziet een eigen kolom als stap "In behandeling" | `KlantMail`, `emails/status-klant.php`, `TicketWeergave` |
+| Contracten & uren | ✅ Alle actieve klanten met contract, uren per maand en "Klant ziet uren" (de K8-schakelaar). Contract toevoegen of wijzigen (naam, uren h:mm, interne reactietijd, start, einde) en beëindigen per vandaag | `/instellingen/contracten/{klant}` |
+| Gebruikers & rollen | ✅ Team met rol (Medewerker/Beheerder), laatst ingelogd. Uitnodigen met naam, e-mail en rol; toegang intrekken (rol weg, overal uitgelogd, uren blijven). Niet je eigen account en niet de WordPress-beheerder; er blijft altijd iemand met beheerrechten. Teamkaart rechts op elke tab | `/instellingen/team` |
+| E-mails & meldingen | ✅ Naam en adres van de afzender, adres voor teammeldingen (leeg = iedereen), telefoonnummer in het portaal. Leeg = standaard | opties `mrw_portaal_afzender(_naam)`, `mrw_portaal_team_melding`, `mrw_portaal_telefoon` |
+| Beveiliging | ✅ Per teamlid: tweestaps aan/uit en aantal sessies, met "Overal uitloggen" (bij jezelf: andere apparaten). "Tweestapsverificatie verplicht" kan alleen aan als de plugin Two Factor actief is en je het zelf gebruikt, zodat niemand zichzelf buitensluit | `/instellingen/beveiliging` |
+
+**Afwijkingen van het plan**
+- Checklist-sjablonen, Scanformulier en Ochtendbriefing staan als "later" in het menu: die horen bij fase 2.
+- Een nieuw teamlid kiest het wachtwoord via de herstel-link van WordPress (`wp-login.php?action=rp`). Een eigen scherm daarvoor in de portaalstijl komt later.
+- "Klant ziet" is een vrij tekstveld met suggesties in plaats van een vaste keuzelijst, zodat een eigen kolom ook een eigen klantlabel kan krijgen.
+- Klantmail per kolom bestaat alleen voor het supportbord (tickets); projecten en leads mailen de klant nog niet.
+
+**Getest:** 107 PHPUnit-tests (961 controles). Nieuw: `InstellingenTest` (alleen beheer, standaard klantmail, kolom toevoegen met unieke sleutel, hernoemen, klantmail vraagt een label, systeemkolom en kolom met kaarten niet weg, volgorde met eindkolom achteraan, statusmail volgt de kolom en stap "In behandeling", contract valideren/bewaren/bijwerken/beëindigen, uren zichtbaar, rollen met eigen account en WordPress-beheerder buiten schot, teamlid uitnodigen met wachtwoordlink, toegang intrekken, e-mailopties en afzendernaam, 2FA niet aan zonder plugin, sessies tellen en uitloggen). Playwright op 1440 en iPhone 13: kolom toevoegen, hernoemen, label en mail, omhoog en slepen (blijft na herladen), verwijderen; contract met fout en opslaan; uren zichtbaar; teamlid uitnodigen, rol wijzigen, intrekken; e-mailinstellingen; tweede apparaat uitloggen; alle tabs zonder horizontale scroll, alleen verwachte 4xx. K4, T2, T10, T11, T13, T16, K8/T8 en de klantflow opnieuw gedraaid.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

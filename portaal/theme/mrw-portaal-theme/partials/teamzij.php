@@ -54,7 +54,11 @@ if ( ! $user->has_cap( 'mrw_beheer' ) ) {
 	</nav>
 	<div class="teamzij__wie">
 		<span class="avatar avatar--lime" aria-hidden="true"><?php echo esc_html( Overzicht::initialen( $user ) ); ?></span>
-		<span class="teamzij__naam"><strong><?php echo esc_html( $user->display_name ); ?></strong><span><?php echo esc_html( $rol ); ?></span></span>
+		<?php if ( $user->has_cap( 'mrw_beheer' ) ) : ?>
+			<a class="teamzij__naam teamzij__naam--link" href="<?php echo esc_url( home_url( '/team/instellingen' ) ); ?>" title="Instellingen"<?php echo 'instellingen' === $actief ? ' aria-current="page"' : ''; ?>><strong><?php echo esc_html( $user->display_name ); ?></strong><span><?php echo esc_html( $rol ); ?></span></a>
+		<?php else : ?>
+			<span class="teamzij__naam"><strong><?php echo esc_html( $user->display_name ); ?></strong><span><?php echo esc_html( $rol ); ?></span></span>
+		<?php endif; ?>
 		<a class="teamzij__uit" href="<?php echo esc_url( wp_logout_url() ); ?>" title="Uitloggen"><?php echo mrw_icoon( 'uitloggen' ); // phpcs:ignore ?><span class="sr-only">Uitloggen</span></a>
 	</div>
 </aside>

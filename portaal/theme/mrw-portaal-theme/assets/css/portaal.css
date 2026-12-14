@@ -1254,3 +1254,112 @@ a.dossierkaarten__titel:hover { text-decoration: underline; }
 	.staaf__balk { grid-column: 1 / -1; grid-row: 2; }
 	.contractlijst li { flex-wrap: wrap; }
 }
+
+/* ===== 0.11.0 — T15 Instellingen ===== */
+.teamzij__naam--link { text-decoration: none; color: var(--tekst-op-donker-zacht); border-radius: var(--r-s); }
+.teamzij__naam--link:hover strong, .teamzij__naam--link[aria-current="page"] strong { text-decoration: underline; }
+.teamzij__naam--link:focus-visible { outline: none; box-shadow: var(--focus); }
+.instellingen { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; gap: 20px; align-items: start; padding: 20px 24px 40px; }
+.instellingen__nav { position: relative; }
+.instellingen__nav ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 2px; }
+.instellingen__groep { margin: 0 0 6px; padding: 0 10px; font-size: 13px; color: var(--tekst-secundair); }
+.instellingen__link { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: var(--r-m); font-size: 14px; font-weight: 500; color: var(--teal-800); text-decoration: none; }
+.instellingen__link .icoon { width: 16px; height: 16px; flex: none; }
+a.instellingen__link:hover { background: var(--creme-200); }
+.instellingen__link[aria-current="page"] { background: var(--wit); font-weight: 600; box-shadow: var(--schaduw); }
+.instellingen__link[aria-current="page"] .icoon { color: var(--roest); }
+.instellingen__link--later { color: var(--tekst-secundair); cursor: default; }
+.instellingen__later { margin-left: auto; font-size: 11px; padding: 2px 6px; border-radius: var(--r-rond); background: var(--creme-200); }
+.instellingen__hoofd { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible; }
+.instellingen__hoofd > div, .instellingen__hoofd > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.instellingen__hoofd .kop-h2 { margin: 0; }
+.instellingen__uitleg { margin: -10px 0 0; font-size: 14px; color: var(--tekst-secundair); }
+.instellingen__kopregel { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.instellingen__kopregel .instellingen__uitleg { margin-top: 4px; }
+.instellingen__borden { justify-self: start; }
+.instellingen__noot { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 14px 16px; border-radius: var(--r-m); background: var(--lime); font-size: 13px; color: var(--teal-800); }
+.instellingen__noot .icoon { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.instellingen__tabel { position: relative; border: var(--rand); border-radius: var(--r-m); overflow-x: auto; }
+.instellingen__tabel .lijst__tabel th { padding: 10px 12px; }
+.instellingen__wie { display: flex; align-items: center; gap: 10px; }
+.instellingen__wie > span:last-child { display: grid; }
+.instellingen__klein { display: block; font-size: 13px; color: var(--tekst-secundair); }
+.instellingen__stop { color: var(--roest-donker); }
+.instellingen__vorm .veld { margin: 0; }
+.instellingen__ok { margin: 0; font-size: 14px; color: var(--succes); min-height: 1em; }
+.instellingen__ok:empty { display: none; }
+.instellingen__2fa { padding: 14px 16px; border: var(--rand); border-radius: var(--r-m); }
+.instellingen__rollen { border: 0; padding: 0; margin: 0; display: flex; gap: 20px; }
+.instellingen__rollen legend { margin-bottom: 6px; }
+.keuze { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; cursor: pointer; }
+.keuze input { accent-color: var(--teal-800); width: 18px; height: 18px; margin: 0; }
+
+.kolomtabel { border: var(--rand); border-radius: var(--r-m); }
+.kolomtabel__kop, .kolomrij { display: grid; grid-template-columns: 28px minmax(0, 1.3fr) minmax(0, 1fr) 90px 44px; align-items: center; gap: 8px; padding: 0 12px; }
+.kolomtabel__kop { min-height: 40px; font-size: 13px; color: var(--tekst-secundair); border-bottom: var(--rand); }
+.kolomrij { min-height: 52px; border-bottom: var(--rand); background: var(--wit); }
+.kolomrij--schim { opacity: .4; }
+.kolomrij__greep { color: var(--tekst-secundair); cursor: grab; letter-spacing: -2px; font-size: 13px; user-select: none; text-align: center; }
+.kolomrij__greep--vast { cursor: not-allowed; opacity: .35; }
+.kolomrij__naam { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kolomrij__invoer, .kolomrij__label { width: 100%; min-width: 0; min-height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-s); background: transparent; font: 600 14px var(--font-tekst); color: var(--teal-800); box-sizing: border-box; }
+.kolomrij__label { font-weight: 500; background: var(--creme-200); border-radius: var(--r-rond); padding: 0 12px; max-width: 180px; }
+.kolomrij__invoer:hover, .kolomrij__label:hover { border-color: var(--creme-300); }
+.kolomrij__invoer:focus, .kolomrij__label:focus { outline: none; border-color: var(--teal-500); box-shadow: var(--focus); background: var(--wit); }
+.kolomrij__label::placeholder { color: var(--tekst-secundair); font-style: italic; }
+.kolomrij__meer { justify-self: end; }
+.kolom__stip--open { background: var(--teal-500); }
+.kolom__stip--bezig { background: var(--amber); }
+.kolom__stip--wacht { background: var(--roest); }
+.kolom__stip--eind { background: var(--succes); }
+.kolomtabel__nieuw { display: flex; gap: 8px; padding: 10px 12px; }
+.kolomtabel__toevoegen { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; width: 100%; padding: 0 16px; border: 0; background: none; font: 600 14px var(--font-tekst); color: var(--teal-800); cursor: pointer; border-radius: 0 0 var(--r-m) var(--r-m); }
+.kolomtabel__toevoegen:hover { background: var(--creme-100); }
+.kolomtabel__toevoegen .icoon { width: 16px; height: 16px; }
+
+.menu { position: relative; }
+.menu > summary { list-style: none; letter-spacing: 1px; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu__lijst { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 200px; padding: 6px; border-radius: var(--r-m); background: var(--wit); box-shadow: 0 12px 32px rgba(13, 59, 59, .18); display: grid; gap: 2px; }
+.menu__lijst button { min-height: 38px; padding: 0 12px; border: 0; border-radius: var(--r-s); background: none; text-align: left; font: 500 14px var(--font-tekst); color: var(--teal-800); cursor: pointer; }
+.menu__lijst button:hover:not(:disabled) { background: var(--creme-200); }
+.menu__lijst button:disabled { opacity: .4; cursor: default; }
+.menu__lijst .menu__gevaar { color: var(--roest-donker); }
+.menu__noot { margin: 4px 12px 6px; font-size: 12px; color: var(--tekst-secundair); }
+
+.instellingen__zij { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.teamvak__kop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.teamvak__kop .dossiervak__titel { font-size: 16px; }
+.teamvak__lijst { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.teamvak__rij { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.teamvak__naam { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.teamvak__rol { font-size: 13px; color: var(--tekst-secundair); }
+.teamvak--later p { margin: 0; font-size: 14px; }
+.filterkeuze--klein { min-height: 32px; padding: 0 8px 0 10px; }
+.filterkeuze--klein select { font-size: 13px; max-width: 120px; }
+
+@media (max-width: 1250px) {
+	.instellingen { grid-template-columns: 200px minmax(0, 1fr); }
+	.instellingen__zij { grid-column: 2; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+@media (max-width: 900px) {
+	.instellingen { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 96px; }
+	.instellingen__zij { grid-column: auto; }
+	.instellingen__nav { display: flex; gap: 4px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; }
+	.instellingen__nav ul { display: contents; }
+	.instellingen__groep, .instellingen__link--later { display: none; }
+	.instellingen__link { white-space: nowrap; }
+	.instellingen__hoofd { padding: 18px 16px; }
+	.instellingen__kopregel { flex-direction: column; }
+	.kolomtabel__kop { display: none; }
+	.kolomrij { grid-template-columns: 22px minmax(0, 1fr) auto 40px; grid-template-areas: "greep naam mail meer" ". label label ."; padding: 8px 10px; row-gap: 4px; }
+	.kolomrij > :nth-child(1) { grid-area: greep; }
+	.kolomrij > :nth-child(2) { grid-area: naam; }
+	.kolomrij > :nth-child(3) { grid-area: label; }
+	.kolomrij > :nth-child(4) { grid-area: mail; }
+	.kolomrij > :nth-child(5) { grid-area: meer; }
+	.kolomrij__label { max-width: none; }
+	.kolomtabel__nieuw { flex-wrap: wrap; }
+	.instellingen__rollen { flex-wrap: wrap; }
+}
+.teamvak__rij .filterkeuze { flex: none; width: auto; }

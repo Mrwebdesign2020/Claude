@@ -29,6 +29,11 @@ final class Schema {
 		foreach ( self::tabellen() as $sql ) {
 			dbDelta( $sql );
 		}
+		if ( $huidig > 0 && $huidig < 2 ) {
+			// v2 (T15): de klantmail per kolom. Tot nu toe kregen klanten mail bij "Wacht op klant" en "Opgelost".
+			global $wpdb;
+			$wpdb->query( 'UPDATE ' . self::tabel( 'kolommen' ) . " SET mail_klant = 1 WHERE sleutel IN ('wacht_op_klant', 'opgelost')" ); // phpcs:ignore WordPress.DB.PreparedSQL -- vaste query.
+		}
 		update_option( self::OPTIE_VERSIE, MRW_PORTAAL_DB_VERSIE, false );
 	}
 
@@ -100,6 +105,7 @@ final class Schema {
   klant_label varchar(100) DEFAULT NULL,
   volgorde int(11) NOT NULL DEFAULT 0,
   is_eindstatus tinyint(1) NOT NULL DEFAULT 0,
+  mail_klant tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY  (id),
   KEY bord_id (bord_id)
 ) $c;",

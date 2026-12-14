@@ -72,19 +72,14 @@ final class TicketWeergave {
 		foreach ( $wissels as $w ) {
 			$naar = (string) ( json_decode( (string) $w->data, true )['naar'] ?? '' );
 			foreach ( self::STAPPEN as $i => $stap ) {
-				if ( in_array( $naar, $stap[1], true ) ) {
+				if ( self::stap_van( $naar ) === $i ) {
 					// Terug naar een eerdere stap? Dan tellen latere momenten niet meer.
 					$sinds = array_filter( $sinds, static fn( $k ) => $k < $i, ARRAY_FILTER_USE_KEY );
 					$sinds[ $i ] = $sinds[ $i ] ?? (string) $w->aangemaakt_op;
 				}
 			}
 		}
-		$huidig = 0;
-		foreach ( self::STAPPEN as $i => $stap ) {
-			if ( in_array( $status, $stap[1], true ) ) {
-				$huidig = $i;
-			}
-		}
+		$huidig = max( 0, self::stap_van( $status ) );
 		$uit = array();
 		foreach ( self::STAPPEN as $i => $stap ) {
 			$stand = $i < $huidig ? 'gedaan' : ( $i === $huidig ? ( 3 === $i ? 'gedaan' : 'nu' ) : 'later' );
@@ -95,6 +90,16 @@ final class TicketWeergave {
 			);
 		}
 		return $uit;
+	}
+
+	/** T15: een eigen kolom (uit Instellingen) telt als "In behandeling". */
+	private static function stap_van( string $sleutel ): int {
+		foreach ( self::STAPPEN as $i => $stap ) {
+			if ( in_array( $sleutel, $stap[1], true ) ) {
+				return $i;
+			}
+		}
+		return '' === $sleutel ? -1 : 2;
 	}
 
 	/** De regel onder de stappen: wat er nu gebeurt, zonder termijn. @return array{soort:string, tekst:string} */

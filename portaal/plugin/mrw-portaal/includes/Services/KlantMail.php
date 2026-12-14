@@ -43,17 +43,22 @@ final class KlantMail {
 
 	/** Het team zette het ticket op "Wacht op jou" of "Opgelost". */
 	public static function status( object $kaart, string $status ): void {
+		global $wpdb;
 		if ( 'wacht_op_klant' === $status && get_transient( 'mrw_e2_' . (int) $kaart->id ) ) {
 			return; // De klant kreeg net de vraag al in een E2.
 		}
+		// T15: of de klant mail krijgt, staat per kolom in Instellingen.
+		$kolom = $wpdb->get_row( $wpdb->prepare( 'SELECT sleutel, naam, klant_label, mail_klant FROM ' . Schema::tabel( 'kolommen' ) . ' WHERE id = %d', $kaart->kolom_id ) );
+		if ( ! $kolom || ! (int) $kolom->mail_klant ) {
+			return;
+		}
+		$label     = (string) ( $kolom->klant_label ?: $kolom->naam );
 		$onderwerp = match ( $status ) {
 			'wacht_op_klant' => "We hebben je antwoord nodig ({$kaart->nummer})",
 			'opgelost'       => "Je ticket {$kaart->nummer} is opgelost",
-			default          => '',
+			default          => "Je ticket {$kaart->nummer} staat op: {$label}",
 		};
-		if ( $onderwerp ) {
-			self::stuur( 'status', $kaart, $onderwerp, 'status-klant', array( 'status' => $status ) );
-		}
+		self::stuur( 'status', $kaart, $onderwerp, 'status-klant', array( 'status' => $status, 'label' => $label ) );
 	}
 
 	/** @param array<string,mixed> $data */

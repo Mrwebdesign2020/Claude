@@ -88,6 +88,7 @@ final class Activator {
 						'klant_label'   => $k[2],
 						'volgorde'      => $i,
 						'is_eindstatus' => $k[3],
+						'mail_klant'    => in_array( $k[0], array( 'wacht_op_klant', 'opgelost' ), true ) ? 1 : 0,
 					)
 				);
 			}
