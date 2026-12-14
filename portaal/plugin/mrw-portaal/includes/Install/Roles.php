@@ -65,8 +65,10 @@ final class Roles {
 			}
 			if ( self::BEHEERDER === $slug ) {
 				// Beheerders mogen bij wp-admin voor updates en noodherstel (PLAN.md §8).
+				// Zonder de portaalrechten van de administrator, anders erft de beheerder bijv. ook "ticket indienen".
 				$beheer = get_role( 'administrator' );
-				$caps   = array_merge( $beheer ? $beheer->capabilities : array(), $caps );
+				$wp     = array_diff_key( $beheer ? $beheer->capabilities : array(), self::CAPS );
+				$caps   = array_merge( $wp, $caps );
 			}
 			add_role( $slug, $def['naam'], $caps );
 		}

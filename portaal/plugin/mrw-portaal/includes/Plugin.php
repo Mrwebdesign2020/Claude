@@ -38,6 +38,7 @@ final class Plugin {
 		Schema::migreer();
 
 		add_action( 'init', array( self::class, 'registreer_routes' ) );
+		add_action( 'init', array( self::class, 'na_update' ), 99 );
 		add_filter( 'query_vars', array( self::class, 'query_vars' ) );
 		add_action( 'template_redirect', array( self::class, 'bewaak_route' ), 5 );
 		add_filter( 'template_include', array( self::class, 'kies_template' ), 99 );
@@ -49,6 +50,17 @@ final class Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'mrw', Cli\Commands::class );
 		}
+	}
+
+	/** Na een upload van een nieuwe versie: rollen, borden en rewrite-regels bijwerken. Eén keer per versie. */
+	public static function na_update(): void {
+		if ( get_option( 'mrw_portaal_code_versie' ) === MRW_PORTAAL_VERSIE ) {
+			return;
+		}
+		Install\Roles::installeer();
+		Install\Activator::standaard_borden();
+		WhiteLabel\WhiteLabel::schrijf_htaccess();
+		update_option( 'mrw_portaal_code_versie', MRW_PORTAAL_VERSIE, true );
 	}
 
 	public static function registreer_routes(): void {

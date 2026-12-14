@@ -45,6 +45,15 @@ final class WhiteLabel {
 		remove_action( 'admin_print_styles', 'print_emoji_styles' );
 		add_filter( 'emoji_svg_url', '__return_false' );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'verwijder_standaard_assets' ), 100 );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
+		remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
+		remove_action( 'wp_enqueue_scripts', 'wp_enqueue_classic_theme_styles' );
+		remove_action( 'wp_head', 'wp_enqueue_img_auto_sizes_contain_css_fix', 0 );
+		remove_action( 'wp_head', 'wp_print_auto_sizes_contain_css_fix', 1 );
+
+		// Geen WordPress-klassen op <body> en de juiste taal.
+		add_filter( 'body_class', array( self::class, 'body_klassen' ), 99 );
+		add_filter( 'language_attributes', static fn() => 'lang="nl"' );
 
 		// XML-RPC en feeds uit.
 		add_filter( 'xmlrpc_enabled', '__return_false' );
@@ -79,13 +88,38 @@ final class WhiteLabel {
 		add_action( 'admin_init', array( self::class, 'bewaak_wp_admin' ), 1 );
 	}
 
-	/** Apache-regel die /assets/ doorverwijst naar de assets-map van het actieve thema. */
+	public const HTACCESS_MARKER = '# MRW portaal-regels';
+
+	/**
+	 * Apache-regels: /assets/ → assets-map van het thema, en bestanden die de WordPress-versie
+	 * verraden geven 404.
+	 */
 	public static function assets_regel( string $regels ): string {
 		$thema = wp_make_link_relative( get_template_directory_uri() );
 		$thema = ltrim( (string) preg_replace( '#^' . preg_quote( wp_make_link_relative( home_url() ), '#' ) . '#', '', $thema ), '/' );
-		$extra = "# BEGIN MRW assets\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^assets/(.*)$ {$thema}/assets/$1 [L]\n</IfModule>\n# END MRW assets\n";
-		update_option( 'mrw_assets_alias', 1, true );
+		$extra = self::HTACCESS_MARKER . "\n<IfModule mod_rewrite.c>\nRewriteEngine On\n"
+			. "RewriteRule ^(readme\\.html|license\\.txt|wp-config-sample\\.php)$ - [R=404,L]\n"
+			. "RewriteRule ^assets/(.*)$ {$thema}/assets/$1 [L]\n</IfModule>\n# Einde MRW portaal-regels\n";
 		return $extra . $regels;
+	}
+
+	/**
+	 * Schrijft de rewrite-regels naar .htaccess en zet /assets/ pas aan als de regel er echt staat.
+	 * Draait bij activeren en na elke update van de plugin.
+	 */
+	public static function schrijf_htaccess(): void {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+		flush_rewrite_rules( true );
+		$bestand = get_home_path() . '.htaccess';
+		$staat   = is_readable( $bestand ) && str_contains( (string) file_get_contents( $bestand ), self::HTACCESS_MARKER ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		update_option( 'mrw_assets_alias', $staat ? 1 : 0, true );
+	}
+
+	/** @param string[] $klassen */
+	public static function body_klassen( array $klassen ): array {
+		$route = \MrwPortaal\Plugin::huidige_route();
+		return array_values( array_filter( array( 'mrw', $route ? 'scherm-' . $route : 'scherm-404' ) ) );
 	}
 
 	/** URL van een thema-asset: /assets/... zodra de rewrite-regel er staat. */

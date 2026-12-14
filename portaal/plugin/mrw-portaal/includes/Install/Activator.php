@@ -55,7 +55,9 @@ final class Activator {
 		self::standaard_borden();
 		Bestanden::bereid_opslag_voor();
 		\MrwPortaal\Plugin::registreer_routes();
-		flush_rewrite_rules();
+		\MrwPortaal\WhiteLabel\WhiteLabel::oude_rest_route();
+		\MrwPortaal\WhiteLabel\WhiteLabel::schrijf_htaccess();
+		update_option( 'mrw_portaal_code_versie', MRW_PORTAAL_VERSIE, true );
 	}
 
 	public static function deactiveer(): void {

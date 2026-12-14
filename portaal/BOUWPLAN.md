@@ -365,6 +365,25 @@ Een scherm is af als:
 - `wp-login.php` stuurt door naar `/inloggen`, behalve voor uitloggen en wachtwoord herstellen (tot de eigen routes daarvoor er zijn). Noodtoegang: `define( 'MRW_WP_LOGIN_TOEGESTAAN', true );` in wp-config.php.
 - K2: de code is één invoerveld (plakken en automatisch invullen werken beter dan zes vakjes).
 
+### Live-controle — 14 december 2026 (versie 0.1.0)
+
+Plugin en thema actief, 18 tabellen aangemaakt (prefix `msd_`), 3 borden met 5/7/5 kolommen, WPVibe-koppeling werkt nog.
+
+| Controle | Uitkomst |
+|---|---|
+| `/` en `/portaal/` zonder login | ✅ 302 naar `/inloggen` (met `terug`) |
+| `/wp-login.php` | ✅ 302 naar `/inloggen` |
+| `/wp-admin/` zonder login | ✅ 403 (SiteGround Security) |
+| `/api/wp/v2/users`, `/wp-json/`, `/feed/` | ✅ 404 |
+| `/api/mrw/v1/ik` zonder login | ✅ 401 in eigen formaat |
+| `/xmlrpc.php` | ✅ geblokkeerd door SiteGround |
+| Headers | ✅ geen `X-Powered-By` en geen `Link` naar de API; inlogpagina niet gecachet |
+| `/readme.html` | ❌ openbaar → opgelost in 0.1.1 (404 via .htaccess) |
+| `/assets/` | ❌ regel stond niet in .htaccess → 0.1.1 schrijft hem zelf bij elke update |
+| HTML | ❌ inline `global-styles`, `body class="home blog wp-theme-…"`, `lang="en-US"` → opgelost in 0.1.1 |
+
+Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de WordPress-administrator ook "ticket indienen". De rollentest ving dit; de live site had het probleem nog niet.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
