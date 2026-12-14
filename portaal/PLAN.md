@@ -3,7 +3,7 @@
 > Klantportaal, supporttickets, projectbord, leads en tijdregistratie in één eigen WordPress-omgeving op `support.mrwebdesign.nl`.
 > Status: **concept v1** — 14 december 2026
 >
-> **Ontwerp:** [Figma — Mr. Webdesign Portaal, ontwerp v2](https://www.figma.com/design/AOBsY1qtBCKRPCobAWUzzg) — 16 teamschermen (o.a. lijstweergave, klantenlijst, lead omzetten, instellingen), 8 klantschermen (o.a. mijn tickets, gegevens), 2 mobiel, 4 e-mails (ticket ontvangen, reactie, inloglink, ochtendbriefing), stijlgids en navigatiekaart (max. 3 klikken). Huisstijl overgenomen van mrwebdesign.nl: petrol `#0D3B3B`, crème `#F5F3EB`, lime `#E7EFB1`, roest `#C94A28`; Neue Montreal (koppen), Manrope (tekst), Libre Baskerville cursief (accent).
+> **Ontwerp:** [Figma — Mr. Webdesign Portaal, ontwerp v3](https://www.figma.com/design/AOBsY1qtBCKRPCobAWUzzg) — 16 teamschermen (o.a. lijstweergave, klantenlijst, lead omzetten, instellingen), 9 klantschermen (o.a. mijn tickets, gegevens), 3 mobiel (o.a. ticket bekijken), 4 e-mails (ticket ontvangen, reactie, inloglink, ochtendbriefing), stijlgids en navigatiekaart (max. 3 klikken). Huisstijl overgenomen van mrwebdesign.nl: petrol `#0D3B3B`, crème `#F5F3EB`, lime `#E7EFB1`, roest `#C94A28`; Neue Montreal (koppen), Manrope (tekst), Libre Baskerville cursief (accent). Ontwerpregels: roest alleen voor de hoofdactie en P1, kleur hoort bij prioriteit (status is neutraal), alle tekst minimaal 4,5:1 contrast, labels zonder hoofdletters, geen reactietermijn beloven aan klanten.
 
 ---
 
