@@ -1,0 +1,79 @@
+<?php
+/**
+ * Thema: alleen presentatie. Schermen praten via /api/mrw/v1 met de plugin.
+ *
+ * @package MrwPortaalTheme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const MRW_THEMA_VERSIE = '0.1.0';
+
+add_action(
+	'after_setup_theme',
+	static function () {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'html5', array( 'script', 'style' ) );
+	}
+);
+
+add_filter( 'document_title_separator', static fn() => '·' );
+add_filter( 'document_title_parts', static function ( array $delen ) {
+	$titels = array(
+		'inloggen'           => 'Inloggen',
+		'inloggen-verstuurd' => 'Check je inbox',
+	);
+	$route = class_exists( '\MrwPortaal\Plugin' ) ? \MrwPortaal\Plugin::huidige_route() : null;
+	if ( $route && isset( $titels[ $route ] ) ) {
+		$delen['title'] = $titels[ $route ];
+	}
+	$delen['site'] = 'Mr. Webdesign Portaal';
+	unset( $delen['tagline'] );
+	return $delen;
+} );
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$uri  = untrailingslashit( mrw_asset( '' ) );
+		$pad  = get_template_directory() . '/assets';
+		$hash = static fn( string $bestand ) => substr( (string) md5_file( "$pad/$bestand" ), 0, 8 ); // Bestandshash i.p.v. versienummer (PLAN.md §16).
+
+		wp_enqueue_style( 'mrw-tokens', "$uri/css/tokens.css?h=" . $hash( 'css/tokens.css' ), array(), null );
+		wp_enqueue_style( 'mrw-portaal', "$uri/css/portaal.css?h=" . $hash( 'css/portaal.css' ), array( 'mrw-tokens' ), null );
+
+		wp_enqueue_script( 'mrw-app', "$uri/js/app.js?h=" . $hash( 'js/app.js' ), array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script( 'alpine', "$uri/js/alpine.min.js", array( 'mrw-app' ), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_localize_script(
+			'mrw-app',
+			'MRW',
+			array(
+				'api'   => esc_url_raw( rest_url( 'mrw/v1/' ) ),
+				'nonce' => wp_create_nonce( 'wp_rest' ),
+			)
+		);
+	}
+);
+
+/** Icoon uit de sprite (assets/icons.svg, export uit Figma). */
+function mrw_icoon( string $naam, string $klasse = '' ): string {
+	return sprintf(
+		'<svg class="icoon %s" aria-hidden="true" focusable="false"><use href="%s#%s"></use></svg>',
+		esc_attr( $klasse ),
+		esc_url( mrw_asset( 'icons.svg' ) ),
+		esc_attr( $naam )
+	);
+}
+
+/** Contactgegevens voor de hulpregel; aanpasbaar via de optie mrw_portaal_telefoon. */
+function mrw_telefoon(): string {
+	return (string) get_option( 'mrw_portaal_telefoon', '085 004 3397' );
+}
+
+/** URL van een bestand in assets/; via de plugin onder /assets/ als dat kan. */
+function mrw_asset( string $pad ): string {
+	if ( class_exists( 'MrwPortaal\WhiteLabel\WhiteLabel' ) ) {
+		return \MrwPortaal\WhiteLabel\WhiteLabel::asset_url( $pad );
+	}
+	return get_template_directory_uri() . '/assets/' . ltrim( $pad, '/' );
+}

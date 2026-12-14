@@ -1,0 +1,90 @@
+/* Basis + componenten. Ontwerpregels (BOUWPLAN.md §4): roest alleen voor .knop--primair en P1,
+   geen text-transform: uppercase behalve .display-xl, getallen rechts met .getal. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 15px/1.55 var(--font-tekst); color: var(--tekst-primair); background: var(--creme-100); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--teal-500); text-underline-offset: 2px; }
+a:hover { color: var(--teal-700); }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-s); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[x-cloak] { display: none !important; }
+
+/* tekststijlen (Figma: Display/XL, Kop/H1–H3, Tekst/*, Label/S, Accent/Serif, Timer) */
+.display-xl { font: 700 56px/1.02 var(--font-kop); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.kop-h1 { font: 700 30px/1.2 var(--font-kop); letter-spacing: -.015em; margin: 0; }
+.kop-h2 { font: 700 22px/1.25 var(--font-kop); letter-spacing: -.01em; margin: 0; }
+.kop-h3 { font: 600 17px/1.3 var(--font-kop); margin: 0; }
+.tekst-m { font-size: 15px; } .tekst-m-vet { font-size: 15px; font-weight: 600; }
+.tekst-s { font-size: 13px; } .tekst-s-vet { font-size: 13px; font-weight: 600; }
+.label-s { font: 600 12px/1.3 var(--font-tekst); }
+.accent-serif { font-family: var(--font-accent); font-style: italic; font-weight: 400; text-transform: none; }
+.timer, .getal { font-variant-numeric: tabular-nums; }
+.timer { font-family: var(--font-mono); }
+.getal { text-align: right; }
+.secundair { color: var(--tekst-secundair); }
+.zacht { color: var(--tekst-zacht); }
+.icoon { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; }
+
+/* knop — Primair | Secundair | Donker | Spook | Op donker */
+.knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-rond); border: 1.5px solid transparent; font: 600 14px/1 var(--font-tekst); text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.knop[disabled], .knop[aria-busy="true"] { opacity: .6; cursor: not-allowed; }
+.knop--breed { width: 100%; }
+.knop--primair { background: var(--roest); color: var(--wit); }
+.knop--primair:hover:not([disabled]) { background: var(--roest-donker); color: var(--wit); }
+.knop--secundair { background: transparent; border-color: var(--teal-800); color: var(--teal-800); }
+.knop--secundair:hover:not([disabled]) { background: var(--creme-200); color: var(--teal-800); }
+.knop--donker { background: var(--teal-800); color: var(--creme-100); }
+.knop--spook { background: transparent; color: var(--teal-800); padding: 0 8px; min-height: 36px; }
+.knop--spook:hover { background: var(--creme-200); }
+.knop--op-donker { background: var(--creme-100); color: var(--teal-800); }
+
+/* invoerveld */
+.veld { display: grid; gap: 6px; }
+.veld label { font: 600 13px/1.3 var(--font-tekst); }
+.veld input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--creme-300); border-radius: var(--r-m); background: var(--wit); font: 500 15px var(--font-tekst); color: var(--tekst-primair); }
+.veld input:focus { outline: none; border-color: var(--teal-500); box-shadow: var(--focus); }
+.veld input[aria-invalid="true"] { border-color: var(--roest); }
+.veld__hulp { font-size: 13px; color: var(--tekst-secundair); }
+.veld__fout { font-size: 13px; color: var(--roest-donker); font-weight: 600; }
+
+.melding { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-m); font-size: 14px; background: var(--wit); border: var(--rand); }
+.melding--fout { background: var(--roest-zacht); border-color: transparent; color: var(--roest-donker); }
+.melding--ok { background: var(--wit); }
+
+.scheiding { display: flex; align-items: center; gap: 12px; color: var(--tekst-zacht); font-size: 13px; }
+.scheiding::before, .scheiding::after { content: ""; flex: 1; height: 1px; background: var(--creme-300); }
+
+/* ── Inloggen (K1, K2): links petrol, rechts crème ── */
+.inlog { display: grid; grid-template-columns: minmax(0, 640fr) minmax(0, 800fr); min-height: 100vh; }
+.inlog__merk { background: var(--teal-800); color: var(--tekst-op-donker); padding: 56px 64px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.inlog__merk .display-xl em { color: var(--lime); }
+.inlog__punten { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 14px; font-size: 15px; font-weight: 500; }
+.inlog__punten li { display: flex; gap: 12px; align-items: center; }
+.inlog__vink { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-700); color: var(--lime); flex: none; }
+.inlog__voet-merk { font-size: 13px; color: var(--tekst-op-donker-zacht); }
+.inlog__formulierkant { display: flex; flex-direction: column; justify-content: space-between; padding: 56px 24px 40px; }
+.inlog__vak { width: 100%; max-width: 420px; margin: auto; display: grid; gap: 20px; }
+.inlog__vak > p { margin: 0; color: var(--tekst-secundair); }
+.inlog__hulp { max-width: 420px; width: 100%; margin: 0 auto; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--tekst-secundair); }
+.inlog__veilig { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--tekst-secundair); margin: 0; }
+.inlog__icoonrond { width: 72px; height: 72px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; color: var(--teal-800); }
+.inlog__icoonrond .icoon { width: 28px; height: 28px; }
+.infokaart { background: var(--wit); border: var(--rand); border-radius: var(--r-m); padding: 14px 16px; display: grid; gap: 10px; font-size: 13px; color: var(--tekst-secundair); }
+.infokaart div { display: flex; gap: 10px; align-items: center; }
+.code-vakjes { display: flex; gap: 8px; }
+.code-vakjes input { width: 48px; height: 56px; text-align: center; font: 600 22px var(--font-mono); padding: 0; }
+.terug { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--tekst-secundair); text-decoration: none; }
+.terug:hover { color: var(--teal-800); }
+
+@media (max-width: 900px) {
+	.inlog { grid-template-columns: 1fr; }
+	.inlog__merk { padding: 24px; }
+	.inlog__merk .display-xl, .inlog__punten, .inlog__voet-merk { display: none; }
+	.inlog__formulierkant { padding: 32px 20px 24px; min-height: calc(100vh - 88px); }
+}
+
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--tekst-op-donker); }
+.logo__tekst { display: grid; line-height: 1.1; }
+.logo__tekst strong { font: 700 17px/1.1 var(--font-kop); letter-spacing: -.01em; }
+.logo__tekst small { font-size: 9.5px; color: var(--tekst-op-donker-zacht); font-weight: 500; }

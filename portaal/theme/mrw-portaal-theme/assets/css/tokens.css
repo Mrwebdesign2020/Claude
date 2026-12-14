@@ -1,0 +1,32 @@
+/* Designtokens — één-op-één uit Figma (Stijl & componenten). Niet met de hand afwijken: pas Figma en dit bestand samen aan. */
+@font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(../fonts/manrope-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(../fonts/manrope-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(../fonts/manrope-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(../fonts/manrope-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url(../fonts/libre-baskerville-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(../fonts/geist-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(../fonts/geist-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+	/* kleur */
+	--teal-900: #082525; --teal-800: #0D3B3B; --teal-700: #124343; --teal-600: #1F5552; --teal-500: #2F7D74;
+	--creme-100: #F5F3EB; --creme-200: #ECE9DE; --creme-300: #DDD9CB; --wit: #FFFFFF;
+	--lime: #E7EFB1; --roest: #C94A28; --roest-donker: #A93B1E; --roest-zacht: #F6E1D9;
+	--tekst-primair: #0D3B3B; --tekst-secundair: #5B6B68; --tekst-zacht: #616D69; --tekst-op-donker: #F5F3EB; --tekst-op-donker-zacht: #B9C9C3;
+	--succes: #2E7048; --p2-tekst: #8A560B;
+
+	/* typografie */
+	--font-kop: "Neue Montreal", "Hanken Grotesk", system-ui, sans-serif;
+	--font-tekst: "Manrope", system-ui, sans-serif;
+	--font-accent: "Libre Baskerville", Georgia, serif;
+	--font-mono: "Geist Mono", ui-monospace, monospace;
+
+	/* ruimte en vorm */
+	--r-s: 8px; --r-m: 12px; --r-l: 16px; --r-rond: 999px;
+	--rand: 1px solid var(--creme-300);
+	--focus: 0 0 0 3px rgba(47, 125, 116, .35);
+	--schaduw: 0 1px 2px rgba(13, 59, 59, .06), 0 4px 16px rgba(13, 59, 59, .06);
+}

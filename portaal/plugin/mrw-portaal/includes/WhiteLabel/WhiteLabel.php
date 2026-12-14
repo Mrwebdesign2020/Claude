@@ -1,0 +1,188 @@
+<?php
+/**
+ * Verbergt WordPress-sporen (PLAN.md §16).
+ *
+ * @package MrwPortaal
+ */
+
+namespace MrwPortaal\WhiteLabel;
+
+use MrwPortaal\Install\Roles;
+
+defined( 'ABSPATH' ) || exit;
+
+final class WhiteLabel {
+
+	public const AFZENDER_NAAM  = 'Mr. Webdesign';
+
+	public static function registreer(): void {
+		// REST-pad /wp-json → /api. /wp-json blijft intern bereikbaar voor koppelingen (zoals WPVibe),
+		// maar niet-ingelogde bezoekers krijgen daar niets te zien (zie beperk_rest).
+		add_filter( 'rest_url_prefix', static fn() => 'api' );
+		add_action( 'init', array( self::class, 'oude_rest_route' ) );
+		add_filter( 'rest_pre_dispatch', array( self::class, 'beperk_rest' ), 10, 3 );
+		add_filter( 'rest_index', array( self::class, 'lege_rest_index' ) );
+
+		// HTML-head.
+		remove_action( 'wp_head', 'wp_generator' );
+		remove_action( 'wp_head', 'rsd_link' );
+		remove_action( 'wp_head', 'wlwmanifest_link' );
+		remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+		remove_action( 'wp_head', 'rest_output_link_wp_head' );
+		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+		remove_action( 'wp_head', 'feed_links', 2 );
+		remove_action( 'wp_head', 'feed_links_extra', 3 );
+		remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+		remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+		add_filter( 'the_generator', '__return_empty_string' );
+		add_filter( 'style_loader_src', array( self::class, 'zonder_versie' ), 99 );
+		add_filter( 'script_loader_src', array( self::class, 'zonder_versie' ), 99 );
+
+		// Emoji en embeds.
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		add_filter( 'emoji_svg_url', '__return_false' );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'verwijder_standaard_assets' ), 100 );
+
+		// XML-RPC en feeds uit.
+		add_filter( 'xmlrpc_enabled', '__return_false' );
+		add_filter( 'xmlrpc_methods', '__return_empty_array' );
+		add_filter( 'wp_headers', array( self::class, 'zonder_pingback_header' ) );
+
+		// Speculation rules van WordPress noemen wp-content-paden in de HTML.
+		add_filter( 'wp_speculation_rules_configuration', '__return_null' );
+
+		// Thema-bestanden onder /assets/ in plaats van /wp-content/themes/... (alleen als de regel in .htaccess staat).
+		add_filter( 'mod_rewrite_rules', array( self::class, 'assets_regel' ) );
+
+		// Admin-balk alleen voor beheerders.
+		add_filter( 'show_admin_bar', static fn( $toon ) => $toon && current_user_can( 'manage_options' ) );
+
+		// Zoekmachines: niets indexeren.
+		add_filter( 'wp_robots', array( self::class, 'robots' ) );
+		add_filter( 'robots_txt', static fn() => "User-agent: *\nDisallow: /\n", 99 );
+
+		// E-mail: eigen afzender, geen standaardmails van WordPress.
+		add_filter( 'wp_mail_from_name', static fn() => self::AFZENDER_NAAM );
+		add_filter( 'wp_mail_from', array( self::class, 'afzender' ) );
+		add_filter( 'send_password_change_email', '__return_false' );
+		add_filter( 'send_email_change_email', '__return_false' );
+		add_filter( 'wp_new_user_notification_email', array( self::class, 'geen_mail' ) );
+		add_filter( 'wp_new_user_notification_email_admin', array( self::class, 'geen_mail' ) );
+		add_filter( 'auto_core_update_send_email', static fn( $stuur, $type ) => 'fail' === $type, 10, 2 );
+		add_filter( 'auto_plugin_update_send_email', '__return_false' );
+		add_filter( 'auto_theme_update_send_email', '__return_false' );
+
+		// wp-admin alleen voor beheerders.
+		add_action( 'admin_init', array( self::class, 'bewaak_wp_admin' ), 1 );
+	}
+
+	/** Apache-regel die /assets/ doorverwijst naar de assets-map van het actieve thema. */
+	public static function assets_regel( string $regels ): string {
+		$thema = wp_make_link_relative( get_template_directory_uri() );
+		$thema = ltrim( (string) preg_replace( '#^' . preg_quote( wp_make_link_relative( home_url() ), '#' ) . '#', '', $thema ), '/' );
+		$extra = "# BEGIN MRW assets\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule ^assets/(.*)$ {$thema}/assets/$1 [L]\n</IfModule>\n# END MRW assets\n";
+		update_option( 'mrw_assets_alias', 1, true );
+		return $extra . $regels;
+	}
+
+	/** URL van een thema-asset: /assets/... zodra de rewrite-regel er staat. */
+	public static function asset_url( string $pad ): string {
+		if ( get_option( 'mrw_assets_alias' ) ) {
+			return home_url( '/assets/' . ltrim( $pad, '/' ) );
+		}
+		return get_template_directory_uri() . '/assets/' . ltrim( $pad, '/' );
+	}
+
+	public static function oude_rest_route(): void {
+		add_rewrite_rule( '^wp-json/?$', 'index.php?rest_route=/', 'top' );
+		add_rewrite_rule( '^wp-json/(.*)?', 'index.php?rest_route=/$matches[1]', 'top' );
+	}
+
+	/**
+	 * Niet-ingelogd: alleen onze eigen publieke endpoints (inloggen, webhook). De rest geeft 404,
+	 * zodat /api/wp/v2/users en de index niets prijsgeven.
+	 *
+	 * @param mixed            $resultaat
+	 * @param \WP_REST_Server  $server
+	 * @param \WP_REST_Request $request
+	 */
+	public static function beperk_rest( $resultaat, $server, $request ) {
+		if ( null !== $resultaat || is_user_logged_in() ) {
+			return $resultaat;
+		}
+		$route = $request->get_route();
+		/**
+		 * Namespaces die zonder login bereikbaar blijven. Eigen endpoints regelen hun rechten per route;
+		 * wpvibe/v1 is de beheerkoppeling (alleen een versie-ping is daar publiek).
+		 */
+		$publiek = (array) apply_filters( 'mrw_portaal_publieke_rest_namespaces', array( '/mrw/v1/', '/wpvibe/v1/' ) );
+		foreach ( $publiek as $prefix ) {
+			if ( str_starts_with( $route, $prefix ) ) {
+				return $resultaat;
+			}
+		}
+		return new \WP_Error( 'rest_no_route', 'Niet gevonden.', array( 'status' => 404 ) );
+	}
+
+	public static function lege_rest_index( \WP_REST_Response $antwoord ): \WP_REST_Response {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$antwoord->set_data( array( 'naam' => 'Mr. Webdesign Portaal' ) );
+		}
+		return $antwoord;
+	}
+
+	public static function zonder_versie( string $src ): string {
+		return remove_query_arg( 'ver', $src );
+	}
+
+	public static function verwijder_standaard_assets(): void {
+		foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles', 'core-block-supports' ) as $handle ) {
+			wp_dequeue_style( $handle );
+		}
+		wp_dequeue_script( 'wp-embed' );
+	}
+
+	/** @param array<string,string> $headers */
+	public static function zonder_pingback_header( array $headers ): array {
+		unset( $headers['X-Pingback'] );
+		return $headers;
+	}
+
+	/** @param array<string,bool> $robots */
+	public static function robots( array $robots ): array {
+		$route = \MrwPortaal\Plugin::huidige_route();
+		if ( 'inloggen' === $route ) {
+			return array( 'noindex' => true, 'follow' => true );
+		}
+		return array( 'noindex' => true, 'nofollow' => true );
+	}
+
+	public static function afzender( string $adres ): string {
+		$ingesteld = get_option( 'mrw_portaal_afzender' );
+		return is_email( $ingesteld ) ? $ingesteld : 'support@mrwebdesign.nl';
+	}
+
+	/** @param array<string,mixed> $mail */
+	public static function geen_mail( array $mail ): array {
+		$mail['to'] = '';
+		return $mail;
+	}
+
+	public static function bewaak_wp_admin(): void {
+		if ( wp_doing_ajax() || current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$user = wp_get_current_user();
+		wp_safe_redirect( home_url( \MrwPortaal\Plugin::startpagina( $user ) ) );
+		exit;
+	}
+
+	/** Voor het team zichtbaar; gebruikt in tests en in de white-label-controle. */
+	public static function is_klant_of_team(): bool {
+		$user = wp_get_current_user();
+		return Roles::is_klant( $user ) || Roles::is_team( $user );
+	}
+}

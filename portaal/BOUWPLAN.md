@@ -22,6 +22,7 @@
 12. [Uitrol en omgevingen](#12-uitrol-en-omgevingen)
 13. [Planning en volgorde](#13-planning-en-volgorde)
 14. [Definition of done](#14-definition-of-done)
+15. [Stand van de bouw](#15-stand-van-de-bouw)
 
 ---
 
@@ -336,3 +337,43 @@ Een scherm is af als:
 4. axe-core geen fouten geeft en het met alleen het toetsenbord te bedienen is.
 5. Er nergens WordPress zichtbaar is (white-label-check).
 6. Het op staging staat met seed-data en iemand van het team het heeft doorgeklikt.
+
+## 15. Stand van de bouw
+
+### Sprint 0 + 1A — 14 december 2026
+
+| # | Onderdeel | Stand | Waar |
+|---|---|---|---|
+| 0.1 | Hosting | WordPress 7.2 / PHP 8.4 op SiteGround, `portaal.mrwebdesign.nl`, gekoppeld met WPVibe. **Nog geen staging.** | — |
+| 0.2 | Repo-indeling | ✅ `plugin/mrw-portaal`, `theme/mrw-portaal-theme`, `bin/bouw-zips.sh` | `portaal/` |
+| 0.3 | wp-config | ⏳ Bij installatie: zie "Installeren" hieronder | — |
+| 0.4 | Schema | ✅ Alle tabellen uit PLAN.md §5 + `mrw_inlogtokens`, migratieversie in een optie | `Install/Schema.php` |
+| 0.5 | Rollen | ✅ Vier rollen + tien capabilities, getest tegen de tabel uit PLAN.md §4 | `Install/Roles.php` |
+| 0.6 | Rechten | ✅ Eén service voor kaarten, berichten, bijlagen en lijsten; isolatietests groen | `Services/Rechten.php` |
+| 0.7 | API-basis | ✅ `/api/mrw/v1`, nonce- en rechtencheck, foutformaat `{code, bericht, velden}` | `Api/` |
+| 0.8 | White-label | ✅ Geen generator/emoji/RSD/feeds/XML-RPC/speculation rules, `/api` i.p.v. `/wp-json`, assets onder `/assets/`, `noindex`, eigen 404, geen WordPress-mails, wp-admin alleen voor beheerders | `WhiteLabel/WhiteLabel.php` |
+| 0.9 | Seeder | ✅ `wp mrw seed`: exact de situatie uit Figma T2 (10 kaarten, chips 10/2/5, lopende timer van Daan op T-1042) | `Cli/Seeder.php` |
+| 0.10 | Mail | ✅ Basissjabloon + E3; ⏳ SMTP-dienst en SPF/DKIM/DMARC bij installatie | `Mail/`, `templates/emails/` |
+| 1A | K1, K2, E3 | ✅ Inloglink + code, wachtwoord voor het team, 2FA via de plugin *Two Factor* zodra die actief is, limieten, sessieduur (klant 30 dagen, team 12 uur) | `Auth/`, `templates/inloggen*.php` |
+
+**Getest:** 33 PHPUnit-tests (114 controles) tegen WordPress 7.2: isolatie klant A ↔ B, rechtentabel, inloglink (één keer, verlopen, alleen hashes, 5 foute codes, limiet, gelijk antwoord), API-formaat, volgorde. Plus een Playwright-doorloop van K1 → mail → K2 → ingelogd, team met wachtwoord, en rollen die op elkaars schermen een 404 krijgen.
+
+**Bewuste afwijkingen van PLAN.md**
+- ENUM-kolommen zijn `VARCHAR` met controle in de code: makkelijker migreren en ook te testen op SQLite. JSON-kolommen zijn `LONGTEXT` (bij MariaDB is JSON daar een alias van).
+- Eén lopende timer per persoon wordt in de database afgedwongen met de kolom `tijdregels.loopt_user_id` + UNIQUE-index (NULL zodra de timer stopt).
+- `/wp-json` blijft intern werken voor koppelingen (WPVibe, de briefing). Niet-ingelogde bezoekers krijgen daar en onder `/api/wp/v2` een 404; alleen `mrw/v1` en de versie-ping van WPVibe zijn publiek.
+- `wp-login.php` stuurt door naar `/inloggen`, behalve voor uitloggen en wachtwoord herstellen (tot de eigen routes daarvoor er zijn). Noodtoegang: `define( 'MRW_WP_LOGIN_TOEGESTAAN', true );` in wp-config.php.
+- K2: de code is één invoerveld (plakken en automatisch invullen werken beter dan zes vakjes).
+
+### Installeren op portaal.mrwebdesign.nl
+
+WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
+
+1. `portaal/bin/bouw-zips.sh` → `dist/mrw-portaal.zip` en `dist/mrw-portaal-theme.zip`.
+2. wp-admin → Plugins → Nieuwe plugin → Plugin uploaden → `mrw-portaal.zip` → Activeren.
+3. wp-admin → Weergave → Thema's → Uploaden → `mrw-portaal-theme.zip` → Activeren.
+4. Instellingen → Permalinks → opslaan (schrijft de regels voor `/assets/` in .htaccess).
+5. In wp-config.php (via SiteGround Bestandsbeheer): `define( 'MRW_PORTAAL_OPSLAG', '/home/…/mrw-private' );` (map buiten `public_html`) en `define( 'DISALLOW_FILE_EDIT', true );`.
+6. SiteGround Security: de eigen "Custom login URL" uit laten (het portaal heeft `/inloggen`). SiteGround Speed Optimizer: `/portaal`, `/team`, `/inloggen` en `/api` uitsluiten van de cache.
+7. SMTP instellen (bijv. Postmark) met SPF/DKIM/DMARC voor `mrwebdesign.nl`, anders komen de inloglinks in de spam.
+8. Eerste teamaccount: je eigen WordPress-beheerder heeft automatisch alle portaalrechten.
