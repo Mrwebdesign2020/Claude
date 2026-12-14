@@ -138,6 +138,9 @@ final class TeamKaart {
 		foreach ( $rijen as $r ) {
 			$data  = (array) json_decode( (string) $r->data, true );
 			$tekst = self::ACTIES[ $r->actie ] ?? $r->actie;
+			if ( 'aangemaakt' === $r->actie && 'team' === ( $data['door'] ?? '' ) ) {
+				$tekst = empty( $data['namens_klant'] ) ? 'maakte het ticket aan' : 'maakte het ticket aan namens de klant';
+			}
 			$arg   = match ( $r->actie ) {
 				'status_gewijzigd'     => self::naam_van( $kolommen, (string) ( $data['naar'] ?? '' ) ),
 				'prioriteit_gewijzigd' => (string) ( $data['naar'] ?: 'geen' ),

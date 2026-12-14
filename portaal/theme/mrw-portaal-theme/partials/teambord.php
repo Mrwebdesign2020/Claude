@@ -107,6 +107,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 							</li>
 						<?php endforeach; ?>
 					</ul>
+					<button type="button" class="kolom__toevoegen" x-data @click="$store.nieuw.ticket({ kolom: '<?php echo esc_attr( $k['sleutel'] ); ?>' })"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kaart toevoegen</button>
 				</section>
 			<?php endif; ?>
 		<?php endforeach; ?>

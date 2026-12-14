@@ -543,6 +543,27 @@ Versie 0.6.0 actief (plugin en thema). De unieke index "één timer per persoon"
 
 **Getest:** 81 PHPUnit-tests (730 controles). Nieuw (`MijnWerkTest`): lijstvolgorde op prioriteit en deadline, status en laatste activiteit (team-voornaam of "Klant"), opgelost niet in de lijst, filter P1 + P2; korte tijdsaanduiding; Mijn werk alleen eigen open kaarten, drie sorteringen, lopende timer als "Nu bezig", klant krijgt niets. Playwright op 1440 en iPhone 13: sorteren op nummer heen en terug en op deadline, voorkeur Lijst onthouden, filter, rij openen met paneel, timer starten vanuit de lijst, terug naar bord; Mijn werk met groepen en sorteringen; mobiel timerblok, onderbalk, T10 vanaf mobiel; geen horizontale scroll, geen JS-fouten. Oude flows (T2/T3, T10/T7, inloggen) opnieuw gedraaid.
 
+### Live-controle — 14 december 2026 (versie 0.7.0)
+
+Versie 0.7.0 actief (plugin en thema); `/team/mijn-werk` stuurt uitgelogde bezoekers naar het inlogscherm.
+
+### T11 Snelmenu Nieuw en Kaart toevoegen (versie 0.8.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Snelmenu | ✅ Knop Nieuw rechtsboven op elk teamscherm, toets N overal (niet in invoervelden of als er een venster openstaat), daarna één letter: T Ticket, U Tijd. Project (P), Lead (L) en Klant (K) staan erin maar zijn uitgeschakeld met "Komt met …". Escape of klikken ernaast sluit. Melding "Sneltoets N …" linksonder zolang het menu open is | `partials/snelmenu.php`, `Alpine.store('nieuw')` |
+| Nieuw ticket | ✅ Klant (of Intern · Mr. Webdesign), website van die klant (één website = vooraf gekozen), titel (verplicht), omschrijving, prioriteit, deadline, kolom, "Wijs aan mij toe" (standaard aan). Na opslaan opent de kaart. Bij een klantticket staat erbij dat de klant de omschrijving ziet; er gaat geen mail naar de klant | `mrwNieuwTicket`, `POST /kaarten`, `Services/TeamTicket.php` |
+| Kaart toevoegen | ✅ Onder elke open kolom van het bord; opent hetzelfde formulier met die kolom gekozen | `partials/teambord.php` |
+| Tijd | ✅ Opent Uren met het formulier voor een nieuwe regel (`/team/uren?toevoegen=1`) | `partials/teamuren.php` |
+| Mobiel | ✅ Ronde roestkleurige plusknop midden in de onderbalk; het menu schuift boven de balk | `partials/teamonder.php` |
+| Logboek | ✅ "maakte het ticket aan" of "maakte het ticket aan namens de klant" | `TeamKaart::logboek()` |
+
+**Afwijkingen van het plan**
+- Geen mail naar de klant bij een ticket dat het team aanmaakt: meestal volgt het op een telefoontje. Wil je de klant toch iets laten weten, stuur dan een bericht "Naar klant" in de kaart (E2).
+- Geen bijlagen in het snelformulier; die voeg je daarna in de kaart toe.
+
+**Getest:** 84 PHPUnit-tests (748 controles). Nieuw (`TeamTicketTest`): uitgelogd 401, klant 403; ticket namens een klant in een gekozen kolom met prioriteit, deadline, website, toegewezen en logregel, geen mails, de klant ziet het in het eigen portaal; intern ticket zonder klant staat op het bord; validatie (titel, website van een andere klant, prioriteit, ongeldige datum, eindkolom, onbekende klant). Playwright op 1440 en iPhone 13: knop Nieuw, uitgeschakelde keuze, klikken ernaast, N + T, lege titel, klant met website, ticket aanmaken en openen met juiste status, prioriteit en logboek, Kaart toevoegen in Bezig, N in een invoerveld opent niets, Escape, N + U opent het urenformulier, plusknop op mobiel; geen horizontale scroll, geen JS-fouten. Eerdere flows opnieuw gedraaid.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

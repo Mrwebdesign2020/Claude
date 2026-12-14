@@ -10,6 +10,7 @@ namespace MrwPortaal\Api;
 use MrwPortaal\Services\Bord;
 use MrwPortaal\Services\Gesprek;
 use MrwPortaal\Services\TeamKaart;
+use MrwPortaal\Services\TeamTicket;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +26,22 @@ final class KaartController extends Controller {
 			array(
 				'bord'   => array( 'type' => 'string', 'enum' => array( 'support' ), 'default' => 'support' ),
 				'filter' => array( 'type' => 'string', 'enum' => Bord::FILTERS, 'default' => 'alles' ),
+			)
+		);
+		$this->route(
+			'/kaarten',
+			'POST',
+			array( $this, 'maak' ),
+			$this->cap( 'mrw_bord_bewerken' ),
+			array(
+				'klant_id'     => array( 'type' => 'integer', 'default' => 0 ),
+				'website_id'   => array( 'type' => 'integer', 'default' => 0 ),
+				'titel'        => array( 'type' => 'string', 'default' => '' ),
+				'omschrijving' => array( 'type' => 'string', 'default' => '' ),
+				'prioriteit'   => array( 'type' => 'string', 'default' => '' ),
+				'deadline'     => array( 'type' => 'string', 'default' => '' ),
+				'kolom'        => array( 'type' => 'string', 'default' => 'nieuw' ),
+				'aan_mij'      => array( 'type' => 'boolean', 'default' => false ),
 			)
 		);
 		$this->route( $nummer, 'GET', array( $this, 'toon' ), array( $this, 'team' ) );
@@ -71,6 +88,12 @@ final class KaartController extends Controller {
 	public function bord( \WP_REST_Request $request ) {
 		$data = Bord::voor( wp_get_current_user(), (string) $request['bord'], (string) $request['filter'] );
 		return $data ? new \WP_REST_Response( $data, 200 ) : $this->verboden();
+	}
+
+	/** T11 — nieuw ticket door het team. */
+	public function maak( \WP_REST_Request $request ) {
+		$res = TeamTicket::maak( wp_get_current_user(), $request->get_params() );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( $res, 201 );
 	}
 
 	public function toon( \WP_REST_Request $request ) {

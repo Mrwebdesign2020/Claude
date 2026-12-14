@@ -17,6 +17,7 @@ $config = array(
 	'dag'    => $u['dag'],
 	'van'    => $vorige && $vorige['tot'] ? $vorige['tot'] : '09:00',
 	'nieuw'  => $args['nieuw'] ?? '',
+	'toevoegen' => ! empty( $args['toevoegen'] ),
 	'regels' => array_column(
 		array_map(
 			static fn( $r ) => array(

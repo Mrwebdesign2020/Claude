@@ -102,11 +102,11 @@ final class Bord {
 		);
 	}
 
-	/** Kolommen van een bord, voor keuzelijsten (T10). @return array<int, array{sleutel:string, naam:string}> */
+	/** Kolommen van een bord, voor keuzelijsten (T10, T11). @return array<int, array{sleutel:string, naam:string, eind:bool}> */
 	public static function kolommen( string $bord = 'support' ): array {
 		global $wpdb;
-		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT c.sleutel, c.naam FROM ' . Schema::tabel( 'kolommen' ) . ' c JOIN ' . Schema::tabel( 'borden' ) . ' b ON b.id = c.bord_id WHERE b.sleutel = %s ORDER BY c.volgorde', $bord ) );
-		return array_map( static fn( $c ) => array( 'sleutel' => $c->sleutel, 'naam' => $c->naam ), $rijen );
+		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT c.sleutel, c.naam, c.is_eindstatus FROM ' . Schema::tabel( 'kolommen' ) . ' c JOIN ' . Schema::tabel( 'borden' ) . ' b ON b.id = c.bord_id WHERE b.sleutel = %s ORDER BY c.volgorde', $bord ) );
+		return array_map( static fn( $c ) => array( 'sleutel' => $c->sleutel, 'naam' => $c->naam, 'eind' => (bool) (int) $c->is_eindstatus ), $rijen );
 	}
 
 	/** Rang voor sorteren: P1 eerst, geen prioriteit als laatste. */

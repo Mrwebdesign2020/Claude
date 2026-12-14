@@ -1,0 +1,107 @@
+<?php
+/**
+ * T11 — Snelmenu Nieuw (Figma 15:2992): knop Nieuw, toets N, daarna één letter. Plus het formulier "Nieuw ticket".
+ * Eén keer per teampagina; bediend via $store.nieuw.
+ */
+defined( 'ABSPATH' ) || exit;
+
+$keuzes = array(
+	'ticket'  => array( 'Ticket', 'Namens een klant of intern', 'bord', 'T', true ),
+	'project' => array( 'Project', 'Komt met het projectenbord', 'map', 'P', false ),
+	'lead'    => array( 'Lead', 'Komt met het leadbord', 'doel', 'L', false ),
+	'tijd'    => array( 'Tijd', 'Achteraf uren invoeren', 'clock', 'U', true ),
+	'klant'   => array( 'Klant', 'Komt met het klantbeheer', 'gebruikers', 'K', false ),
+);
+?>
+<div class="snelmenu" x-data x-show="$store.nieuw.menu" x-cloak @keydown.escape.window="$store.nieuw.sluitMenu()" @click.outside="if (!$event.target.closest('.teamacties__nieuw, .teamonder__plus')) $store.nieuw.sluitMenu()">
+	<ul class="snelmenu__lijst" role="menu" aria-label="Nieuw">
+		<?php foreach ( $keuzes as $sleutel => $k ) : ?>
+			<li role="none">
+				<button type="button" role="menuitem" class="snelmenu__optie" data-keuze="<?php echo esc_attr( $sleutel ); ?>"
+					<?php echo $k[4] ? '' : 'aria-disabled="true"'; ?>
+					@click="$store.nieuw.kies('<?php echo esc_attr( $sleutel ); ?>')">
+					<span class="snelmenu__icoon"><?php echo mrw_icoon( $k[2] ); // phpcs:ignore ?></span>
+					<span class="snelmenu__tekst"><strong><?php echo esc_html( $k[0] ); ?></strong><span><?php echo esc_html( $k[1] ); ?></span></span>
+					<kbd class="snelmenu__toets"><?php echo esc_html( $k[3] ); ?></kbd>
+				</button>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+</div>
+<p class="sneltoets" x-data x-show="$store.nieuw.menu" x-cloak><strong>Sneltoets</strong> N opent dit menu overal · daarna één letter</p>
+
+<dialog class="t10 nieuwticket" x-data="mrwNieuwTicket" x-ref="dialog" @mrw-nieuw-ticket.window="open($event.detail)" @cancel.prevent="sluit()" aria-labelledby="nt-titel">
+	<form class="t10__vorm" @submit.prevent="opslaan" novalidate>
+		<header class="t10__kop">
+			<h2 id="nt-titel" class="kop-h2">Nieuw ticket</h2>
+			<button type="button" class="paneel__sluit" @click="sluit()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+		</header>
+
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="nt-klant">Klant</label>
+				<select id="nt-klant" class="veld__invoer" x-model.number="form.klant_id" x-ref="klant" @change="form.website_id = websites.length === 1 ? websites[0].id : 0" :aria-invalid="velden.klant_id ? 'true' : 'false'">
+					<option value="0">Intern · Mr. Webdesign</option>
+					<template x-for="k in klanten" :key="k.id"><option :value="k.id" x-text="k.naam" :selected="k.id === form.klant_id"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.klant_id" x-text="velden.klant_id"></p>
+			</div>
+			<div class="veld" x-show="websites.length">
+				<label class="veld__label" for="nt-website">Website</label>
+				<select id="nt-website" class="veld__invoer" x-model.number="form.website_id" :aria-invalid="velden.website_id ? 'true' : 'false'">
+					<option value="0">Geen bepaalde website</option>
+					<template x-for="w in websites" :key="w.id"><option :value="w.id" x-text="w.domein" :selected="w.id === form.website_id"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.website_id" x-text="velden.website_id"></p>
+			</div>
+		</div>
+
+		<div class="veld">
+			<label class="veld__label" for="nt-titel-veld">Titel <span aria-hidden="true">*</span></label>
+			<input id="nt-titel-veld" class="veld__invoer" x-ref="titel" x-model="form.titel" @input="delete velden.titel" maxlength="120" required autocomplete="off" placeholder="Bijv. Menu klapt niet open op iPhone" :aria-invalid="velden.titel ? 'true' : 'false'">
+			<p class="veld__fout" x-show="velden.titel" x-text="velden.titel"></p>
+		</div>
+
+		<div class="veld">
+			<label class="veld__label" for="nt-wat">Omschrijving</label>
+			<textarea id="nt-wat" class="veld__invoer" rows="3" maxlength="5000" x-model="form.omschrijving" :aria-invalid="velden.omschrijving ? 'true' : 'false'" aria-describedby="nt-wat-hulp"></textarea>
+			<p id="nt-wat-hulp" class="tekst-s secundair" x-text="form.klant_id ? 'De klant ziet deze omschrijving als eerste bericht in het eigen portaal.' : 'Alleen zichtbaar voor het team.'"></p>
+			<p class="veld__fout" x-show="velden.omschrijving" x-text="velden.omschrijving"></p>
+		</div>
+
+		<div class="nieuwticket__rij nieuwticket__rij--drie">
+			<div class="veld">
+				<label class="veld__label" for="nt-prio">Prioriteit</label>
+				<select id="nt-prio" class="veld__invoer" x-model="form.prioriteit" :aria-invalid="velden.prioriteit ? 'true' : 'false'">
+					<option value="">Nog niet bepaald</option>
+					<option value="P1">P1 · Nu</option>
+					<option value="P2">P2 · Vandaag</option>
+					<option value="P3">P3 · Week</option>
+					<option value="P4">P4 · Later</option>
+				</select>
+				<p class="veld__fout" x-show="velden.prioriteit" x-text="velden.prioriteit"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nt-deadline">Deadline</label>
+				<input id="nt-deadline" type="date" class="veld__invoer" x-model="form.deadline" :aria-invalid="velden.deadline ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.deadline" x-text="velden.deadline"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nt-kolom">Kolom</label>
+				<select id="nt-kolom" class="veld__invoer" x-model="form.kolom" :aria-invalid="velden.kolom ? 'true' : 'false'">
+					<template x-for="c in kolommen" :key="c.sleutel"><option :value="c.sleutel" x-text="c.naam" :selected="c.sleutel === form.kolom"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.kolom" x-text="velden.kolom"></p>
+			</div>
+		</div>
+
+		<label class="vinkje"><input type="checkbox" x-model="form.aan_mij"> Wijs aan mij toe</label>
+
+		<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+		<footer class="t10__voet">
+			<span class="tekst-s secundair t10__toetsen">Er gaat geen mail naar de klant</span>
+			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
+			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Ticket aanmaken</button>
+		</footer>
+	</form>
+</dialog>

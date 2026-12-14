@@ -4,6 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 ?>
+<div class="teamacties">
 <div class="toptimer" x-data :class="{ 'toptimer--loopt': $store.timer.actief }">
 	<template x-if="$store.timer.actief">
 		<div class="toptimer__binnen">
@@ -19,4 +20,6 @@ defined( 'ABSPATH' ) || exit;
 	<template x-if="!$store.timer.actief">
 		<span class="toptimer__leeg"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> Geen timer actief</span>
 	</template>
+</div>
+<button type="button" class="knop knop--primair teamacties__nieuw" x-data @click.stop="$store.nieuw.wisselMenu()" :aria-expanded="$store.nieuw.menu ? 'true' : 'false'" aria-haspopup="menu" aria-keyshortcuts="N"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Nieuw</button>
 </div>

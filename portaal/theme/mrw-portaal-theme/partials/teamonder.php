@@ -16,6 +16,9 @@ $items  = array(
 ?>
 <nav class="teamonder" aria-label="Teammenu mobiel">
 	<?php foreach ( $items as $sleutel => $item ) : ?>
+		<?php if ( 'mijn-werk' === $sleutel ) : ?>
+			<button type="button" class="teamonder__plus" x-data @click.stop="$store.nieuw.wisselMenu()" aria-label="Nieuw" aria-haspopup="menu"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?></button>
+		<?php endif; ?>
 		<a href="<?php echo esc_url( home_url( '/team/' . $sleutel ) ); ?>"<?php echo $sleutel === $actief ? ' aria-current="page"' : ''; ?>>
 			<?php echo mrw_icoon( $item[1] ); // phpcs:ignore ?>
 			<span><?php echo esc_html( $item[0] ); ?></span>

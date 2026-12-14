@@ -57,3 +57,4 @@ $groepen   = array(
 </aside>
 <?php get_template_part( 'partials/teamonder', null, array( 'actief' => $actief ) ); ?>
 <?php get_template_part( 'partials/timerstop' ); ?>
+<?php get_template_part( 'partials/snelmenu' ); ?>

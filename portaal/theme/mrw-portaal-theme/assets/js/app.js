@@ -368,7 +368,7 @@
 		/* T7 — uren: regels toevoegen, aanpassen, verwijderen, factureerbaar wisselen */
 		window.Alpine.data('mrwUren', (cfg) => ({
 			bewerk: null, form: {}, fouten: {}, fout: '', bezig: false,
-			init() { if (cfg.nieuw) this.open('nieuw'); },
+			init() { if (cfg.nieuw || cfg.toevoegen) this.open('nieuw'); },
 			open(id) {
 				this.fouten = {}; this.fout = '';
 				this.form = id === 'nieuw'
@@ -459,6 +459,69 @@
 					// Terugzetten kan alleen betrouwbaar door opnieuw te laden.
 					this.fout = err.bericht + ' Het bord wordt opnieuw geladen.';
 					setTimeout(() => window.location.reload(), 1800);
+				}
+			},
+		}));
+
+		/* T11 — snelmenu Nieuw: knop of toets N, daarna één letter */
+		window.Alpine.store('nieuw', {
+			menu: false,
+			letters: { t: 'ticket', p: 'project', l: 'lead', u: 'tijd', k: 'klant' },
+			wisselMenu() { this.menu = !this.menu; },
+			sluitMenu() { this.menu = false; },
+			kies(keuze) {
+				const knop = document.querySelector('.snelmenu__optie[data-keuze="' + keuze + '"]');
+				if (knop && knop.getAttribute('aria-disabled') === 'true') return; // komt in een latere fase
+				this.menu = false;
+				if (keuze === 'ticket') this.ticket();
+				if (keuze === 'tijd') window.location.href = (window.MRW.thuis || '/') + 'team/uren/?toevoegen=1';
+			},
+			ticket(voorkeur = {}) {
+				this.menu = false;
+				window.dispatchEvent(new CustomEvent('mrw-nieuw-ticket', { detail: voorkeur }));
+			},
+		});
+		if (document.querySelector('.snelmenu')) {
+			document.addEventListener('keydown', (e) => {
+				if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+				const doel = e.target;
+				if (doel.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+				const store = window.Alpine.store('nieuw');
+				const toets = e.key.toLowerCase();
+				if (!store.menu && toets === 'n') { e.preventDefault(); store.menu = true; return; }
+				if (store.menu && store.letters[toets]) { e.preventDefault(); store.kies(store.letters[toets]); }
+			});
+		}
+
+		window.Alpine.data('mrwNieuwTicket', () => ({
+			form: {}, velden: {}, fout: '', bezig: false,
+			klanten: (window.MRW && window.MRW.klanten) || [],
+			kolommen: ((window.MRW && window.MRW.kolommen) || []).filter((c) => !c.eind),
+
+			get websites() {
+				const k = this.klanten.find((x) => x.id === this.form.klant_id);
+				return k ? k.websites : [];
+			},
+
+			open(voorkeur = {}) {
+				this.form = { klant_id: 0, website_id: 0, titel: '', omschrijving: '', prioriteit: '', deadline: '', kolom: 'nieuw', aan_mij: true, ...voorkeur };
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$nextTick(() => { if (!this.$refs.dialog.open) this.$refs.dialog.showModal(); this.$refs.klant.focus(); });
+			},
+
+			sluit() { this.$refs.dialog.close(); },
+
+			async opslaan() {
+				if (this.bezig) return;
+				this.velden = {}; this.fout = '';
+				if (!this.form.titel.trim()) { this.velden = { titel: 'Geef het ticket een titel.' }; this.$refs.titel.focus(); return; }
+				this.bezig = true;
+				try {
+					const res = await api('kaarten', { methode: 'POST', data: this.form });
+					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
 				}
 			},
 		}));
