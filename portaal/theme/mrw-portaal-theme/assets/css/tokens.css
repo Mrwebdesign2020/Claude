@@ -16,7 +16,8 @@
 	--creme-100: #F5F3EB; --creme-200: #ECE9DE; --creme-300: #DDD9CB; --wit: #FFFFFF;
 	--lime: #E7EFB1; --roest: #C94A28; --roest-donker: #A93B1E; --roest-zacht: #F6E1D9;
 	--tekst-primair: #0D3B3B; --tekst-secundair: #5B6B68; --tekst-zacht: #616D69; --tekst-op-donker: #F5F3EB; --tekst-op-donker-zacht: #B9C9C3;
-	--succes: #2E7048; --p2-tekst: #8A560B;
+	--succes: #2E7048; --succes-zacht: #E3EFE6; --p2-tekst: #8A560B;
+	--amber: #C98A1B; --amber-zacht: #FBF0D9;
 
 	/* typografie */
 	--font-kop: "Neue Montreal", "Hanken Grotesk", system-ui, sans-serif;

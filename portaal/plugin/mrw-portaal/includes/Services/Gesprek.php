@@ -7,6 +7,7 @@
 
 namespace MrwPortaal\Services;
 
+use MrwPortaal\Install\Roles;
 use MrwPortaal\Install\Schema;
 use MrwPortaal\Mail\Mailer;
 use MrwPortaal\Repositories\BerichtRepository;
@@ -46,9 +47,7 @@ final class Gesprek {
 			return new \WP_Error( 'mrw_ongeldig', 'Je reactie is te lang. Zet de rest in een bijlage.', array( 'status' => 400, 'velden' => array( 'tekst' => 'Je reactie is te lang.' ) ) );
 		}
 
-		$html       = '' === $tekst ? '' : wpautop( make_clickable( esc_html( $tekst ) ) );
-		$html       = str_replace( '<a href=', '<a rel="nofollow noopener" target="_blank" href=', $html );
-		$bericht_id = BerichtRepository::maak( (int) $kaart->id, $user->ID, $html, 'klant' );
+		$bericht_id = BerichtRepository::maak( (int) $kaart->id, $user->ID, self::naar_html( $tekst ), 'klant' );
 		$gekoppeld  = self::koppel_bijlagen( $user, (int) $kaart->id, $bericht_id, $bijlagen );
 		set_transient( $sleutel, $teller + 1, HOUR_IN_SECONDS );
 
@@ -87,7 +86,54 @@ final class Gesprek {
 	 * Zet een ticket in een kolom van het supportbord en houdt gesloten_op en wacht_op_klant_sinds bij.
 	 * Ook bedoeld voor het teambord (T2).
 	 */
-	public static function verplaats( object $kaart, string $kolom, ?int $user_id, string $reden = '' ): void {
+	/**
+	 * Bericht van het team. Standaard intern; "klant" is een bewuste keuze en mailt de contactpersonen (E2).
+	 *
+	 * @param mixed[] $bijlagen Id's van eigen concept-bijlagen.
+	 * @return array{id:int}|\WP_Error
+	 */
+	public static function team_bericht( \WP_User $user, object $kaart, string $tekst, string $zichtbaarheid = 'intern', array $bijlagen = array() ) {
+		if ( ! Roles::is_team( $user ) || ! Rechten::mag_kaart_bewerken( $user, $kaart ) ) {
+			return new \WP_Error( 'mrw_verboden', 'Dit mag je niet doen.', array( 'status' => 403 ) );
+		}
+		$zichtbaarheid = 'klant' === $zichtbaarheid ? 'klant' : 'intern';
+		if ( 'klant' === $zichtbaarheid && ! $kaart->klant_id ) {
+			return new \WP_Error( 'mrw_ongeldig', 'Deze kaart hoort niet bij een klant.', array( 'status' => 400 ) );
+		}
+		$tekst    = trim( sanitize_textarea_field( $tekst ) );
+		$bijlagen = array_slice( array_unique( array_filter( array_map( 'intval', $bijlagen ) ) ), 0, 20 );
+		if ( '' === $tekst && ! $bijlagen ) {
+			return new \WP_Error( 'mrw_ongeldig', 'Schrijf een bericht of voeg een bestand toe.', array( 'status' => 400, 'velden' => array( 'tekst' => 'Schrijf een bericht of voeg een bestand toe.' ) ) );
+		}
+		if ( mb_strlen( $tekst ) > self::MAX_TEKENS ) {
+			return new \WP_Error( 'mrw_ongeldig', 'Het bericht is te lang.', array( 'status' => 400, 'velden' => array( 'tekst' => 'Het bericht is te lang.' ) ) );
+		}
+
+		$bericht_id = BerichtRepository::maak( (int) $kaart->id, $user->ID, self::naar_html( $tekst ), $zichtbaarheid );
+		$gekoppeld  = self::koppel_bijlagen( $user, (int) $kaart->id, $bericht_id, $bijlagen );
+		if ( $gekoppeld ) {
+			global $wpdb;
+			$wpdb->update( Schema::tabel( 'bijlagen' ), array( 'zichtbaarheid' => $zichtbaarheid ), array( 'bericht_id' => $bericht_id ) );
+		}
+		self::raak_aan( (int) $kaart->id );
+		Tickets::log( (int) $kaart->id, $user->ID, 'klant' === $zichtbaarheid ? 'bericht_naar_klant' : 'notitie_intern', array( 'bericht_id' => $bericht_id, 'bijlagen' => $gekoppeld ) );
+
+		if ( 'klant' === $zichtbaarheid ) {
+			KlantMail::reactie( KaartRepository::vind( (int) $kaart->id ), $user, $tekst, $bericht_id );
+		}
+		return array( 'id' => $bericht_id );
+	}
+
+	/** Platte tekst → veilige HTML met klikbare links. */
+	public static function naar_html( string $tekst ): string {
+		if ( '' === $tekst ) {
+			return '';
+		}
+		$html = wpautop( make_clickable( esc_html( $tekst ) ) );
+		return str_replace( '<a href=', '<a rel="nofollow noopener" target="_blank" href=', $html );
+	}
+
+	public static function verplaats( object $kaart, string $kolom, ?int $user_id, string $reden = '', ?float $volgorde = null ): void {
 		global $wpdb;
 		$doel = $wpdb->get_row(
 			$wpdb->prepare( 'SELECT id, is_eindstatus FROM ' . Schema::tabel( 'kolommen' ) . ' WHERE bord_id = %d AND sleutel = %s', $kaart->bord_id, $kolom )
@@ -97,12 +143,20 @@ final class Gesprek {
 		}
 		$van = self::kolom_sleutel( $kaart );
 		$nu  = current_time( 'mysql', true );
-		$max = $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(volgorde) FROM ' . Schema::tabel( 'kaarten' ) . ' WHERE kolom_id = %d', $doel->id ) );
+		if ( null === $volgorde ) {
+			$max      = $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(volgorde) FROM ' . Schema::tabel( 'kaarten' ) . ' WHERE kolom_id = %d', $doel->id ) );
+			$volgorde = null === $max ? 1024.0 : (float) $max + 1024.0;
+		}
+		if ( $van === $kolom ) {
+			// Alleen een andere plek in dezelfde kolom: geen statuswissel, geen logregel.
+			$wpdb->update( Schema::tabel( 'kaarten' ), array( 'volgorde' => $volgorde ), array( 'id' => (int) $kaart->id ) );
+			return;
+		}
 		$wpdb->update(
 			Schema::tabel( 'kaarten' ),
 			array(
 				'kolom_id'             => (int) $doel->id,
-				'volgorde'             => null === $max ? 1024.0 : (float) $max + 1024.0,
+				'volgorde'             => $volgorde,
 				'gesloten_op'          => (int) $doel->is_eindstatus ? $nu : null,
 				'wacht_op_klant_sinds' => 'wacht_op_klant' === $kolom ? $nu : null,
 				'gewijzigd_op'         => $nu,

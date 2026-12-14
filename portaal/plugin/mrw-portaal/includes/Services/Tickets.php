@@ -292,8 +292,13 @@ final class Tickets {
 		if ( is_email( $vast ) ) {
 			return array( $vast );
 		}
-		$users = get_users( array( 'role__in' => array( \MrwPortaal\Install\Roles::BEHEERDER, \MrwPortaal\Install\Roles::MEDEWERKER ), 'fields' => array( 'user_email' ) ) );
-		return array_values( array_filter( array_map( static fn( $u ) => $u->user_email, $users ) ) );
+		// Op capability, zodat ook een WordPress-beheerder met portaalrechten meldingen krijgt.
+		return array_values( array_filter( array_map( static fn( $u ) => $u->user_email, self::teamleden() ) ) );
+	}
+
+	/** @return \WP_User[] Iedereen die het bord mag lezen en bewerken (geen briefing-account). */
+	public static function teamleden(): array {
+		return array_values( array_filter( get_users( array( 'capability' => 'mrw_bord_bewerken', 'orderby' => 'display_name' ) ), array( \MrwPortaal\Install\Roles::class, 'is_team' ) ) );
 	}
 
 	/** @param array<string,string> $velden */

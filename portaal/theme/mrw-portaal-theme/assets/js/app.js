@@ -275,6 +275,135 @@
 				} catch (e) { this.fout = e.bericht; this.bezig = false; }
 			},
 		}));
+
+		/* T2 — supportbord: kaarten slepen tussen en binnen kolommen */
+		window.Alpine.data('mrwBord', () => ({
+			fout: '', tip: false,
+
+			init() {
+				try { this.tip = !localStorage.getItem('mrw-bordtip'); } catch (e) { this.tip = true; }
+				if (!window.Sortable) return;
+				this.$root.querySelectorAll('[data-kolom]').forEach((lijst) => {
+					window.Sortable.create(lijst, {
+						group: 'bord', animation: 150, draggable: '.bordkaart',
+						ghostClass: 'bordkaart--schim', dragClass: 'bordkaart--sleept',
+						delay: 150, delayOnTouchOnly: true,
+						onEnd: (e) => this.verplaats(e),
+					});
+				});
+			},
+
+			verbergTip() {
+				this.tip = false;
+				try { localStorage.setItem('mrw-bordtip', '1'); } catch (e) { /* niets */ }
+			},
+
+			tel() {
+				this.$root.querySelectorAll('.kolom').forEach((kolom) => {
+					const lijst = kolom.querySelector('[data-kolom]');
+					const teller = kolom.querySelector('[data-aantal]');
+					if (!lijst || !teller) return;
+					if (lijst.hasAttribute('data-eind')) {
+						// Opgelost toont alleen een teller: de kaart verdwijnt uit beeld.
+						const nieuw = lijst.querySelectorAll('.bordkaart').length;
+						if (nieuw) { teller.textContent = Number(teller.textContent) + nieuw; lijst.replaceChildren(); }
+						return;
+					}
+					teller.textContent = lijst.querySelectorAll('.bordkaart').length;
+				});
+			},
+
+			async verplaats(e) {
+				if (e.from === e.to && e.oldIndex === e.newIndex) return;
+				const kaart = e.item;
+				const data = {
+					kolom: e.to.dataset.kolom,
+					voor: kaart.previousElementSibling?.dataset.nummer || null,
+					na: kaart.nextElementSibling?.dataset.nummer || null,
+				};
+				this.fout = '';
+				this.tel();
+				try {
+					await api('kaarten/' + kaart.dataset.nummer + '/verplaats', { methode: 'POST', data });
+					if (this.tip) this.verbergTip();
+				} catch (err) {
+					// Terugzetten kan alleen betrouwbaar door opnieuw te laden.
+					this.fout = err.bericht + ' Het bord wordt opnieuw geladen.';
+					setTimeout(() => window.location.reload(), 1800);
+				}
+			},
+		}));
+
+		/* T3 — kaart geopend: status, prioriteit, deadline, wie, notitie of reactie */
+		window.Alpine.data('mrwKaart', (cfg) => samen(bijlagenDeel(cfg), {
+			cfg, tab: 'gesprek', modus: 'intern', tekst: '', fout: '', bezig: false, wie: [...cfg.toegewezen],
+
+			init() {
+				try { this.tekst = sessionStorage.getItem(cfg.opslag) || ''; } catch (e) { /* niets */ }
+				this.$watch('tekst', (t) => { try { sessionStorage.setItem(cfg.opslag, t); } catch (e) { /* vol */ } });
+				window.addEventListener('paste', (e) => {
+					const files = [...(e.clipboardData?.files || [])];
+					if (files.length) { e.preventDefault(); this.voegToe(files); }
+				});
+				const anker = window.location.hash.startsWith('#bericht-') && document.querySelector(window.location.hash);
+				if (anker) anker.scrollIntoView({ block: 'center' });
+				else this.$root.focus({ preventScroll: true });
+			},
+
+			sluit(e) {
+				// Escape in een veld met tekst: eerst het veld verlaten, niet meteen sluiten.
+				if (e && e.target.matches('textarea, input') && e.target.value) { e.target.blur(); return; }
+				if (e && e.target.closest('details[open]')) { e.target.closest('details').open = false; return; }
+				window.location.assign(cfg.sluiten);
+			},
+
+			async opslaan(pad, methode, data) {
+				if (this.bezig) return false;
+				this.bezig = true; this.fout = '';
+				try {
+					await api(pad, { methode, data });
+					return true;
+				} catch (e) {
+					this.fout = Object.values(e.velden || {})[0] || e.bericht;
+					this.bezig = false;
+					return false;
+				}
+			},
+
+			async wijzig(data) {
+				if (await this.opslaan('kaarten/' + cfg.nummer, 'PATCH', data)) window.location.reload();
+			},
+
+			async status(kolom) {
+				if (await this.opslaan('kaarten/' + cfg.nummer + '/verplaats', 'POST', { kolom })) window.location.reload();
+			},
+
+			wissel(id) {
+				this.wie = this.wie.includes(id) ? this.wie.filter((x) => x !== id) : [...this.wie, id];
+				this.wijzig({ toegewezen: this.wie });
+			},
+
+			async verstuur() {
+				if (this.bezig) return;
+				this.fout = '';
+				const bijlagen = this.bestanden.filter((b) => b.id || b.bezig);
+				if (!this.tekst.trim() && !bijlagen.length) { this.fout = 'Schrijf eerst iets.'; this.$refs.tekst.focus(); return; }
+				if (this.modus === 'klant' && !window.confirm('Dit bericht gaat naar de klant, ook per mail. Versturen?')) return;
+				this.bezig = true;
+				await this.wachtOpUploads();
+				try {
+					const res = await api('kaarten/' + cfg.nummer + '/berichten', {
+						methode: 'POST',
+						data: { tekst: this.tekst, zichtbaarheid: this.modus, bijlagen: this.bestanden.filter((b) => b.id).map((b) => b.id) },
+					});
+					try { sessionStorage.removeItem(cfg.opslag); } catch (e) { /* niets */ }
+					window.location.replace(window.location.pathname + window.location.search + '#bericht-b' + res.id);
+					window.location.reload();
+				} catch (e) {
+					this.fout = e.bericht; this.bezig = false;
+				}
+			},
+		}));
 	});
 
 	window.mrwMetTerug = metTerug;

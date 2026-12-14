@@ -70,8 +70,8 @@ final class WhiteLabel {
 		// Thema-bestanden onder /assets/ in plaats van /wp-content/themes/... (alleen als de regel in .htaccess staat).
 		add_filter( 'mod_rewrite_rules', array( self::class, 'assets_regel' ) );
 
-		// Admin-balk alleen voor beheerders.
-		add_filter( 'show_admin_bar', static fn( $toon ) => $toon && current_user_can( 'manage_options' ) );
+		// Admin-balk alleen voor beheerders, en nooit op de portaalschermen zelf (die hebben een eigen menu).
+		add_filter( 'show_admin_bar', static fn( $toon ) => $toon && current_user_can( 'manage_options' ) && ! \MrwPortaal\Plugin::huidige_route() );
 
 		// Zoekmachines: niets indexeren.
 		add_filter( 'wp_robots', array( self::class, 'robots' ) );

@@ -1,0 +1,232 @@
+<?php
+/**
+ * T3 — Kaart geopend (Figma 9:514): paneel rechts over het gedimde bord.
+ * Timer (1D), AI-advies (fase 2), Tijd en Checklist komen later.
+ */
+defined( 'ABSPATH' ) || exit;
+
+use MrwPortaal\Services\Bestanden;
+use MrwPortaal\Services\Bord;
+use MrwPortaal\Services\TeamKaart;
+
+$user   = wp_get_current_user();
+$nummer = strtoupper( sanitize_text_field( (string) get_query_var( 'mrw_b' ) ) );
+$filter = sanitize_key( (string) ( $_GET['filter'] ?? 'alles' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
+$k      = 'support' === get_query_var( 'mrw_a' ) ? TeamKaart::voor( $user, $nummer ) : null;
+if ( ! $k ) {
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	include get_404_template();
+	return;
+}
+$bord    = Bord::voor( $user, 'support', $filter );
+$sluiten = 'alles' === $bord['filter'] ? home_url( '/team/support' ) : add_query_arg( 'filter', $bord['filter'], home_url( '/team/support' ) );
+$wie_ids = array_column( $k['toegewezen'], 'id' );
+$config  = array(
+	'nummer'     => $k['nummer'],
+	'sluiten'    => $sluiten,
+	'klant'      => '' !== $k['klant'],
+	'toegewezen' => $wie_ids,
+	'extensies'  => array_keys( Bestanden::TOEGESTAAN ),
+	'maxBytes'   => Bestanden::MAX_BYTES,
+	'opslag'     => 'mrw-notitie-' . $k['nummer'],
+);
+$berichten = count( array_filter( $k['gesprek'], static fn( $g ) => 'melding' !== $g['id'] ) );
+
+get_template_part( 'partials/kop' );
+?>
+<div class="teamschil">
+	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => 'support', 'aantallen' => $bord['aantallen'] ) ); ?>
+	<main class="teamhoofd">
+		<?php get_template_part( 'partials/teambord', null, array( 'bord' => $bord, 'open' => $k['nummer'] ) ); ?>
+	</main>
+</div>
+
+<a class="paneel-achter" href="<?php echo esc_url( $sluiten ); ?>" tabindex="-1" aria-hidden="true"></a>
+<section id="inhoud" class="paneel" role="dialog" aria-modal="true" aria-labelledby="kaart-titel" tabindex="-1"
+	x-data="mrwKaart(<?php echo esc_attr( wp_json_encode( $config ) ); ?>)" @keydown.escape.window="sluit">
+	<header class="paneel__kop">
+		<span class="paneel__nr"><?php echo esc_html( $k['nummer'] ); ?></span>
+		<label class="pilkeuze pilkeuze--<?php echo esc_attr( $k['status']['sleutel'] ); ?>">
+			<span class="sr-only">Status</span>
+			<span class="kolom__stip" aria-hidden="true"></span>
+			<select @change="status($event.target.value)" :disabled="bezig">
+				<?php foreach ( $k['kolommen'] as $c ) : ?>
+					<option value="<?php echo esc_attr( $c['sleutel'] ); ?>"<?php selected( $c['sleutel'], $k['status']['sleutel'] ); ?>><?php echo esc_html( $c['naam'] ); ?></option>
+				<?php endforeach; ?>
+			</select>
+			<?php echo mrw_icoon( 'pijl-omlaag' ); // phpcs:ignore ?>
+		</label>
+		<label class="pilkeuze pilkeuze--prio prio--<?php echo esc_attr( strtolower( $k['prio']['code'] ?? 'geen' ) ); ?>">
+			<span class="sr-only">Prioriteit</span>
+			<select @change="wijzig({ prioriteit: $event.target.value })" :disabled="bezig">
+				<option value="">Geen prioriteit</option>
+				<?php foreach ( Bord::PRIO as $code => $label ) : ?>
+					<option value="<?php echo esc_attr( $code ); ?>"<?php selected( $code, $k['prio']['code'] ?? '' ); ?>><?php echo esc_html( $code . ' · ' . $label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+			<?php echo mrw_icoon( 'pijl-omlaag' ); // phpcs:ignore ?>
+		</label>
+		<a class="paneel__sluit" href="<?php echo esc_url( $sluiten ); ?>" aria-label="Sluiten"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></a>
+	</header>
+
+	<div class="paneel__body">
+		<label for="kaart-titel" class="sr-only">Titel</label>
+		<input id="kaart-titel" class="paneel__titel" value="<?php echo esc_attr( $k['titel'] ); ?>" maxlength="200" @change="wijzig({ titel: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
+
+		<dl class="paneel__feiten">
+			<?php if ( $k['klant'] ) : ?>
+				<div><dt><?php echo mrw_icoon( 'gebruiker' ); // phpcs:ignore ?> Klant</dt><dd><?php echo esc_html( $k['klant'] ); ?></dd></div>
+			<?php endif; ?>
+			<?php if ( $k['website'] ) : ?>
+				<div><dt><?php echo mrw_icoon( 'wereld' ); // phpcs:ignore ?> Website</dt><dd><a href="<?php echo esc_url( 'https://' . $k['website'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $k['website'] ); ?></a></dd></div>
+			<?php endif; ?>
+			<div>
+				<dt><label for="kaart-deadline"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> Deadline</label></dt>
+				<dd><input type="date" id="kaart-deadline" class="paneel__datum" value="<?php echo esc_attr( $k['deadline']['datum'] ); ?>" @change="wijzig({ deadline: $event.target.value })"></dd>
+			</div>
+			<?php if ( $k['contract'] ) : ?>
+				<div><dt><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> Contract</dt><dd><?php echo esc_html( $k['contract'] ); ?></dd></div>
+			<?php endif; ?>
+			<div class="paneel__wie">
+				<dt class="sr-only">Werkt eraan</dt>
+				<dd>
+					<?php foreach ( $k['toegewezen'] as $w ) : ?>
+						<span class="avatar avatar--team" title="<?php echo esc_attr( $w['naam'] ); ?>"><?php echo esc_html( $w['initialen'] ); ?></span>
+					<?php endforeach; ?>
+					<details class="teamkeuze" @click.outside="$el.open = false">
+						<summary title="Wie werkt eraan?"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?><span class="sr-only">Wie werkt eraan?</span></summary>
+						<fieldset class="teamkeuze__lijst">
+							<legend class="tekst-s secundair">Wie werkt eraan?</legend>
+							<?php foreach ( $k['team'] as $t ) : ?>
+								<label><input type="checkbox" value="<?php echo (int) $t['id']; ?>"<?php checked( in_array( $t['id'], $wie_ids, true ) ); ?> @change="wissel(<?php echo (int) $t['id']; ?>)"> <span class="avatar avatar--klein avatar--team" aria-hidden="true"><?php echo esc_html( $t['initialen'] ); ?></span> <?php echo esc_html( $t['naam'] ); ?></label>
+							<?php endforeach; ?>
+						</fieldset>
+					</details>
+				</dd>
+			</div>
+		</dl>
+
+		<div class="tabs" role="tablist" aria-label="Onderdelen">
+			<?php
+			$tabs = array(
+				'gesprek'   => array( 'Gesprek', $berichten ),
+				'bestanden' => array( 'Bestanden', count( $k['bestanden'] ) ),
+				'logboek'   => array( 'Logboek', null ),
+			);
+			foreach ( $tabs as $sleutel => $tab ) :
+				?>
+				<button type="button" role="tab" id="<?php echo esc_attr( 'tab-' . $sleutel ); ?>" aria-controls="<?php echo esc_attr( 'vak-' . $sleutel ); ?>" :aria-selected="tab === '<?php echo esc_attr( $sleutel ); ?>' ? 'true' : 'false'" @click="tab = '<?php echo esc_attr( $sleutel ); ?>'">
+					<?php echo esc_html( $tab[0] ); ?><?php if ( null !== $tab[1] ) : ?> <span class="tabs__aantal"><?php echo (int) $tab[1]; ?></span><?php endif; ?>
+				</button>
+			<?php endforeach; ?>
+		</div>
+
+		<div id="vak-gesprek" role="tabpanel" aria-labelledby="tab-gesprek" x-show="tab === 'gesprek'" class="teamgesprek">
+			<?php if ( count( $k['melding'] ) > 1 ) : ?>
+				<dl class="melding">
+					<?php foreach ( $k['melding'] as $m ) : ?>
+						<div><dt><?php echo esc_html( $m['label'] ); ?></dt><dd><?php echo esc_html( $m['waarde'] ); ?></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+			<?php foreach ( $k['gesprek'] as $g ) : ?>
+				<article class="tbericht<?php echo $g['intern'] ? ' tbericht--intern' : ''; ?>" id="<?php echo esc_attr( 'bericht-' . $g['id'] ); ?>">
+					<header class="tbericht__kop">
+						<span class="avatar avatar--klein<?php echo $g['team'] ? ' avatar--team' : ''; ?>" aria-hidden="true"><?php echo esc_html( $g['initialen'] ); ?></span>
+						<span class="bericht__naam"><?php echo esc_html( $g['volledig'] ?: $g['naam'] ); ?></span>
+						<time class="tekst-s secundair"><?php echo esc_html( $g['dag_uur'] ); ?></time>
+						<?php if ( $g['intern'] ) : ?><span class="tbericht__label"><?php echo mrw_icoon( 'slot' ); // phpcs:ignore ?> Intern</span><?php endif; ?>
+						<?php if ( 'melding' === $g['id'] ) : ?><span class="tbericht__label tbericht__label--melding">Melding</span><?php endif; ?>
+					</header>
+					<div class="tbericht__ballon">
+						<?php echo $g['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- gefilterd met wp_kses in TicketWeergave. ?>
+						<?php if ( $g['bijlagen'] ) : ?>
+							<ul class="bericht__bijlagen" role="list">
+								<?php foreach ( $g['bijlagen'] as $b ) : ?>
+									<li>
+										<a href="<?php echo esc_url( $b['url'] ); ?>" target="_blank" rel="noopener" class="<?php echo $b['afbeelding'] ? 'bericht__afbeelding' : 'bericht__bestand'; ?>">
+											<?php if ( $b['afbeelding'] ) : ?>
+												<img src="<?php echo esc_url( $b['url'] ); ?>" alt="<?php echo esc_attr( $b['naam'] ); ?>" loading="lazy">
+											<?php else : ?>
+												<?php echo mrw_icoon( 'bestand' ); // phpcs:ignore ?><span><?php echo esc_html( $b['naam'] ); ?></span>
+											<?php endif; ?>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
+					</div>
+				</article>
+			<?php endforeach; ?>
+			<?php if ( ! $k['gesprek'] ) : ?>
+				<p class="secundair">Nog geen berichten.</p>
+			<?php endif; ?>
+		</div>
+
+		<div id="vak-bestanden" role="tabpanel" aria-labelledby="tab-bestanden" x-show="tab === 'bestanden'" x-cloak>
+			<?php if ( $k['bestanden'] ) : ?>
+				<ul class="bestanden" role="list">
+					<?php foreach ( $k['bestanden'] as $b ) : ?>
+						<li>
+							<?php echo mrw_icoon( 'bestand' ); // phpcs:ignore ?>
+							<a href="<?php echo esc_url( $b['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $b['naam'] ); ?></a>
+							<a class="bestanden__download" href="<?php echo esc_url( $b['url'] ); ?>" download aria-label="<?php echo esc_attr( 'Download ' . $b['naam'] ); ?>"><?php echo mrw_icoon( 'download' ); // phpcs:ignore ?></a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			<?php else : ?>
+				<p class="secundair">Geen bestanden bij deze kaart.</p>
+			<?php endif; ?>
+		</div>
+
+		<div id="vak-logboek" role="tabpanel" aria-labelledby="tab-logboek" x-show="tab === 'logboek'" x-cloak>
+			<ol class="logboek" role="list">
+				<?php foreach ( $k['logboek'] as $l ) : ?>
+					<li><strong><?php echo esc_html( $l['wie'] ); ?></strong> <?php echo esc_html( $l['wat'] ); ?> <time class="tekst-s secundair"><?php echo esc_html( $l['wanneer'] ); ?></time></li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+	</div>
+
+	<form class="notitie" :class="{ 'notitie--klant': modus === 'klant', 'invoer--slepen': slepen }" @submit.prevent="verstuur" novalidate
+		@dragover.prevent="slepen = true" @dragleave.prevent="slepen = false" @drop.prevent="slepen = false; voegToe($event.dataTransfer.files)">
+		<label for="notitie-tekst" class="sr-only" x-text="modus === 'klant' ? 'Reactie aan de klant' : 'Interne notitie'"></label>
+		<textarea id="notitie-tekst" x-ref="tekst" rows="2" x-model="tekst" @keydown.ctrl.enter="verstuur" @keydown.meta.enter="verstuur"
+			:placeholder="modus === 'klant' ? 'Schrijf een reactie aan de klant…' : 'Schrijf een notitie… (alleen zichtbaar voor het team)'"></textarea>
+		<ul class="bijlagenlijst bijlagenlijst--klein" role="list" x-show="bestanden.length" x-cloak>
+			<template x-for="b in bestanden" :key="b.sleutel">
+				<li class="bijlage" :class="{ 'bijlage--fout': b.fout }">
+					<span class="bijlage__voorbeeld">
+						<template x-if="b.voorbeeld"><img :src="b.voorbeeld" alt=""></template>
+						<template x-if="!b.voorbeeld"><?php echo mrw_icoon( 'bestand' ); // phpcs:ignore ?></template>
+						<span class="bijlage__balk" x-show="b.bezig"><span :style="'width:' + b.voortgang + '%'"></span></span>
+					</span>
+					<span class="bijlage__naam" x-text="b.naam"></span>
+					<span class="bijlage__fout" x-show="b.fout" x-text="b.fout"></span>
+					<button type="button" class="bijlage__weg" @click="verwijder(b)" :aria-label="'Verwijder ' + b.naam"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+				</li>
+			</template>
+		</ul>
+		<div class="notitie__balk">
+			<div class="schakel" role="radiogroup" aria-label="Voor wie">
+				<button type="button" role="radio" class="schakel__intern" :aria-checked="modus === 'intern' ? 'true' : 'false'" @click="modus = 'intern'"><?php echo mrw_icoon( 'slot' ); // phpcs:ignore ?> Intern</button>
+				<button type="button" role="radio" :aria-checked="modus === 'klant' ? 'true' : 'false'" @click="modus = 'klant'" :disabled="!cfg.klant" <?php echo $k['klant'] ? '' : 'title="Deze kaart hoort niet bij een klant"'; ?>>Naar klant</button>
+			</div>
+			<label class="invoer__icoon" title="Bestand toevoegen">
+				<input type="file" class="sr-only" multiple accept="<?php echo esc_attr( '.' . implode( ',.', array_keys( Bestanden::TOEGESTAAN ) ) ); ?>" @change="voegToe($event.target.files); $event.target.value = ''">
+				<?php echo mrw_icoon( 'paperclip' ); // phpcs:ignore ?><span class="sr-only">Bestand toevoegen</span>
+			</label>
+			<label class="invoer__icoon" title="Afbeelding toevoegen">
+				<input type="file" class="sr-only" multiple accept="image/*" @change="voegToe($event.target.files); $event.target.value = ''">
+				<?php echo mrw_icoon( 'afbeelding' ); // phpcs:ignore ?><span class="sr-only">Afbeelding toevoegen</span>
+			</label>
+			<span class="notitie__hint tekst-s" x-show="modus === 'klant'" x-cloak>De klant krijgt dit ook per mail.</span>
+			<button type="submit" class="invoer__verstuur" :aria-busy="bezig" :disabled="bezig" :aria-label="modus === 'klant' ? 'Stuur naar klant' : 'Notitie opslaan'"><?php echo mrw_icoon( 'versturen' ); // phpcs:ignore ?></button>
+		</div>
+		<p class="veld__fout" role="alert" x-show="fout || bijlageFout" x-text="fout || bijlageFout" x-cloak></p>
+	</form>
+</section>
+<?php
+get_template_part( 'partials/voet' );

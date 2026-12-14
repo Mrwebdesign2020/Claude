@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MRW_THEMA_VERSIE = '0.4.0';
+const MRW_THEMA_VERSIE = '0.5.0';
 
 add_action(
 	'after_setup_theme',
@@ -25,10 +25,17 @@ add_filter( 'document_title_parts', static function ( array $delen ) {
 		'portaal'            => 'Overzicht',
 		'portaal-nieuw'      => 'Nieuw ticket',
 		'portaal-tickets'    => 'Mijn tickets',
+		'team-scherm'        => 'Supportbord',
 	);
 	$route = class_exists( '\MrwPortaal\Plugin' ) ? \MrwPortaal\Plugin::huidige_route() : null;
 	if ( 'portaal-ticket' === $route ) {
 		$titels[ $route ] = strtoupper( sanitize_text_field( (string) get_query_var( 'mrw_a' ) ) );
+	}
+	if ( 'team-kaart' === $route ) {
+		$titels[ $route ] = strtoupper( sanitize_text_field( (string) get_query_var( 'mrw_b' ) ) );
+	}
+	if ( in_array( $route, array( 'team-scherm', 'team-beheer' ), true ) && 'support' !== get_query_var( 'mrw_a' ) ) {
+		$titels[ $route ] = ucfirst( str_replace( '-', ' ', sanitize_key( (string) get_query_var( 'mrw_a' ) ) ) );
 	}
 	if ( $route && isset( $titels[ $route ] ) ) {
 		$delen['title'] = $titels[ $route ];
@@ -49,7 +56,13 @@ add_action(
 		wp_enqueue_style( 'mrw-portaal', "$uri/css/portaal.css?h=" . $hash( 'css/portaal.css' ), array( 'mrw-tokens' ), null );
 
 		wp_enqueue_script( 'mrw-app', "$uri/js/app.js?h=" . $hash( 'js/app.js' ), array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
-		wp_enqueue_script( 'alpine', "$uri/js/alpine.min.js", array( 'mrw-app' ), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		$afh = array( 'mrw-app' );
+		if ( mrw_is_team_scherm() ) {
+			// Alleen op de teamkant: slepen op het bord (SortableJS 1.15.6, MIT).
+			wp_enqueue_script( 'sortable', "$uri/js/sortable.min.js", array(), '1.15.6', array( 'strategy' => 'defer', 'in_footer' => true ) );
+			$afh[] = 'sortable';
+		}
+		wp_enqueue_script( 'alpine', "$uri/js/alpine.min.js", $afh, null, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_localize_script(
 			'mrw-app',
 			'MRW',
@@ -58,6 +71,22 @@ add_action(
 				'nonce' => wp_create_nonce( 'wp_rest' ),
 			)
 		);
+	}
+);
+
+/** Zit de bezoeker op een teamscherm (bord, kaart, of een scherm dat nog komt)? */
+function mrw_is_team_scherm(): bool {
+	$route = class_exists( '\MrwPortaal\Plugin' ) ? \MrwPortaal\Plugin::huidige_route() : null;
+	return in_array( $route, array( 'team-scherm', 'team-kaart', 'team-beheer' ), true );
+}
+
+add_filter(
+	'body_class',
+	static function ( array $klassen ): array {
+		if ( mrw_is_team_scherm() ) {
+			$klassen[] = 'teamkant';
+		}
+		return $klassen;
 	}
 );
 

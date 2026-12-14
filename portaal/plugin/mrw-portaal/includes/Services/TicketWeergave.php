@@ -186,7 +186,7 @@ final class TicketWeergave {
 	}
 
 	/** @param array<int, array<string,mixed>> $bijlagen */
-	private static function bericht( \WP_User $kijker, int $auteur_id, string $utc, string $html, array $bijlagen, string $sleutel ): array {
+	public static function bericht( \WP_User $kijker, int $auteur_id, string $utc, string $html, array $bijlagen, string $sleutel ): array {
 		$auteur = $auteur_id ? get_userdata( $auteur_id ) : null;
 		$team   = $auteur && \MrwPortaal\Install\Roles::is_team( $auteur );
 		return array(

@@ -470,6 +470,28 @@ Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de 
 - Bij Afgerond staat geen "Laatste update" (dubbel met "Afgerond op …").
 - Voor K7 is er geen mobiel ontwerp in Figma; de mobiele versie volgt K3/K6.
 
+### Sprint 1C — T2 Supportbord, T3 Kaart geopend, E2 en statusmails (versie 0.5.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Teamschil | ✅ Donkere zijbalk met Vandaag / Borden / Inzicht, tellers (Support = open kaarten, Mijn werk = aan jou toegewezen), naam + rol + uitloggen. Schermen die nog niet bestaan tonen "Dit scherm komt eraan" in dezelfde schil. Op smalle schermen een scrollbare balk bovenaan | `partials/teamzij.php`, `templates/team*.php` |
+| T2 Supportbord | ✅ Kop met samenvatting ("10 open · 2 wachten op klant · 8 opgelost deze week"), filters Alles / Mijn kaarten / P1 + P2 / Deadline deze week met aantallen, kolommen met kaart (nummer, prioriteit, titel, klant, deadline, bestanden, berichten, wie), Opgelost ingeklapt met het aantal van deze week | `partials/teambord.php`, `Services/Bord.php`, `GET /kaarten` |
+| Slepen | ✅ SortableJS 1.15.6 (MIT, alleen op teamschermen). Volgorde met breuken tussen de buren, hernummeren als het krap wordt. Bij een fout laadt het bord opnieuw | `mrwBord` in `app.js`, `POST /kaarten/{nr}/verplaats` |
+| T3 Kaart geopend | ✅ Paneel over het gedimde bord; status en prioriteit als keuzepil, titel direct te bewerken, klant, website, deadline (datumveld), contract ("Onderhoud Plus · 3 u/mnd"), wie eraan werkt (toevoegen/weghalen). Tabs Gesprek / Bestanden / Logboek. Melding met de ingevulde formuliervelden bovenaan het gesprek. Escape sluit | `templates/team-kaart.php`, `Services/TeamKaart.php`, `GET`/`PATCH /kaarten/{nr}` |
+| Notitie of reactie | ✅ Schakelaar Intern (amber, standaard) / Naar klant. Interne notities en hun bijlagen zijn nooit zichtbaar voor de klant (ook niet via de bijlage-URL). Naar klant vraagt een bevestiging | `mrwKaart`, `Gesprek::team_bericht()`, `POST /kaarten/{nr}/berichten` |
+| E2 | ✅ "{Voornaam} heeft gereageerd op je ticket T-1042" naar elk contact met mail aan, met het bericht, namen van bijlagen, "Wij wachten op jouw antwoord" als de status zo staat en de knop Bekijk en reageer | `Services/KlantMail.php`, `templates/emails/reactie-team.php` |
+| Statusmails | ✅ Naar Wacht op klant: "We hebben je antwoord nodig", behalve binnen 10 minuten na een E2 (dan staat de vraag al in die mail). Naar Opgelost (door het team): "Je ticket is opgelost". Geen beloftes over tijden | `KlantMail::status()`, `templates/emails/status-klant.php` |
+| Logboek | ✅ Status, prioriteit, deadline, titel, wie, notities en berichten, in gewone taal | `TeamKaart::logboek()` |
+
+**Opgelost:** teammeldingen bij een nieuw ticket gingen naar niemand als het team alleen uit een WordPress-beheerder bestond (de rol `administrator` werd niet als team gezien). `Tickets::teamleden()` kijkt nu naar de rechten. Ook de WordPress-adminbalk staat niet meer over de portaalschermen.
+
+**Getest:** 71 PHPUnit-tests (643 controles). Nieuw (`TeamBordTest`): klant krijgt 403 en uitgelogd 401 op `/kaarten`; slepen tussen buren en naar een andere kolom; interne notitie blijft intern en mailt niemand; bericht naar klant mailt E2 met bijlage en is zichtbaar in K5; interne bijlage geeft de klant 404; statusmails en het overslaan na een E2; wijzigen met logboek en validatie (geen klant als toegewezene); filters. Playwright als teamlid op 1440 en 390 breed: slepen, kaart openen, notitie, reactie naar klant, prioriteit en status, Escape; geen horizontale scroll, geen JS-fouten.
+
+**Later (bewust nog niet)**
+- Timer op kaart en in de kop (1D), AI-advies uit de briefing (fase 2), tabs Tijd en Checklist.
+- Lijstweergave (T13), "Kaart toevoegen" en de knop Nieuw (T11), Meer filters, zoeken in de zijbalk, meldingenbel.
+- Het bord ververst niet vanzelf; herladen toont wijzigingen van collega's.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
