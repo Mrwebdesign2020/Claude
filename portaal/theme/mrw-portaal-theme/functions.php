@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MRW_THEMA_VERSIE = '0.2.0';
+const MRW_THEMA_VERSIE = '0.3.0';
 
 add_action(
 	'after_setup_theme',
@@ -26,6 +26,9 @@ add_filter( 'document_title_parts', static function ( array $delen ) {
 		'portaal-nieuw'      => 'Nieuw ticket',
 	);
 	$route = class_exists( '\MrwPortaal\Plugin' ) ? \MrwPortaal\Plugin::huidige_route() : null;
+	if ( 'portaal-ticket' === $route ) {
+		$titels[ $route ] = strtoupper( sanitize_text_field( (string) get_query_var( 'mrw_a' ) ) );
+	}
 	if ( $route && isset( $titels[ $route ] ) ) {
 		$delen['title'] = $titels[ $route ];
 	}

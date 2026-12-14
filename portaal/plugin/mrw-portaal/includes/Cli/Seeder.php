@@ -85,13 +85,26 @@ final class Seeder {
 					'subtype'              => $t[5],
 					'prioriteit'           => $t[2],
 					'deadline'             => $t[6],
-					'velden'               => array( 'bron' => 'seed' ),
+					'velden'               => 1042 === $t[0] ? array( 'pagina' => '/afrekenen', 'wat_gebeurt' => 'Klanten krijgen geen bevestiging.', 'verwacht' => 'Een bevestigingsmail.', 'last' => 'alles_stil', 'sinds' => 'Zaterdag 12 december', 'apparaat' => 'alle' ) : array( 'bron' => 'seed' ),
+					'omschrijving'         => 1042 === $t[0] ? '<p>Sinds vanochtend krijgen klanten geen bevestiging meer en wij zien de bestellingen niet binnenkomen. Wel bij de betaalprovider. Screenshot hierbij.</p>' : null,
 					'aangemaakt_door'      => $k[ $t[4] ]['contact'],
 					'aangemaakt_op'        => $aangemaakt,
 					'gewijzigd_op'         => $aangemaakt,
 					'wacht_op_klant_sinds' => 'wacht_op_klant' === $t[1] ? gmdate( 'Y-m-d H:i:s', strtotime( 1031 === $t[0] ? '-14 days' : '-3 days' ) ) : null,
 				)
 			);
+			// Statusgeschiedenis voor de stappen op K5 (ontvangen → ingepland → bezig/wacht).
+			$route = array( 'nieuw' => array(), 'ingepland' => array( 'ingepland' ), 'bezig' => array( 'ingepland', 'bezig' ), 'wacht_op_klant' => array( 'ingepland', 'bezig', 'wacht_op_klant' ) )[ $t[1] ];
+			$moment = strtotime( $aangemaakt . ' UTC' );
+			$van    = 'nieuw';
+			foreach ( $route as $n => $naar ) {
+				$moment = 1042 === $t[0] ? strtotime( current_time( 'Y-m-d' ) . ( 0 === $n ? ' 08:30' : ' 08:55' ) . ' ' . wp_timezone_string() ) : $moment + HOUR_IN_SECONDS;
+				$wpdb->insert(
+					Schema::tabel( 'activiteit' ),
+					array( 'kaart_id' => $kaart_id, 'user_id' => $team['dv'], 'actie' => 'status_gewijzigd', 'data' => wp_json_encode( array( 'van' => $van, 'naar' => $naar ) ), 'aangemaakt_op' => gmdate( 'Y-m-d H:i:s', $moment ) )
+				);
+				$van = $naar;
+			}
 			foreach ( $t[7] as $wie ) {
 				$wpdb->insert( Schema::tabel( 'kaart_toewijzingen' ), array( 'kaart_id' => $kaart_id, 'user_id' => $team[ $wie ] ) );
 			}

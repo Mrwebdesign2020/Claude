@@ -91,7 +91,19 @@ final class Rechten {
 		if ( ! $kaart || (int) $kaart->id !== (int) $bijlage->kaart_id || ! self::mag_kaart_zien( $user, $kaart ) ) {
 			return false;
 		}
-		return self::is_lezer( $user ) || 'klant' === $bijlage->zichtbaarheid;
+		if ( self::is_lezer( $user ) ) {
+			return true;
+		}
+		if ( 'klant' !== $bijlage->zichtbaarheid ) {
+			return false;
+		}
+		// Hangt de bijlage aan een bericht, dan moet ook dat bericht voor de klant zijn.
+		if ( ! empty( $bijlage->bericht_id ) ) {
+			global $wpdb;
+			$zicht = $wpdb->get_var( $wpdb->prepare( 'SELECT zichtbaarheid FROM ' . \MrwPortaal\Install\Schema::tabel( 'berichten' ) . ' WHERE id = %d AND kaart_id = %d', $bijlage->bericht_id, $kaart->id ) );
+			return 'klant' === $zicht;
+		}
+		return true;
 	}
 
 	/**

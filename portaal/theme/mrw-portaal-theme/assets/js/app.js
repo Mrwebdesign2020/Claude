@@ -21,6 +21,68 @@
 	}
 	window.mrwApi = api;
 
+	/** Bijlagen: slepen, plakken, kiezen; direct uploaden als concept met voortgang (K4, K5). */
+	const bijlagenDeel = (cfg) => ({
+		bestanden: [], slepen: false, bijlageFout: '',
+		get uploadsBezig() { return this.bestanden.some((b) => b.bezig); },
+
+		voegToe(lijst) {
+			this.bijlageFout = '';
+			for (const bestand of [...lijst]) {
+				if (this.bestanden.length >= 20) { this.bijlageFout = 'Je kunt maximaal 20 bestanden toevoegen.'; break; }
+				let naam = bestand.name || 'bestand';
+				if (/^image\.(png|jpe?g|gif|webp)$/i.test(naam)) {
+					const nu = new Date();
+					naam = 'screenshot-' + [nu.getHours(), nu.getMinutes(), nu.getSeconds()].map((n) => String(n).padStart(2, '0')).join('') + '.' + naam.split('.').pop();
+				}
+				const ext = (naam.split('.').pop() || '').toLowerCase();
+				if (!cfg.extensies.includes(ext) || naam.indexOf('.') === -1) {
+					this.bijlageFout = naam + ': dit soort bestand kunnen we niet aannemen. Gebruik png, jpg, pdf, docx, xlsx, txt of een video.'; continue;
+				}
+				if (bestand.size > cfg.maxBytes) {
+					this.bijlageFout = naam + ' is groter dan 25 MB. Maak het kleiner of stuur een link.'; continue;
+				}
+				const b = window.Alpine.reactive({
+					sleutel: Math.random().toString(36).slice(2), naam, id: null, bezig: true, voortgang: 0, fout: '',
+					voorbeeld: /^image\/(png|jpeg|gif|webp)$/.test(bestand.type) ? URL.createObjectURL(bestand) : '',
+				});
+				this.bestanden.push(b);
+				this.upload(b, bestand, naam);
+			}
+			if (this.bewaar) this.bewaar();
+		},
+
+		upload(b, bestand, naam) {
+			const data = new FormData();
+			data.append('bestand', bestand, naam);
+			const xhr = new XMLHttpRequest();
+			xhr.open('POST', window.MRW.api + 'bijlagen');
+			xhr.setRequestHeader('X-WP-Nonce', window.MRW.nonce);
+			xhr.upload.onprogress = (e) => { if (e.lengthComputable) b.voortgang = Math.round((e.loaded / e.total) * 100); };
+			xhr.onload = () => {
+				b.bezig = false;
+				let json = {};
+				try { json = JSON.parse(xhr.responseText); } catch (e) { /* geen json */ }
+				if (xhr.status === 201) { b.id = json.id; } else { b.fout = json.bericht || 'Uploaden lukte niet.'; }
+			};
+			xhr.onerror = () => { b.bezig = false; b.fout = 'Geen verbinding. Probeer het opnieuw.'; };
+			xhr.send(data);
+		},
+
+		async verwijder(b) {
+			this.bestanden = this.bestanden.filter((x) => x !== b);
+			if (b.voorbeeld) URL.revokeObjectURL(b.voorbeeld);
+			if (b.id) await api('bijlagen/' + b.id, { methode: 'DELETE' }).catch(() => {});
+		},
+
+		async wachtOpUploads() {
+			while (this.uploadsBezig) { await new Promise((r) => setTimeout(r, 200)); }
+		},
+	});
+
+	/** Voegt objecten samen met behoud van getters (spread zou ze uitrekenen). */
+	const samen = (...delen) => delen.reduce((doel, deel) => Object.defineProperties(doel, Object.getOwnPropertyDescriptors(deel)), {});
+
 	const metTerug = (url, terug) => (terug ? url + (url.includes('?') ? '&' : '?') + 'terug=' + encodeURIComponent(terug) : url);
 
 	document.addEventListener('alpine:init', () => {
@@ -73,15 +135,12 @@
 		}));
 
 		/* K4/K6 — nieuw ticket */
-		window.Alpine.data('mrwNieuwTicket', (cfg) => ({
+		window.Alpine.data('mrwNieuwTicket', (cfg) => samen(bijlagenDeel(cfg), {
 			type: cfg.start || '',
 			website: cfg.website || 0,
 			titel: '',
 			velden: { storing: {}, wijziging: {}, verzoek: {}, vraag: {} },
-			bestanden: [], slepen: false, bijlageFout: '',
 			fouten: {}, fout: '', bezig: false, klaar: null, gewijzigd: false,
-
-			get uploadsBezig() { return this.bestanden.some((b) => b.bezig); },
 
 			init() {
 				// Concept bewaren in deze browsersessie: herladen of per ongeluk wegklikken kost niets.
@@ -118,55 +177,6 @@
 				this.$nextTick(() => this.$refs.formulier.querySelector('input:not([type=hidden]):not(.sr-only), select, textarea')?.focus({ preventScroll: window.innerWidth > 760 }));
 			},
 
-			voegToe(lijst) {
-				this.bijlageFout = '';
-				for (const bestand of [...lijst]) {
-					if (this.bestanden.length >= 20) { this.bijlageFout = 'Je kunt maximaal 20 bestanden toevoegen.'; break; }
-					let naam = bestand.name || 'bestand';
-					if (/^image\.(png|jpe?g|gif|webp)$/i.test(naam)) {
-						const nu = new Date();
-						naam = 'screenshot-' + String(nu.getHours()).padStart(2, '0') + String(nu.getMinutes()).padStart(2, '0') + String(nu.getSeconds()).padStart(2, '0') + '.' + naam.split('.').pop();
-					}
-					const ext = (naam.split('.').pop() || '').toLowerCase();
-					if (!cfg.extensies.includes(ext) || naam.indexOf('.') === -1) {
-						this.bijlageFout = naam + ': dit soort bestand kunnen we niet aannemen. Gebruik png, jpg, pdf, docx, xlsx, txt of een video.'; continue;
-					}
-					if (bestand.size > cfg.maxBytes) {
-						this.bijlageFout = naam + ' is groter dan 25 MB. Maak het kleiner of stuur een link.'; continue;
-					}
-					const b = window.Alpine.reactive({
-						sleutel: Math.random().toString(36).slice(2), naam, id: null, bezig: true, voortgang: 0, fout: '',
-						voorbeeld: /^image\/(png|jpeg|gif|webp)$/.test(bestand.type) ? URL.createObjectURL(bestand) : '',
-					});
-					this.bestanden.push(b);
-					this.upload(b, bestand, naam);
-				}
-				this.bewaar();
-			},
-
-			upload(b, bestand, naam) {
-				const data = new FormData();
-				data.append('bestand', bestand, naam);
-				const xhr = new XMLHttpRequest();
-				xhr.open('POST', window.MRW.api + 'bijlagen');
-				xhr.setRequestHeader('X-WP-Nonce', window.MRW.nonce);
-				xhr.upload.onprogress = (e) => { if (e.lengthComputable) b.voortgang = Math.round((e.loaded / e.total) * 100); };
-				xhr.onload = () => {
-					b.bezig = false;
-					let json = {};
-					try { json = JSON.parse(xhr.responseText); } catch (e) { /* geen json */ }
-					if (xhr.status === 201) { b.id = json.id; } else { b.fout = json.bericht || 'Uploaden lukte niet.'; }
-				};
-				xhr.onerror = () => { b.bezig = false; b.fout = 'Geen verbinding. Probeer het opnieuw.'; };
-				xhr.send(data);
-			},
-
-			async verwijder(b) {
-				this.bestanden = this.bestanden.filter((x) => x !== b);
-				if (b.voorbeeld) URL.revokeObjectURL(b.voorbeeld);
-				if (b.id) await api('bijlagen/' + b.id, { methode: 'DELETE' }).catch(() => {});
-			},
-
 			controleer() {
 				const f = {};
 				if (cfg.websites > 1 && !this.website) f.website = 'Kies om welke website het gaat.';
@@ -184,7 +194,7 @@
 				this.fouten = this.controleer();
 				if (Object.keys(this.fouten).length) { this.toonEersteFout(); return; }
 				this.bezig = true;
-				while (this.uploadsBezig) { await new Promise((r) => setTimeout(r, 200)); }
+				await this.wachtOpUploads();
 				try {
 					const res = await api('tickets', {
 						methode: 'POST',
@@ -215,6 +225,54 @@
 					const el = this.$refs.formulier.querySelector('[aria-invalid="true"]');
 					if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); (el.matches('fieldset') ? el.querySelector('input') : el).focus({ preventScroll: true }); }
 				});
+			},
+		}));
+
+		/* K5/K9 — ticket bekijken en reageren */
+		window.Alpine.data('mrwTicket', (cfg) => samen(bijlagenDeel(cfg), {
+			tekst: '', fout: '', bezig: false, smal: window.matchMedia('(max-width: 760px)').matches,
+
+			init() {
+				try { this.tekst = sessionStorage.getItem(cfg.opslag) || ''; } catch (e) { /* niets */ }
+				this.$watch('tekst', (t) => { try { sessionStorage.setItem(cfg.opslag, t); } catch (e) { /* vol */ } });
+				window.addEventListener('paste', (e) => {
+					const files = [...(e.clipboardData?.files || [])];
+					if (files.length) { e.preventDefault(); this.voegToe(files); }
+				});
+				if (window.location.hash === '#reageren') this.$nextTick(() => this.$refs.tekst.focus());
+				const laatste = window.location.hash.startsWith('#bericht-') && document.querySelector(window.location.hash);
+				if (laatste) laatste.scrollIntoView({ block: 'center' });
+			},
+
+			groei(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 320) + 'px'; },
+
+			async verstuur() {
+				if (this.bezig) return;
+				this.fout = '';
+				const bijlagen = this.bestanden.filter((b) => b.id || b.bezig);
+				if (!this.tekst.trim() && !bijlagen.length) { this.fout = 'Schrijf een reactie of voeg een bestand toe.'; this.$refs.tekst.focus(); return; }
+				this.bezig = true;
+				await this.wachtOpUploads();
+				try {
+					const res = await api('tickets/' + cfg.nummer + '/berichten', {
+						methode: 'POST', data: { tekst: this.tekst, bijlagen: this.bestanden.filter((b) => b.id).map((b) => b.id) },
+					});
+					try { sessionStorage.removeItem(cfg.opslag); } catch (e) { /* niets */ }
+					window.location.replace(window.location.pathname + '#bericht-b' + res.id);
+					window.location.reload();
+				} catch (e) {
+					this.fout = e.bericht; this.bezig = false;
+				}
+			},
+
+			async sluit() {
+				if (this.bezig) return;
+				if (!window.confirm('Is alles opgelost? Dan sluiten we het ticket. Je kunt het later weer openen door te reageren.')) return;
+				this.bezig = true;
+				try {
+					await api('tickets/' + cfg.nummer + '/sluiten', { methode: 'POST' });
+					window.location.reload();
+				} catch (e) { this.fout = e.bericht; this.bezig = false; }
 			},
 		}));
 	});

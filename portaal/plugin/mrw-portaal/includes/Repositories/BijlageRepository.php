@@ -31,7 +31,8 @@ final class BijlageRepository {
 		}
 		global $wpdb;
 		$sql = $wpdb->prepare(
-			'SELECT b.* FROM ' . Schema::tabel( 'bijlagen' ) . ' b WHERE b.kaart_id = %d AND ' . Rechten::zichtbaarheid_sql( $user ) . ' ORDER BY b.id',
+			'SELECT b.* FROM ' . Schema::tabel( 'bijlagen' ) . ' b LEFT JOIN ' . Schema::tabel( 'berichten' ) . ' m ON m.id = b.bericht_id
+			WHERE b.kaart_id = %d AND ' . Rechten::zichtbaarheid_sql( $user ) . ' AND ' . ( Rechten::is_lezer( $user ) ? '1=1' : "(b.bericht_id IS NULL OR m.zichtbaarheid = 'klant')" ) . ' ORDER BY b.id',
 			$kaart_id
 		);
 		return $wpdb->get_results( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL

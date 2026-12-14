@@ -415,6 +415,37 @@ Ook in 0.1.1: bij het opnieuw bijwerken van de rollen kreeg de beheerder via de 
 - Het contractblok op K3 zegt "Je site valt onder je onderhoudscontract" in plaats van "up-to-date en veilig · laatste update": die gegevens hebben we nog niet, en we beloven niets wat we niet meten.
 - Statuslabels komen uit `kolommen.klant_label` ("In behandeling" waar Figma "Bezig" toont).
 
+### Live-controle — 14 december 2026 (versie 0.2.0)
+
+| Controle | Uitkomst |
+|---|---|
+| `/assets/css/portaal.css` en asset-URL's in de HTML | ✅ 200 `text/css`, `/inloggen` laadt via `/assets/…` (optie `mrw_assets_alias` = 1) |
+| `/readme.html`, `/license.txt`, `/wp-config-sample.php` | ✅ 404 / 403: bestanden verwijderd |
+| `/` | ✅ 302 naar inloggen |
+| `/api/mrw/v1/portaal/overzicht`, `/api/mrw/v1/bijlagen/1` zonder inlog | ✅ 401 JSON |
+| Versies | ✅ plugin en thema 0.2.0, `mrw_portaal_code_versie` = 0.2.0 |
+| Nog open | Upload-limiet PHP (moet ≥ 25 MB), SMTP, eerste klantaccount |
+
+### Sprint 1E (deel) — K5, K9 (versie 0.3.0)
+
+| Scherm | Stand | Waar |
+|---|---|---|
+| K5 Ticket bekijken | ✅ Nummer · type + status, titel, stappenbalk Ontvangen → Ingepland → In behandeling → Opgelost met tijden uit de statusgeschiedenis, band met wie eraan werkt ("Daan werkt er nu aan.") of "We wachten op jou", gesprek met dagscheiding (eigen berichten rechts in petrol, team links met label "Mr. Webdesign"), afbeeldingen in het gesprek, details en bestanden rechts | `templates/portaal-ticket.php`, `Services/TicketWeergave.php`, `GET /tickets/{nummer}` |
+| Reageren | ✅ Tekst en/of bijlagen (slepen, plakken, kiezen; zelfde uploadcode als K4), Ctrl/⌘+Enter, concept blijft bewaard, na versturen naar het nieuwe bericht. Links worden klikbaar met `nofollow noopener` | `Services/Gesprek.php`, `POST /tickets/{nummer}/berichten` |
+| Statuswissel door de klant | ✅ Reactie bij "Wacht op jou" of "Opgelost" → terug naar "Ingepland" (gesloten_op en wacht_op_klant_sinds leeg); "Opgelost? Sluit het ticket" → "Opgelost". Elke wissel in `activiteit` | `Gesprek::verplaats()` |
+| Teammelding | ✅ Mail naar de toegewezen medewerker(s), anders het hele team: reactie, heropend of gesloten door de klant | `templates/emails/team-reactie.php` |
+| K9 Mobiel | ✅ Terugpijl + "Mijn tickets" in de kop, vier voortgangsbalkjes met "Stap 3 van 4 · …", inklapbaar "Details en n bestanden", vaste invoer onderin met "Opgelost? Sluit het ticket" eronder | `portaal.css` |
+| Rechten | ✅ Andermans ticket of onbekend nummer → 404 (pagina en API). Bijlagen aan interne berichten zijn voor de klant onzichtbaar, ook via `/bijlagen/{id}` | `Rechten::mag_bijlage_zien`, `BijlageRepository::voor_kaart` |
+
+**Getest:** 58 PHPUnit-tests (547 controles). Nieuw (`GesprekTest`): alleen eigen ticket (andere klant 404, uitgelogd 401), interne berichten en hun bijlagen verborgen, geen verboden sleutels, reactie op "wacht" en "opgelost" → "Ingepland" met teammail, lege reactie 400, alleen eigen conceptbijlagen, sluiten → "Opgelost" en tweede keer 409, geen tijdsbelofte in de band. Playwright op T-1042 (1440 en 390 breed): geen horizontale scroll, geen JS-fouten; lege reactie geweigerd, reactie met screenshot geplaatst en zichtbaar onder Bestanden, ticket gesloten → status "Opgelost", teammails naar Daan.
+
+**Bewuste afwijkingen**
+- De band zegt niet "Je hoort vandaag nog van ons": geen termijnen naar klanten (§4).
+- De routes gebruiken het ticketnummer (`/tickets/T-1042/…`) in plaats van `/kaarten/{id}`: de klant ziet nooit interne id's.
+- Reageren op een opgelost ticket zet het weer open; er is geen aparte knop "Heropenen".
+- "← Mijn tickets" gaat naar K7, dat nog "binnenkort" toont tot sprint 1E af is.
+- Op mobiel staat de knop "Nieuw ticket" nog in de kop (Figma toont alleen de avatar).
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

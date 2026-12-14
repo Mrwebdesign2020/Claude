@@ -52,4 +52,41 @@ final class Tijd {
 		$tekst = self::DAGEN[ (int) $datum->format( 'w' ) ] . ' ' . $datum->format( 'j' ) . ' ' . self::MAANDEN[ (int) $datum->format( 'n' ) ];
 		return $datum->format( 'Y' ) === wp_date( 'Y' ) ? $tekst : $tekst . ' ' . $datum->format( 'Y' );
 	}
+
+	private const DAGEN_LANG = array( 'Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag' );
+	private const MAANDEN_LANG = array( 1 => 'januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december' );
+
+	public static function lokaal( string $utc ): \DateTimeImmutable {
+		return ( new \DateTimeImmutable( $utc, new \DateTimeZone( 'UTC' ) ) )->setTimezone( wp_timezone() );
+	}
+
+	/** "09:41" */
+	public static function uur( string $utc ): string {
+		return self::lokaal( $utc )->format( 'H:i' );
+	}
+
+	/** "za 09:41" */
+	public static function dag_uur( string $utc ): string {
+		$d = self::lokaal( $utc );
+		return self::DAGEN[ (int) $d->format( 'w' ) ] . ' ' . $d->format( 'H:i' );
+	}
+
+	/** Kopje boven een dag in het gesprek: "Vandaag", "Gisteren", "Zaterdag 12 december". */
+	public static function dag_kop( string $utc, ?int $nu = null ): string {
+		$d     = self::lokaal( $utc );
+		$vandaag = ( new \DateTimeImmutable( '@' . ( $nu ?? time() ) ) )->setTimezone( wp_timezone() )->setTime( 0, 0 );
+		$dagen = (int) $vandaag->diff( $d->setTime( 0, 0 ) )->format( '%r%a' );
+		if ( 0 === $dagen ) {
+			return 'Vandaag';
+		}
+		if ( -1 === $dagen ) {
+			return 'Gisteren';
+		}
+		$tekst = self::DAGEN_LANG[ (int) $d->format( 'w' ) ] . ' ' . $d->format( 'j' ) . ' ' . self::MAANDEN_LANG[ (int) $d->format( 'n' ) ];
+		return $d->format( 'Y' ) === $vandaag->format( 'Y' ) ? $tekst : $tekst . ' ' . $d->format( 'Y' );
+	}
+
+	public static function dag_sleutel( string $utc ): string {
+		return self::lokaal( $utc )->format( 'Y-m-d' );
+	}
 }
