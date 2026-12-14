@@ -1,6 +1,7 @@
 <?php
 /**
- * T9 — Klantdossier, tab Overzicht (Figma 14:2393): contactpersonen, websites, contract, open kaarten, interne notities, uren dit jaar.
+ * T9 — Klantdossier (Figma 14:2393). Overzicht: contactpersonen, websites, contract, open kaarten, interne notities, uren dit jaar.
+ * Overige tabbladen (Kaarten, Uren, Bestanden, Logboek) in partials/teamklant-tab.php.
  *
  * @var array $args dossier (uit Klanten::dossier)
  */
@@ -8,7 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 $d       = $args['dossier'];
 $website = $d['websites'][0]['id'] ?? 0;
-$tabs    = array( 'Kaarten (' . $d['totaal'] . ')', 'Uren', 'Bestanden', 'Logboek' );
+$tab     = $d['tab'] ?? 'overzicht';
+$tabs    = array( 'overzicht' => 'Overzicht', 'kaarten' => 'Kaarten (' . $d['totaal'] . ')', 'uren' => 'Uren', 'bestanden' => 'Bestanden', 'logboek' => 'Logboek' );
+$hier    = home_url( '/team/klanten/' . $d['id'] );
 ?>
 <header class="teamkop">
 	<div>
@@ -37,12 +40,14 @@ $tabs    = array( 'Kaarten (' . $d['totaal'] . ')', 'Uren', 'Bestanden', 'Logboe
 	</div>
 
 	<nav class="dossier__tabs" aria-label="Dossier">
-		<span class="dossier__tab" aria-current="page">Overzicht</span>
-		<?php foreach ( $tabs as $tab ) : ?>
-			<span class="dossier__tab dossier__tab--later" title="Komt in een volgende versie"><?php echo esc_html( $tab ); ?></span>
+		<?php foreach ( $tabs as $sleutel => $label ) : ?>
+			<a class="dossier__tab" href="<?php echo esc_url( 'overzicht' === $sleutel ? $hier : add_query_arg( 'tab', $sleutel, $hier ) ); ?>"<?php echo $sleutel === $tab ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
 		<?php endforeach; ?>
 	</nav>
 
+	<?php if ( 'overzicht' !== $tab ) : ?>
+		<?php get_template_part( 'partials/teamklant-tab', null, array( 'tab' => $tab, 't' => $d['tab_data'], 'dossier' => $d ) ); ?>
+	<?php else : ?>
 	<div class="dossier__raster">
 		<div class="dossier__kolom">
 			<section class="dossiervak" aria-labelledby="d-contacten">
@@ -161,6 +166,7 @@ $tabs    = array( 'Kaarten (' . $d['totaal'] . ')', 'Uren', 'Bestanden', 'Logboe
 			</section>
 		</div>
 	</div>
+	<?php endif; ?>
 
 	<dialog class="t10 nieuwticket" x-ref="uitnodiging" @cancel.prevent="$refs.uitnodiging.close()" aria-labelledby="nu-titel">
 		<form class="t10__vorm" @submit.prevent="stuurUitnodiging()" novalidate>

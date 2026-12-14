@@ -16,6 +16,11 @@ if ( 'klanten' === $scherm && '' !== $sub ) {
 	$dossier = ctype_digit( $sub ) ? Klanten::dossier( $user, (int) $sub ) : null;
 	if ( ! $dossier ) {
 		status_header( 404 );
+	} else {
+		$dtab = sanitize_key( (string) ( $_GET['tab'] ?? 'overzicht' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergave.
+		$dtab = in_array( $dtab, Klanten::DOSSIER_TABS, true ) ? $dtab : 'overzicht';
+		$dossier['tab']      = $dtab;
+		$dossier['tab_data'] = 'overzicht' === $dtab ? array() : Klanten::tab( $user, (int) $sub, $dtab );
 	}
 }
 $instelling = null;
@@ -29,6 +34,7 @@ if ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
 		'email'       => Instellingen::email( $user ),
 		'beveiliging' => Instellingen::beveiliging( $user ),
 		'briefing'    => Instellingen::briefing( $user ),
+		'checklists'  => Instellingen::checklists( $user ),
 		default       => null,
 	};
 	if ( null === $data ) {
@@ -42,13 +48,14 @@ $filters = array(
 	'periode'    => sanitize_text_field( wp_unslash( $_GET['periode'] ?? '' ) ),
 	'medewerker' => absint( $_GET['medewerker'] ?? 0 ),
 	'klant'      => absint( $_GET['klant'] ?? 0 ),
+	'weergave'   => sanitize_key( (string) ( $_GET['weergave'] ?? 'klant' ) ),
 );
 if ( 'rapportage' === $scherm && 'csv' === ( $_GET['export'] ?? '' ) ) {
 	$csv = Rapportage::csv( $user, $filters );
 	if ( null !== $csv ) {
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="uren-per-klant-' . ( Rapportage::voor( $user, $filters )['filters']['periode'] ) . '.csv"' );
+		header( 'Content-Disposition: attachment; filename="uren-per-' . Rapportage::voor( $user, $filters )['filters']['weergave'] . '-' . Rapportage::voor( $user, $filters )['filters']['periode'] . '.csv"' );
 		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput -- CSV, geen HTML.
 		exit;
 	}

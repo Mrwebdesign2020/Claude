@@ -108,6 +108,10 @@ get_template_part( 'partials/kop' );
 					<dt><label for="kaart-zichtbaar"><?php echo mrw_icoon( 'gebruiker' ); // phpcs:ignore ?> Klant ziet project</label></dt>
 					<dd><input type="checkbox" id="kaart-zichtbaar" class="schakelaar"<?php checked( $p['zichtbaar'] ); ?> @change="wijzig({ zichtbaar_voor_klant: $event.target.checked })"></dd>
 				</div>
+				<div class="feiten__breed">
+					<dt><label for="kaart-stap"><?php echo mrw_icoon( 'pijl-rechts' ); // phpcs:ignore ?> Volgende stap</label></dt>
+					<dd><input id="kaart-stap" class="paneel__datum paneel__stap" maxlength="200" value="<?php echo esc_attr( $p['volgende_stap'] ); ?>" placeholder="<?php echo $p['zichtbaar'] ? 'De klant ziet dit in het overzicht' : 'Zichtbaar zodra de klant het project ziet'; ?>" @change="wijzig({ volgende_stap: $event.target.value })" @keydown.enter.prevent="$event.target.blur()"></dd>
+				</div>
 			<?php elseif ( $is_t ) : ?>
 				<div>
 					<dt><label for="kaart-project"><?php echo mrw_icoon( 'map' ); // phpcs:ignore ?> Project</label></dt>

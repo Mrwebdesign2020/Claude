@@ -1518,3 +1518,46 @@ a.instellingen__link:hover { background: var(--creme-200); }
 .bordkaart__kop .bordkaart__deadline { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
 .bordkaart__kop .bordkaart__deadline svg { width: 14px; height: 14px; }
 .paneel__uren { width: 7ch; }
+
+/* ===================================================================== 0.15.0 — sjablonen, projectfase, dossier, rapportage */
+.knop--gevaar { color: var(--roest-donker); margin-left: auto; }
+.sjablonen { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.sjabloon { border: 1px solid var(--rand); border-radius: var(--r-m); background: var(--wit); }
+.sjabloon--open { border-color: var(--teal-500); }
+.sjabloon__kop { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.sjabloon__icoon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--r-s); background: var(--creme-100); color: var(--teal-800); }
+.sjabloon__naam { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.sjabloon__naam span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sjabloon__vorm { display: grid; gap: 12px; padding: 16px; }
+.sjabloon__punten { font: 500 14px/1.6 var(--font-tekst); resize: vertical; }
+.sjabloon__knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.paneel__feiten > .feiten__breed { flex-basis: 100%; }
+.feiten__breed dd { flex: 1; min-width: 0; }
+.paneel__stap { width: 100%; min-width: 0; text-align: left; font-weight: 500; }
+.project__uren { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 6px; }
+.project__uren strong { font-family: var(--font-mono); }
+.dossiertab { display: grid; gap: 16px; margin-top: 20px; }
+.dossiertab > .dossier__raster { margin-top: 0; }
+.tabelrol { overflow-x: auto; }
+.dossiertabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dossiertabel th { text-align: left; font: 600 12px/1.2 var(--font-tekst); color: var(--tekst-secundair); padding: 8px 10px; border-bottom: 1px solid var(--rand); white-space: nowrap; }
+.dossiertabel td { padding: 10px; border-bottom: 1px solid var(--rand); vertical-align: middle; }
+.dossiertabel td a { color: var(--tekst-primair); font-weight: 600; text-decoration: none; }
+.dossiertabel td a:hover { text-decoration: underline; }
+.dossiertabel td .bordkaart__nr { margin-right: 8px; }
+.dossiertabel td .prio { margin-left: 6px; }
+.dossiertabel .getal { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.dossiertabel__balk { width: 30%; min-width: 80px; }
+.dossiertabel .icoon { width: 16px; height: 16px; vertical-align: -3px; }
+.urenover { color: var(--roest-donker); font-weight: 700; }
+.label-intern { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--p2-tekst); }
+.dossierlog { list-style: none; margin: 0; padding: 0; }
+.dossierlog li { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rand); font-size: 14px; }
+.dossierlog a { text-decoration: none; }
+@media (max-width: 640px) { .dossierlog li { grid-template-columns: 1fr; gap: 2px; } }
+.rapport__weergave { justify-self: start; }
+.rapport__budget { min-width: 180px; }
+.rapport__budget .budgetbalk { display: block; margin-top: 6px; }
+.dossiertabel__balk .budgetbalk { display: block; }
+a.dossier__tab { text-decoration: none; }
+a.dossier__tab:hover { color: var(--teal-800); }

@@ -42,6 +42,7 @@ final class TeamKaart {
 		'budget_gewijzigd'     => 'zette het budget op %s',
 		'zichtbaar_gewijzigd'  => 'wijzigde of de klant het project ziet',
 		'omgezet'              => 'zette de lead om naar project %s',
+		'volgende_stap'        => 'zette de volgende stap voor de klant op "%s"',
 	);
 
 	public static function kaart( \WP_User $user, string $nummer ): ?object {
@@ -100,6 +101,7 @@ final class TeamKaart {
 				'checklist' => Project::checklist( (int) $kaart->id ),
 				'tickets'   => Project::tickets( (int) $kaart->id ),
 				'zichtbaar' => (bool) (int) $kaart->zichtbaar_voor_klant,
+				'volgende_stap' => (string) ( ( (array) json_decode( (string) $kaart->velden, true ) )['volgende_stap'] ?? '' ),
 			) : null,
 			'parent'     => 'ticket' === $kaart->type && $kaart->parent_id ? ( static function () use ( $kaart ) {
 				$p = KaartRepository::vind( (int) $kaart->parent_id );
@@ -163,7 +165,17 @@ final class TeamKaart {
 	/** @param object[] $kolommen @return array<int, array{wie:string, wat:string, wanneer:string}> */
 	private static function logboek( int $kaart_id, array $kolommen ): array {
 		global $wpdb;
-		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT user_id, actie, data, aangemaakt_op FROM ' . Schema::tabel( 'activiteit' ) . ' WHERE kaart_id = %d ORDER BY aangemaakt_op DESC, id DESC LIMIT 100', $kaart_id ) );
+		return self::lees_log( $wpdb->get_results( $wpdb->prepare( 'SELECT user_id, actie, data, aangemaakt_op FROM ' . Schema::tabel( 'activiteit' ) . ' WHERE kaart_id = %d ORDER BY aangemaakt_op DESC, id DESC LIMIT 100', $kaart_id ) ), $kolommen );
+	}
+
+	/**
+	 * Logregels leesbaar maken (ook voor het klantdossier).
+	 *
+	 * @param object[] $rijen user_id, actie, data, aangemaakt_op
+	 * @param object[] $kolommen
+	 * @return array<int, array{wie:string, wat:string, wanneer:string}>
+	 */
+	public static function lees_log( array $rijen, array $kolommen ): array {
 		$uit   = array();
 		foreach ( $rijen as $r ) {
 			$data  = (array) json_decode( (string) $r->data, true );
@@ -188,6 +200,7 @@ final class TeamKaart {
 				'ticket_gekoppeld'     => (string) ( $data['ticket'] ?? '' ),
 				'budget_gewijzigd'     => null === ( $data['naar'] ?? null ) ? 'geen' : str_replace( '.', ',', (string) $data['naar'] ) . ' u',
 				'omgezet'              => (string) ( $data['project'] ?? '' ),
+				'volgende_stap'        => (string) ( $data['naar'] ?? '' ),
 				default                => '',
 			};
 			$u     = $r->user_id ? get_userdata( (int) $r->user_id ) : null;
@@ -250,6 +263,17 @@ final class TeamKaart {
 			} elseif ( (float) $uren !== (float) $kaart->uren_begroot || ( null === $uren ) !== ( null === $kaart->uren_begroot ) ) {
 				$update['uren_begroot'] = $uren;
 				$log[]                  = array( 'budget_gewijzigd', array( 'van' => $kaart->uren_begroot, 'naar' => $uren ) );
+			}
+		}
+		if ( array_key_exists( 'volgende_stap', $data ) && 'project' === $kaart->type ) {
+			$stap   = trim( sanitize_text_field( (string) $data['volgende_stap'] ) );
+			$velden = (array) json_decode( (string) $kaart->velden, true );
+			if ( mb_strlen( $stap ) > 200 ) {
+				$fouten['volgende_stap'] = 'Houd de volgende stap korter dan 200 tekens.';
+			} elseif ( $stap !== (string) ( $velden['volgende_stap'] ?? '' ) ) {
+				$velden['volgende_stap'] = $stap;
+				$update['velden']        = wp_json_encode( $velden );
+				$log[]                   = array( 'volgende_stap', array( 'naar' => $stap ) );
 			}
 		}
 		if ( array_key_exists( 'zichtbaar_voor_klant', $data ) && 'project' === $kaart->type ) {

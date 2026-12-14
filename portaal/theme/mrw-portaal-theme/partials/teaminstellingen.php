@@ -17,7 +17,7 @@ $nav   = array(
 	'Werkomgeving' => array(
 		'borden'     => array( 'Borden & kolommen', 'bord' ),
 		'contracten' => array( 'Contracten & uren', 'clock' ),
-		'checklists' => array( 'Checklist-sjablonen', 'checklist', true ),
+		'checklists' => array( 'Checklist-sjablonen', 'checklist' ),
 		'team'       => array( 'Gebruikers & rollen', 'gebruikers' ),
 	),
 	'Koppelingen'  => array(
@@ -179,6 +179,50 @@ $rollen = Instellingen::ROLLEN;
 						</footer>
 					</form>
 				</dialog>
+			</div>
+
+		<?php elseif ( 'checklists' === $tab ) : ?>
+			<div x-data="mrwSjablonen(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" class="instellingen__vorm">
+				<div class="instellingen__kopregel">
+					<div>
+						<h2 id="i-titel" class="kop-h2">Checklist-sjablonen</h2>
+						<p class="instellingen__uitleg">Vaste lijsten die je bij een nieuw project kiest, of later op de checklist van een project zet. Wijzigen raakt bestaande projecten niet.</p>
+					</div>
+					<button type="button" class="knop knop--secundair" @click="nieuw()" :disabled="open === 0 || d.sjablonen.length >= d.max"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Nieuw sjabloon</button>
+				</div>
+
+				<ul class="sjablonen" role="list">
+					<template x-for="s in lijst" :key="s.id">
+						<li class="sjabloon" :class="{ 'sjabloon--open': open === s.id }">
+							<div class="sjabloon__kop" x-show="open !== s.id">
+								<span class="sjabloon__icoon" aria-hidden="true"><?php echo mrw_icoon( 'checklist' ); // phpcs:ignore ?></span>
+								<span class="sjabloon__naam"><strong x-text="s.naam"></strong><span class="tekst-s secundair" x-text="s.punten.length + (s.punten.length === 1 ? ' punt' : ' punten') + ' · ' + s.punten.slice(0, 3).join(', ') + (s.punten.length > 3 ? ' …' : '')"></span></span>
+								<button type="button" class="knop knop--spook" @click="bewerk(s)" :aria-label="'Bewerk ' + s.naam"><?php echo mrw_icoon( 'potlood' ); // phpcs:ignore ?> Bewerken</button>
+							</div>
+							<form x-show="open === s.id" @submit.prevent="bewaar()" class="sjabloon__vorm" novalidate>
+								<div class="veld">
+									<label class="veld__label" :for="'sj-naam-' + s.id">Naam</label>
+									<input :id="'sj-naam-' + s.id" class="veld__invoer" x-model="form.naam" maxlength="80" :aria-invalid="velden.naam ? 'true' : 'false'" x-effect="if (open === s.id) $nextTick(() => $el.focus())">
+									<p class="veld__fout" x-show="velden.naam" x-text="velden.naam"></p>
+								</div>
+								<div class="veld">
+									<label class="veld__label" :for="'sj-punten-' + s.id">Punten, één per regel</label>
+									<textarea :id="'sj-punten-' + s.id" class="veld__invoer sjabloon__punten" rows="8" x-model="form.punten" :aria-invalid="velden.punten ? 'true' : 'false'" :aria-describedby="'sj-tel-' + s.id"></textarea>
+									<p class="tekst-s secundair" :id="'sj-tel-' + s.id" x-text="telling + ' van maximaal ' + d.max_punten + ' punten'"></p>
+									<p class="veld__fout" x-show="velden.punten" x-text="velden.punten"></p>
+								</div>
+								<div class="sjabloon__knoppen">
+									<button type="submit" class="knop knop--primair" :disabled="bezig">Opslaan</button>
+									<button type="button" class="knop knop--spook" @click="annuleer()">Annuleren</button>
+									<button type="button" class="knop knop--spook knop--gevaar" x-show="s.id" @click="verwijder(s)">Verwijderen</button>
+								</div>
+							</form>
+						</li>
+					</template>
+				</ul>
+				<p class="secundair" x-show="!lijst.length">Nog geen sjablonen. Maak er een met de knop hierboven.</p>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
 			</div>
 
 		<?php elseif ( 'team' === $tab ) : ?>

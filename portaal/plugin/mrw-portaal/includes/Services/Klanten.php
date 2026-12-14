@@ -12,6 +12,7 @@ use MrwPortaal\Install\Roles;
 use MrwPortaal\Install\Schema;
 use MrwPortaal\Mail\Mailer;
 use MrwPortaal\Repositories\KlantRepository;
+use MrwPortaal\Api\Router;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -240,6 +241,187 @@ final class Klanten {
 			'notities'  => (string) $klant->notities_intern,
 			'jaar'      => array( 'totaal' => Uren::duur( array_sum( $maanden ) ), 'staven' => $staven ),
 		);
+	}
+
+	public const DOSSIER_TABS = array( 'overzicht', 'kaarten', 'uren', 'bestanden', 'logboek' );
+
+	/**
+	 * T9 — de overige tabbladen van het dossier.
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public static function tab( \WP_User $user, int $id, string $tab ): ?array {
+		if ( ! self::mag( $user ) || ! KlantRepository::vind( $id ) ) {
+			return null;
+		}
+		return match ( $tab ) {
+			'kaarten'   => self::tab_kaarten( $id ),
+			'uren'      => self::tab_uren( $id ),
+			'bestanden' => self::tab_bestanden( $id ),
+			'logboek'   => self::tab_logboek( $id ),
+			default     => array(),
+		};
+	}
+
+	/** Alle kaarten: eerst open (zoals het bord), dan gesloten (nieuwste eerst). */
+	private static function tab_kaarten( int $id ): array {
+		global $wpdb;
+		$k     = Schema::tabel( 'kaarten' );
+		$rijen = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT k.*, c.naam AS kolomnaam, c.is_eindstatus, (SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten
+				FROM $k k LEFT JOIN " . Schema::tabel( 'kolommen' ) . " c ON c.id = k.kolom_id WHERE k.klant_id = %d ORDER BY k.id DESC",
+				$id
+			)
+		);
+		$soorten = array( 'ticket' => 'Ticket', 'project' => 'Project', 'lead' => 'Lead' );
+		$open    = array();
+		$dicht   = array();
+		foreach ( $rijen as $r ) {
+			$klaar = $r->gesloten_op || (int) $r->is_eindstatus;
+			$rij   = array(
+				'nummer'    => $r->nummer,
+				'titel'     => $r->titel,
+				'soort'     => $soorten[ $r->type ] ?? ucfirst( (string) $r->type ),
+				'status'    => (string) $r->kolomnaam,
+				'klaar'     => (bool) $klaar,
+				'prio'      => $r->prioriteit ? array( 'code' => $r->prioriteit, 'label' => Bord::PRIO[ $r->prioriteit ] ?? '' ) : null,
+				'prio_rang' => Bord::prio_rang( $r->prioriteit ),
+				'deadline_datum' => (string) $r->deadline,
+				'gemaakt'   => Tijd::datum( Tijd::lokaal( (string) $r->aangemaakt_op ) ),
+				'tijd'      => Uren::duur( (int) $r->minuten ),
+				'url'       => isset( $soorten[ $r->type ] ) ? Bord::url( $r->nummer ) : '',
+			);
+			if ( $klaar ) {
+				$dicht[] = $rij;
+			} else {
+				$open[] = $rij;
+			}
+		}
+		$tel = array_count_values( array_column( array_merge( $open, $dicht ), 'soort' ) );
+		return array( 'open' => Bord::sorteer( $open ), 'dicht' => $dicht, 'tellers' => $tel );
+	}
+
+	/** Uren: laatste 12 maanden met factureerbaar en contract, plus per kaart en per medewerker dit jaar. */
+	private static function tab_uren( int $id ): array {
+		global $wpdb;
+		$zone   = wp_timezone();
+		$utc    = new \DateTimeZone( 'UTC' );
+		$begin  = ( new \DateTimeImmutable( 'first day of this month 00:00', $zone ) )->modify( '-11 months' );
+		$jaar   = new \DateTimeImmutable( 'first day of january this year 00:00', $zone );
+		$vanaf  = min( $begin, $jaar )->setTimezone( $utc )->format( 'Y-m-d H:i:s' );
+		$regels = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT t.start_op, t.minuten, t.factureerbaar, t.user_id, k.nummer, k.titel FROM ' . Schema::tabel( 'tijdregels' ) . ' t JOIN ' . Schema::tabel( 'kaarten' ) . ' k ON k.id = t.kaart_id
+				WHERE k.klant_id = %d AND t.eind_op IS NOT NULL AND t.start_op >= %s',
+				$id,
+				$vanaf
+			)
+		);
+		$maanden_nl = array( 1 => 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec' );
+		$maanden    = array();
+		for ( $m = $begin; $m <= new \DateTimeImmutable( 'now', $zone ); $m = $m->modify( '+1 month' ) ) {
+			$maanden[ $m->format( 'Y-m' ) ] = array( 'label' => $maanden_nl[ (int) $m->format( 'n' ) ] . ' ' . $m->format( 'Y' ), 'fact' => 0, 'niet' => 0 );
+		}
+		$kaarten = array();
+		$mensen  = array();
+		$jaar_s  = $jaar->format( 'Y-m' );
+		foreach ( $regels as $r ) {
+			$lok = ( new \DateTimeImmutable( $r->start_op, $utc ) )->setTimezone( $zone );
+			$ym  = $lok->format( 'Y-m' );
+			$min = (int) $r->minuten;
+			if ( isset( $maanden[ $ym ] ) ) {
+				$maanden[ $ym ][ (int) $r->factureerbaar ? 'fact' : 'niet' ] += $min;
+			}
+			if ( $ym >= $jaar_s ) {
+				$kaarten[ $r->nummer ] = array( 'nummer' => $r->nummer, 'titel' => $r->titel, 'minuten' => ( $kaarten[ $r->nummer ]['minuten'] ?? 0 ) + $min );
+				$mensen[ (int) $r->user_id ] = ( $mensen[ (int) $r->user_id ] ?? 0 ) + $min;
+			}
+		}
+		$contract = self::contract( $id );
+		$tegoed   = $contract ? (int) round( (float) $contract->uren_per_maand * 60 ) : 0;
+		$rijen    = array();
+		foreach ( array_reverse( $maanden, true ) as $ym => $m ) {
+			$totaal  = $m['fact'] + $m['niet'];
+			$rijen[] = array(
+				'maand'  => $m['label'],
+				'fact'   => Uren::duur( $m['fact'] ),
+				'niet'   => Uren::duur( $m['niet'] ),
+				'totaal' => Uren::duur( $totaal ),
+				'minuten' => $totaal,
+				'over'   => $tegoed && $m['fact'] > $tegoed ? Uren::duur( $m['fact'] - $tegoed ) : '',
+			);
+		}
+		usort( $kaarten, static fn( $a, $b ) => $b['minuten'] <=> $a['minuten'] );
+		arsort( $mensen );
+		$hoogste = max( 1, max( array_column( $rijen, 'minuten' ) ?: array( 0 ) ) );
+		return array(
+			'maanden'  => array_map( static fn( $r ) => $r + array( 'breedte' => (int) round( $r['minuten'] / $hoogste * 100 ) ), $rijen ),
+			'tegoed'   => $tegoed ? Uren::duur( $tegoed ) : '',
+			'jaar'     => Uren::duur( array_sum( array_column( $kaarten, 'minuten' ) ) ),
+			'kaarten'  => array_map( static fn( $k ) => array( 'nummer' => $k['nummer'], 'titel' => $k['titel'], 'tijd' => Uren::duur( $k['minuten'] ), 'url' => Bord::url( $k['nummer'] ) ), array_slice( $kaarten, 0, 15 ) ),
+			'mensen'   => array_map(
+				static function ( $uid, $min ) {
+					$u = get_userdata( $uid );
+					return array( 'naam' => $u ? $u->display_name : 'Oud-teamlid', 'tijd' => Uren::duur( $min ) );
+				},
+				array_keys( $mensen ),
+				array_values( $mensen )
+			),
+		);
+	}
+
+	/** Alle bestanden van de klant, ook interne (alleen het team ziet dit dossier). */
+	private static function tab_bestanden( int $id ): array {
+		global $wpdb;
+		$rijen = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT b.id, b.bestandsnaam_origineel, b.mime, b.bytes, b.zichtbaarheid, b.aangemaakt_op, b.geupload_door, k.nummer, k.titel, m.zichtbaarheid AS bericht_zicht FROM ' . Schema::tabel( 'bijlagen' ) . ' b
+				JOIN ' . Schema::tabel( 'kaarten' ) . ' k ON k.id = b.kaart_id LEFT JOIN ' . Schema::tabel( 'berichten' ) . ' m ON m.id = b.bericht_id
+				WHERE k.klant_id = %d ORDER BY b.id DESC LIMIT 200',
+				$id
+			)
+		);
+		$nonce = wp_create_nonce( 'wp_rest' );
+		return array(
+			'bestanden' => array_map(
+				static function ( $b ) use ( $nonce ) {
+					$u = get_userdata( (int) $b->geupload_door );
+					return array(
+						'naam'    => $b->bestandsnaam_origineel,
+						'grootte' => size_format( (int) $b->bytes, 1 ),
+						'intern'  => 'intern' === $b->zichtbaarheid || 'intern' === $b->bericht_zicht,
+						'kaart'   => $b->nummer,
+						'kaart_titel' => $b->titel,
+						'kaart_url' => Bord::url( $b->nummer ),
+						'door'    => $u ? $u->display_name : '',
+						'wanneer' => Tijd::datum( Tijd::lokaal( (string) $b->aangemaakt_op ) ),
+						'url'     => add_query_arg( '_wpnonce', $nonce, rest_url( Router::NS . '/bijlagen/' . (int) $b->id ) ),
+					);
+				},
+				$rijen
+			),
+		);
+	}
+
+	/** Het logboek van alle kaarten van de klant, nieuwste eerst. */
+	private static function tab_logboek( int $id ): array {
+		global $wpdb;
+		$rijen    = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT a.user_id, a.actie, a.data, a.aangemaakt_op, k.nummer FROM ' . Schema::tabel( 'activiteit' ) . ' a JOIN ' . Schema::tabel( 'kaarten' ) . ' k ON k.id = a.kaart_id
+				WHERE k.klant_id = %d ORDER BY a.aangemaakt_op DESC, a.id DESC LIMIT 150',
+				$id
+			)
+		);
+		$kolommen = $wpdb->get_results( 'SELECT sleutel, naam FROM ' . Schema::tabel( 'kolommen' ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- vaste query.
+		$log      = TeamKaart::lees_log( $rijen, $kolommen );
+		foreach ( $log as $i => &$regel ) {
+			$regel['kaart']     = $rijen[ $i ]->nummer;
+			$regel['kaart_url'] = Bord::url( $rijen[ $i ]->nummer );
+		}
+		unset( $regel );
+		return array( 'log' => $log );
 	}
 
 	/** Interne notities en status (actief/inactief). @return true|\WP_Error */

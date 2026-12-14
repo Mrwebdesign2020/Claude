@@ -1,6 +1,6 @@
 <?php
 /**
- * T8 — Rapportage, basis (Figma 14:2123): filters, vier totalen, uren per klant en contracten deze maand.
+ * T8 — Rapportage (Figma 14:2123): filters, vier totalen, uren per klant / project / medewerker en contracten.
  *
  * @var array $args rapport (uit Rapportage::voor), keuzes (uit Rapportage::keuzes)
  */
@@ -9,7 +9,10 @@ defined( 'ABSPATH' ) || exit;
 $r      = $args['rapport'];
 $keuzes = $args['keuzes'];
 $f      = $r['filters'];
-$csv    = add_query_arg( array_filter( array( 'periode' => $f['periode'], 'medewerker' => $f['medewerker'] ?: null, 'klant' => $f['klant'] ?: null, 'export' => 'csv' ) ), home_url( '/team/rapportage' ) );
+$w      = $f['weergave'];
+$basis  = array_filter( array( 'periode' => $f['periode'], 'medewerker' => $f['medewerker'] ?: null, 'klant' => $f['klant'] ?: null, 'weergave' => 'klant' === $w ? null : $w ) );
+$csv    = add_query_arg( $basis + array( 'export' => 'csv' ), home_url( '/team/rapportage' ) );
+$titels = array( 'klant' => 'Uren per klant', 'project' => 'Uren per project', 'medewerker' => 'Uren per medewerker' );
 $kaart  = array(
 	'totaal'   => 'Totaal ' . $r['maand'],
 	'fact'     => 'Factureerbaar',
@@ -50,9 +53,16 @@ $kaart  = array(
 				<?php endforeach; ?>
 			</select>
 		</label>
+		<input type="hidden" name="weergave" value="<?php echo esc_attr( $w ); ?>">
 		<noscript><button type="submit" class="knop knop--secundair">Toon</button></noscript>
 		<a class="knop knop--secundair rapport__csv" href="<?php echo esc_url( $csv ); ?>"><?php echo mrw_icoon( 'download' ); // phpcs:ignore ?> Exporteer CSV</a>
 	</form>
+
+	<nav class="segment rapport__weergave" aria-label="Weergave">
+		<?php foreach ( \MrwPortaal\Services\Rapportage::WEERGAVEN as $sleutel => $label ) : ?>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( array_merge( $basis, array( 'weergave' => 'klant' === $sleutel ? null : $sleutel ) ), home_url( '/team/rapportage' ) ) ); ?>"<?php echo $sleutel === $w ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+		<?php endforeach; ?>
+	</nav>
 
 	<div class="rapport__kaarten">
 		<?php foreach ( $kaart as $sleutel => $titel ) : ?>
@@ -68,10 +78,49 @@ $kaart  = array(
 	<div class="rapport__raster">
 		<section class="dossiervak" aria-labelledby="r-klant">
 			<div class="dossiervak__kop">
-				<h2 id="r-klant" class="dossiervak__titel">Uren per klant</h2>
-				<p class="legenda"><span class="legenda__fact">Factureerbaar</span><span class="legenda__niet">Niet factureerbaar</span></p>
+				<h2 id="r-klant" class="dossiervak__titel"><?php echo esc_html( $titels[ $w ] ); ?></h2>
+				<?php if ( 'project' !== $w ) : ?><p class="legenda"><span class="legenda__fact">Factureerbaar</span><span class="legenda__niet">Niet factureerbaar</span></p><?php endif; ?>
 			</div>
-			<?php if ( ! $r['per_klant'] ) : ?>
+			<?php if ( 'project' === $w ) : ?>
+				<?php if ( ! $r['per_project'] ) : ?>
+					<p class="secundair">Geen uren op projecten in deze periode.</p>
+				<?php else : ?>
+					<div class="tabelrol">
+						<table class="dossiertabel">
+							<thead><tr><th scope="col">Project</th><th scope="col" class="getal">Deze periode</th><th scope="col">Begroot tegenover besteed</th></tr></thead>
+							<tbody>
+								<?php foreach ( $r['per_project'] as $p ) : ?>
+									<tr>
+										<td><span class="bordkaart__nr"><?php echo esc_html( $p['nummer'] ); ?></span><a href="<?php echo esc_url( $p['url'] ); ?>"><?php echo esc_html( $p['titel'] ); ?></a><?php if ( $p['klant'] ) : ?><br><span class="tekst-s secundair"><?php echo esc_html( $p['klant'] ); ?></span><?php endif; ?></td>
+										<td class="getal"><?php echo esc_html( $p['uren'] ); ?></td>
+										<td class="rapport__budget">
+											<span class="tekst-s budgettekst--<?php echo esc_attr( $p['budget']['soort'] ); ?>"><?php echo esc_html( $p['budget']['label'] . ( null !== $p['budget']['procent'] ? ' · ' . $p['budget']['procent'] . '%' : ' · geen budget' ) ); ?></span>
+											<?php if ( null !== $p['budget']['procent'] ) : ?><span class="budgetbalk budgetbalk--<?php echo esc_attr( $p['budget']['soort'] ); ?>" aria-hidden="true"><span style="width:<?php echo (int) min( 100, $p['budget']['procent'] ); ?>%"></span></span><?php endif; ?>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+					<p class="tekst-s secundair">Deze periode telt de tijd op het project en op gekoppelde tickets. Begroot tegenover besteed geldt voor de hele looptijd.</p>
+				<?php endif; ?>
+			<?php elseif ( 'medewerker' === $w ) : ?>
+				<?php if ( ! $r['per_medewerker'] ) : ?>
+					<p class="secundair">Nog geen uren in deze periode.</p>
+				<?php else : ?>
+					<ul class="staven" role="list">
+						<?php foreach ( $r['per_medewerker'] as $m ) : ?>
+							<li class="staaf">
+								<span class="staaf__naam"><?php echo esc_html( $m['naam'] ); ?><span class="tekst-s secundair"> · <?php echo (int) $m['procent']; ?>% factureerbaar</span></span>
+								<span class="staaf__balk" title="<?php echo esc_attr( 'Factureerbaar ' . \MrwPortaal\Services\Uren::duur( $m['fact'] ) . ' · niet factureerbaar ' . \MrwPortaal\Services\Uren::duur( $m['niet'] ) ); ?>">
+									<span class="staaf__fact" style="width:<?php echo esc_attr( $m['breedte_fact'] ); ?>%"></span><span class="staaf__niet" style="width:<?php echo esc_attr( $m['breedte_niet'] ); ?>%"></span>
+								</span>
+								<span class="staaf__uren"><?php echo esc_html( $m['uren'] ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			<?php elseif ( ! $r['per_klant'] ) : ?>
 				<p class="secundair">Nog geen uren in deze periode.</p>
 			<?php else : ?>
 				<ul class="staven" role="list">

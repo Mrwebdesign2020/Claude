@@ -102,6 +102,12 @@ get_template_part( 'partials/klantkop', null, array( 'actief' => 'overzicht' ) )
 								</li>
 							<?php endforeach; ?>
 						</ol>
+						<?php if ( $p['uren'] ) : ?>
+							<p class="project__uren tekst-s"><span class="secundair">Uren aan dit project</span> <strong><?php echo esc_html( $p['uren']['gebruikt'] . ( $p['uren']['begroot'] ? ' van ' . $p['uren']['begroot'] : '' ) ); ?> u</strong></p>
+							<?php if ( null !== $p['uren']['procent'] ) : ?>
+								<div class="budgetbalk" role="img" aria-label="<?php echo esc_attr( (int) $p['uren']['procent'] . '% van de begrote uren' ); ?>"><span style="width:<?php echo (int) min( 100, $p['uren']['procent'] ); ?>%"></span></div>
+							<?php endif; ?>
+						<?php endif; ?>
 						<?php if ( $p['volgende_stap'] ) : ?>
 							<p class="infoband"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> Volgende stap: <?php echo esc_html( $p['volgende_stap'] ); ?></p>
 						<?php endif; ?>

@@ -20,15 +20,16 @@ final class RapportageController extends Controller {
 			array( $this, 'uren' ),
 			$this->cap( 'mrw_rapportage' ),
 			array(
-				'periode'    => array( 'type' => 'string', 'default' => '', 'pattern' => '^(\d{4}-\d{2})?$' ),
+				'periode'    => array( 'type' => 'string', 'default' => '', 'pattern' => '^(\d{4}(-\d{2})?)?$' ),
 				'medewerker' => array( 'type' => 'integer', 'default' => 0 ),
 				'klant'      => array( 'type' => 'integer', 'default' => 0 ),
+				'weergave'   => array( 'type' => 'string', 'enum' => array_keys( Rapportage::WEERGAVEN ), 'default' => 'klant' ),
 			)
 		);
 	}
 
 	public function uren( \WP_REST_Request $request ) {
-		$data = Rapportage::voor( wp_get_current_user(), array( 'periode' => (string) $request['periode'], 'medewerker' => (int) $request['medewerker'], 'klant' => (int) $request['klant'] ) );
+		$data = Rapportage::voor( wp_get_current_user(), array( 'periode' => (string) $request['periode'], 'medewerker' => (int) $request['medewerker'], 'klant' => (int) $request['klant'], 'weergave' => (string) $request['weergave'] ) );
 		return $data ? new \WP_REST_Response( $data, 200 ) : $this->verboden();
 	}
 }

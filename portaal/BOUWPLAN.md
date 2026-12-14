@@ -821,6 +821,62 @@ Op de live site staat nog versie 0.11.0 (plugin en `mrw_portaal_code_versie`). 0
   - mobiel 390 px zonder horizontaal scrollen.
 - Regressies: k34, t1, t2, t10, t11, t13, t15, t15b, t16, k8 en e2e zijn OK.
 
+### Fase 3 — Checklist-sjablonen, K3 projectfase, T9 en T8 volledig (versie 0.15.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| T15 Checklist-sjablonen | ✅ | `partials/teaminstellingen.php`, `/instellingen/checklists` |
+| K3 projectfase: uren en volgende stap | ✅ | `Overzicht::projecten()`, `templates/portaal.php`, `TeamKaart::wijzig()` |
+| T9 Klantdossier volledig | ✅ | `partials/teamklant-tab.php`, `Klanten::tab()` |
+| T8 Rapportage volledig | ✅ | `Rapportage::voor()` met `weergave`, `partials/teamrapportage.php` |
+
+**T15 Checklist-sjablonen**
+- Lijst met naam, aantal punten en de eerste drie punten.
+- Nieuw, bewerken en verwijderen. De punten staan in een tekstvak, één per regel.
+- Grenzen: maximaal 30 sjablonen en 50 punten per sjabloon. Een naam komt maar één keer voor.
+- Wijzigen of verwijderen raakt bestaande projecten niet.
+
+**K3 projectfase**
+- De stappenbalk was er al sinds 0.2.0.
+- Nieuw: uren aan het project ("2:30 van 10:00 u", met balk). Die staan er alleen als de klant uren mag zien (T15 Contracten & uren).
+- Nieuw: het team vult op de projectkaart een **Volgende stap** in. De klant ziet die als "Volgende stap: …". De wijziging komt in het logboek.
+
+**T9 Klantdossier:** tabbladen naast Overzicht:
+- **Kaarten:** open (gesorteerd zoals het bord) en afgerond, met soort, status, aanmaakdatum en tijd.
+- **Uren:**
+  - de laatste 12 maanden met factureerbaar, niet factureerbaar en totaal;
+  - overschrijding van het contracttegoed in rood;
+  - de kaarten met de meeste tijd dit jaar;
+  - uren per medewerker dit jaar.
+- **Bestanden:** alle bijlagen van de klant, interne gemarkeerd, met kaart, wie, datum en grootte.
+- **Logboek:** de laatste 150 gebeurtenissen over alle kaarten.
+
+**T8 Rapportage**
+- Weergaven: Per klant, Per project, Per medewerker.
+- **Per project:** de tijd in de periode (op het project en op gekoppelde tickets) en begroot tegenover besteed over de hele looptijd, met balk.
+- **Per medewerker:** factureerbaar en niet factureerbaar, met het percentage.
+- Periode: ook "Heel 2026" en "Heel 2025". De contracten tellen dan per maand en worden per klant opgeteld.
+- De CSV volgt de gekozen weergave:
+  - per project: begroot, besteed en %;
+  - per medewerker: totalen en het aantal kaarten.
+
+**Afwijkingen**
+- De dossiertabbladen zijn gewone links (`?tab=uren`) in plaats van wisselen in de pagina. Zo kun je een tabblad delen en werkt terug.
+- De urentabel in het dossier heeft geen eigen CSV. Hij verwijst naar Rapportage met de klant al gekozen.
+
+**Getest**
+- 128 PHPUnit-tests. Nieuw in `FaseDrieTest`:
+  - sjablonen (rechten, validatie, dubbele naam, punten als tekst, bijwerken, 404, verwijderen);
+  - projectfase met volgende stap en uren alleen bij uren_zichtbaar;
+  - de vier dossiertabbladen;
+  - rapportage per project (losse tickets tellen niet), per medewerker, CSV per weergave en heel vorig jaar.
+- Playwright (t9):
+  - sjabloon maken met fout en opslaan, verwijderen;
+  - alle dossiertabbladen;
+  - rapportage per project en per medewerker, heel jaar, CSV;
+  - mobiel 390 px zonder horizontaal scrollen.
+- Regressies: t1, t2, t4, t10, t11, t13, t15, t15b, t16, k34, k8 en e2e zijn OK.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

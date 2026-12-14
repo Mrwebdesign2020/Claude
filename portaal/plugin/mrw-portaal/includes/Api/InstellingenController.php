@@ -34,6 +34,12 @@ final class InstellingenController extends Controller {
 		);
 		$this->route( '/instellingen/kolommen/' . $id, 'DELETE', array( $this, 'verwijder_kolom' ), $b );
 
+		$sjabloon = array( 'naam' => array( 'type' => 'string', 'default' => '' ), 'punten' => array( 'type' => array( 'string', 'array' ), 'default' => array() ) );
+		$this->route( '/instellingen/checklists', 'GET', array( $this, 'checklists' ), $b );
+		$this->route( '/instellingen/checklists', 'POST', array( $this, 'nieuw_sjabloon' ), $b, $sjabloon );
+		$this->route( '/instellingen/checklists/' . $id, 'PUT', array( $this, 'wijzig_sjabloon' ), $b, $sjabloon );
+		$this->route( '/instellingen/checklists/' . $id, 'DELETE', array( $this, 'verwijder_sjabloon' ), $b );
+
 		$this->route( '/instellingen/contracten', 'GET', array( $this, 'contracten' ), $b );
 		$this->route(
 			'/instellingen/contracten/' . $id,
@@ -177,6 +183,25 @@ final class InstellingenController extends Controller {
 	public function log_uit( \WP_REST_Request $r ) {
 		$res = Instellingen::log_uit( $this->ik(), (int) $r['id'] );
 		return $this->antwoord( $res, fn() => Instellingen::beveiliging( $this->ik() ) );
+	}
+
+	public function checklists() {
+		return $this->antwoord( true, fn() => Instellingen::checklists( $this->ik() ) );
+	}
+
+	public function nieuw_sjabloon( \WP_REST_Request $r ) {
+		$res = Instellingen::bewaar_sjabloon( $this->ik(), 0, array( 'naam' => $r['naam'], 'punten' => $r['punten'] ) );
+		return $this->antwoord( $res, fn() => Instellingen::checklists( $this->ik() ), 201 );
+	}
+
+	public function wijzig_sjabloon( \WP_REST_Request $r ) {
+		$res = Instellingen::bewaar_sjabloon( $this->ik(), (int) $r['id'], array( 'naam' => $r['naam'], 'punten' => $r['punten'] ) );
+		return $this->antwoord( $res, fn() => Instellingen::checklists( $this->ik() ) );
+	}
+
+	public function verwijder_sjabloon( \WP_REST_Request $r ) {
+		$res = Instellingen::verwijder_sjabloon( $this->ik(), (int) $r['id'] );
+		return $this->antwoord( $res, fn() => Instellingen::checklists( $this->ik() ) );
 	}
 
 	public function email() {

@@ -20,6 +20,7 @@ final class Instellingen {
 	public const TABS = array(
 		'borden'      => 'Borden & kolommen',
 		'contracten'  => 'Contracten & uren',
+		'checklists'  => 'Checklist-sjablonen',
 		'team'        => 'Gebruikers & rollen',
 		'briefing'    => 'Ochtendbriefing',
 		'email'       => 'E-mails & meldingen',
@@ -695,6 +696,26 @@ final class Instellingen {
 	public const BRIEFING_LOGIN = 'ochtendbriefing';
 
 	/** Het briefing-account (rol mrw_briefing), als het er is. */
+	/* ------------------------------------------------------------------ Checklist-sjablonen */
+
+	/** @return array{sjablonen:array, max:int, max_punten:int}|null */
+	public static function checklists( \WP_User $user ): ?array {
+		if ( ! self::mag( $user ) ) {
+			return null;
+		}
+		return array( 'sjablonen' => Sjablonen::alle(), 'max' => Sjablonen::MAX, 'max_punten' => Sjablonen::MAX_PUNTEN );
+	}
+
+	/** @return array|\WP_Error */
+	public static function bewaar_sjabloon( \WP_User $user, int $id, array $d ) {
+		return self::mag( $user ) ? Sjablonen::bewaar( $id, $d ) : self::verboden();
+	}
+
+	/** @return array|\WP_Error */
+	public static function verwijder_sjabloon( \WP_User $user, int $id ) {
+		return self::mag( $user ) ? Sjablonen::verwijder( $id ) : self::verboden();
+	}
+
 	public static function briefing_account(): ?\WP_User {
 		$users = get_users( array( 'role' => Roles::BRIEFING, 'number' => 1, 'orderby' => 'ID' ) );
 		return $users[0] ?? null;

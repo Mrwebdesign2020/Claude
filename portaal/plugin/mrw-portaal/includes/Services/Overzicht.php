@@ -71,19 +71,19 @@ final class Overzicht {
 			),
 			'wacht_op_jou' => $wacht,
 			'open'         => $open,
-			'projecten'    => self::projecten( $user ),
+			'projecten'    => self::projecten( $user, $klant && (int) $klant->uren_zichtbaar ),
 			'contract'     => self::contract( $klant_id ),
 			'websites'     => array_map( static fn( $w ) => $w->domein, Tickets::websites( $klant_id ) ),
 		);
 	}
 
 	/** @return array<int, array<string,mixed>> */
-	private static function projecten( \WP_User $user ): array {
+	private static function projecten( \WP_User $user, bool $uren = false ): array {
 		global $wpdb;
 		$k   = Schema::tabel( 'kaarten' );
 		$kol = Schema::tabel( 'kolommen' );
 		$rijen = $wpdb->get_results(
-			"SELECT k.nummer, k.titel, k.kolom_id, k.bord_id, k.velden FROM $k k JOIN $kol kol ON kol.id = k.kolom_id
+			"SELECT k.id, k.nummer, k.titel, k.kolom_id, k.bord_id, k.velden, k.uren_begroot FROM $k k JOIN $kol kol ON kol.id = k.kolom_id
 			WHERE " . Rechten::kaart_filter_sql( $user ) . " AND k.type = 'project' AND k.gesloten_op IS NULL AND kol.is_eindstatus = 0
 			ORDER BY k.aangemaakt_op DESC" // phpcs:ignore WordPress.DB.PreparedSQL -- filter is voorbereid.
 		);
@@ -102,10 +102,22 @@ final class Overzicht {
 					$fasen,
 					array_keys( $fasen )
 				),
-				'volgende_stap' => isset( $velden['volgende_stap'] ) ? sanitize_text_field( (string) $velden['volgende_stap'] ) : null,
+				'volgende_stap' => isset( $velden['volgende_stap'] ) && '' !== $velden['volgende_stap'] ? sanitize_text_field( (string) $velden['volgende_stap'] ) : null,
+				// Uren alleen als de klant uren mag zien (T15 Contracten & uren).
+				'uren'          => $uren ? self::project_uren( (int) $p->id, $p->uren_begroot ) : null,
 			);
 		}
 		return $uit;
+	}
+
+	/** @return array{gebruikt:string, begroot:string|null, procent:int|null} */
+	private static function project_uren( int $id, $begroot ): array {
+		$b = Project::budget( Project::minuten( array( $id ) )[ $id ] ?? 0, $begroot );
+		return array(
+			'gebruikt' => Uren::duur( $b['minuten'] ),
+			'begroot'  => $b['begroot'] ? Uren::duur( $b['begroot'] ) : null,
+			'procent'  => $b['procent'],
+		);
 	}
 
 	/** Alleen de naam van het contract; uren en reactietermijn blijven intern. */

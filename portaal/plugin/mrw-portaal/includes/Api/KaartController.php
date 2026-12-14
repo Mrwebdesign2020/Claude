@@ -144,7 +144,7 @@ final class KaartController extends Controller {
 		if ( ! $kaart ) {
 			return $this->niet_gevonden();
 		}
-		$velden = array_intersect_key( $request->get_json_params() ?: $request->get_params(), array_flip( array( 'titel', 'prioriteit', 'deadline', 'toegewezen', 'uren_begroot', 'zichtbaar_voor_klant' ) ) );
+		$velden = array_intersect_key( $request->get_json_params() ?: $request->get_params(), array_flip( array( 'titel', 'prioriteit', 'deadline', 'toegewezen', 'uren_begroot', 'zichtbaar_voor_klant', 'volgende_stap' ) ) );
 		$res    = TeamKaart::wijzig( $user, $kaart, $velden );
 		if ( ! is_wp_error( $res ) && null !== $request['project'] ) {
 			$res = Project::koppel( $user, $kaart, (string) $request['project'] );

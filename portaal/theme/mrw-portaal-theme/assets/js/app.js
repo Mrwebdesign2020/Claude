@@ -1024,6 +1024,36 @@
 			},
 		}));
 
+		/* T15 — Checklist-sjablonen: naam en punten (één per regel) */
+		window.Alpine.data('mrwSjablonen', (start) => ({
+			d: start, open: null, form: { naam: '', punten: '' }, velden: {}, fout: '', ok: '', bezig: false,
+			get lijst() { return this.open === 0 ? [...this.d.sjablonen, { id: 0, naam: '', punten: [] }] : this.d.sjablonen; },
+			get telling() { return this.form.punten.split('\n').filter((p) => p.trim()).length; },
+			bewerk(s) { this.open = s.id; this.form = { naam: s.naam, punten: s.punten.join('\n') }; this.velden = {}; this.fout = ''; this.ok = ''; },
+			nieuw() { this.bewerk({ id: 0, naam: '', punten: [] }); },
+			annuleer() { this.open = null; this.velden = {}; },
+			async bewaar() {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = ''; this.ok = '';
+				const data = { naam: this.form.naam, punten: this.form.punten.split('\n') };
+				try {
+					this.d = this.open ? await api('instellingen/checklists/' + this.open, { methode: 'PUT', data }) : await api('instellingen/checklists', { methode: 'POST', data });
+					this.open = null; this.ok = 'Opgeslagen.';
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+				}
+				this.bezig = false;
+			},
+			async verwijder(s) {
+				if (!window.confirm('Sjabloon "' + s.naam + '" verwijderen? Projecten houden hun checklist.')) return;
+				this.fout = ''; this.ok = '';
+				try {
+					this.d = await api('instellingen/checklists/' + s.id, { methode: 'DELETE' });
+					this.open = null; this.ok = 'Verwijderd.';
+				} catch (e) { this.fout = e.bericht; }
+			},
+		}));
+
 		/* T15 — Koppelingen → Ochtendbriefing: account, sleutels, ontvangers */
 		window.Alpine.data('mrwBriefingKoppeling', (start) => ({
 			d: start, nieuw: null, gekopieerd: false, fout: '', ok: '', bezig: false,

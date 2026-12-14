@@ -31,14 +31,30 @@ final class Rapportage {
 		return number_format( round( $minuten / 15 ) * 15 / 60, 2, ',', '' );
 	}
 
-	/** @return array{0:\DateTimeImmutable,1:string,2:string} lokale maandstart, UTC-start, UTC-eind */
+	public const WEERGAVEN = array( 'klant' => 'Per klant', 'project' => 'Per project', 'medewerker' => 'Per medewerker' );
+
+	/**
+	 * Een maand (YYYY-MM) of een heel jaar (YYYY, tot en met deze maand).
+	 *
+	 * @return array{0:\DateTimeImmutable,1:string,2:string,3:\DateTimeImmutable[],4:string} lokale start, UTC-start, UTC-eind, maanden, sleutel
+	 */
 	private static function maand( string $periode ): array {
 		$zone = wp_timezone();
-		$dt   = preg_match( '/^(\d{4})-(\d{2})$/', $periode, $m ) && checkdate( (int) $m[2], 1, (int) $m[1] )
-			? new \DateTimeImmutable( "{$m[1]}-{$m[2]}-01 00:00", $zone )
-			: new \DateTimeImmutable( 'first day of this month 00:00', $zone );
 		$utc  = new \DateTimeZone( 'UTC' );
-		return array( $dt, $dt->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $dt->modify( '+1 month' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ) );
+		$nu   = new \DateTimeImmutable( 'first day of this month 00:00', $zone );
+		if ( preg_match( '/^(\d{4})$/', $periode, $m ) && (int) $m[1] >= 2000 && (int) $m[1] <= (int) $nu->format( 'Y' ) ) {
+			$dt    = new \DateTimeImmutable( "{$m[1]}-01-01 00:00", $zone );
+			$eind  = $m[1] === $nu->format( 'Y' ) ? $nu->modify( '+1 month' ) : $dt->modify( '+1 year' );
+			$lijst = array();
+			for ( $x = $dt; $x < $eind; $x = $x->modify( '+1 month' ) ) {
+				$lijst[] = $x;
+			}
+			return array( $dt, $dt->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $eind->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $lijst, $m[1] );
+		}
+		$dt = preg_match( '/^(\d{4})-(\d{2})$/', $periode, $m ) && checkdate( (int) $m[2], 1, (int) $m[1] )
+			? new \DateTimeImmutable( "{$m[1]}-{$m[2]}-01 00:00", $zone )
+			: $nu;
+		return array( $dt, $dt->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $dt->modify( '+1 month' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), array( $dt ), $dt->format( 'Y-m' ) );
 	}
 
 	/** De laatste twaalf maanden voor de keuzelijst. @return array<int,array{waarde:string,naam:string}> */
@@ -49,11 +65,14 @@ final class Rapportage {
 			$m     = $nu->modify( "-$i month" );
 			$uit[] = array( 'waarde' => $m->format( 'Y-m' ), 'naam' => ucfirst( self::MAANDEN[ (int) $m->format( 'n' ) ] ) . ' ' . $m->format( 'Y' ) );
 		}
+		$jaar = (int) $nu->format( 'Y' );
+		$uit[] = array( 'waarde' => (string) $jaar, 'naam' => 'Heel ' . $jaar );
+		$uit[] = array( 'waarde' => (string) ( $jaar - 1 ), 'naam' => 'Heel ' . ( $jaar - 1 ) );
 		return $uit;
 	}
 
 	/**
-	 * @param array{periode?:string, medewerker?:int, klant?:int} $f
+	 * @param array{periode?:string, medewerker?:int, klant?:int, weergave?:string} $f
 	 * @return array<string,mixed>|null
 	 */
 	public static function voor( \WP_User $user, array $f = array() ): ?array {
@@ -61,7 +80,8 @@ final class Rapportage {
 			return null;
 		}
 		global $wpdb;
-		list( $start, $van, $tot ) = self::maand( (string) ( $f['periode'] ?? '' ) );
+		list( $start, $van, $tot, $maanden, $sleutel ) = self::maand( (string) ( $f['periode'] ?? '' ) );
+		$weergave   = isset( self::WEERGAVEN[ $f['weergave'] ?? '' ] ) ? (string) $f['weergave'] : 'klant';
 		$medewerker = (int) ( $f['medewerker'] ?? 0 );
 		$klant      = (int) ( $f['klant'] ?? 0 );
 		$t          = Schema::tabel( 'tijdregels' );
@@ -109,11 +129,13 @@ final class Rapportage {
 
 		$totaal   = (int) array_sum( array_column( $per_klant, 'totaal' ) );
 		$fact     = (int) array_sum( array_column( $per_klant, 'fact' ) );
-		$contract = self::contracten( $start, $van, $tot, $klant );
-		$maand    = self::MAANDEN[ (int) $start->format( 'n' ) ];
+		$contract = self::contracten_periode( $maanden, $klant );
+		$maand    = 1 === count( $maanden ) ? self::MAANDEN[ (int) $start->format( 'n' ) ] : $start->format( 'Y' );
 
 		return array(
-			'filters'    => array( 'periode' => $start->format( 'Y-m' ), 'medewerker' => $medewerker, 'klant' => $klant ),
+			'filters'    => array( 'periode' => $sleutel, 'medewerker' => $medewerker, 'klant' => $klant, 'weergave' => $weergave ),
+			'per_project'    => 'project' === $weergave ? self::per_project( $waar ) : array(),
+			'per_medewerker' => 'medewerker' === $weergave ? self::per_medewerker( $waar ) : array(),
 			'maand'      => $maand,
 			'kaarten'    => array(
 				'totaal'   => array( 'waarde' => self::uren( $totaal ), 'sub' => $mensen . ' ' . ( 1 === $mensen ? 'medewerker' : 'medewerkers' ) ),
@@ -172,6 +194,124 @@ final class Rapportage {
 		return $som + array( 'lijst' => array_values( $lijst ) );
 	}
 
+	/**
+	 * Contracten over meerdere maanden: per maand verbruik tegen tegoed, opgeteld per klant.
+	 *
+	 * @param \DateTimeImmutable[] $maanden
+	 * @return array{gebruikt:int, tegoed:int, buiten:int, lijst:array<int,array<string,mixed>>}
+	 */
+	private static function contracten_periode( array $maanden, int $klant ): array {
+		$utc = new \DateTimeZone( 'UTC' );
+		if ( 1 === count( $maanden ) ) {
+			$m = $maanden[0];
+			return self::contracten( $m, $m->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $m->modify( '+1 month' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $klant );
+		}
+		$som   = array( 'gebruikt' => 0, 'tegoed' => 0, 'buiten' => 0 );
+		$lijst = array();
+		foreach ( $maanden as $m ) {
+			$r = self::contracten( $m, $m->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $m->modify( '+1 month' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $klant );
+			foreach ( array( 'gebruikt', 'tegoed', 'buiten' ) as $k ) {
+				$som[ $k ] += $r[ $k ];
+			}
+			foreach ( $r['lijst'] as $c ) {
+				$id = $c['url'];
+				if ( ! isset( $lijst[ $id ] ) ) {
+					$lijst[ $id ] = $c;
+				} else {
+					foreach ( array( 'gebruikt', 'tegoed', 'buiten' ) as $k ) {
+						$lijst[ $id ][ $k ] += $c[ $k ];
+					}
+				}
+			}
+		}
+		foreach ( $lijst as &$c ) {
+			$c['tekst'] = Uren::duur( $c['gebruikt'] ) . ' / ' . Uren::duur( $c['tegoed'] );
+			$c['over']  = $c['buiten'] ? '+' . Uren::duur( $c['buiten'] ) : '';
+		}
+		unset( $c );
+		return $som + array( 'lijst' => array_values( $lijst ) );
+	}
+
+	/**
+	 * Per project: tijd in de periode (eigen tijd en gekoppelde tickets), plus begroot tegenover besteed over de hele looptijd.
+	 *
+	 * @return array<int, array<string,mixed>>
+	 */
+	private static function per_project( string $waar ): array {
+		global $wpdb;
+		$t = Schema::tabel( 'tijdregels' );
+		$k = Schema::tabel( 'kaarten' );
+		// phpcs:disable WordPress.DB.PreparedSQL -- $waar is voorbereid, tabellen zijn vast.
+		$rijen = $wpdb->get_results(
+			"SELECT CASE WHEN k.type = 'project' THEN k.id ELSE k.parent_id END AS pid,
+				SUM(CASE WHEN t.factureerbaar = 1 THEN t.minuten ELSE 0 END) AS fact, SUM(CASE WHEN t.factureerbaar = 1 THEN 0 ELSE t.minuten END) AS niet
+			FROM $t t JOIN $k k ON k.id = t.kaart_id WHERE $waar AND (k.type = 'project' OR k.parent_id IS NOT NULL) GROUP BY pid"
+		);
+		// phpcs:enable
+		$ids = array_values( array_filter( array_map( static fn( $r ) => (int) $r->pid, $rijen ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$in       = implode( ',', $ids );
+		$projecten = array();
+		foreach ( $wpdb->get_results( "SELECT p.id, p.nummer, p.titel, p.uren_begroot, p.gesloten_op, kl.naam AS klant FROM $k p LEFT JOIN " . Schema::tabel( 'klanten' ) . " kl ON kl.id = p.klant_id WHERE p.type = 'project' AND p.id IN ($in)" ) as $p ) { // phpcs:ignore WordPress.DB.PreparedSQL -- ids zijn integers.
+			$projecten[ (int) $p->id ] = $p;
+		}
+		$totaal = Project::minuten( array_keys( $projecten ) );
+		$uit    = array();
+		foreach ( $rijen as $r ) {
+			$p = $projecten[ (int) $r->pid ] ?? null;
+			if ( ! $p ) {
+				continue;
+			}
+			$budget = Project::budget( $totaal[ (int) $p->id ] ?? 0, $p->uren_begroot );
+			$uit[]  = array(
+				'nummer'  => $p->nummer,
+				'titel'   => $p->titel,
+				'klant'   => (string) $p->klant,
+				'fact'    => (int) $r->fact,
+				'niet'    => (int) $r->niet,
+				'totaal'  => (int) $r->fact + (int) $r->niet,
+				'uren'    => self::uren( (int) $r->fact + (int) $r->niet ),
+				'budget'  => $budget,
+				'url'     => Bord::url( $p->nummer ),
+			);
+		}
+		usort( $uit, static fn( $a, $b ) => $b['totaal'] <=> $a['totaal'] );
+		return $uit;
+	}
+
+	/** @return array<int, array<string,mixed>> */
+	private static function per_medewerker( string $waar ): array {
+		global $wpdb;
+		$t = Schema::tabel( 'tijdregels' );
+		$k = Schema::tabel( 'kaarten' );
+		// phpcs:ignore WordPress.DB.PreparedSQL -- $waar is voorbereid, tabellen zijn vast.
+		$rijen   = $wpdb->get_results( "SELECT t.user_id, SUM(CASE WHEN t.factureerbaar = 1 THEN t.minuten ELSE 0 END) AS fact, SUM(CASE WHEN t.factureerbaar = 1 THEN 0 ELSE t.minuten END) AS niet, COUNT(DISTINCT t.kaart_id) AS kaarten FROM $t t JOIN $k k ON k.id = t.kaart_id WHERE $waar GROUP BY t.user_id" );
+		$uit     = array();
+		foreach ( $rijen as $r ) {
+			$u      = get_userdata( (int) $r->user_id );
+			$totaal = (int) $r->fact + (int) $r->niet;
+			$uit[]  = array(
+				'naam'    => $u ? $u->display_name : 'Oud-teamlid',
+				'fact'    => (int) $r->fact,
+				'niet'    => (int) $r->niet,
+				'totaal'  => $totaal,
+				'uren'    => self::uren( $totaal ),
+				'procent' => $totaal ? (int) round( (int) $r->fact / $totaal * 100 ) : 0,
+				'kaarten' => (int) $r->kaarten,
+			);
+		}
+		usort( $uit, static fn( $a, $b ) => $b['totaal'] <=> $a['totaal'] );
+		$hoogste = max( array_merge( array( 1 ), array_column( $uit, 'totaal' ) ) );
+		foreach ( $uit as &$m ) {
+			$m['breedte_fact'] = round( $m['fact'] / $hoogste * 100, 1 );
+			$m['breedte_niet'] = round( $m['niet'] / $hoogste * 100, 1 );
+		}
+		unset( $m );
+		return $uit;
+	}
+
 	/** Keuzes voor de filters. @return array<string,mixed> */
 	public static function keuzes(): array {
 		global $wpdb;
@@ -189,15 +329,29 @@ final class Rapportage {
 		if ( ! $r ) {
 			return null;
 		}
-		$contract = array();
-		foreach ( $r['contracten'] as $c ) {
-			$contract[ $c['klant'] ] = $c;
-		}
-		$regels   = array( array( 'Klant', 'Maand', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal (uur)', 'Contract', 'Tegoed (uur)', 'Buiten contract (uur)' ) );
-		$maand    = $r['filters']['periode'];
-		foreach ( $r['per_klant'] as $p ) {
-			$c        = $contract[ $p['naam'] ] ?? null;
-			$regels[] = array( $p['naam'], $maand, self::kwartier( $p['fact'] ), self::kwartier( $p['niet'] ), self::kwartier( $p['totaal'] ), $c ? $c['contract'] : '', $c ? self::kwartier( $c['tegoed'] ) : '', $c ? self::kwartier( $c['buiten'] ) : '' );
+		$periode = $r['filters']['periode'];
+		$regels  = array();
+		if ( 'project' === $r['filters']['weergave'] ) {
+			$regels[] = array( 'Project', 'Naam', 'Klant', 'Periode', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal in periode (uur)', 'Besteed totaal (uur)', 'Begroot (uur)', 'Budget gebruikt (%)' );
+			foreach ( $r['per_project'] as $p ) {
+				$b        = $p['budget'];
+				$regels[] = array( $p['nummer'], $p['titel'], $p['klant'], $periode, self::kwartier( $p['fact'] ), self::kwartier( $p['niet'] ), self::kwartier( $p['totaal'] ), self::kwartier( $b['minuten'] ), $b['begroot'] ? self::kwartier( $b['begroot'] ) : '', null === $b['procent'] ? '' : (string) $b['procent'] );
+			}
+		} elseif ( 'medewerker' === $r['filters']['weergave'] ) {
+			$regels[] = array( 'Medewerker', 'Periode', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal (uur)', 'Factureerbaar (%)', 'Kaarten' );
+			foreach ( $r['per_medewerker'] as $m ) {
+				$regels[] = array( $m['naam'], $periode, self::kwartier( $m['fact'] ), self::kwartier( $m['niet'] ), self::kwartier( $m['totaal'] ), (string) $m['procent'], (string) $m['kaarten'] );
+			}
+		} else {
+			$contract = array();
+			foreach ( $r['contracten'] as $c ) {
+				$contract[ $c['klant'] ] = $c;
+			}
+			$regels[] = array( 'Klant', 'Maand', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal (uur)', 'Contract', 'Tegoed (uur)', 'Buiten contract (uur)' );
+			foreach ( $r['per_klant'] as $p ) {
+				$c        = $contract[ $p['naam'] ] ?? null;
+				$regels[] = array( $p['naam'], $periode, self::kwartier( $p['fact'] ), self::kwartier( $p['niet'] ), self::kwartier( $p['totaal'] ), $c ? $c['contract'] : '', $c ? self::kwartier( $c['tegoed'] ) : '', $c ? self::kwartier( $c['buiten'] ) : '' );
+			}
 		}
 		$uit = "\xEF\xBB\xBF"; // BOM: Excel leest dan UTF-8.
 		foreach ( $regels as $regel ) {
