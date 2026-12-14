@@ -77,7 +77,7 @@ final class Uren {
 			'factureerbaar' => (bool) (int) $r->factureerbaar,
 			'bron'          => $r->bron,
 			'op_slot'       => $r->gefactureerd_op && ! $kijker->has_cap( 'mrw_beheer' ),
-			'url'           => home_url( '/team/support/' . $r->nummer ),
+			'url'           => Bord::url( $r->nummer ),
 		);
 	}
 
@@ -255,6 +255,7 @@ final class Uren {
 			$id = (int) $wpdb->insert_id;
 			Tickets::log( (int) $kaart->id, $user->ID, 'tijd_geschreven', array( 'tijdregel_id' => $id, 'minuten' => $minuten ) );
 		}
+		Project::controleer_budget( (int) $kaart->id );
 		return array( 'id' => $id, 'minuten' => $minuten, 'factureerbaar' => $factureerbaar );
 	}
 
@@ -305,7 +306,7 @@ final class Uren {
 		global $wpdb;
 		$grens = gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS );
 		// phpcs:ignore WordPress.DB.PreparedSQL -- vaste tabellen.
-		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT k.nummer, k.titel, kl.naam AS klant FROM ' . Schema::tabel( 'kaarten' ) . ' k LEFT JOIN ' . Schema::tabel( 'klanten' ) . " kl ON kl.id = k.klant_id WHERE k.type = 'ticket' AND (k.gesloten_op IS NULL OR k.gesloten_op >= %s) ORDER BY k.id DESC LIMIT 300", $grens ) );
+		$rijen = $wpdb->get_results( $wpdb->prepare( 'SELECT k.nummer, k.titel, kl.naam AS klant FROM ' . Schema::tabel( 'kaarten' ) . ' k LEFT JOIN ' . Schema::tabel( 'klanten' ) . " kl ON kl.id = k.klant_id WHERE k.type IN ('ticket', 'project') AND (k.gesloten_op IS NULL OR k.gesloten_op >= %s) ORDER BY k.id DESC LIMIT 300", $grens ) );
 		return array_map( static fn( $r ) => array( 'nummer' => $r->nummer, 'label' => $r->titel . ' · ' . ( $r->klant ?: 'Mr. Webdesign' ) ), $rijen );
 	}
 

@@ -17,6 +17,26 @@ final class Bord {
 
 	public const FILTERS = array( 'alles', 'mijn', 'p12', 'deadline' );
 
+	/** Filters per bord (T2, T4, T5). */
+	public const FILTERS_PER = array(
+		'support'   => array( 'alles' => 'Alles', 'mijn' => 'Mijn kaarten', 'p12' => 'P1 + P2', 'deadline' => 'Deadline deze week' ),
+		'projecten' => array( 'alles' => 'Alles', 'mijn' => 'Mijn projecten', 'budget' => 'Bijna over budget', 'deadline' => 'Deadline < 30 dagen' ),
+		'leads'     => array( 'alles' => 'Alles', 'mijn' => 'Mijn leads', 'nieuw' => 'Nieuw deze week', 'stil' => 'Stil > 7 dagen' ),
+	);
+
+	public const TITELS = array( 'support' => 'Supportbord', 'projecten' => 'Projectbord', 'leads' => 'Leadbord' );
+
+	/** Alle filtersleutels, voor de REST-validatie. @return string[] */
+	public static function alle_filters(): array {
+		return array_values( array_unique( array_merge( ...array_map( 'array_keys', array_values( self::FILTERS_PER ) ) ) ) );
+	}
+
+	/** Teampagina van een kaart, op basis van het nummer (T-, P-, L-). */
+	public static function url( string $nummer ): string {
+		$bord = array( 'T' => 'support', 'P' => 'projecten', 'L' => 'leads' )[ $nummer[0] ?? 'T' ] ?? 'support';
+		return home_url( "/team/$bord/$nummer" );
+	}
+
 	/** Prioriteit → label op de kaart (Figma: "P1 · Nu"). */
 	public const PRIO = array(
 		'P1' => 'Nu',
@@ -31,7 +51,7 @@ final class Bord {
 			return null;
 		}
 		global $wpdb;
-		$filter = in_array( $filter, self::FILTERS, true ) ? $filter : 'alles';
+		$filter = isset( self::FILTERS_PER[ $bord ][ $filter ] ) ? $filter : 'alles';
 		$b      = $wpdb->get_row( $wpdb->prepare( 'SELECT id, sleutel, naam FROM ' . Schema::tabel( 'borden' ) . ' WHERE sleutel = %s', $bord ) );
 		if ( ! $b ) {
 			return null;
@@ -44,7 +64,8 @@ final class Bord {
 		// phpcs:disable WordPress.DB.PreparedSQL -- tabellen zijn vast, waarden voorbereid.
 		$rijen = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT k.id, k.nummer, k.titel, k.kolom_id, k.volgorde, k.prioriteit, k.deadline, k.gesloten_op, kl.naam AS klant,
+				"SELECT k.id, k.nummer, k.type, k.titel, k.kolom_id, k.volgorde, k.prioriteit, k.deadline, k.gesloten_op, k.uren_begroot, k.velden,
+					k.aangemaakt_op, k.gewijzigd_op, kl.naam AS klant,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'bijlagen' ) . " a WHERE a.kaart_id = k.id) AS bijlagen,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'berichten' ) . " m WHERE m.kaart_id = k.id) AS berichten,
 					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten,
@@ -61,19 +82,43 @@ final class Bord {
 
 		$eind_ids = array_map( static fn( $c ) => (int) $c->id, array_filter( $kolommen, static fn( $c ) => (int) $c->is_eindstatus ) );
 		$open     = array_values( array_filter( $rijen, static fn( $r ) => ! in_array( (int) $r->kolom_id, $eind_ids, true ) && ! $r->gesloten_op ) );
+		$ids      = array_map( static fn( $r ) => (int) $r->id, $rijen );
+		$extra    = array();
+		if ( 'projecten' === $bord ) {
+			$minuten = Project::minuten( $ids );
+			$lijsten = Project::checklist_telling( $ids );
+			foreach ( $rijen as $r ) {
+				$extra[ (int) $r->id ] = array(
+					'budget'    => Project::budget( $minuten[ (int) $r->id ] ?? 0, $r->uren_begroot ),
+					'checklist' => $lijsten[ (int) $r->id ] ?? array( 'klaar' => 0, 'totaal' => 0 ),
+				);
+			}
+		} elseif ( 'leads' === $bord ) {
+			foreach ( $rijen as $r ) {
+				$extra[ (int) $r->id ] = Leads::bordinfo( $r );
+			}
+		}
+		$maand    = ( new \DateTimeImmutable( 'today +30 days', wp_timezone() ) )->format( 'Y-m-d' );
+		$week_ago = gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS );
 		$test     = array(
 			'alles'    => static fn( $r ) => true,
 			'mijn'     => static fn( $r ) => in_array( $user->ID, array_column( $toegewezen[ (int) $r->id ] ?? array(), 'id' ), true ),
 			'p12'      => static fn( $r ) => in_array( $r->prioriteit, array( 'P1', 'P2' ), true ),
-			'deadline' => static fn( $r ) => $r->deadline && $r->deadline <= $week_eind,
+			'deadline' => 'projecten' === $bord
+				? static fn( $r ) => $r->deadline && $r->deadline <= $maand
+				: static fn( $r ) => $r->deadline && $r->deadline <= $week_eind,
+			'budget'   => static fn( $r ) => ( $extra[ (int) $r->id ]['budget']['procent'] ?? 0 ) >= 80,
+			'nieuw'    => static fn( $r ) => $r->aangemaakt_op >= $week_ago,
+			'stil'     => static fn( $r ) => $r->gewijzigd_op < $week_ago,
 		);
+		$test      = array_intersect_key( $test, self::FILTERS_PER[ $bord ] ?? self::FILTERS_PER['support'] );
 		$aantallen = array_map( static fn( $t ) => count( array_filter( $open, $t ) ), $test );
 
 		$statussen = array();
 		foreach ( $kolommen as $c ) {
 			$statussen[ (int) $c->id ] = array( 'sleutel' => $c->sleutel, 'naam' => $c->naam );
 		}
-		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null );
+		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null ) + ( $extra[ (int) $r->id ] ?? array() );
 
 		$kol_uit = array();
 		foreach ( $kolommen as $c ) {
@@ -89,13 +134,23 @@ final class Bord {
 			);
 		}
 
-		$wacht = count( array_filter( $open, static fn( $r ) => self::sleutel_van( $kolommen, (int) $r->kolom_id ) === 'wacht_op_klant' ) );
 		$klaar = count( $rijen ) - count( $open );
+		if ( 'projecten' === $bord ) {
+			$eind_maand = ( new \DateTimeImmutable( 'last day of this month', wp_timezone() ) )->format( 'Y-m-d' );
+			$dl         = count( array_filter( $open, static fn( $r ) => $r->deadline && $r->deadline <= $eind_maand ) );
+			$samen      = sprintf( '%d lopende %s · %d %s deze maand', count( $open ), 1 === count( $open ) ? 'project' : 'projecten', $dl, 1 === $dl ? 'deadline' : 'deadlines' );
+		} elseif ( 'leads' === $bord ) {
+			$samen = Leads::samenvatting( $open, $kolommen );
+		} else {
+			$wacht = count( array_filter( $open, static fn( $r ) => self::sleutel_van( $kolommen, (int) $r->kolom_id ) === 'wacht_op_klant' ) );
+			$samen = sprintf( '%d open · %d %s op klant · %d opgelost deze week', count( $open ), $wacht, 1 === $wacht ? 'wacht' : 'wachten', $klaar );
+		}
 		return array(
-			'bord'      => array( 'sleutel' => $b->sleutel, 'naam' => $b->naam ),
+			'bord'      => array( 'sleutel' => $b->sleutel, 'naam' => $b->naam, 'titel' => self::TITELS[ $b->sleutel ] ?? $b->naam ),
 			'filter'    => $filter,
 			'aantallen' => $aantallen,
-			'samenvatting' => sprintf( '%d open · %d %s op klant · %d opgelost deze week', count( $open ), $wacht, 1 === $wacht ? 'wacht' : 'wachten', $klaar ),
+			'samenvatting' => $samen,
+			'filters'   => self::FILTERS_PER[ $b->sleutel ] ?? self::FILTERS_PER['support'],
 			'kolommen'  => $kol_uit,
 			// T13: dezelfde open kaarten als tabel, standaard op prioriteit en deadline.
 			'lijst'     => self::sorteer( array_map( $maak, array_values( array_filter( $open, $test[ $filter ] ) ) ) ),
@@ -159,7 +214,8 @@ final class Bord {
 			'toegewezen' => $wie,
 			'minuten'    => (int) $r->minuten,
 			'tijd'       => Uren::duur( (int) $r->minuten ),
-			'url'        => home_url( '/team/support/' . $r->nummer ),
+			'url'        => self::url( $r->nummer ),
+			'type'       => $r->type ?? 'ticket',
 		);
 	}
 

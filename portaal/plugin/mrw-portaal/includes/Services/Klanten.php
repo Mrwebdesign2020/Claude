@@ -193,7 +193,7 @@ final class Klanten {
 				'prio_rang' => Bord::prio_rang( $k->prioriteit ),
 				'deadline_datum' => (string) $k->deadline,
 				'status'    => $kolommen[ (int) $k->kolom_id ] ?? null,
-				'url'       => 'ticket' === $k->type ? home_url( '/team/support/' . $k->nummer ) : '',
+				'url'       => in_array( $k->type, array( 'ticket', 'project', 'lead' ), true ) ? Bord::url( $k->nummer ) : '',
 			),
 			$wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . Schema::tabel( 'kaarten' ) . ' WHERE klant_id = %d AND gesloten_op IS NULL', $id ) )
 		);

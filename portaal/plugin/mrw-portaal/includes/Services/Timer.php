@@ -47,7 +47,7 @@ final class Timer {
 			'seconden'  => max( 0, time() - $start ),
 			'status'    => $kaart ? Gesprek::kolom_sleutel( $kaart ) : '',
 			'voorstel'  => $kaart ? self::voorstel( $kaart, (int) floor( ( time() - $start ) / 60 ), (int) $t->id ) : array( 'factureerbaar' => true, 'uitleg' => '' ),
-			'url'       => home_url( '/team/support/' . $t->nummer ),
+			'url'       => Bord::url( $t->nummer ),
 		);
 	}
 
@@ -169,6 +169,7 @@ final class Timer {
 			return new \WP_Error( 'mrw_geen_timer', 'Deze timer is al gestopt.', array( 'status' => 409 ) );
 		}
 		Tickets::log( (int) $kaart->id, $user->ID, 'tijd_geschreven', array( 'tijdregel_id' => (int) $loopt->id, 'minuten' => $min ) );
+		Project::controleer_budget( (int) $kaart->id );
 		delete_user_meta( $user->ID, 'mrw_timer_gemeld' );
 
 		$kolom = (string) ( $data['kolom'] ?? '' );

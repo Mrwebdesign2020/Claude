@@ -11,7 +11,7 @@ use MrwPortaal\Services\Uren;
 
 $scherm = sanitize_key( (string) get_query_var( 'mrw_a' ) );
 $filter = sanitize_key( (string) ( $_GET['filter'] ?? 'alles' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
-$bord   = Bord::voor( wp_get_current_user(), 'support', $filter );
+$bord   = Bord::voor( wp_get_current_user(), in_array( $scherm, array( 'projecten', 'leads' ), true ) ? $scherm : 'support', $filter );
 $user   = wp_get_current_user();
 // phpcs:disable WordPress.Security.NonceVerification -- alleen weergave en export van je eigen uren.
 $week = isset( $_GET['week'] ) ? sanitize_text_field( wp_unslash( $_GET['week'] ) ) : null;
@@ -30,10 +30,10 @@ if ( 'uren' === $scherm && $user->has_cap( 'mrw_tijd_schrijven' ) && 'csv' === (
 get_template_part( 'partials/kop' );
 ?>
 <div class="teamschil">
-	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => $scherm, 'aantallen' => $bord['aantallen'] ?? array() ) ); ?>
+	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => $scherm, 'aantallen' => 'support' === ( $bord['bord']['sleutel'] ?? '' ) ? $bord['aantallen'] : null ) ); ?>
 	<main id="inhoud" class="teamhoofd">
 		<?php
-		if ( 'support' === $scherm && $bord ) {
+		if ( in_array( $scherm, array( 'support', 'projecten' ), true ) && $bord ) {
 			get_template_part( 'partials/teambord', null, array( 'bord' => $bord ) );
 		} elseif ( 'briefing' === $scherm && ( $briefing = Briefing::scherm( $user ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
 			get_template_part( 'partials/teambriefing', null, array( 'b' => $briefing ) );

@@ -1470,3 +1470,51 @@ a.instellingen__link:hover { background: var(--creme-200); }
 .ontvangers { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; }
 .ontvangers__rij { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .aiadvies + .kaarttimer { margin-top: 12px; }
+
+/* ===================================================================== 0.14.0 — T4 Projectbord, budget, checklist */
+.budgetbalk { height: 6px; border-radius: var(--r-rond); background: var(--creme-200); overflow: hidden; }
+.budgetbalk > span { display: block; height: 100%; border-radius: inherit; background: var(--teal-500); }
+.budgetbalk--bijna > span { background: var(--amber); }
+.budgetbalk--over > span { background: var(--roest); }
+.budgettekst--bijna { color: var(--p2-tekst); }
+.budgettekst--over { color: var(--roest-donker); }
+.bordkaart__budget { display: grid; gap: 6px; margin-top: 2px; }
+.bordkaart__budget p { display: flex; justify-content: space-between; gap: 8px; margin: 0; color: var(--tekst-secundair); }
+.bordkaart__budget strong { font: 600 12px/1.2 var(--font-mono); }
+.bordkaart--project .bordkaart__kop { flex-wrap: wrap; }
+
+.paneel__uren { width: 5ch; text-align: right; font-family: var(--font-mono); }
+.budgetvak { display: grid; gap: 8px; padding: 14px 16px; margin: 0 0 16px; border-radius: var(--r-m); background: var(--creme-100); }
+.budgetvak--bijna { background: var(--amber-zacht); }
+.budgetvak--over { background: var(--roest-zacht); }
+.budgetvak__regel { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; color: var(--tekst-secundair); }
+.budgetvak__regel strong { font-family: var(--font-mono); color: var(--tekst-primair); }
+.budgetvak--over .budgetvak__regel strong { color: var(--roest-donker); }
+
+.projtickets { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.projtickets li { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--rand); font-size: 14px; }
+.projtickets a { color: var(--tekst-primair); font-weight: 600; text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.projtickets a:hover { text-decoration: underline; }
+.projtickets--klaar a { color: var(--tekst-secundair); text-decoration: line-through; }
+
+.checklist__voortgang { margin: 0 0 8px; font-size: 14px; color: var(--tekst-secundair); }
+.checklist { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 2px; }
+.checklist__item { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px; align-items: center; padding: 4px; border-radius: var(--r-s); }
+.checklist__item:hover { background: var(--creme-100); }
+.checklist__item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--teal-500); margin: 0; }
+.checklist__greep { cursor: grab; color: var(--tekst-zacht, var(--tekst-secundair)); font-size: 12px; letter-spacing: -2px; padding: 0 2px; user-select: none; }
+.checklist__tekst { border: 1.5px solid transparent; border-radius: var(--r-s); background: transparent; font: 500 14px/1.4 var(--font-tekst); color: var(--tekst-primair); padding: 4px 6px; min-width: 0; }
+.checklist__tekst:focus { outline: none; border-color: var(--teal-500); background: var(--wit); }
+.checklist__item--af .checklist__tekst { color: var(--tekst-secundair); text-decoration: line-through; }
+.checklist__weg { opacity: 0; padding: 6px; }
+.checklist__item:hover .checklist__weg, .checklist__weg:focus-visible { opacity: 1; }
+@media (hover: none) { .checklist__weg { opacity: 1; } }
+.checklist__nieuw { display: flex; gap: 8px; margin-bottom: 12px; }
+.checklist__nieuw .veld__invoer { flex: 1; min-width: 0; }
+.checklist__sjabloon { display: grid; gap: 4px; max-width: 320px; }
+.paneel__keuze { max-width: 100%; border: 1.5px solid var(--creme-300); border-radius: var(--r-s); background: var(--wit); font: 500 14px/1.3 var(--font-tekst); color: var(--tekst-primair); padding: 5px 8px; }
+.paneel__keuze:focus { outline: none; border-color: var(--teal-500); box-shadow: var(--focus); }
+#kaart-project { max-width: 220px; }
+.bordkaart__kop .bordkaart__deadline { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+.bordkaart__kop .bordkaart__deadline svg { width: 14px; height: 14px; }
+.paneel__uren { width: 7ch; }

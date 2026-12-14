@@ -743,6 +743,84 @@ Op de live site staat nog versie 0.11.0 (plugin en `mrw_portaal_code_versie`). 0
   - AI-advies in het zijpaneel.
 - Regressies: k34, t2, t10, t11, t13, t16, k8, e2e en t15 zijn OK.
 
+### Fase 3 — T4 Projectbord, budget, checklist en T11 Project (versie 0.14.0)
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| T4 Projectbord `/team/projecten` (Figma 11:1012) | ✅ | `partials/teambord.php`, `Bord::voor( …, 'projecten' )` |
+| Budgetbalk en meldingen bij 80% en 100% | ✅ | `Project::budget()`, `Project::controleer_budget()`, `templates/emails/budget.php` |
+| T3 voor projecten: tabbladen Tickets en Checklist | ✅ | `templates/team-kaart.php`, `mrwChecklist` |
+| Ticket aan project koppelen | ✅ | `PATCH /kaarten/{nr}` met `project`, `Project::koppel()` |
+| T11 Project | ✅ | `partials/snelmenu.php`, `POST /projecten`, `Project::maak()` |
+| Checklist-sjablonen (opslag en standaarden) | ✅ | `Services/Sjablonen.php`; de beheerpagina komt in 0.15.0 |
+
+**T4 Projectbord**
+- Zeven kolommen: Intake tot en met Afgerond. Slepen werkt zoals op het supportbord.
+- Filters:
+  - Alles;
+  - Mijn projecten;
+  - Bijna over budget (vanaf 80%);
+  - Deadline binnen 30 dagen.
+- Een kaart toont:
+  - deadline;
+  - klant;
+  - budgetbalk met "gebruikt / begroot u";
+  - wie eraan werkt;
+  - hoeveel checklistpunten af zijn;
+  - de timerknop.
+- De balk is groen, vanaf 80% amber en vanaf 100% rood.
+- Een kaart zonder budget toont de geschreven tijd.
+
+**Budget**
+- Telt de eigen tijd op het project plus de tijd op gekoppelde tickets, alleen gestopte regels.
+- Na het stoppen van een timer en na handmatig schrijven controleert het portaal het budget.
+- Bij 80% en bij 100% gaat er één keer een mail naar de beheerders en naar wie op het project staat. Het logboek krijgt `budget_melding`.
+- Wijzig je het budget op de kaart, dan beginnen de meldingen opnieuw.
+
+**T3 voor projecten**
+- Feiten:
+  - budget in uren, direct te wijzigen;
+  - schakelaar "Klant ziet project";
+  - geen prioriteit.
+- Blok met budget gebruikt en percentage.
+- Tabbladen: Notities, Tickets, Checklist, Tijd, Bestanden en Logboek.
+- Checklist:
+  - afvinken;
+  - tekst wijzigen;
+  - verwijderen;
+  - volgorde slepen;
+  - punten uit een sjabloon toevoegen.
+  - Maximaal 100 punten; afvinken en heropenen komen in het logboek.
+- Op een ticket staat het feit Project. Daarmee koppel je het ticket aan een open project van dezelfde klant, of maak je het weer los. Beide kaarten krijgen een regel in het logboek.
+- Een kaart op het verkeerde bord (`/team/support/P-…`) stuurt door naar het juiste bord.
+
+**T11 Project:** klant, website, naam, omschrijving, budget, deadline, kolom, checklist uit een sjabloon, "Wijs aan mij toe" en "Klant ziet project". Ook met toets N, daarna P.
+
+**Afwijkingen**
+- De lijstweergave blijft alleen voor het supportbord.
+- Het tabblad "Gesprek" heet bij projecten "Notities". Berichten naar de klant op projectniveau komen later; de klant praat via tickets.
+- Een ticket koppel je vanuit het ticket, niet vanuit het project.
+
+**Getest**
+- 124 PHPUnit-tests. Nieuw in `ProjectTest`:
+  - aanmaken met sjabloon en validatie;
+  - bord met budget, checklist en filters;
+  - budgetmelding één keer per drempel, ook via handmatige tijd en een gekoppeld ticket, en opnieuw na een budgetwijziging;
+  - checklist CRUD en volgorde;
+  - koppelen alleen bij dezelfde klant;
+  - zichtbaarheid en rechten.
+- Playwright (t4):
+  - bord;
+  - nieuw project via N, P;
+  - checklist;
+  - budgetvak amber, budget verhogen;
+  - ticket koppelen, fout bij een andere klant;
+  - doorsturen;
+  - filter;
+  - timer op een project;
+  - mobiel 390 px zonder horizontaal scrollen.
+- Regressies: k34, t1, t2, t10, t11, t13, t15, t15b, t16, k8 en e2e zijn OK.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

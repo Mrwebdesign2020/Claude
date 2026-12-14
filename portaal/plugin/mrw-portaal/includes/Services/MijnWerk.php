@@ -109,7 +109,7 @@ final class MijnWerk {
 			'begroot'        => $begroot ? ( $begroot < 60 ? '± ' . $begroot . ' min' : '± ' . Uren::duur( $begroot ) . ' u' ) : '',
 			'van_mij'        => (bool) (int) $r->van_mij,
 			// Alleen tickets hebben al een eigen kaartscherm; projecten en leads volgen.
-			'url'            => 'ticket' === $r->type ? home_url( '/team/support/' . $r->nummer ) : '',
+			'url'            => Bord::url( $r->nummer ),
 		);
 	}
 

@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 $keuzes = array(
 	'ticket'  => array( 'Ticket', 'Namens een klant of intern', 'bord', 'T', true ),
-	'project' => array( 'Project', 'Komt met het projectenbord', 'map', 'P', false ),
+	'project' => array( 'Project', 'Met budget en checklist', 'map', 'P', true ),
 	'lead'    => array( 'Lead', 'Komt met het leadbord', 'doel', 'L', false ),
 	'tijd'    => array( 'Tijd', 'Achteraf uren invoeren', 'clock', 'U', true ),
 	'klant'   => array( 'Klant', 'Nieuwe klant met uitnodiging', 'gebruikers', 'K', current_user_can( 'mrw_beheer' ) ),
@@ -105,6 +105,95 @@ if ( ! current_user_can( 'mrw_beheer' ) ) {
 			<span class="tekst-s secundair t10__toetsen">Er gaat geen mail naar de klant</span>
 			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
 			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Ticket aanmaken</button>
+		</footer>
+	</form>
+</dialog>
+
+<?php
+$p_kolommen = array();
+$p_bord     = \MrwPortaal\Services\Bord::voor( wp_get_current_user(), 'projecten' );
+foreach ( $p_bord['kolommen'] ?? array() as $c ) {
+	if ( ! $c['eind'] ) {
+		$p_kolommen[] = array( 'sleutel' => $c['sleutel'], 'naam' => $c['naam'] );
+	}
+}
+$p_sjablonen = array_map( static fn( $s ) => array( 'id' => $s['id'], 'naam' => $s['naam'], 'aantal' => count( $s['punten'] ) ), \MrwPortaal\Services\Sjablonen::alle() );
+?>
+<dialog class="t10 nieuwticket nieuwproject" x-data="mrwNieuwProject(<?php echo esc_attr( wp_json_encode( array( 'kolommen' => $p_kolommen, 'sjablonen' => $p_sjablonen ) ) ); ?>)" x-ref="dialog" @mrw-nieuw-project.window="open($event.detail)" @cancel.prevent="sluit()" aria-labelledby="np-titel">
+	<form class="t10__vorm" @submit.prevent="opslaan" novalidate>
+		<header class="t10__kop">
+			<h2 id="np-titel" class="kop-h2">Nieuw project</h2>
+			<button type="button" class="paneel__sluit" @click="sluit()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+		</header>
+
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="np-klant">Klant <span aria-hidden="true">*</span></label>
+				<select id="np-klant" class="veld__invoer" x-model.number="form.klant_id" x-ref="klant" @change="delete velden.klant_id; form.website_id = websites.length === 1 ? websites[0].id : 0" :aria-invalid="velden.klant_id ? 'true' : 'false'">
+					<option value="0">Kies een klant…</option>
+					<template x-for="k in klanten" :key="k.id"><option :value="k.id" x-text="k.naam" :selected="k.id === form.klant_id"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.klant_id" x-text="velden.klant_id"></p>
+			</div>
+			<div class="veld" x-show="websites.length">
+				<label class="veld__label" for="np-website">Website</label>
+				<select id="np-website" class="veld__invoer" x-model.number="form.website_id">
+					<option value="0">Nieuwe of andere website</option>
+					<template x-for="w in websites" :key="w.id"><option :value="w.id" x-text="w.domein" :selected="w.id === form.website_id"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.website_id" x-text="velden.website_id"></p>
+			</div>
+		</div>
+
+		<div class="veld">
+			<label class="veld__label" for="np-titel-veld">Naam van het project <span aria-hidden="true">*</span></label>
+			<input id="np-titel-veld" class="veld__invoer" x-ref="titel" x-model="form.titel" @input="delete velden.titel" maxlength="120" autocomplete="off" placeholder="Bijv. Nieuwe website" :aria-invalid="velden.titel ? 'true' : 'false'">
+			<p class="veld__fout" x-show="velden.titel" x-text="velden.titel"></p>
+		</div>
+
+		<div class="veld">
+			<label class="veld__label" for="np-wat">Omschrijving</label>
+			<textarea id="np-wat" class="veld__invoer" rows="3" maxlength="5000" x-model="form.omschrijving"></textarea>
+			<p class="veld__fout" x-show="velden.omschrijving" x-text="velden.omschrijving"></p>
+		</div>
+
+		<div class="nieuwticket__rij nieuwticket__rij--drie">
+			<div class="veld">
+				<label class="veld__label" for="np-uren">Budget in uren</label>
+				<input id="np-uren" class="veld__invoer veld__invoer--mono" x-model.trim="form.uren_begroot" @input="delete velden.uren_begroot" inputmode="decimal" placeholder="24" :aria-invalid="velden.uren_begroot ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.uren_begroot" x-text="velden.uren_begroot"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="np-deadline">Deadline</label>
+				<input id="np-deadline" type="date" class="veld__invoer" x-model="form.deadline" :aria-invalid="velden.deadline ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.deadline" x-text="velden.deadline"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="np-kolom">Kolom</label>
+				<select id="np-kolom" class="veld__invoer" x-model="form.kolom">
+					<template x-for="c in kolommen" :key="c.sleutel"><option :value="c.sleutel" x-text="c.naam" :selected="c.sleutel === form.kolom"></option></template>
+				</select>
+				<p class="veld__fout" x-show="velden.kolom" x-text="velden.kolom"></p>
+			</div>
+		</div>
+
+		<div class="veld" x-show="sjablonen.length">
+			<label class="veld__label" for="np-sjabloon">Checklist</label>
+			<select id="np-sjabloon" class="veld__invoer" x-model.number="form.sjabloon">
+				<option value="0">Lege checklist</option>
+				<template x-for="s in sjablonen" :key="s.id"><option :value="s.id" x-text="s.naam + ' (' + s.aantal + ' punten)'"></option></template>
+			</select>
+			<p class="veld__fout" x-show="velden.sjabloon" x-text="velden.sjabloon"></p>
+		</div>
+
+		<label class="vinkje"><input type="checkbox" x-model="form.aan_mij"> Wijs aan mij toe</label>
+		<label class="vinkje"><input type="checkbox" x-model="form.zichtbaar_voor_klant"> De klant ziet de fase van dit project in het eigen portaal</label>
+
+		<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+		<footer class="t10__voet">
+			<span class="tekst-s secundair t10__toetsen">Er gaat geen mail naar de klant</span>
+			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
+			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Project aanmaken</button>
 		</footer>
 	</form>
 </dialog>

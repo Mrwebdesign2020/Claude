@@ -32,6 +32,16 @@ final class TeamKaart {
 		'tijd_geschreven'      => 'schreef %s tijd',
 		'tijd_gewijzigd'       => 'paste een tijdregel aan (%s)',
 		'tijd_verwijderd'      => 'verwijderde een tijdregel (%s)',
+		'ai_voorstel'          => 'stelde prioriteit %s voor',
+		'prioriteit_gezet'     => 'nam de voorgestelde prioriteit %s over',
+		'checklist_af'         => 'vinkte "%s" af',
+		'checklist_open'       => 'zette "%s" weer open',
+		'budget_melding'       => 'meldde: %s van het budget gebruikt',
+		'project_gekoppeld'    => 'koppelde het ticket aan project %s',
+		'ticket_gekoppeld'     => 'koppelde ticket %s aan dit project',
+		'budget_gewijzigd'     => 'zette het budget op %s',
+		'zichtbaar_gewijzigd'  => 'wijzigde of de klant het project ziet',
+		'omgezet'              => 'zette de lead om naar project %s',
 	);
 
 	public static function kaart( \WP_User $user, string $nummer ): ?object {
@@ -39,7 +49,7 @@ final class TeamKaart {
 			return null;
 		}
 		$kaart = KaartRepository::vind_nummer_voor( $user, strtoupper( $nummer ) );
-		return $kaart && 'ticket' === $kaart->type ? $kaart : null;
+		return $kaart && in_array( $kaart->type, array( 'ticket', 'project', 'lead' ), true ) ? $kaart : null;
 	}
 
 	/** @return array<string,mixed>|null */
@@ -82,6 +92,19 @@ final class TeamKaart {
 				return $t && (int) $t->kaart_id === (int) $kaart->id ? Timer::weergave( $t ) : null;
 			} )(),
 			'open'       => ! $kaart->gesloten_op,
+			'type'       => $kaart->type,
+			'bord'       => array( 'ticket' => 'support', 'project' => 'projecten', 'lead' => 'leads' )[ $kaart->type ],
+			'project'    => 'project' === $kaart->type ? array(
+				'budget'    => Project::budget( Project::minuten( array( (int) $kaart->id ) )[ (int) $kaart->id ] ?? 0, $kaart->uren_begroot ),
+				'begroot'   => null === $kaart->uren_begroot ? '' : str_replace( '.', ',', (string) round( (float) $kaart->uren_begroot, 2 ) ),
+				'checklist' => Project::checklist( (int) $kaart->id ),
+				'tickets'   => Project::tickets( (int) $kaart->id ),
+				'zichtbaar' => (bool) (int) $kaart->zichtbaar_voor_klant,
+			) : null,
+			'parent'     => 'ticket' === $kaart->type && $kaart->parent_id ? ( static function () use ( $kaart ) {
+				$p = KaartRepository::vind( (int) $kaart->parent_id );
+				return $p ? array( 'nummer' => $p->nummer, 'titel' => $p->titel, 'url' => Bord::url( $p->nummer ) ) : null;
+			} )() : null,
 			'ai'         => in_array( (string) $kaart->ai_prioriteit, Briefing::PRIOS, true ) ? array(
 				'prio'        => $kaart->ai_prioriteit,
 				'label'       => Bord::PRIO[ $kaart->ai_prioriteit ],
@@ -146,13 +169,25 @@ final class TeamKaart {
 			$data  = (array) json_decode( (string) $r->data, true );
 			$tekst = self::ACTIES[ $r->actie ] ?? $r->actie;
 			if ( 'aangemaakt' === $r->actie && 'team' === ( $data['door'] ?? '' ) ) {
-				$tekst = empty( $data['namens_klant'] ) ? 'maakte het ticket aan' : 'maakte het ticket aan namens de klant';
+				$tekst = empty( $data['namens_klant'] ) ? 'maakte de kaart aan' : 'maakte het ticket aan namens de klant';
+			} elseif ( 'aangemaakt' === $r->actie && 'lead' === ( $data['door'] ?? '' ) ) {
+				$tekst = 'maakte het project aan vanuit lead ' . ( $data['lead'] ?? '' );
+			} elseif ( 'aangemaakt' === $r->actie && 'scan' === ( $data['door'] ?? '' ) ) {
+				$tekst = 'kwam binnen via het scanformulier';
 			}
 			$arg   = match ( $r->actie ) {
 				'status_gewijzigd'     => self::naam_van( $kolommen, (string) ( $data['naar'] ?? '' ) ),
 				'prioriteit_gewijzigd' => (string) ( $data['naar'] ?: 'geen' ),
 				'deadline_gewijzigd'   => $data['naar'] ? Tijd::datum( (string) $data['naar'] ) : 'geen',
 				'tijd_geschreven', 'tijd_gewijzigd', 'tijd_verwijderd' => Uren::duur( (int) ( $data['minuten'] ?? 0 ) ),
+				'ai_voorstel'          => (string) ( $data['voorstel'] ?? '' ),
+				'prioriteit_gezet'     => (string) ( $data['naar'] ?? '' ),
+				'checklist_af', 'checklist_open' => (string) ( $data['tekst'] ?? '' ),
+				'budget_melding'       => ( (int) ( $data['drempel'] ?? 0 ) ) . '%',
+				'project_gekoppeld'    => (string) ( $data['project'] ?? '' ) ?: '(los)',
+				'ticket_gekoppeld'     => (string) ( $data['ticket'] ?? '' ),
+				'budget_gewijzigd'     => null === ( $data['naar'] ?? null ) ? 'geen' : str_replace( '.', ',', (string) $data['naar'] ) . ' u',
+				'omgezet'              => (string) ( $data['project'] ?? '' ),
 				default                => '',
 			};
 			$u     = $r->user_id ? get_userdata( (int) $r->user_id ) : null;
@@ -208,6 +243,22 @@ final class TeamKaart {
 				$log[]              = array( 'deadline_gewijzigd', array( 'van' => $kaart->deadline, 'naar' => $datum ) );
 			}
 		}
+		if ( array_key_exists( 'uren_begroot', $data ) && 'project' === $kaart->type ) {
+			$uren = Project::lees_uren( $data['uren_begroot'] );
+			if ( false === $uren ) {
+				$fouten['uren_begroot'] = 'Schrijf het budget in uren, bijvoorbeeld 24 of 24:30.';
+			} elseif ( (float) $uren !== (float) $kaart->uren_begroot || ( null === $uren ) !== ( null === $kaart->uren_begroot ) ) {
+				$update['uren_begroot'] = $uren;
+				$log[]                  = array( 'budget_gewijzigd', array( 'van' => $kaart->uren_begroot, 'naar' => $uren ) );
+			}
+		}
+		if ( array_key_exists( 'zichtbaar_voor_klant', $data ) && 'project' === $kaart->type ) {
+			$aan = (bool) $data['zichtbaar_voor_klant'];
+			if ( $aan !== (bool) (int) $kaart->zichtbaar_voor_klant ) {
+				$update['zichtbaar_voor_klant'] = $aan ? 1 : 0;
+				$log[]                          = array( 'zichtbaar_gewijzigd', array( 'naar' => $aan ) );
+			}
+		}
 		$nieuw_team = null;
 		if ( array_key_exists( 'toegewezen', $data ) ) {
 			$team_ids   = array_map( static fn( $u ) => $u->ID, Tickets::teamleden() );
@@ -240,6 +291,13 @@ final class TeamKaart {
 		}
 		foreach ( $log as $regel ) {
 			Tickets::log( (int) $kaart->id, $user->ID, $regel[0], $regel[1] );
+		}
+		if ( array_key_exists( 'uren_begroot', $update ) ) {
+			// Nieuw budget: meldingen opnieuw toestaan onder de nieuwe grens, dan direct controleren.
+			$velden = (array) json_decode( (string) KaartRepository::vind( (int) $kaart->id )->velden, true );
+			unset( $velden['budget_gemeld'] );
+			$wpdb->update( Schema::tabel( 'kaarten' ), array( 'velden' => wp_json_encode( $velden ) ), array( 'id' => (int) $kaart->id ) );
+			Project::controleer_budget( (int) $kaart->id );
 		}
 		return true;
 	}

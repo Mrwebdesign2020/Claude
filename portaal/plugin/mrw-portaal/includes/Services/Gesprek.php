@@ -203,7 +203,7 @@ final class Gesprek {
 			$wpdb->prepare( "SELECT u.user_email FROM {$wpdb->users} u JOIN " . Schema::tabel( 'kaart_toewijzingen' ) . ' t ON t.user_id = u.ID WHERE t.kaart_id = %d', $kaart->id )
 		);
 		$adressen = $adressen ?: Tickets::team_adressen();
-		$data     = array_merge( $data, array( 'kaart' => $kaart, 'link' => home_url( '/team/support/' . $kaart->nummer ) ) );
+		$data     = array_merge( $data, array( 'kaart' => $kaart, 'link' => Bord::url( $kaart->nummer ) ) );
 		foreach ( array_unique( $adressen ) as $adres ) {
 			Mailer::stuur( $adres, $onderwerp, 'team-reactie', $data );
 		}

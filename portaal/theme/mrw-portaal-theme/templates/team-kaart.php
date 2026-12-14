@@ -12,7 +12,12 @@ use MrwPortaal\Services\TeamKaart;
 $user   = wp_get_current_user();
 $nummer = strtoupper( sanitize_text_field( (string) get_query_var( 'mrw_b' ) ) );
 $filter = sanitize_key( (string) ( $_GET['filter'] ?? 'alles' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
-$k      = 'support' === get_query_var( 'mrw_a' ) ? TeamKaart::voor( $user, $nummer ) : null;
+$k      = TeamKaart::voor( $user, $nummer );
+if ( $k && get_query_var( 'mrw_a' ) !== $k['bord'] ) {
+	// Juiste bord in de URL: /team/projecten/P-0087, niet /team/support/P-0087.
+	wp_safe_redirect( home_url( '/team/' . $k['bord'] . '/' . $k['nummer'] ), 301 );
+	exit;
+}
 if ( ! $k ) {
 	global $wp_query;
 	$wp_query->set_404();
@@ -20,13 +25,16 @@ if ( ! $k ) {
 	include get_404_template();
 	return;
 }
-$bord    = Bord::voor( $user, 'support', $filter );
-$sluiten = 'alles' === $bord['filter'] ? home_url( '/team/support' ) : add_query_arg( 'filter', $bord['filter'], home_url( '/team/support' ) );
+$bord    = Bord::voor( $user, $k['bord'], $filter );
+$basis   = home_url( '/team/' . $k['bord'] );
+$sluiten = 'alles' === $bord['filter'] ? $basis : add_query_arg( 'filter', $bord['filter'], $basis );
+$is_t    = 'ticket' === $k['type'];
+$p       = $k['project'];
 $wie_ids = array_column( $k['toegewezen'], 'id' );
 $config  = array(
 	'nummer'     => $k['nummer'],
 	'sluiten'    => $sluiten,
-	'klant'      => '' !== $k['klant'],
+	'klant'      => '' !== $k['klant'] && $is_t,
 	'toegewezen' => $wie_ids,
 	'extensies'  => array_keys( Bestanden::TOEGESTAAN ),
 	'maxBytes'   => Bestanden::MAX_BYTES,
@@ -37,7 +45,7 @@ $berichten = count( array_filter( $k['gesprek'], static fn( $g ) => 'melding' !=
 get_template_part( 'partials/kop' );
 ?>
 <div class="teamschil">
-	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => 'support', 'aantallen' => $bord['aantallen'] ) ); ?>
+	<?php get_template_part( 'partials/teamzij', null, array( 'actief' => $k['bord'], 'aantallen' => 'support' === $k['bord'] ? $bord['aantallen'] : null ) ); ?>
 	<main class="teamhoofd">
 		<?php get_template_part( 'partials/teambord', null, array( 'bord' => $bord, 'open' => $k['nummer'] ) ); ?>
 	</main>
@@ -58,6 +66,7 @@ get_template_part( 'partials/kop' );
 			</select>
 			<?php echo mrw_icoon( 'pijl-omlaag' ); // phpcs:ignore ?>
 		</label>
+		<?php if ( $is_t ) : ?>
 		<label class="pilkeuze pilkeuze--prio prio--<?php echo esc_attr( strtolower( $k['prio']['code'] ?? 'geen' ) ); ?>">
 			<span class="sr-only">Prioriteit</span>
 			<select @change="wijzig({ prioriteit: $event.target.value })" :disabled="bezig">
@@ -68,6 +77,7 @@ get_template_part( 'partials/kop' );
 			</select>
 			<?php echo mrw_icoon( 'pijl-omlaag' ); // phpcs:ignore ?>
 		</label>
+		<?php endif; ?>
 		<a class="paneel__sluit" href="<?php echo esc_url( $sluiten ); ?>" aria-label="Sluiten"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></a>
 	</header>
 
@@ -89,6 +99,29 @@ get_template_part( 'partials/kop' );
 			<?php if ( $k['contract'] ) : ?>
 				<div><dt><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> Contract</dt><dd><?php echo esc_html( $k['contract'] ); ?></dd></div>
 			<?php endif; ?>
+			<?php if ( $p ) : ?>
+				<div>
+					<dt><label for="kaart-budget"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> Budget</label></dt>
+					<dd><input id="kaart-budget" class="paneel__datum paneel__uren" inputmode="decimal" value="<?php echo esc_attr( $p['begroot'] ); ?>" placeholder="geen" @change="wijzig({ uren_begroot: $event.target.value })" @keydown.enter.prevent="$event.target.blur()"> u</dd>
+				</div>
+				<div>
+					<dt><label for="kaart-zichtbaar"><?php echo mrw_icoon( 'gebruiker' ); // phpcs:ignore ?> Klant ziet project</label></dt>
+					<dd><input type="checkbox" id="kaart-zichtbaar" class="schakelaar"<?php checked( $p['zichtbaar'] ); ?> @change="wijzig({ zichtbaar_voor_klant: $event.target.checked })"></dd>
+				</div>
+			<?php elseif ( $is_t ) : ?>
+				<div>
+					<dt><label for="kaart-project"><?php echo mrw_icoon( 'map' ); // phpcs:ignore ?> Project</label></dt>
+					<dd>
+						<select id="kaart-project" class="paneel__keuze" @change="wijzig({ project: $event.target.value })">
+							<option value="">Geen project</option>
+							<?php foreach ( \MrwPortaal\Services\Project::open_projecten() as $pr ) : ?>
+								<option value="<?php echo esc_attr( $pr['nummer'] ); ?>"<?php selected( $pr['nummer'], $k['parent']['nummer'] ?? '' ); ?>><?php echo esc_html( $pr['nummer'] . ' · ' . $pr['titel'] . ( $pr['klant'] ? ' · ' . $pr['klant'] : '' ) ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<?php if ( $k['parent'] ) : ?><a class="tekst-s" href="<?php echo esc_url( $k['parent']['url'] ); ?>">Open</a><?php endif; ?>
+					</dd>
+				</div>
+			<?php endif; ?>
 			<div class="paneel__wie">
 				<dt class="sr-only">Werkt eraan</dt>
 				<dd>
@@ -108,6 +141,12 @@ get_template_part( 'partials/kop' );
 			</div>
 		</dl>
 
+		<?php if ( $p && $p['budget']['begroot'] ) : ?>
+			<section class="budgetvak budgetvak--<?php echo esc_attr( $p['budget']['soort'] ); ?>" aria-label="Budget">
+				<p class="budgetvak__regel"><span>Budget gebruikt<?php echo $p['tickets'] ? ' (incl. tickets)' : ''; ?></span><strong><?php echo esc_html( $p['budget']['label'] ); ?> · <?php echo (int) $p['budget']['procent']; ?>%</strong></p>
+				<div class="budgetbalk budgetbalk--<?php echo esc_attr( $p['budget']['soort'] ); ?>" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo (int) min( 100, $p['budget']['procent'] ); ?>"><span style="width:<?php echo (int) min( 100, $p['budget']['procent'] ); ?>%"></span></div>
+			</section>
+		<?php endif; ?>
 		<?php if ( $k['ai'] ) : ?>
 			<section class="aiadvies<?php echo $k['ai']['anders'] ? ' aiadvies--anders' : ''; ?>" aria-labelledby="ai-kop">
 				<p class="aiadvies__kop" id="ai-kop"><?php echo mrw_icoon( 'zon' ); // phpcs:ignore ?> AI-advies <span class="prio prio--<?php echo esc_attr( strtolower( $k['ai']['prio'] ) ); ?>"><?php echo esc_html( $k['ai']['prio'] . ' · ' . $k['ai']['label'] ); ?></span><?php if ( $k['ai']['op'] ) : ?><span class="tekst-s secundair"><?php echo esc_html( $k['ai']['op'] ); ?></span><?php endif; ?></p>
@@ -137,8 +176,12 @@ get_template_part( 'partials/kop' );
 
 		<div class="tabs" role="tablist" aria-label="Onderdelen">
 			<?php
-			$tabs = array(
-				'gesprek'   => array( 'Gesprek', $berichten ),
+			$tabs = array( 'gesprek' => array( $is_t ? 'Gesprek' : 'Notities', $berichten ) );
+			if ( $p ) {
+				$tabs['tickets']   = array( 'Tickets', count( $p['tickets'] ) );
+				$tabs['checklist'] = array( 'Checklist', count( array_filter( $p['checklist'], static fn( $c ) => $c['gedaan'] ) ) . '/' . count( $p['checklist'] ) );
+			}
+			$tabs += array(
 				'tijd'      => array( 'Tijd', count( $k['tijd'] ) ),
 				'bestanden' => array( 'Bestanden', count( $k['bestanden'] ) ),
 				'logboek'   => array( 'Logboek', null ),
@@ -146,7 +189,7 @@ get_template_part( 'partials/kop' );
 			foreach ( $tabs as $sleutel => $tab ) :
 				?>
 				<button type="button" role="tab" id="<?php echo esc_attr( 'tab-' . $sleutel ); ?>" aria-controls="<?php echo esc_attr( 'vak-' . $sleutel ); ?>" :aria-selected="tab === '<?php echo esc_attr( $sleutel ); ?>' ? 'true' : 'false'" @click="tab = '<?php echo esc_attr( $sleutel ); ?>'">
-					<?php echo esc_html( $tab[0] ); ?><?php if ( null !== $tab[1] ) : ?> <span class="tabs__aantal"><?php echo (int) $tab[1]; ?></span><?php endif; ?>
+					<?php echo esc_html( $tab[0] ); ?><?php if ( null !== $tab[1] ) : ?> <span class="tabs__aantal"><?php echo esc_html( (string) $tab[1] ); ?></span><?php endif; ?>
 				</button>
 			<?php endforeach; ?>
 		</div>
@@ -192,6 +235,54 @@ get_template_part( 'partials/kop' );
 				<p class="secundair">Nog geen berichten.</p>
 			<?php endif; ?>
 		</div>
+
+		<?php if ( $p ) : ?>
+			<div id="vak-tickets" role="tabpanel" aria-labelledby="tab-tickets" x-show="tab === 'tickets'" x-cloak>
+				<?php if ( $p['tickets'] ) : ?>
+					<ul class="projtickets" role="list">
+						<?php foreach ( $p['tickets'] as $t ) : ?>
+							<li class="<?php echo $t['klaar'] ? 'projtickets--klaar' : ''; ?>">
+								<span class="bordkaart__nr"><?php echo esc_html( $t['nummer'] ); ?></span>
+								<a href="<?php echo esc_url( $t['url'] ); ?>"><?php echo esc_html( $t['titel'] ); ?></a>
+								<span class="tekst-s secundair"><?php echo esc_html( $t['status'] ); ?></span>
+								<span class="kaarttijd__duur"><?php echo esc_html( $t['tijd'] ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else : ?>
+					<p class="secundair">Nog geen tickets aan dit project. Koppel een ticket via het veld Project in dat ticket. De tijd op gekoppelde tickets telt mee in het budget.</p>
+				<?php endif; ?>
+			</div>
+
+			<div id="vak-checklist" role="tabpanel" aria-labelledby="tab-checklist" x-show="tab === 'checklist'" x-cloak
+				x-data="mrwChecklist(<?php echo esc_attr( wp_json_encode( array( 'nummer' => $k['nummer'], 'items' => $p['checklist'], 'sjablonen' => array_map( static fn( $s ) => array( 'id' => $s['id'], 'naam' => $s['naam'] ), \MrwPortaal\Services\Sjablonen::alle() ) ) ) ); ?>)">
+				<p class="checklist__voortgang" x-show="items.length"><strong x-text="klaar + ' van ' + items.length"></strong> afgevinkt</p>
+				<ul class="checklist" role="list" x-ref="lijst">
+					<template x-for="c in items" :key="c.id">
+						<li class="checklist__item" :data-id="c.id" :class="{ 'checklist__item--af': c.gedaan }">
+							<span class="checklist__greep" aria-hidden="true" title="Sleep om te verplaatsen">⋮⋮</span>
+							<input type="checkbox" :id="'cl-' + c.id" :checked="c.gedaan" @change="zet(c, { gedaan: $event.target.checked })">
+							<label :for="'cl-' + c.id" class="sr-only" x-text="c.tekst"></label>
+							<input class="checklist__tekst" :value="c.tekst" maxlength="255" :aria-label="'Tekst van ' + c.tekst" @change="zet(c, { tekst: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
+							<button type="button" class="knop knop--spook checklist__weg" @click="weg(c)" :aria-label="'Verwijder ' + c.tekst"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+						</li>
+					</template>
+				</ul>
+				<form class="checklist__nieuw" @submit.prevent="voegToe()">
+					<label for="cl-nieuw" class="sr-only">Nieuw punt</label>
+					<input id="cl-nieuw" class="veld__invoer" x-model="nieuw" maxlength="255" placeholder="Nieuw punt…">
+					<button type="submit" class="knop knop--secundair" :disabled="bezig || !nieuw.trim()">Toevoegen</button>
+				</form>
+				<div class="checklist__sjabloon" x-show="sjablonen.length">
+					<label for="cl-sjabloon" class="tekst-s secundair">Punten uit een sjabloon toevoegen</label>
+					<select id="cl-sjabloon" class="paneel__keuze" @change="sjabloon($event.target)">
+						<option value="">Kies een sjabloon…</option>
+						<template x-for="s in sjablonen" :key="s.id"><option :value="s.id" x-text="s.naam"></option></template>
+					</select>
+				</div>
+				<p class="veldfout" role="alert" x-show="fout" x-text="fout"></p>
+			</div>
+		<?php endif; ?>
 
 		<div id="vak-tijd" role="tabpanel" aria-labelledby="tab-tijd" x-show="tab === 'tijd'" x-cloak>
 			<?php if ( $k['tijd'] ) : ?>

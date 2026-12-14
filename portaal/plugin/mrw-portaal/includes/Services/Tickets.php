@@ -268,7 +268,7 @@ final class Tickets {
 		$onderwerp = $stil
 			? "STORING – alles ligt stil – {$data['klant']} – {$kaart->nummer}"
 			: "Nieuw ticket {$kaart->nummer} – {$data['klant']}: {$kaart->titel}";
-		$data['link'] = home_url( '/team/support/' . $kaart->nummer );
+		$data['link'] = Bord::url( $kaart->nummer );
 		$data['stil'] = $stil;
 		foreach ( self::team_adressen() as $adres ) {
 			Mailer::stuur( $adres, $onderwerp, 'team-nieuw-ticket', $data );

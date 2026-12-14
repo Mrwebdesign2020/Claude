@@ -474,6 +474,7 @@
 				if (knop && knop.getAttribute('aria-disabled') === 'true') return; // komt in een latere fase
 				this.menu = false;
 				if (keuze === 'ticket') this.ticket();
+				if (keuze === 'project') this.project();
 				if (keuze === 'tijd') window.location.href = (window.MRW.thuis || '/') + 'team/uren/?toevoegen=1';
 				if (keuze === 'klant') this.klant();
 			},
@@ -484,6 +485,10 @@
 			ticket(voorkeur = {}) {
 				this.menu = false;
 				window.dispatchEvent(new CustomEvent('mrw-nieuw-ticket', { detail: voorkeur }));
+			},
+			project(voorkeur = {}) {
+				this.menu = false;
+				window.dispatchEvent(new CustomEvent('mrw-nieuw-project', { detail: voorkeur }));
 			},
 		});
 		if (document.querySelector('.snelmenu')) {
@@ -528,6 +533,87 @@
 					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
 					this.bezig = false;
 				}
+			},
+		}));
+
+		/* T11 "Project": klant, budget, deadline en een checklist uit een sjabloon */
+		window.Alpine.data('mrwNieuwProject', (cfg = {}) => ({
+			form: {}, velden: {}, fout: '', bezig: false,
+			klanten: (window.MRW && window.MRW.klanten) || [],
+			kolommen: cfg.kolommen || [],
+			sjablonen: cfg.sjablonen || [],
+			get websites() {
+				const k = this.klanten.find((x) => x.id === this.form.klant_id);
+				return k ? k.websites : [];
+			},
+			open(voorkeur = {}) {
+				this.form = { klant_id: 0, website_id: 0, titel: '', omschrijving: '', uren_begroot: '', deadline: '', kolom: (this.kolommen[0] || {}).sleutel || 'intake', sjabloon: 0, aan_mij: true, zichtbaar_voor_klant: true, ...voorkeur };
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$nextTick(() => { if (!this.$refs.dialog.open) this.$refs.dialog.showModal(); this.$refs.klant.focus(); });
+			},
+			sluit() { this.$refs.dialog.close(); },
+			async opslaan() {
+				if (this.bezig) return;
+				const v = {};
+				if (!this.form.klant_id) v.klant_id = 'Kies voor welke klant het project is.';
+				if (!this.form.titel.trim()) v.titel = 'Geef het project een naam.';
+				this.velden = v; this.fout = '';
+				if (Object.keys(v).length) { this.$nextTick(() => this.$el.querySelector('[aria-invalid="true"]')?.focus()); return; }
+				this.bezig = true;
+				try {
+					const res = await api('projecten', { methode: 'POST', data: this.form });
+					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
+				}
+			},
+		}));
+
+		/* T3 projecten — checklist: afvinken, tekst wijzigen, verwijderen, slepen, sjabloon toevoegen */
+		window.Alpine.data('mrwChecklist', (cfg) => ({
+			nummer: cfg.nummer, items: cfg.items || [], sjablonen: cfg.sjablonen || [],
+			nieuw: '', bezig: false, fout: '',
+			get klaar() { return this.items.filter((c) => c.gedaan).length; },
+			init() {
+				if (!window.Sortable) return;
+				window.Sortable.create(this.$refs.lijst, {
+					handle: '.checklist__greep', animation: 150,
+					onEnd: () => this.volgorde(),
+				});
+			},
+			pad(rest = '') { return 'kaarten/' + this.nummer + '/checklist' + rest; },
+			async doe(fn) {
+				this.fout = '';
+				try { return await fn(); } catch (e) { this.fout = e.bericht || 'Dat lukte niet. Probeer het opnieuw.'; return null; }
+			},
+			async voegToe() {
+				const tekst = this.nieuw.trim();
+				if (!tekst || this.bezig) return;
+				this.bezig = true;
+				const res = await this.doe(() => api(this.pad(), { methode: 'POST', data: { tekst } }));
+				this.bezig = false;
+				if (res) { this.items = res.checklist; this.nieuw = ''; }
+			},
+			async zet(c, data) {
+				const res = await this.doe(() => api(this.pad('/' + c.id), { methode: 'PATCH', data }));
+				if (res) this.items = res.checklist;
+			},
+			async weg(c) {
+				const res = await this.doe(() => api(this.pad('/' + c.id), { methode: 'DELETE' }));
+				if (res) this.items = res.checklist;
+			},
+			async volgorde() {
+				const ids = [...this.$refs.lijst.querySelectorAll('[data-id]')].map((li) => Number(li.dataset.id));
+				const res = await this.doe(() => api(this.pad('/volgorde'), { methode: 'PUT', data: { ids } }));
+				if (res) { this.items = []; this.$nextTick(() => { this.items = res.checklist; }); }
+			},
+			async sjabloon(select) {
+				const id = Number(select.value);
+				if (!id) return;
+				const res = await this.doe(() => api(this.pad('/sjabloon'), { methode: 'POST', data: { sjabloon: id } }));
+				select.value = '';
+				if (res) this.items = res.checklist;
 			},
 		}));
 

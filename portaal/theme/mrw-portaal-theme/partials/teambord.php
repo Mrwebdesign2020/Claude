@@ -1,6 +1,6 @@
 <?php
 /**
- * T2 — Supportbord (Figma 7:2): kop, filters en kolommen met kaarten. Slepen via SortableJS (mrwBord).
+ * T2 Supportbord (Figma 7:2) en T4 Projectbord (Figma 11:1012): kop, filters en kolommen met kaarten. Slepen via SortableJS (mrwBord).
  *
  * @var array $args bord (uit Bord::voor), open (nummer van de geopende kaart of '')
  */
@@ -10,18 +10,17 @@ $b      = $args['bord'];
 $open   = $args['open'] ?? '';
 $lijst  = 'lijst' === ( $args['weergave'] ?? mrw_bord_weergave() );
 $filter = $b['filter'];
-$chips  = array(
-	'alles'    => 'Alles',
-	'mijn'     => 'Mijn kaarten',
-	'p12'      => 'P1 + P2',
-	'deadline' => 'Deadline deze week',
-);
+$chips  = $b['filters'];
+$sleutel_bord = $b['bord']['sleutel'];
+$basis  = home_url( '/team/' . $sleutel_bord );
+$is_p   = 'projecten' === $sleutel_bord;
+$lijst  = $lijst && ! $is_p; // De lijstweergave is er voor tickets.
 $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url );
 ?>
 <div class="teambord<?php echo $lijst ? ' teambord--lijst' : ''; ?>" x-data="mrwBord('<?php echo $lijst ? 'lijst' : 'bord'; ?>')" <?php echo $open ? 'inert' : ''; ?>>
 	<header class="teamkop">
 		<div>
-			<h1 class="kop-h1 teamkop__titel">Supportbord</h1>
+			<h1 class="kop-h1 teamkop__titel"><?php echo esc_html( $b['bord']['titel'] ); ?></h1>
 			<p class="teamkop__sub"><?php echo esc_html( $b['samenvatting'] ); ?></p>
 		</div>
 		<?php get_template_part( 'partials/teamtimer' ); ?>
@@ -30,7 +29,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 	<div class="bordbalk">
 		<nav class="chips" aria-label="Filter">
 			<?php foreach ( $chips as $sleutel => $label ) : ?>
-				<a class="chip" href="<?php echo esc_url( 'alles' === $sleutel ? home_url( '/team/support' ) : add_query_arg( 'filter', $sleutel, home_url( '/team/support' ) ) ); ?>"<?php echo $sleutel === $filter ? ' aria-current="true"' : ''; ?>>
+				<a class="chip" href="<?php echo esc_url( 'alles' === $sleutel ? $basis : add_query_arg( 'filter', $sleutel, $basis ) ); ?>"<?php echo $sleutel === $filter ? ' aria-current="true"' : ''; ?>>
 					<?php echo esc_html( $label ); ?> <span class="chip__aantal"><?php echo (int) ( $b['aantallen'][ $sleutel ] ?? 0 ); ?></span>
 				</a>
 			<?php endforeach; ?>
@@ -39,10 +38,12 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <?php echo $lijst ? 'Tip: klik op een kolomkop om te sorteren' : 'Tip: sleep een kaart naar een andere kolom'; ?>
 			<button type="button" @click="verbergTip" aria-label="Tip verbergen"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
 		</p>
+		<?php if ( ! $is_p ) : ?>
 		<nav class="segment" aria-label="Weergave">
-			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( home_url( '/team/support' ) ) ) ); ?>"<?php echo $lijst ? '' : ' aria-current="true"'; ?>>Bord</a>
-			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( home_url( '/team/support' ) ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? '' : ' aria-current="true"'; ?>>Bord</a>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
 		</nav>
+		<?php endif; ?>
 	</div>
 
 	<p class="bordmelding" role="alert" x-show="fout" x-text="fout" x-cloak></p>
@@ -69,9 +70,12 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 					</header>
 					<ul class="kolom__kaarten" role="list" data-kolom="<?php echo esc_attr( $k['sleutel'] ); ?>">
 						<?php foreach ( $k['kaarten'] as $c ) : ?>
-							<li class="bordkaart<?php echo $c['nummer'] === $open ? ' bordkaart--open' : ''; ?><?php echo $c['prio'] && 'P1' === $c['prio']['code'] ? ' bordkaart--p1' : ''; ?>" data-nummer="<?php echo esc_attr( $c['nummer'] ); ?>">
+							<li class="bordkaart<?php echo $c['nummer'] === $open ? ' bordkaart--open' : ''; ?><?php echo $c['prio'] && 'P1' === $c['prio']['code'] ? ' bordkaart--p1' : ''; ?><?php echo $is_p ? ' bordkaart--project' : ''; ?>" data-nummer="<?php echo esc_attr( $c['nummer'] ); ?>">
 								<div class="bordkaart__kop">
 									<span class="bordkaart__nr"><?php echo esc_html( $c['nummer'] ); ?></span>
+									<?php if ( $is_p && $c['deadline'] ) : ?>
+										<span class="bordkaart__deadline bordkaart__deadline--<?php echo esc_attr( $c['deadline']['soort'] ); ?>"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> <?php echo esc_html( $c['deadline']['tekst'] ); ?></span>
+									<?php endif; ?>
 									<?php if ( $c['prio'] ) : ?>
 										<span class="prio prio--<?php echo esc_attr( strtolower( $c['prio']['code'] ) ); ?>"><?php echo esc_html( $c['prio']['code'] . ' · ' . $c['prio']['label'] ); ?></span>
 									<?php endif; ?>
@@ -80,6 +84,17 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 								<?php if ( $c['klant'] ) : ?>
 									<p class="bordkaart__klant"><?php echo mrw_icoon( 'wereld' ); // phpcs:ignore ?> <?php echo esc_html( $c['klant'] ); ?></p>
 								<?php endif; ?>
+								<?php if ( $is_p ) : ?>
+									<?php $bu = $c['budget']; ?>
+									<?php if ( $bu['begroot'] ) : ?>
+										<div class="bordkaart__budget">
+											<p class="tekst-s"><span>Budget</span> <strong class="budgettekst--<?php echo esc_attr( $bu['soort'] ); ?>"><?php echo esc_html( $bu['label'] ); ?></strong></p>
+											<div class="budgetbalk budgetbalk--<?php echo esc_attr( $bu['soort'] ); ?>" role="img" aria-label="<?php echo esc_attr( (int) $bu['procent'] . '% van het budget gebruikt' ); ?>"><span style="width:<?php echo (int) min( 100, $bu['procent'] ); ?>%"></span></div>
+										</div>
+									<?php else : ?>
+										<p class="bordkaart__meta"><span><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $c['tijd'] ); ?> · geen budget</span></p>
+									<?php endif; ?>
+								<?php else : ?>
 								<p class="bordkaart__meta">
 									<?php if ( $c['deadline'] ) : ?>
 										<span class="bordkaart__deadline bordkaart__deadline--<?php echo esc_attr( $c['deadline']['soort'] ); ?>"><?php echo mrw_icoon( 'kalender' ); // phpcs:ignore ?> <?php echo esc_html( $c['deadline']['tekst'] ); ?></span>
@@ -87,6 +102,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 									<span title="Bestanden"><?php echo mrw_icoon( 'paperclip' ); // phpcs:ignore ?> <?php echo (int) $c['bijlagen']; ?><span class="sr-only"> bestanden</span></span>
 									<span title="Berichten"><?php echo mrw_icoon( 'bericht' ); // phpcs:ignore ?> <?php echo (int) $c['berichten']; ?><span class="sr-only"> berichten</span></span>
 								</p>
+								<?php endif; ?>
 								<?php $nr = wp_json_encode( $c['nummer'] ); ?>
 								<div class="bordkaart__voet" :class="{ 'bordkaart__voet--loopt': $store.timer.isOp(<?php echo esc_attr( $nr ); ?>) }">
 									<span class="avatars">
@@ -95,7 +111,11 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 										<?php endforeach; ?>
 										<?php if ( ! $c['toegewezen'] ) : ?><span class="avatar avatar--klein avatar--leeg" title="Nog niemand">–</span><?php endif; ?>
 									</span>
+									<?php if ( $is_p ) : ?>
+										<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"<?php echo $c['checklist']['totaal'] ? '' : ' hidden'; ?>><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> <?php echo (int) $c['checklist']['klaar'] . '/' . (int) $c['checklist']['totaal']; ?><span class="sr-only"> checklistpunten af</span></span>
+									<?php else : ?>
 									<span class="bordkaart__tijd" x-show="!$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)"><?php echo mrw_icoon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( $c['tijd'] ); ?><span class="sr-only"> geschreven</span></span>
+									<?php endif; ?>
 									<span class="bordkaart__klok" x-show="$store.timer.isOp(<?php echo esc_attr( $nr ); ?>)" x-text="$store.timer.klok" x-cloak></span>
 									<button type="button" class="speelknop" :class="{ 'speelknop--stop': $store.timer.isOp(<?php echo esc_attr( $nr ); ?>) }"
 										@click.prevent.stop="$store.timer.wissel(<?php echo esc_attr( $nr ); ?>)"
@@ -107,7 +127,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 							</li>
 						<?php endforeach; ?>
 					</ul>
-					<button type="button" class="kolom__toevoegen" x-data @click="$store.nieuw.ticket({ kolom: '<?php echo esc_attr( $k['sleutel'] ); ?>' })"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kaart toevoegen</button>
+					<button type="button" class="kolom__toevoegen" x-data @click="$store.nieuw.<?php echo $is_p ? 'project' : 'ticket'; ?>({ kolom: '<?php echo esc_attr( $k['sleutel'] ); ?>' })"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Kaart toevoegen</button>
 				</section>
 			<?php endif; ?>
 		<?php endforeach; ?>
