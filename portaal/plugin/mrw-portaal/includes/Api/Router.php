@@ -22,6 +22,7 @@ final class Router {
 		BijlageController::class,
 		KaartController::class,
 		TijdController::class,
+		KlantController::class,
 	);
 
 	public static function registreer(): void {

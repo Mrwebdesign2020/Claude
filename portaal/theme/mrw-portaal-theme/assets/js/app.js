@@ -87,8 +87,8 @@
 
 	document.addEventListener('alpine:init', () => {
 		/* K1 */
-		window.Alpine.data('mrwInloggen', ({ terug = '' } = {}) => ({
-			modus: 'link', email: '', wachtwoord: '', authcode: '', tweestaps: false,
+		window.Alpine.data('mrwInloggen', ({ terug = '', email = '' } = {}) => ({
+			modus: 'link', email, wachtwoord: '', authcode: '', tweestaps: false,
 			bezig: false, fout: '', veldfout: {},
 			wissel() { this.modus = this.modus === 'link' ? 'wachtwoord' : 'link'; this.fout = ''; this.veldfout = {}; },
 			async verstuur() {
@@ -475,6 +475,11 @@
 				this.menu = false;
 				if (keuze === 'ticket') this.ticket();
 				if (keuze === 'tijd') window.location.href = (window.MRW.thuis || '/') + 'team/uren/?toevoegen=1';
+				if (keuze === 'klant') this.klant();
+			},
+			klant() {
+				this.menu = false;
+				window.dispatchEvent(new CustomEvent('mrw-nieuwe-klant'));
 			},
 			ticket(voorkeur = {}) {
 				this.menu = false;
@@ -493,7 +498,7 @@
 			});
 		}
 
-		window.Alpine.data('mrwNieuwTicket', () => ({
+		window.Alpine.data('mrwTeamTicket', () => ({
 			form: {}, velden: {}, fout: '', bezig: false,
 			klanten: (window.MRW && window.MRW.klanten) || [],
 			kolommen: ((window.MRW && window.MRW.kolommen) || []).filter((c) => !c.eind),
@@ -519,6 +524,71 @@
 				try {
 					const res = await api('kaarten', { methode: 'POST', data: this.form });
 					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
+				}
+			},
+		}));
+
+		/* T11 "Klant" en T16 "Klant toevoegen": klant, website, contract en hoofdcontact in één keer */
+		const legeKlant = () => ({ naam: '', contact: '', email: '', domein: '', contract: '', uren: '', uitnodigen: true });
+		window.Alpine.data('mrwNieuweKlant', () => ({
+			form: legeKlant(), velden: {}, fout: '', bezig: false,
+			open() {
+				this.form = legeKlant();
+				this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$nextTick(() => { if (!this.$refs.dialog.open) this.$refs.dialog.showModal(); this.$refs.naam.focus(); });
+			},
+			sluit() { this.$refs.dialog.close(); },
+			async opslaan() {
+				if (this.bezig) return;
+				const v = {};
+				if (!this.form.naam.trim()) v.naam = 'Vul de naam van de klant in.';
+				if (!this.form.contact.trim()) v.contact = 'Vul de naam van de contactpersoon in.';
+				if (!/^\S+@\S+\.\S+$/.test(this.form.email)) v.email = 'Vul een geldig e-mailadres in.';
+				this.velden = v; this.fout = '';
+				if (Object.keys(v).length) { this.$el.querySelector('[aria-invalid="true"]')?.focus(); return; }
+				this.bezig = true;
+				try {
+					const res = await api('klanten', { methode: 'POST', data: this.form });
+					window.location.href = res.url;
+				} catch (e) {
+					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
+					this.bezig = false;
+				}
+			},
+		}));
+
+		/* T9 — klantdossier: interne notities bewerken en een contactpersoon uitnodigen */
+		window.Alpine.data('mrwDossier', ({ id, notities = '' }) => ({
+			notities, concept: '', bewerken: false, bezig: false, fout: '', velden: {}, uit: { contact: '', email: '', hoofdcontact: false },
+			bewerk() {
+				this.concept = this.notities; this.fout = ''; this.bewerken = true;
+				this.$nextTick(() => this.$refs.notities.focus());
+			},
+			async bewaar() {
+				if (this.bezig) return;
+				this.bezig = true; this.fout = '';
+				try {
+					const res = await api('klanten/' + id, { methode: 'PATCH', data: { notities: this.concept } });
+					this.notities = res.notities; this.bewerken = false;
+				} catch (e) {
+					this.fout = (e.velden && e.velden.notities) || e.bericht;
+				}
+				this.bezig = false;
+			},
+			uitnodigen() {
+				this.uit = { contact: '', email: '', hoofdcontact: false }; this.velden = {}; this.fout = ''; this.bezig = false;
+				this.$refs.uitnodiging.showModal();
+				this.$nextTick(() => this.$refs.uitNaam.focus());
+			},
+			async stuurUitnodiging() {
+				if (this.bezig) return;
+				this.bezig = true; this.velden = {}; this.fout = '';
+				try {
+					await api('klanten/' + id + '/contacten', { methode: 'POST', data: this.uit });
+					window.location.reload();
 				} catch (e) {
 					this.velden = e.velden || {}; this.fout = Object.keys(this.velden).length ? '' : e.bericht;
 					this.bezig = false;

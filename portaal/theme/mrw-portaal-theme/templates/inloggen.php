@@ -12,12 +12,13 @@ $fouten = array(
 $fout      = isset( $_GET['fout'] ) ? sanitize_key( wp_unslash( $_GET['fout'] ) ) : '';
 $uitgelogd = isset( $_GET['uitgelogd'] );
 $terug     = isset( $_GET['terug'] ) ? sanitize_text_field( wp_unslash( $_GET['terug'] ) ) : '';
+$email     = isset( $_GET['email'] ) ? sanitize_email( wp_unslash( $_GET['email'] ) ) : ''; // Uitnodigingsmail: adres staat al klaar.
 
 get_template_part( 'partials/kop' );
 ?>
 <div class="inlog">
 	<?php get_template_part( 'partials/inlog-merk' ); ?>
-	<main class="inlog__formulierkant" x-data="mrwInloggen(<?php echo esc_attr( wp_json_encode( array( 'terug' => $terug ) ) ); ?>)">
+	<main class="inlog__formulierkant" x-data="mrwInloggen(<?php echo esc_attr( wp_json_encode( array( 'terug' => $terug, 'email' => $email ) ) ); ?>)">
 		<div class="inlog__vak">
 			<h1 class="kop-h1">Inloggen</h1>
 

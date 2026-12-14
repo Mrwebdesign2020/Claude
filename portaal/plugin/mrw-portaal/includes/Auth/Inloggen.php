@@ -64,6 +64,7 @@ final class Inloggen {
 		wp_set_current_user( $user->ID );
 		wp_set_auth_cookie( $user->ID, true, is_ssl() );
 		do_action( 'wp_login', $user->user_login, $user ); // Laat beveiligingsplugins de login registreren.
+		update_user_meta( $user->ID, 'mrw_laatst_ingelogd', current_time( 'mysql', true ) ); // T9: "laatst ingelogd".
 	}
 
 	/** Na inloggen: terug naar de gevraagde pagina als die bij de rol past, anders de startpagina. */

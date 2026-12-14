@@ -564,6 +564,32 @@ Versie 0.7.0 actief (plugin en thema); `/team/mijn-werk` stuurt uitgelogde bezoe
 
 **Getest:** 84 PHPUnit-tests (748 controles). Nieuw (`TeamTicketTest`): uitgelogd 401, klant 403; ticket namens een klant in een gekozen kolom met prioriteit, deadline, website, toegewezen en logregel, geen mails, de klant ziet het in het eigen portaal; intern ticket zonder klant staat op het bord; validatie (titel, website van een andere klant, prioriteit, ongeldige datum, eindkolom, onbekende klant). Playwright op 1440 en iPhone 13: knop Nieuw, uitgeschakelde keuze, klikken ernaast, N + T, lege titel, klant met website, ticket aanmaken en openen met juiste status, prioriteit en logboek, Kaart toevoegen in Bezig, N in een invoerveld opent niets, Escape, N + U opent het urenformulier, plusknop op mobiel; geen horizontale scroll, geen JS-fouten. Eerdere flows opnieuw gedraaid.
 
+### Live-controle — 14 december 2026 (versie 0.8.0)
+
+Versie 0.8.0 actief (plugin en thema). **Gevonden bij deze ronde:** in 0.8.0 had het teamformulier "Nieuw ticket" dezelfde Alpine-naam (`mrwNieuwTicket`) als het klantformulier K4, waardoor klanten geen ticket konden indienen (de velden verschenen niet). Opgelost in 0.9.0: het teamformulier heet nu `mrwTeamTicket`; K4 opnieuw getest.
+
+### T16 Klanten, T9 Klantdossier (basis) en Nieuwe klant (versie 0.9.0)
+
+Eerste deel van sprint 1F. Alleen voor beheer (`mrw_beheer`); medewerkers zien Klanten en Rapportage niet meer in de zijbalk.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| T16 Klanten | ✅ Zoeken op naam, domein, contactpersoon of e-mail (direct, zonder herladen); filters Actief, Met contract, Inactief met aantallen; per klant initialen, naam en hoofdcontact, website, contract, open kaarten met aantal P1 (roest), uren deze maand tegen het tegoed (roest als het op is) en laatste contact (vandaag, gisteren, weekdag of datum). Klik op een rij opent het dossier | `partials/teamklanten.php`, `Klanten::lijst()`, `GET /klanten` |
+| T9 Klantdossier | ✅ Tab Overzicht: contactpersonen (met "laatst ingelogd" of "nog niet ingelogd"), websites (domein, omgeving, hosting, WordPress, link naar de wachtwoordmanager), contract (uren per maand, reactietijd, deze maand gebruikt met balk), open kaarten (gesorteerd zoals het bord), interne notities (bewerken), uren per maand dit jaar | `partials/teamklant.php`, `Klanten::dossier()`, `GET/PATCH /klanten/{id}` |
+| Nodig contact uit | ✅ Naam en e-mail (optioneel hoofdcontact). Maakt een klantaccount bij deze klant en stuurt een uitnodiging; een bestaand contact van dezelfde klant krijgt de uitnodiging opnieuw. Teamadressen en contacten van een andere klant worden geweigerd | `POST /klanten/{id}/contacten`, `templates/emails/uitnodiging.php` |
+| Nieuw ticket vanuit dossier | ✅ Opent het formulier uit 0.8.0 met deze klant en de eerste website gekozen | `$store.nieuw.ticket()` |
+| Nieuwe klant | ✅ Via "Klant toevoegen" in T16 of het snelmenu (N + K): bedrijfsnaam, contactpersoon, e-mail, website, onderhoudscontract met uren per maand, "Stuur meteen een uitnodiging" (standaard aan). Maakt klant, website, contract en hoofdcontact in één keer en opent het dossier | `mrwNieuweKlant`, `POST /klanten`, `Klanten::maak()` |
+| Laatst ingelogd | ✅ Wordt bij elke login bewaard (`mrw_laatst_ingelogd`) | `Auth/Inloggen.php` |
+
+**Afwijkingen van het plan**
+- Alleen de tab Overzicht werkt; Kaarten, Uren, Bestanden en Logboek staan er grijs bij en komen later.
+- Geen chip Leads: die komt met het leadbord (fase 4).
+- De uitnodiging bevat geen inlogtoken. De knop opent het inlogscherm met het e-mailadres al ingevuld; de contactpersoon vraagt daar zelf een inloglink aan. Zo kan een doorgestuurde of oude uitnodiging niemand binnenlaten.
+- "Uren deze mnd" met contract is wat van het tegoed op is (niet apart gefactureerde tijd, zoals de timer het rekent). Zonder contract staan alle uren van deze maand er.
+- Contracten, websites en klantgegevens bewerken komt met K8 en T15 Instellingen. Tot dan in wp-admin of via een volgende ronde.
+
+**Getest:** 90 PHPUnit-tests (808 controles). Nieuw (`KlantenTest`): uitgelogd 401, klant 403, medewerker 403 op alle vijf endpoints; lijst met aantallen, contract, open kaarten en P1, tegoed met en zonder apart gefactureerde tijd; dossier met contract, wachtwoordlink, laatst ingelogd, jaaroverzicht; notities opslaan en te lang; nieuwe klant met validatie, domein opgeschoond, contracturen, hoofdcontact en uitnodigingsmail zonder token; teamadres en contact van een andere klant geweigerd; contact uitnodigen en opnieuw uitnodigen; login bewaart laatst ingelogd. Playwright op 1440 en iPhone 13: lijst, zoeken, geen resultaat, filter Inactief, Klant toevoegen met lege velden en daarna volledig, dossier, notities na herladen, teamadres geweigerd bij uitnodigen, tweede contact, Nieuw ticket met klant en website gekozen, N + K, onbekende klant; geen horizontale scroll, geen JS-fouten. K4 (klant dient ticket in), T2, T10, T11, T13 en de klantflow opnieuw gedraaid.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

@@ -10,8 +10,11 @@ $keuzes = array(
 	'project' => array( 'Project', 'Komt met het projectenbord', 'map', 'P', false ),
 	'lead'    => array( 'Lead', 'Komt met het leadbord', 'doel', 'L', false ),
 	'tijd'    => array( 'Tijd', 'Achteraf uren invoeren', 'clock', 'U', true ),
-	'klant'   => array( 'Klant', 'Komt met het klantbeheer', 'gebruikers', 'K', false ),
+	'klant'   => array( 'Klant', 'Nieuwe klant met uitnodiging', 'gebruikers', 'K', current_user_can( 'mrw_beheer' ) ),
 );
+if ( ! current_user_can( 'mrw_beheer' ) ) {
+	$keuzes['klant'][1] = 'Alleen voor beheerders';
+}
 ?>
 <div class="snelmenu" x-data x-show="$store.nieuw.menu" x-cloak @keydown.escape.window="$store.nieuw.sluitMenu()" @click.outside="if (!$event.target.closest('.teamacties__nieuw, .teamonder__plus')) $store.nieuw.sluitMenu()">
 	<ul class="snelmenu__lijst" role="menu" aria-label="Nieuw">
@@ -30,7 +33,7 @@ $keuzes = array(
 </div>
 <p class="sneltoets" x-data x-show="$store.nieuw.menu" x-cloak><strong>Sneltoets</strong> N opent dit menu overal · daarna één letter</p>
 
-<dialog class="t10 nieuwticket" x-data="mrwNieuwTicket" x-ref="dialog" @mrw-nieuw-ticket.window="open($event.detail)" @cancel.prevent="sluit()" aria-labelledby="nt-titel">
+<dialog class="t10 nieuwticket" x-data="mrwTeamTicket" x-ref="dialog" @mrw-nieuw-ticket.window="open($event.detail)" @cancel.prevent="sluit()" aria-labelledby="nt-titel">
 	<form class="t10__vorm" @submit.prevent="opslaan" novalidate>
 		<header class="t10__kop">
 			<h2 id="nt-titel" class="kop-h2">Nieuw ticket</h2>
@@ -105,3 +108,57 @@ $keuzes = array(
 		</footer>
 	</form>
 </dialog>
+
+<?php if ( current_user_can( 'mrw_beheer' ) ) : ?>
+<dialog class="t10 nieuwticket nieuweklant" x-data="mrwNieuweKlant" x-ref="dialog" @mrw-nieuwe-klant.window="open()" @cancel.prevent="sluit()" aria-labelledby="nk-titel">
+	<form class="t10__vorm" @submit.prevent="opslaan" novalidate>
+		<header class="t10__kop">
+			<h2 id="nk-titel" class="kop-h2">Nieuwe klant</h2>
+			<button type="button" class="paneel__sluit" @click="sluit()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+		</header>
+
+		<div class="veld">
+			<label class="veld__label" for="nk-naam">Bedrijfsnaam <span aria-hidden="true">*</span></label>
+			<input id="nk-naam" class="veld__invoer" x-ref="naam" x-model="form.naam" @input="delete velden.naam" maxlength="190" autocomplete="off" placeholder="Bijv. Bakkerij Jansen" :aria-invalid="velden.naam ? 'true' : 'false'">
+			<p class="veld__fout" x-show="velden.naam" x-text="velden.naam"></p>
+		</div>
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="nk-contact">Contactpersoon <span aria-hidden="true">*</span></label>
+				<input id="nk-contact" class="veld__invoer" x-model="form.contact" @input="delete velden.contact" autocomplete="off" placeholder="Voor- en achternaam" :aria-invalid="velden.contact ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.contact" x-text="velden.contact"></p>
+			</div>
+			<div class="veld">
+				<label class="veld__label" for="nk-email">E-mailadres <span aria-hidden="true">*</span></label>
+				<input id="nk-email" type="email" class="veld__invoer" x-model.trim="form.email" @input="delete velden.email" autocomplete="off" :aria-invalid="velden.email ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.email" x-text="velden.email"></p>
+			</div>
+		</div>
+		<div class="veld">
+			<label class="veld__label" for="nk-domein">Website</label>
+			<input id="nk-domein" class="veld__invoer" x-model.trim="form.domein" @input="delete velden.domein" autocomplete="off" placeholder="bakkerijjansen.nl" :aria-invalid="velden.domein ? 'true' : 'false'">
+			<p class="veld__fout" x-show="velden.domein" x-text="velden.domein"></p>
+		</div>
+		<div class="nieuwticket__rij">
+			<div class="veld">
+				<label class="veld__label" for="nk-contract">Onderhoudscontract</label>
+				<input id="nk-contract" class="veld__invoer" x-model="form.contract" list="nk-contracten" autocomplete="off" placeholder="Geen">
+				<datalist id="nk-contracten"><option value="Onderhoud Basis"></option><option value="Onderhoud Plus"></option></datalist>
+			</div>
+			<div class="veld" x-show="form.contract.trim()">
+				<label class="veld__label" for="nk-uren">Uren per maand</label>
+				<input id="nk-uren" class="veld__invoer veld__invoer--mono" x-model.trim="form.uren" @input="delete velden.uren" inputmode="decimal" placeholder="3:00" :aria-invalid="velden.uren ? 'true' : 'false'">
+				<p class="veld__fout" x-show="velden.uren" x-text="velden.uren"></p>
+			</div>
+		</div>
+		<label class="vinkje"><input type="checkbox" x-model="form.uitnodigen"> Stuur de contactpersoon meteen een uitnodiging</label>
+
+		<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+		<footer class="t10__voet">
+			<span class="tekst-s secundair t10__toetsen" x-text="form.uitnodigen ? 'De uitnodiging bevat geen wachtwoord' : 'Je kunt later nog uitnodigen'"></span>
+			<button type="button" class="knop knop--spook" @click="sluit()">Annuleren</button>
+			<button type="submit" class="knop knop--primair" :disabled="bezig"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?> Klant aanmaken</button>
+		</footer>
+	</form>
+</dialog>
+<?php endif; ?>

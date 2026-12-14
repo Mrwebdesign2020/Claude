@@ -29,6 +29,9 @@ $groepen   = array(
 		'klanten'    => array( 'Klanten', 'gebruikers', null ),
 	),
 );
+if ( ! $user->has_cap( 'mrw_beheer' ) ) {
+	unset( $groepen['Inzicht']['rapportage'], $groepen['Inzicht']['klanten'] ); // Alleen beheer (BOUWPLAN §5, 1F).
+}
 ?>
 <a class="sr-only sr-only--focus" href="#inhoud">Naar de inhoud</a>
 <aside class="teamzij" aria-label="Teammenu">
