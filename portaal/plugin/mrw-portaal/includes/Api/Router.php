@@ -27,6 +27,7 @@ final class Router {
 		InstellingenController::class,
 		BriefingController::class,
 		LeadController::class,
+		LabelController::class,
 	);
 
 	public static function registreer(): void {

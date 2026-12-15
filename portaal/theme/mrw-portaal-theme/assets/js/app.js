@@ -405,6 +405,54 @@
 			},
 		}));
 
+		/* T3 — labels op een kaart (alleen team) */
+		window.Alpine.data('mrwKaartLabels', (cfg) => ({
+			alle: cfg.alle, gekozen: cfg.gekozen, opgeslagen: cfg.gekozen, fout: '', volgnr: 0,
+			get gekozenLabels() { return this.alle.filter((l) => this.gekozen.includes(l.id)); },
+			async wissel(id) {
+				// Niet uitschakelen tijdens het opslaan (dan raakt de focus kwijt); alleen het laatste antwoord telt.
+				this.gekozen = this.gekozen.includes(id) ? this.gekozen.filter((x) => x !== id) : [...this.gekozen, id];
+				const nr = ++this.volgnr;
+				this.fout = '';
+				try {
+					const res = await api('kaarten/' + cfg.nummer + '/labels', { methode: 'PUT', data: { labels: this.gekozen } });
+					if (nr === this.volgnr) { this.gekozen = res.labels.map((l) => l.id); this.opgeslagen = this.gekozen; }
+				} catch (e) { if (nr === this.volgnr) { this.gekozen = this.opgeslagen; this.fout = e.bericht; } }
+			},
+		}));
+
+		/* T15 — labels beheren per bord */
+		window.Alpine.data('mrwLabels', (cfg) => ({
+			labels: cfg.labels, kleuren: cfg.kleuren, nieuw: { naam: '', kleur: 'teal' }, bezig: false, fout: '',
+			async voegToe() {
+				this.fout = '';
+				if (!this.nieuw.naam.trim()) { this.fout = 'Geef het label een naam.'; return; }
+				this.bezig = true;
+				try {
+					const l = await api('labels', { methode: 'POST', data: { bord: cfg.bord, naam: this.nieuw.naam, kleur: this.nieuw.kleur } });
+					this.labels = [...this.labels, l].sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
+					this.nieuw.naam = '';
+				} catch (e) { this.fout = (e.velden && (e.velden.naam || e.velden.kleur)) || e.bericht; }
+				this.bezig = false;
+			},
+			async wijzig(l, data, el) {
+				this.fout = '';
+				try {
+					const res = await api('labels/' + l.id, { methode: 'PATCH', data });
+					Object.assign(l, res);
+				} catch (e) {
+					this.fout = (e.velden && (e.velden.naam || e.velden.kleur)) || e.bericht;
+					if (el) el.value = data.naam !== undefined ? l.naam : l.kleur;
+				}
+			},
+			async verwijder(l) {
+				const vraag = l.aantal ? 'Label “' + l.naam + '” verwijderen? Het verdwijnt van ' + (l.aantal === 1 ? '1 kaart' : l.aantal + ' kaarten') + '.' : 'Label “' + l.naam + '” verwijderen?';
+				if (!window.confirm(vraag)) return;
+				this.fout = '';
+				try { await api('labels/' + l.id, { methode: 'DELETE' }); this.labels = this.labels.filter((x) => x.id !== l.id); } catch (e) { this.fout = e.bericht; }
+			},
+		}));
+
 		/* T8 — factureerbare uren van een klant in deze periode markeren als gefactureerd (alleen beheer) */
 		window.Alpine.data('mrwFactureer', (cfg) => ({
 			bezig: false, fout: '',

@@ -1009,7 +1009,7 @@ Alle vier fasen uit PLAN.md §18 zijn klaar. Dit zijn de laatste stukken uit de 
 | K8 Maandoverzicht | ✅ Nieuwe schakelaar bij Meldingen, standaard uit en alleen te zien voor klanten die hun uren mogen zien en een contract met uren hebben. Op de 1e van de maand vanaf 08:00 (de uurlijkse taak) krijgt wie het aanzet: gebruikt tegen tegoed met balk, wat er over is of erboven zit, apart gefactureerde tijd, de vijf tickets met de meeste tijd en het aantal opgeloste tickets. Eén keer per maand, ook als de taak vaker draait | `Services/Maandoverzicht.php`, `templates/emails/maandoverzicht.php`, `Gegevens::MELDINGEN` |
 
 **Afwijkingen van het plan**
-- Op labels wordt nog niet gefilterd: de tabel bestaat, maar er is nog geen scherm om labels op een kaart te zetten.
+- Op labels werd nog niet gefilterd. Dat kwam in 0.18.0.
 - Verversen herlaadt de pagina in plaats van alleen de gewijzigde kaarten op te halen. Voor 2–5 mensen is dat eenvoudiger en net zo snel.
 - Markeren als gefactureerd gaat per klant per periode (maand of jaar), niet per losse regel.
 - Het maandoverzicht gebruikt het contract dat nu loopt.
@@ -1028,6 +1028,38 @@ Playwright t17:
 - T8 markeren en ongedaan maken, de CSV;
 - mobiel 390 breed;
 - K8 schakelaar aan en uit.
+
+Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
+
+### Labels op kaarten (versie 0.18.0)
+
+**Live gecontroleerd:** 0.17.0 staat op portaal.mrwebdesign.nl. Plugin en thema zijn 0.17.0, `Services/Maandoverzicht.php` is er en de route `/borden/support/stempel` bestaat. De CSS is dezelfde als lokaal.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Labels beheren (T15) | ✅ Instellingen → Borden & kolommen, onder de kolommen van het gekozen bord: naam, kleur (Grijs, Petrol, Groen, Oker, Roest, Lime), aantal kaarten en verwijderen. Een naam wijzigen of een andere kleur kiezen slaat meteen op. Twee labels met dezelfde naam op één bord kan niet | `Services/Labels.php`, `GET`/`POST /labels`, `PATCH`/`DELETE /labels/{id}`, `partials/teaminstellingen.php` |
+| Labels op een kaart (T3) | ✅ Nieuwe rij "Labels" in het kaartpaneel: chips plus een lijst met vinkjes. Elke klik slaat meteen op, alleen het laatste antwoord telt. In het logboek staat "zette de labels op …". Heeft het bord nog geen labels, dan staat er voor beheer een link "Labels aanmaken" | `PUT /kaarten/{nummer}/labels`, `templates/team-kaart.php`, `mrwKaartLabels` |
+| Op het bord | ✅ Labels staan onder de titel van de kaart | `partials/teambord.php` |
+| Filteren | ✅ Onder "Filters" is er een keuzelijst "Label" (alleen als het bord labels heeft). Een actief label wordt een chip "Label: naam" en het staat in de URL (`?label=`). Het telt mee in het stempel, dus collega's zien een wijziging binnen 30 s | `Bord::verfijning()`, `GET /kaarten?label=` |
+
+**Afwijkingen van het plan**
+- Labels horen bij één bord, dus elk bord heeft zijn eigen set. Een bord heeft maximaal 20 labels.
+- Alleen beheer maakt labels aan of verwijdert ze. Iedereen die kaarten mag bewerken zet ze op een kaart.
+- De klant ziet nooit labels, ook niet in het klantportaal of in mails.
+- De lijstweergave (T9 Mijn werk) toont geen labels.
+
+**Getest:** PHPUnit 141 tests (1391 controles). Nieuw (`LabelsTest`):
+- beheer: alleen mrw_beheer, naam leeg of dubbel geeft een fout, een ongeldige kleur geeft een fout;
+- op een kaart: alleen labels van dat bord, logboek, het stempel verandert, filteren via REST, bij verwijderen gaat het label ook van de kaart;
+- de klant krijgt geen labels te zien.
+
+Playwright t18:
+- beheer: lege naam, dubbele naam, opslaan na herladen;
+- op de kaart zetten, het logboek, het bord;
+- Escape sluit alleen de keuzelijst en niet de kaart;
+- het filter met chip;
+- mobiel 390 breed op instellingen, kaart en bord;
+- opruimen geeft 204.
 
 Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
 

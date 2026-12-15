@@ -166,13 +166,36 @@ get_template_part( 'partials/kop' );
 					</dd>
 				</div>
 			<?php endif; ?>
+			<div class="paneel__labels" x-data="mrwKaartLabels(<?php echo esc_attr( wp_json_encode( array( 'nummer' => $k['nummer'], 'gekozen' => array_column( $k['labels'], 'id' ), 'alle' => $k['alle_labels'] ) ) ); ?>)">
+				<dt><?php echo mrw_icoon( 'filter' ); // phpcs:ignore ?> Labels</dt>
+				<dd>
+					<template x-for="l in gekozenLabels" :key="l.id"><span class="labelchip" :class="'labelchip--' + l.kleur" x-text="l.naam"></span></template>
+					<span class="secundair tekst-s" x-show="!gekozen.length && alle.length">Geen</span>
+					<?php if ( $k['alle_labels'] ) : ?>
+						<details class="teamkeuze labelkeuze" @click.outside="$el.open = false" @keydown.escape.stop="$el.open = false; $el.querySelector('summary').focus()">
+							<summary title="Labels kiezen"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?><span class="sr-only">Labels kiezen</span></summary>
+							<fieldset class="teamkeuze__lijst">
+								<legend class="tekst-s secundair">Labels</legend>
+								<template x-for="l in alle" :key="l.id">
+									<label><input type="checkbox" :value="l.id" :checked="gekozen.includes(l.id)" @change="wissel(l.id)"> <span class="labelchip" :class="'labelchip--' + l.kleur" x-text="l.naam"></span></label>
+								</template>
+							</fieldset>
+						</details>
+					<?php elseif ( current_user_can( 'mrw_beheer' ) ) : ?>
+						<a class="tekst-s" href="<?php echo esc_url( add_query_arg( 'bord', $k['bord'], home_url( '/team/instellingen/borden' ) ) . '#labels' ); ?>">Labels aanmaken</a>
+					<?php else : ?>
+						<span class="secundair tekst-s">Nog geen labels voor dit bord</span>
+					<?php endif; ?>
+					<span class="veld__fout" role="alert" x-show="fout" x-text="fout" x-cloak></span>
+				</dd>
+			</div>
 			<div class="paneel__wie">
 				<dt class="sr-only">Werkt eraan</dt>
 				<dd>
 					<?php foreach ( $k['toegewezen'] as $w ) : ?>
 						<span class="avatar avatar--team" title="<?php echo esc_attr( $w['naam'] ); ?>"><?php echo esc_html( $w['initialen'] ); ?></span>
 					<?php endforeach; ?>
-					<details class="teamkeuze" @click.outside="$el.open = false">
+					<details class="teamkeuze" @click.outside="$el.open = false" @keydown.escape.stop="$el.open = false; $el.querySelector('summary').focus()">
 						<summary title="Wie werkt eraan?"><?php echo mrw_icoon( 'plus' ); // phpcs:ignore ?><span class="sr-only">Wie werkt eraan?</span></summary>
 						<fieldset class="teamkeuze__lijst">
 							<legend class="tekst-s secundair">Wie werkt eraan?</legend>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Mr. Webdesign Portaal
  * Description: Klantportaal, supporttickets, borden en tijdregistratie voor Mr. Webdesign.
- * Version:     0.17.0
+ * Version:     0.18.0
  * Requires PHP: 8.2
  * Requires at least: 6.7
  * Author:      Mr. Webdesign
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MRW_PORTAAL_VERSIE', '0.17.0' );
+define( 'MRW_PORTAAL_VERSIE', '0.18.0' );
 define( 'MRW_PORTAAL_DB_VERSIE', 3 );
 define( 'MRW_PORTAAL_PAD', __DIR__ );
 define( 'MRW_PORTAAL_BESTAND', __FILE__ );

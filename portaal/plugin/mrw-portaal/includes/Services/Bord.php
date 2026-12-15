@@ -25,7 +25,7 @@ final class Bord {
 	);
 
 	/** "Meer filters" (T2/T4/T5): bovenop de chips, in de URL zodat een gefilterd bord deelbaar is. */
-	public const VERFIJN = array( 'klant', 'wie', 'prio', 'termijn' );
+	public const VERFIJN = array( 'klant', 'wie', 'prio', 'termijn', 'label' );
 
 	public const TERMIJNEN = array( 'te_laat' => 'Te laat', 'week' => 'Deze week', 'geen' => 'Zonder deadline' );
 
@@ -48,6 +48,10 @@ final class Bord {
 		$prio = strtoupper( sanitize_key( (string) ( $q['prio'] ?? '' ) ) );
 		if ( isset( self::PRIO[ $prio ] ) ) {
 			$uit['prio'] = $prio;
+		}
+		$label = absint( $q['label'] ?? 0 );
+		if ( $label ) {
+			$uit['label'] = (string) $label;
 		}
 		$termijn = sanitize_key( (string) ( $q['termijn'] ?? '' ) );
 		if ( isset( self::TERMIJNEN[ $termijn ] ) ) {
@@ -114,6 +118,7 @@ final class Bord {
 		);
 		// phpcs:enable
 		$toegewezen = self::toegewezen( array_map( static fn( $r ) => (int) $r->id, $rijen ) );
+		$labels     = Labels::van_kaarten( array_map( static fn( $r ) => (int) $r->id, $rijen ) );
 
 		$eind_ids = array_map( static fn( $c ) => (int) $c->id, array_filter( $kolommen, static fn( $c ) => (int) $c->is_eindstatus ) );
 		$open     = array_values( array_filter( $rijen, static fn( $r ) => ! in_array( (int) $r->kolom_id, $eind_ids, true ) && ! $r->gesloten_op ) );
@@ -149,7 +154,10 @@ final class Bord {
 		);
 		$test      = array_intersect_key( $test, self::FILTERS_PER[ $bord ] ?? self::FILTERS_PER['support'] );
 		$vandaag   = wp_date( 'Y-m-d' );
-		$past      = static function ( $r ) use ( $verfijn, $toegewezen, $vandaag, $week_eind ): bool {
+		$past      = static function ( $r ) use ( $verfijn, $toegewezen, $labels, $vandaag, $week_eind ): bool {
+			if ( isset( $verfijn['label'] ) && ! in_array( (int) $verfijn['label'], array_column( $labels[ (int) $r->id ] ?? array(), 'id' ), true ) ) {
+				return false;
+			}
 			if ( isset( $verfijn['klant'] ) && (int) $r->klant_id !== (int) $verfijn['klant'] ) {
 				return false;
 			}
@@ -181,7 +189,7 @@ final class Bord {
 		foreach ( $kolommen as $c ) {
 			$statussen[ (int) $c->id ] = array( 'sleutel' => $c->sleutel, 'naam' => $c->naam );
 		}
-		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null ) + ( $extra[ (int) $r->id ] ?? array() );
+		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null ) + array( 'labels' => $labels[ (int) $r->id ] ?? array() ) + ( $extra[ (int) $r->id ] ?? array() );
 
 		$kol_uit = array();
 		foreach ( $kolommen as $c ) {
@@ -212,7 +220,7 @@ final class Bord {
 			'bord'      => array( 'sleutel' => $b->sleutel, 'naam' => $b->naam, 'titel' => self::TITELS[ $b->sleutel ] ?? $b->naam ),
 			'filter'    => $filter,
 			'verfijn'   => $verfijn,
-			'keuzes'    => self::keuzes( $rijen, 'support' === $b->sleutel ),
+			'keuzes'    => self::keuzes( $rijen, 'support' === $b->sleutel ) + array( 'labels' => Labels::voor_bord( $b->sleutel ) ),
 			'aantallen' => $aantallen,
 			'samenvatting' => $samen,
 			'filters'   => self::FILTERS_PER[ $b->sleutel ] ?? self::FILTERS_PER['support'],
@@ -272,6 +280,13 @@ final class Bord {
 				return 'Teamlid';
 			case 'prio':
 				return $waarde . ' · ' . ( self::PRIO[ $waarde ] ?? '' );
+			case 'label':
+				foreach ( $k['labels'] ?? array() as $l ) {
+					if ( (string) $l['id'] === $waarde ) {
+						return 'Label: ' . $l['naam'];
+					}
+				}
+				return 'Label';
 			default:
 				return self::TERMIJNEN[ $waarde ] ?? $waarde;
 		}

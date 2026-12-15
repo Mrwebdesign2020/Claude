@@ -68,6 +68,8 @@ final class Instellingen {
 			'borden'   => self::BORDEN,
 			'mail'     => 'support' === $bord, // Klantmail bestaat alleen voor tickets.
 			'kolommen' => self::kolommen( $bord ),
+			'labels_bord' => Labels::voor_bord( $bord ),
+			'kleuren'  => Labels::KLEUREN,
 		);
 	}
 

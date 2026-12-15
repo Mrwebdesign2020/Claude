@@ -72,6 +72,16 @@ $keuzes  = $b['keuzes'] ?? array();
 					</select>
 				</label>
 				<?php endif; ?>
+				<?php if ( ! empty( $keuzes['labels'] ) ) : ?>
+				<label class="veld"><span class="veld__label">Label</span>
+					<select name="label" class="veld__invoer" id="mf-label">
+						<option value="">Alle labels</option>
+						<?php foreach ( $keuzes['labels'] as $lb ) : ?>
+							<option value="<?php echo (int) $lb['id']; ?>" <?php selected( (string) $lb['id'], $verfijn['label'] ?? '' ); ?>><?php echo esc_html( $lb['naam'] ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+				<?php endif; ?>
 				<label class="veld"><span class="veld__label"><?php echo $is_l ? 'Opvolgen op' : 'Deadline'; ?></span>
 					<select name="termijn" class="veld__invoer" id="mf-termijn">
 						<option value="">Alle</option>
@@ -144,6 +154,11 @@ $keuzes  = $b['keuzes'] ?? array();
 									<?php endif; ?>
 								</div>
 								<a class="bordkaart__titel" href="<?php echo esc_url( $met_filter( $c['url'] ) ); ?>"><?php echo esc_html( $c['titel'] ); ?></a>
+								<?php if ( ! empty( $c['labels'] ) ) : ?>
+									<ul class="bordkaart__labels" role="list" aria-label="Labels">
+										<?php foreach ( $c['labels'] as $lb ) : ?><li class="labelchip labelchip--<?php echo esc_attr( $lb['kleur'] ); ?>"><?php echo esc_html( $lb['naam'] ); ?></li><?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
 								<?php if ( $is_l ) : ?>
 									<?php $l = $c['lead']; ?>
 									<?php if ( $l['website'] ) : ?>

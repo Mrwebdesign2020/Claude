@@ -112,6 +112,33 @@ $rollen = Instellingen::ROLLEN;
 				<p class="instellingen__noot" x-show="mail"><?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <span>Automatisch: reageert de klant op een kaart in “Wacht op klant”, dan gaat die terug naar “Ingepland”. Staat “Mail klant” aan, dan krijgt de klant een mail als een ticket naar die kolom gaat.</span></p>
 			</div>
 
+			<div class="labelbeheer" id="labels" x-data="mrwLabels(<?php echo esc_attr( wp_json_encode( array( 'bord' => $data['bord'], 'labels' => $data['labels_bord'], 'kleuren' => $data['kleuren'] ) ) ); ?>)">
+				<h3 class="kop-h3">Labels</h3>
+				<p class="instellingen__uitleg">Labels zet je op kaarten om ze te groeperen, bijvoorbeeld “WooCommerce” of “Wacht op hosting”. Alleen het team ziet ze. Op het bord kun je erop filteren.</p>
+				<ul class="labellijst" role="list">
+					<template x-for="l in labels" :key="l.id">
+						<li class="labellijst__rij" :data-label="l.id">
+							<span class="labelchip" :class="'labelchip--' + l.kleur" x-text="l.naam"></span>
+							<input class="kolomrij__invoer" :value="l.naam" maxlength="30" :aria-label="'Naam van label ' + l.naam" @change="wijzig(l, { naam: $event.target.value }, $event.target)" @keydown.enter.prevent="$event.target.blur()">
+							<select class="veld__invoer labellijst__kleur" :aria-label="'Kleur van label ' + l.naam" @change="wijzig(l, { kleur: $event.target.value }, $event.target)">
+								<template x-for="(naam, sleutel) in kleuren" :key="sleutel"><option :value="sleutel" :selected="sleutel === l.kleur" x-text="naam"></option></template>
+							</select>
+							<span class="tekst-s secundair labellijst__aantal" x-text="l.aantal === 1 ? '1 kaart' : l.aantal + ' kaarten'"></span>
+							<button type="button" class="knop knop--spook menu__gevaar" @click="verwijder(l)" :aria-label="'Label ' + l.naam + ' verwijderen'">Verwijderen</button>
+						</li>
+					</template>
+				</ul>
+				<p class="lijst__leeg" x-show="!labels.length">Nog geen labels voor dit bord.</p>
+				<form class="labelbeheer__nieuw" @submit.prevent="voegToe()">
+					<input class="veld__invoer" id="label-nieuw" x-model="nieuw.naam" maxlength="30" placeholder="Nieuw label, bijv. WooCommerce" aria-label="Naam van het nieuwe label">
+					<select class="veld__invoer labellijst__kleur" x-model="nieuw.kleur" aria-label="Kleur van het nieuwe label">
+						<template x-for="(naam, sleutel) in kleuren" :key="sleutel"><option :value="sleutel" x-text="naam"></option></template>
+					</select>
+					<button type="submit" class="knop knop--donker" :disabled="bezig">Label toevoegen</button>
+				</form>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+			</div>
+
 		<?php elseif ( 'contracten' === $tab ) : ?>
 			<div x-data="mrwContracten(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)">
 				<h2 id="i-titel" class="kop-h2">Contracten &amp; uren</h2>

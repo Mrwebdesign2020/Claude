@@ -1656,3 +1656,25 @@ a.dossier__tab:hover { color: var(--teal-800); }
 .staaf__gefactureerd { display: inline-flex; align-items: center; gap: 4px; color: var(--teal-500); font-weight: 600; }
 .staaf__gefactureerd .icoon { width: 14px; height: 14px; }
 .staaf__terug { color: var(--tekst-secundair); }
+
+/* 0.18.0 — Labels (T2/T3/T15) */
+.labelchip { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: var(--r-rond); font: 600 12px/1.2 var(--font-tekst); white-space: nowrap; background: var(--creme-200); color: var(--tekst-primair); }
+.labelchip--teal { background: #DCEBE8; color: var(--teal-800); }
+.labelchip--succes { background: var(--succes-zacht); color: var(--succes); }
+.labelchip--amber { background: var(--amber-zacht); color: var(--p2-tekst); }
+.labelchip--roest { background: var(--roest-zacht); color: var(--roest-donker); }
+.labelchip--lime { background: var(--lime); color: var(--teal-800); }
+.bordkaart__labels { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; }
+.paneel__labels dd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.labelkeuze .teamkeuze__lijst { left: 0; right: auto; }
+.labelbeheer { margin-top: 32px; padding-top: 24px; border-top: var(--rand); display: grid; gap: 12px; }
+.labellijst { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.labellijst__rij { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr) 120px 80px auto; gap: 12px; align-items: center; padding: 8px 12px; border: var(--rand); border-radius: var(--r-m); background: var(--wit); }
+.labellijst__kleur { min-height: 40px; }
+.labellijst__aantal { text-align: right; }
+.labelbeheer__nieuw { display: grid; grid-template-columns: minmax(0, 1fr) 140px auto; gap: 8px; }
+@media (max-width: 720px) {
+	.labellijst__rij { grid-template-columns: 1fr auto; }
+	.labellijst__rij > .labelchip, .labellijst__aantal { display: none; }
+	.labelbeheer__nieuw { grid-template-columns: 1fr; }
+}

@@ -21,6 +21,7 @@ final class TeamKaart {
 	/** Wat het logboek in gewone taal toont. */
 	private const ACTIES = array(
 		'aangemaakt'           => 'heeft het ticket ingediend',
+		'labels_gewijzigd'     => 'zette de labels op %s',
 		'status_gewijzigd'     => 'zette de status op %s',
 		'bericht_klant'        => 'reageerde',
 		'bericht_naar_klant'   => 'stuurde een bericht naar de klant',
@@ -94,6 +95,8 @@ final class TeamKaart {
 				return $t && (int) $t->kaart_id === (int) $kaart->id ? Timer::weergave( $t ) : null;
 			} )(),
 			'open'       => ! $kaart->gesloten_op,
+			'labels'     => Labels::van_kaarten( array( (int) $kaart->id ) )[ (int) $kaart->id ] ?? array(),
+			'alle_labels' => Labels::voor_bord( array( 'ticket' => 'support', 'project' => 'projecten', 'lead' => 'leads' )[ $kaart->type ] ),
 			'type'       => $kaart->type,
 			'bord'       => array( 'ticket' => 'support', 'project' => 'projecten', 'lead' => 'leads' )[ $kaart->type ],
 			'project'    => 'project' === $kaart->type ? array(
@@ -208,6 +211,7 @@ final class TeamKaart {
 				'budget_gewijzigd'     => null === ( $data['naar'] ?? null ) ? 'geen' : str_replace( '.', ',', (string) $data['naar'] ) . ' u',
 				'omgezet'              => (string) ( $data['project'] ?? '' ),
 				'volgende_stap'        => (string) ( $data['naar'] ?? '' ),
+				'labels_gewijzigd'     => $data['labels'] ?? array() ? implode( ', ', (array) $data['labels'] ) : 'geen',
 				default                => '',
 			};
 			$u     = $r->user_id ? get_userdata( (int) $r->user_id ) : null;

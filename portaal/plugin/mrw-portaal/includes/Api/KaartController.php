@@ -32,6 +32,7 @@ final class KaartController extends Controller {
 				'wie'     => array( 'type' => 'string', 'default' => '' ),
 				'prio'    => array( 'type' => 'string', 'default' => '' ),
 				'termijn' => array( 'type' => 'string', 'default' => '' ),
+				'label'   => array( 'type' => 'integer', 'default' => 0 ),
 			)
 		);
 		$this->route(
