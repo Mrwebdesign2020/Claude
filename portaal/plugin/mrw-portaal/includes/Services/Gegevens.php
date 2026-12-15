@@ -21,6 +21,8 @@ final class Gegevens {
 		'ontvangen' => array( 'Ticket ontvangen', 'Bevestiging met je ticketnummer' ),
 		'reactie'   => array( 'Reactie van ons', 'Direct als we iets vragen of melden' ),
 		'status'    => array( 'Status gewijzigd', 'Als we op je antwoord wachten of iets hebben opgelost' ),
+		// Standaard uit; alleen te zien als de klant zijn uren mag zien en een contract met uren heeft.
+		'maand'     => array( 'Maandoverzicht', 'Je verbruikte uren op de 1e van de maand', false ),
 	);
 
 	/** Zoveel collega's mag een hoofdcontact per dag uitnodigen. */
@@ -48,7 +50,10 @@ final class Gegevens {
 	/** Wil deze gebruiker deze soort mail? Standaard ja. */
 	public static function wil( int $user_id, string $soort ): bool {
 		$voorkeur = get_user_meta( $user_id, 'mrw_meldingen', true );
-		return ! is_array( $voorkeur ) || ! array_key_exists( $soort, $voorkeur ) || (bool) $voorkeur[ $soort ];
+		if ( is_array( $voorkeur ) && array_key_exists( $soort, $voorkeur ) ) {
+			return (bool) $voorkeur[ $soort ];
+		}
+		return self::MELDINGEN[ $soort ][2] ?? true;
 	}
 
 	/** @return array<string,mixed>|null */
@@ -83,6 +88,9 @@ final class Gegevens {
 
 		$meldingen = array();
 		foreach ( self::MELDINGEN as $sleutel => $m ) {
+			if ( 'maand' === $sleutel && ! Maandoverzicht::kan( $klant ) ) {
+				continue;
+			}
 			$meldingen[] = array( 'sleutel' => $sleutel, 'naam' => $m[0], 'uitleg' => $m[1], 'aan' => self::wil( $user->ID, $sleutel ) );
 		}
 

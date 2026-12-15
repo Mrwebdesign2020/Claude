@@ -993,6 +993,44 @@ De laatste punten uit §8 voor fase 4:
 
 Getest: PHPUnit 133 tests OK; Playwright t5b (slepen → venster open → omgezet, lead blijft in Gewonnen, chip en briefingregels) en alle eerdere regressies, met alleen de verwachte 4xx.
 
+### Live-controle — 15 december 2026 (versie 0.16.1)
+
+Plugin en thema 0.16.1 actief, database op versie 3, alle 18 tabellen aanwezig, het leadbord heeft zijn vijf kolommen (Nieuw binnen, Contact gelegd, Offerte verstuurd, Gewonnen, Verloren). De CSS die geserveerd wordt is precies de gebouwde versie. Nog geen leads live: de koppeling op de hoofdsite moet nog.
+
+### Afronding schermontwerp (versie 0.17.0)
+
+Alle vier fasen uit PLAN.md §18 zijn klaar. Dit zijn de laatste stukken uit de schermontwerpen in §8 die nog grijs of "later" stonden.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Meer filters (T2/T4/T5) | ✅ Knop "Filters" naast de chips: klant (alleen klanten met kaarten op dit bord), toegewezen aan (teamlid of "Niet toegewezen"), prioriteit (alleen supportbord) en deadline (Te laat, Deze week, Zonder deadline; bij leads heet dat "Opvolgen op"). Staat in de URL, dus een gefilterd bord is deelbaar. De chips tellen mee, een kaart openen en sluiten houdt de filters vast, elke actieve filter is een chip met een kruisje | `Bord::verfijning()`, `Bord::voor()`, `partials/teambord.php`, `GET /kaarten?klant=&wie=&prio=&termijn=` |
+| Bord ververst | ✅ Elke 30 seconden vraagt het bord een stempel op (`GET /borden/{bord}/stempel`). Is er iets veranderd door een collega, dan herlaadt het bord vanzelf. Ben je bezig (aan het slepen, een venster open, in een veld aan het typen), dan verschijnt "Er is iets veranderd op het bord · Vernieuwen". Je eigen wijzigingen geven geen herlaad. Op een geopende kaart wordt niet gevraagd. Een tabblad op de achtergrond vraagt niets, en kijkt meteen bij terugkomen | `Bord::stempel()`, `mrwBord.volg()` |
+| Gefactureerd (T8) | ✅ Beheer ziet bij "Per klant" per klant "Markeer 2:15 als gefactureerd" (de factureerbare uren die nog open staan in die periode). Daarna "✓ Gefactureerd" met "Ongedaan maken". Gemarkeerde regels zitten op slot voor medewerkers (bestond al in T7). De CSV heeft een kolom "Nog te factureren (uur)" | `Rapportage::markeer()`, `POST`/`DELETE /rapportage/gefactureerd` |
+| K8 Maandoverzicht | ✅ Nieuwe schakelaar bij Meldingen, standaard uit en alleen te zien voor klanten die hun uren mogen zien en een contract met uren hebben. Op de 1e van de maand vanaf 08:00 (de uurlijkse taak) krijgt wie het aanzet: gebruikt tegen tegoed met balk, wat er over is of erboven zit, apart gefactureerde tijd, de vijf tickets met de meeste tijd en het aantal opgeloste tickets. Eén keer per maand, ook als de taak vaker draait | `Services/Maandoverzicht.php`, `templates/emails/maandoverzicht.php`, `Gegevens::MELDINGEN` |
+
+**Afwijkingen van het plan**
+- Op labels wordt nog niet gefilterd: de tabel bestaat, maar er is nog geen scherm om labels op een kaart te zetten.
+- Verversen herlaadt de pagina in plaats van alleen de gewijzigde kaarten op te halen. Voor 2–5 mensen is dat eenvoudiger en net zo snel.
+- Markeren als gefactureerd gaat per klant per periode (maand of jaar), niet per losse regel.
+- Het maandoverzicht gebruikt het contract dat nu loopt.
+
+**Getest:** PHPUnit 138 tests (1345 controles). Nieuw (`AfrondingTest`):
+- verfijning opschonen;
+- elke filter apart en gecombineerd met een chip, ook via REST;
+- het stempel verandert bij een wijziging, uitgelogd 401, klant 403;
+- gefactureerd markeren: alleen beheer, alleen factureerbare tijd van die klant in die periode, twee keer markeren doet niets, op slot voor de medewerker, ongedaan maken, CSV-kolom;
+- maandoverzicht: standaard uit, niet zichtbaar zonder uren, de juiste cijfers, alleen op de 1e vanaf 08:00 en één keer per maand.
+
+Playwright t17:
+- filters, URL, chips, kaart openen en sluiten, wissen;
+- een collega verplaatst een kaart, waarna het bord na 30 s ververst;
+- met focus in een veld verschijnt de melding, je eigen wijziging geeft geen herlaad;
+- T8 markeren en ongedaan maken, de CSV;
+- mobiel 390 breed;
+- K8 schakelaar aan en uit.
+
+Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

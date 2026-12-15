@@ -28,7 +28,17 @@ final class KaartController extends Controller {
 			array(
 				'bord'   => array( 'type' => 'string', 'enum' => array( 'support', 'projecten', 'leads' ), 'default' => 'support' ),
 				'filter' => array( 'type' => 'string', 'enum' => Bord::alle_filters(), 'default' => 'alles' ),
+				'klant'   => array( 'type' => 'integer', 'default' => 0 ),
+				'wie'     => array( 'type' => 'string', 'default' => '' ),
+				'prio'    => array( 'type' => 'string', 'default' => '' ),
+				'termijn' => array( 'type' => 'string', 'default' => '' ),
 			)
+		);
+		$this->route(
+			'/borden/(?P<bord>support|projecten|leads)/stempel',
+			'GET',
+			array( $this, 'stempel' ),
+			array( $this, 'team' )
 		);
 		$this->route(
 			'/kaarten',
@@ -123,8 +133,15 @@ final class KaartController extends Controller {
 	}
 
 	public function bord( \WP_REST_Request $request ) {
-		$data = Bord::voor( wp_get_current_user(), (string) $request['bord'], (string) $request['filter'] );
+		$data = Bord::voor( wp_get_current_user(), (string) $request['bord'], (string) $request['filter'], Bord::verfijning( $request->get_params() ) );
 		return $data ? new \WP_REST_Response( $data, 200 ) : $this->verboden();
+	}
+
+	/** Verandert zodra er iets op het bord gebeurt; het bord ververst dan (elke 30 s gevraagd). */
+	public function stempel( \WP_REST_Request $request ) {
+		$res = new \WP_REST_Response( array( 'stempel' => Bord::stempel( (string) $request['bord'] ) ), 200 );
+		$res->header( 'Cache-Control', 'no-store' );
+		return $res;
 	}
 
 	/** T11 — nieuw ticket door het team. */

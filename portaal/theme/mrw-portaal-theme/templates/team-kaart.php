@@ -25,9 +25,9 @@ if ( ! $k ) {
 	include get_404_template();
 	return;
 }
-$bord    = Bord::voor( $user, $k['bord'], $filter );
+$bord    = Bord::voor( $user, $k['bord'], $filter, Bord::verfijning( wp_unslash( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen weergavefilters.
 $basis   = home_url( '/team/' . $k['bord'] );
-$sluiten = 'alles' === $bord['filter'] ? $basis : add_query_arg( 'filter', $bord['filter'], $basis );
+$sluiten = add_query_arg( $bord['verfijn'], 'alles' === $bord['filter'] ? $basis : add_query_arg( 'filter', $bord['filter'], $basis ) );
 $is_t    = 'ticket' === $k['type'];
 $p       = $k['project'];
 $ld      = $k['lead'];

@@ -108,12 +108,6 @@ get_template_part( 'partials/klantkop', null, array( 'actief' => 'gegevens', 'ti
 							</label>
 						</li>
 					</template>
-					<li>
-						<label class="melding-regel melding-regel--later">
-							<span><strong>Maandoverzicht</strong><span class="tekst-s secundair">Komt later: je verbruikte uren op de 1e van de maand</span></span>
-							<input type="checkbox" class="schakelaar" disabled>
-						</label>
-					</li>
 				</ul>
 				<p class="tekst-s secundair">De mail met je inloglink krijg je altijd.</p>
 			</section>

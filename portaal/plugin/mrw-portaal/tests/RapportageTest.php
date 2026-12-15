@@ -65,8 +65,8 @@ final class RapportageTest extends TestCase {
 		$csv    = Rapportage::csv( $beheer, array( 'periode' => '2031-03' ) );
 		$regels = array_map( static fn( $r ) => str_getcsv( $r, ';' ), array_filter( explode( "\r\n", substr( $csv, 3 ) ) ) );
 		$this->assertSame( 'Klant', $regels[0][0] );
-		$this->assertSame( array( 'Bakkerij A', '2031-03', '0,25', '1,75', '2,00', 'Onderhoud Basis', '1,50', '0,25' ), $regels[1] );
-		$this->assertSame( array( 'Zeilschool B', '2031-03', '0,75', '0,00', '0,75', '', '', '' ), $regels[2] );
+		$this->assertSame( array( 'Bakkerij A', '2031-03', '0,25', '1,75', '2,00', 'Onderhoud Basis', '1,50', '0,25', '0,25' ), $regels[1] );
+		$this->assertSame( array( 'Zeilschool B', '2031-03', '0,75', '0,00', '0,75', '', '', '', '0,75' ), $regels[2] );
 		$this->assertSame( 'Intern', $regels[3][0] );
 	}
 

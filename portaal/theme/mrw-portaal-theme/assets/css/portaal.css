@@ -1637,3 +1637,22 @@ a.dossier__tab:hover { color: var(--teal-800); }
 .paneel__feiten--lead .paneel__leadveld.paneel__uren { flex: 0 0 80px; }
 .paneel__feiten--lead .paneel__keuze { flex: 1; min-width: 0; }
 .paneel__feiten--lead > .paneel__wie { grid-column: 1 / -1; }
+
+/* 0.17.0 — Meer filters (T2/T4/T5), bord ververst, gefactureerd (T8), maandoverzicht (K8) */
+.meerfilters { position: relative; }
+.meerfilters__knop { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.meerfilters__knop .chip__aantal { color: inherit; }
+.meerfilters__paneel { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: min(320px, calc(100vw - 32px)); display: grid; gap: 12px; padding: 16px; border: var(--rand); border-radius: var(--r-m, 12px); background: var(--wit); box-shadow: 0 12px 32px rgba(13, 59, 59, .14); }
+.meerfilters__paneel .veld { display: grid; gap: 6px; }
+.meerfilters__knoppen { display: flex; justify-content: flex-end; gap: 8px; }
+.verfijnd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip--wis { background: var(--creme-200); border-color: var(--creme-200); }
+.chip--wis .icoon { width: 14px; height: 14px; }
+.bordmelding--info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--creme-200); color: var(--teal-800); font-weight: 500; }
+.bordmelding--info .knop { min-height: 32px; text-decoration: underline; }
+.staaf__factuur { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: -6px; font-size: 13px; }
+.staaf__factuur .knop { min-height: 32px; font-size: 13px; }
+.staaf__markeer { color: var(--roest-donker); }
+.staaf__gefactureerd { display: inline-flex; align-items: center; gap: 4px; color: var(--teal-500); font-weight: 600; }
+.staaf__gefactureerd .icoon { width: 14px; height: 14px; }
+.staaf__terug { color: var(--tekst-secundair); }

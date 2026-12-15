@@ -34,6 +34,7 @@ final class Router {
 		add_filter( 'rest_request_after_callbacks', array( self::class, 'foutformaat' ), 10, 3 );
 		add_action( 'mrw_portaal_opruimen', array( BijlageController::class, 'ruim_concepten_op' ) );
 		add_action( 'mrw_portaal_opruimen', array( \MrwPortaal\Services\Timer::class, 'controleer_lange' ) );
+		add_action( 'mrw_portaal_opruimen', array( \MrwPortaal\Services\Maandoverzicht::class, 'controleer' ) );
 	}
 
 	public static function routes(): void {

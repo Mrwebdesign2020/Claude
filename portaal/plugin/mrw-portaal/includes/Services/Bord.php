@@ -24,6 +24,38 @@ final class Bord {
 		'leads'     => array( 'alles' => 'Alles', 'mijn' => 'Mijn leads', 'nieuw' => 'Nieuw binnen', 'stil' => 'Opvolgen', 'scan' => 'Bron: gratis scan' ),
 	);
 
+	/** "Meer filters" (T2/T4/T5): bovenop de chips, in de URL zodat een gefilterd bord deelbaar is. */
+	public const VERFIJN = array( 'klant', 'wie', 'prio', 'termijn' );
+
+	public const TERMIJNEN = array( 'te_laat' => 'Te laat', 'week' => 'Deze week', 'geen' => 'Zonder deadline' );
+
+	/**
+	 * Verfijning uit de querystring, opgeschoond. wie = user-id of "niemand".
+	 *
+	 * @param array<string,mixed> $q
+	 * @return array<string,string>
+	 */
+	public static function verfijning( array $q ): array {
+		$uit = array();
+		$klant = absint( $q['klant'] ?? 0 );
+		if ( $klant ) {
+			$uit['klant'] = (string) $klant;
+		}
+		$wie = sanitize_key( (string) ( $q['wie'] ?? '' ) );
+		if ( 'niemand' === $wie || absint( $wie ) ) {
+			$uit['wie'] = 'niemand' === $wie ? 'niemand' : (string) absint( $wie );
+		}
+		$prio = strtoupper( sanitize_key( (string) ( $q['prio'] ?? '' ) ) );
+		if ( isset( self::PRIO[ $prio ] ) ) {
+			$uit['prio'] = $prio;
+		}
+		$termijn = sanitize_key( (string) ( $q['termijn'] ?? '' ) );
+		if ( isset( self::TERMIJNEN[ $termijn ] ) ) {
+			$uit['termijn'] = $termijn;
+		}
+		return $uit;
+	}
+
 	public const TITELS = array( 'support' => 'Supportbord', 'projecten' => 'Projectbord', 'leads' => 'Leadbord' );
 
 	/** Alle filtersleutels, voor de REST-validatie. @return string[] */
@@ -46,7 +78,8 @@ final class Bord {
 	);
 
 	/** @return array<string,mixed>|null */
-	public static function voor( \WP_User $user, string $bord = 'support', string $filter = 'alles' ): ?array {
+	/** @param array<string,string> $verfijn uit verfijning() */
+	public static function voor( \WP_User $user, string $bord = 'support', string $filter = 'alles', array $verfijn = array() ): ?array {
 		if ( ! Roles::is_team( $user ) ) {
 			return null;
 		}
@@ -67,7 +100,7 @@ final class Bord {
 		$rijen = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT k.id, k.nummer, k.type, k.titel, k.kolom_id, k.volgorde, k.prioriteit, k.deadline, k.gesloten_op, k.uren_begroot, k.velden,
-					k.aangemaakt_op, k.gewijzigd_op, kl.naam AS klant,
+					k.aangemaakt_op, k.gewijzigd_op, k.klant_id, kl.naam AS klant,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'bijlagen' ) . " a WHERE a.kaart_id = k.id) AS bijlagen,
 					(SELECT COUNT(*) FROM " . Schema::tabel( 'berichten' ) . " m WHERE m.kaart_id = k.id) AS berichten,
 					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten,
@@ -115,6 +148,33 @@ final class Bord {
 			'scan'     => static fn( $r ) => 'scanformulier' === ( $extra[ (int) $r->id ]['lead']['bron'] ?? '' ),
 		);
 		$test      = array_intersect_key( $test, self::FILTERS_PER[ $bord ] ?? self::FILTERS_PER['support'] );
+		$vandaag   = wp_date( 'Y-m-d' );
+		$past      = static function ( $r ) use ( $verfijn, $toegewezen, $vandaag, $week_eind ): bool {
+			if ( isset( $verfijn['klant'] ) && (int) $r->klant_id !== (int) $verfijn['klant'] ) {
+				return false;
+			}
+			if ( isset( $verfijn['wie'] ) ) {
+				$ids = array_column( $toegewezen[ (int) $r->id ] ?? array(), 'id' );
+				if ( 'niemand' === $verfijn['wie'] ? (bool) $ids : ! in_array( (int) $verfijn['wie'], $ids, true ) ) {
+					return false;
+				}
+			}
+			if ( isset( $verfijn['prio'] ) && $r->prioriteit !== $verfijn['prio'] ) {
+				return false;
+			}
+			switch ( $verfijn['termijn'] ?? '' ) {
+				case 'te_laat':
+					return $r->deadline && $r->deadline < $vandaag;
+				case 'week':
+					return $r->deadline && $r->deadline <= $week_eind;
+				case 'geen':
+					return ! $r->deadline;
+			}
+			return true;
+		};
+		if ( $verfijn ) {
+			$test = array_map( static fn( $t ) => static fn( $r ) => $past( $r ) && $t( $r ), $test );
+		}
 		$aantallen = array_map( static fn( $t ) => count( array_filter( $open, $t ) ), $test );
 
 		$statussen = array();
@@ -151,6 +211,8 @@ final class Bord {
 		return array(
 			'bord'      => array( 'sleutel' => $b->sleutel, 'naam' => $b->naam, 'titel' => self::TITELS[ $b->sleutel ] ?? $b->naam ),
 			'filter'    => $filter,
+			'verfijn'   => $verfijn,
+			'keuzes'    => self::keuzes( $rijen, 'support' === $b->sleutel ),
 			'aantallen' => $aantallen,
 			'samenvatting' => $samen,
 			'filters'   => self::FILTERS_PER[ $b->sleutel ] ?? self::FILTERS_PER['support'],
@@ -158,6 +220,84 @@ final class Bord {
 			// T13: dezelfde open kaarten als tabel, standaard op prioriteit en deadline.
 			'lijst'     => self::sorteer( array_map( $maak, array_values( array_filter( $open, $test[ $filter ] ) ) ) ),
 		);
+	}
+
+	/**
+	 * Keuzes voor "Meer filters": klanten met kaarten op dit bord en het team.
+	 *
+	 * @param object[] $rijen
+	 * @return array<string,mixed>
+	 */
+	private static function keuzes( array $rijen, bool $met_prio ): array {
+		$klanten = array();
+		foreach ( $rijen as $r ) {
+			if ( $r->klant_id && $r->klant ) {
+				$klanten[ (int) $r->klant_id ] = $r->klant;
+			}
+		}
+		asort( $klanten, SORT_NATURAL | SORT_FLAG_CASE );
+		$team = array();
+		foreach ( Tickets::teamleden() as $u ) {
+			$team[] = array( 'id' => $u->ID, 'naam' => $u->display_name );
+		}
+		usort( $team, static fn( $a, $b ) => strnatcasecmp( $a['naam'], $b['naam'] ) );
+		return array(
+			'klanten'  => array_map( static fn( $id, $naam ) => array( 'id' => $id, 'naam' => $naam ), array_keys( $klanten ), $klanten ),
+			'team'     => $team,
+			'prio'     => $met_prio ? self::PRIO : array(),
+			'termijn'  => self::TERMIJNEN,
+		);
+	}
+
+	/** Leesbare naam van een actieve verfijning, voor de wis-chips. @param array<string,mixed> $b uit voor() */
+	public static function verfijn_label( array $b, string $sleutel, string $waarde ): string {
+		$k = $b['keuzes'];
+		switch ( $sleutel ) {
+			case 'klant':
+				foreach ( $k['klanten'] as $c ) {
+					if ( (string) $c['id'] === $waarde ) {
+						return $c['naam'];
+					}
+				}
+				return 'Klant';
+			case 'wie':
+				if ( 'niemand' === $waarde ) {
+					return 'Niet toegewezen';
+				}
+				foreach ( $k['team'] as $t ) {
+					if ( (string) $t['id'] === $waarde ) {
+						return $t['naam'];
+					}
+				}
+				return 'Teamlid';
+			case 'prio':
+				return $waarde . ' · ' . ( self::PRIO[ $waarde ] ?? '' );
+			default:
+				return self::TERMIJNEN[ $waarde ] ?? $waarde;
+		}
+	}
+
+	/**
+	 * Stempel van een bord: verandert zodra er op dat bord iets gebeurt (kaart, logboek of tijd).
+	 * Het bord vraagt dit elke 30 s op en ververst alleen als het anders is (BOUWPLAN.md 1C).
+	 */
+	public static function stempel( string $bord ): string {
+		global $wpdb;
+		$k = Schema::tabel( 'kaarten' );
+		// phpcs:disable WordPress.DB.PreparedSQL -- tabellen zijn vast, waarden voorbereid.
+		$rij = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(*) n, MAX(k.gewijzigd_op) g, MAX(k.volgorde) v, SUM(k.kolom_id) s,
+					(SELECT MAX(a.id) FROM " . Schema::tabel( 'activiteit' ) . " a JOIN $k k2 ON k2.id = a.kaart_id JOIN " . Schema::tabel( 'borden' ) . " b2 ON b2.id = k2.bord_id WHERE b2.sleutel = %s) a,
+					(SELECT CONCAT(COUNT(*), '-', COALESCE(MAX(t.id), 0), '-', SUM(t.eind_op IS NULL)) FROM " . Schema::tabel( 'tijdregels' ) . ' t) t
+				FROM ' . $k . ' k JOIN ' . Schema::tabel( 'borden' ) . ' b ON b.id = k.bord_id WHERE b.sleutel = %s',
+				$bord,
+				$bord
+			),
+			ARRAY_A
+		);
+		// phpcs:enable
+		return substr( md5( (string) wp_json_encode( $rij ) ), 0, 12 );
 	}
 
 	/** Kolommen van een bord, voor keuzelijsten (T10, T11). @return array<int, array{sleutel:string, naam:string, eind:bool}> */

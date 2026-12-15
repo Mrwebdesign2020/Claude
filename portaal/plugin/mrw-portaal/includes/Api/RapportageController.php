@@ -26,6 +26,23 @@ final class RapportageController extends Controller {
 				'weergave'   => array( 'type' => 'string', 'enum' => array_keys( Rapportage::WEERGAVEN ), 'default' => 'klant' ),
 			)
 		);
+		foreach ( array( 'POST', 'DELETE' ) as $methode ) {
+			$this->route(
+				'/rapportage/gefactureerd',
+				$methode,
+				array( $this, 'markeer' ),
+				$this->cap( 'mrw_beheer' ),
+				array(
+					'periode' => array( 'type' => 'string', 'required' => true, 'pattern' => '^\d{4}(-\d{2})?$' ),
+					'klant'   => array( 'type' => 'integer', 'required' => true ),
+				)
+			);
+		}
+	}
+
+	public function markeer( \WP_REST_Request $request ) {
+		$res = Rapportage::markeer( wp_get_current_user(), (string) $request['periode'], (int) $request['klant'], 'DELETE' !== $request->get_method() );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( $res, 200 );
 	}
 
 	public function uren( \WP_REST_Request $request ) {

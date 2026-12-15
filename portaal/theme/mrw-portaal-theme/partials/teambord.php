@@ -17,9 +17,11 @@ $is_p   = 'projecten' === $sleutel_bord;
 $is_l   = 'leads' === $sleutel_bord;
 $lijst  = $lijst && ! $is_p && ! $is_l; // De lijstweergave is er voor tickets.
 $nieuw  = $is_p ? 'project' : ( $is_l ? 'lead' : 'ticket' );
-$met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url );
+$verfijn = $b['verfijn'] ?? array();
+$met_filter = static fn( string $url ) => add_query_arg( $verfijn, 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url ) );
+$keuzes  = $b['keuzes'] ?? array();
 ?>
-<div class="teambord<?php echo $lijst ? ' teambord--lijst' : ''; ?>" x-data="mrwBord('<?php echo $lijst ? 'lijst' : 'bord'; ?>')" <?php echo $open ? 'inert' : ''; ?>>
+<div class="teambord<?php echo $lijst ? ' teambord--lijst' : ''; ?>" x-data="mrwBord('<?php echo $lijst ? 'lijst' : 'bord'; ?>')" data-bord="<?php echo esc_attr( $sleutel_bord ); ?>" data-stempel="<?php echo esc_attr( \MrwPortaal\Services\Bord::stempel( $sleutel_bord ) ); ?>" <?php echo $open ? 'inert' : ''; ?>>
 	<header class="teamkop">
 		<div>
 			<h1 class="kop-h1 teamkop__titel"><?php echo esc_html( $b['bord']['titel'] ); ?></h1>
@@ -31,11 +33,66 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 	<div class="bordbalk">
 		<nav class="chips" aria-label="Filter">
 			<?php foreach ( $chips as $sleutel => $label ) : ?>
-				<a class="chip" href="<?php echo esc_url( 'alles' === $sleutel ? $basis : add_query_arg( 'filter', $sleutel, $basis ) ); ?>"<?php echo $sleutel === $filter ? ' aria-current="true"' : ''; ?>>
+				<a class="chip" href="<?php echo esc_url( add_query_arg( $verfijn, 'alles' === $sleutel ? $basis : add_query_arg( 'filter', $sleutel, $basis ) ) ); ?>"<?php echo $sleutel === $filter ? ' aria-current="true"' : ''; ?>>
 					<?php echo esc_html( $label ); ?> <span class="chip__aantal"><?php echo (int) ( $b['aantallen'][ $sleutel ] ?? 0 ); ?></span>
 				</a>
 			<?php endforeach; ?>
 		</nav>
+		<div class="meerfilters" x-data="{ open: false }" @keydown.escape="open = false" @click.outside="open = false">
+			<button type="button" class="knop knop--secundair meerfilters__knop" @click="open = !open" :aria-expanded="open" aria-controls="meerfilters">
+				<?php echo mrw_icoon( 'filter' ); // phpcs:ignore ?> Filters<?php echo $verfijn ? ' <span class="chip__aantal">' . count( $verfijn ) . '</span>' : ''; // phpcs:ignore ?>
+			</button>
+			<form id="meerfilters" class="meerfilters__paneel" method="get" action="<?php echo esc_url( $basis ); ?>" x-show="open" x-cloak @submit="$el.querySelectorAll('select').forEach((s) => { if (!s.value) s.disabled = true; })">
+				<?php if ( 'alles' !== $filter ) : ?><input type="hidden" name="filter" value="<?php echo esc_attr( $filter ); ?>"><?php endif; ?>
+				<?php if ( ! $is_p && ! $is_l && isset( $_GET['weergave'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?><input type="hidden" name="weergave" value="<?php echo $lijst ? 'lijst' : 'bord'; ?>"><?php endif; ?>
+				<label class="veld"><span class="veld__label">Klant</span>
+					<select name="klant" class="veld__invoer" id="mf-klant">
+						<option value="">Alle klanten</option>
+						<?php foreach ( $keuzes['klanten'] ?? array() as $c ) : ?>
+							<option value="<?php echo (int) $c['id']; ?>" <?php selected( (string) $c['id'], $verfijn['klant'] ?? '' ); ?>><?php echo esc_html( $c['naam'] ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+				<label class="veld"><span class="veld__label">Toegewezen aan</span>
+					<select name="wie" class="veld__invoer" id="mf-wie">
+						<option value="">Iedereen</option>
+						<option value="niemand" <?php selected( 'niemand', $verfijn['wie'] ?? '' ); ?>>Niet toegewezen</option>
+						<?php foreach ( $keuzes['team'] ?? array() as $t ) : ?>
+							<option value="<?php echo (int) $t['id']; ?>" <?php selected( (string) $t['id'], $verfijn['wie'] ?? '' ); ?>><?php echo esc_html( $t['naam'] ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+				<?php if ( ! empty( $keuzes['prio'] ) ) : ?>
+				<label class="veld"><span class="veld__label">Prioriteit</span>
+					<select name="prio" class="veld__invoer" id="mf-prio">
+						<option value="">Alle</option>
+						<?php foreach ( $keuzes['prio'] as $code => $naam ) : ?>
+							<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $code, $verfijn['prio'] ?? '' ); ?>><?php echo esc_html( $code . ' · ' . $naam ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+				<?php endif; ?>
+				<label class="veld"><span class="veld__label"><?php echo $is_l ? 'Opvolgen op' : 'Deadline'; ?></span>
+					<select name="termijn" class="veld__invoer" id="mf-termijn">
+						<option value="">Alle</option>
+						<?php foreach ( $keuzes['termijn'] ?? array() as $code => $naam ) : ?>
+							<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $code, $verfijn['termijn'] ?? '' ); ?>><?php echo esc_html( $naam ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</label>
+				<div class="meerfilters__knoppen">
+					<a class="knop knop--spook" href="<?php echo esc_url( 'alles' === $filter ? $basis : add_query_arg( 'filter', $filter, $basis ) ); ?>">Wissen</a>
+					<button type="submit" class="knop knop--primair">Toepassen</button>
+				</div>
+			</form>
+		</div>
+		<?php if ( $verfijn ) : ?>
+		<ul class="verfijnd" role="list" aria-label="Actieve filters">
+			<?php foreach ( $verfijn as $vs => $vw ) : ?>
+				<li><a class="chip chip--wis" href="<?php echo esc_url( remove_query_arg( $vs, $met_filter( $basis ) ) ); ?>" aria-label="<?php echo esc_attr( 'Filter ' . \MrwPortaal\Services\Bord::verfijn_label( $b, $vs, $vw ) . ' weghalen' ); ?>"><?php echo esc_html( \MrwPortaal\Services\Bord::verfijn_label( $b, $vs, $vw ) ); ?> <?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></a></li>
+			<?php endforeach; ?>
+		</ul>
+		<?php endif; ?>
 		<p class="bordbalk__tip" x-show="tip" x-cloak>
 			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <?php echo $lijst ? 'Tip: klik op een kolomkop om te sorteren' : 'Tip: sleep een kaart naar een andere kolom'; ?>
 			<button type="button" @click="verbergTip" aria-label="Tip verbergen"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
@@ -49,6 +106,7 @@ $met_filter = static fn( string $url ) => 'alles' === $filter ? $url : add_query
 	</div>
 
 	<p class="bordmelding" role="alert" x-show="fout" x-text="fout" x-cloak></p>
+	<p class="bordmelding bordmelding--info" role="status" x-show="veranderd && !fout" x-cloak>Er is iets veranderd op het bord. <button type="button" class="knop knop--spook" @click="ververs">Vernieuwen</button></p>
 
 	<?php if ( $lijst ) : ?>
 		<?php get_template_part( 'partials/teamlijst', null, array( 'bord' => $b, 'open' => $open, 'met_filter' => $met_filter ) ); ?>

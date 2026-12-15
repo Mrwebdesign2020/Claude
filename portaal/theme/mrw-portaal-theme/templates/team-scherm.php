@@ -11,7 +11,7 @@ use MrwPortaal\Services\Uren;
 
 $scherm = sanitize_key( (string) get_query_var( 'mrw_a' ) );
 $filter = sanitize_key( (string) ( $_GET['filter'] ?? 'alles' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen een weergavefilter.
-$bord   = Bord::voor( wp_get_current_user(), in_array( $scherm, array( 'projecten', 'leads' ), true ) ? $scherm : 'support', $filter );
+$bord   = Bord::voor( wp_get_current_user(), in_array( $scherm, array( 'projecten', 'leads' ), true ) ? $scherm : 'support', $filter, Bord::verfijning( wp_unslash( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen weergavefilters.
 $user   = wp_get_current_user();
 // phpcs:disable WordPress.Security.NonceVerification -- alleen weergave en export van je eigen uren.
 $week = isset( $_GET['week'] ) ? sanitize_text_field( wp_unslash( $_GET['week'] ) ) : null;

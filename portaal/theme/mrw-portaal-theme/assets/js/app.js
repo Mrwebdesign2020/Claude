@@ -10,6 +10,7 @@
 			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': window.MRW.nonce },
 			body: data ? JSON.stringify(data) : undefined,
 		}).catch(() => null);
+		if (methode !== 'GET') window.mrwEigenWijziging = Date.now(); // het bord ververst niet voor je eigen wijziging
 		if (!antwoord) {
 			throw { code: 'netwerk', bericht: 'Geen verbinding. Controleer je internet en probeer het opnieuw.', velden: {} };
 		}
@@ -404,12 +405,26 @@
 			},
 		}));
 
+		/* T8 — factureerbare uren van een klant in deze periode markeren als gefactureerd (alleen beheer) */
+		window.Alpine.data('mrwFactureer', (cfg) => ({
+			bezig: false, fout: '',
+			async zet(aan) {
+				if (!aan && !window.confirm('Deze uren weer als niet gefactureerd markeren?')) return;
+				this.bezig = true; this.fout = '';
+				try {
+					await api('rapportage/gefactureerd', { methode: aan ? 'POST' : 'DELETE', data: { klant: cfg.klant, periode: cfg.periode } });
+					window.location.reload();
+				} catch (e) { this.fout = e.bericht; this.bezig = false; }
+			},
+		}));
+
 		/* T2 — supportbord: kaarten slepen tussen en binnen kolommen */
 		window.Alpine.data('mrwBord', (soort = 'bord') => ({
 			fout: '', tip: false, tipSleutel: soort === 'lijst' ? 'mrw-lijsttip' : 'mrw-bordtip',
 
 			init() {
 				try { this.tip = !localStorage.getItem(this.tipSleutel); } catch (e) { this.tip = true; }
+				this.volg();
 				if (!window.Sortable) return;
 				this.$root.querySelectorAll('[data-kolom]').forEach((lijst) => {
 					window.Sortable.create(lijst, {
@@ -417,10 +432,39 @@
 						ghostClass: 'bordkaart--schim', dragClass: 'bordkaart--sleept',
 						delay: 150, delayOnTouchOnly: true,
 						filter: 'button', preventOnFilter: false, // de afspeelknop start geen sleepbeweging
-						onEnd: (e) => this.verplaats(e),
+						onStart: () => { this.slepen = true; },
+						onEnd: (e) => { this.slepen = false; this.verplaats(e); },
 					});
 				});
 			},
+
+			/* Elke 30 s: is er op het bord iets veranderd (door een collega)? Dan verversen als je niets aan het doen bent. */
+			veranderd: false, slepen: false,
+			volg() {
+				const stempel = this.$root.dataset.stempel, bord = this.$root.dataset.bord;
+				if (!stempel || !bord || this.$root.hasAttribute('inert')) return;
+				let bekend = stempel, gevraagd = Date.now();
+				const kijk = async () => {
+					if (document.visibilityState !== 'visible') return;
+					let nu;
+					try { nu = (await api('borden/' + bord + '/stempel')).stempel; } catch (e) { return; }
+					const eigen = (window.mrwEigenWijziging || 0) > gevraagd;
+					gevraagd = Date.now();
+					if (nu === bekend) return;
+					bekend = nu;
+					if (eigen) return;
+					if (this.bezigMet()) { this.veranderd = true; return; }
+					window.location.reload();
+				};
+				setInterval(kijk, 30000);
+				document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - gevraagd > 30000) kijk(); });
+			},
+			bezigMet() {
+				const a = document.activeElement;
+				return this.slepen || !!document.querySelector('dialog[open]') || this.$root.querySelector('.meerfilters__paneel:not([style*="none"])') !== null
+					|| (a && a.matches('input, textarea, select, [contenteditable]'));
+			},
+			ververs() { window.location.reload(); },
 
 			verbergTip() {
 				this.tip = false;

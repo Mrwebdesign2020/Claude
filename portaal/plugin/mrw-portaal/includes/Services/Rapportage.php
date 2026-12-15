@@ -96,7 +96,8 @@ final class Rapportage {
 		}
 		// phpcs:disable WordPress.DB.PreparedSQL -- $waar is hierboven voorbereid, tabellen zijn vast.
 		$rijen = $wpdb->get_results(
-			"SELECT k.klant_id, SUM(CASE WHEN t.factureerbaar = 1 THEN t.minuten ELSE 0 END) AS fact, SUM(CASE WHEN t.factureerbaar = 1 THEN 0 ELSE t.minuten END) AS niet
+			"SELECT k.klant_id, SUM(CASE WHEN t.factureerbaar = 1 THEN t.minuten ELSE 0 END) AS fact, SUM(CASE WHEN t.factureerbaar = 1 THEN 0 ELSE t.minuten END) AS niet,
+				SUM(CASE WHEN t.factureerbaar = 1 AND t.gefactureerd_op IS NULL THEN t.minuten ELSE 0 END) AS open_fact
 			FROM $t t JOIN $k k ON k.id = t.kaart_id WHERE $waar GROUP BY k.klant_id"
 		);
 		$mensen = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT t.user_id) FROM $t t JOIN $k k ON k.id = t.kaart_id WHERE $waar" );
@@ -117,6 +118,8 @@ final class Rapportage {
 				'niet'    => $niet,
 				'totaal'  => $fact + $niet,
 				'uren'    => self::uren( $fact + $niet ),
+				// Nog te factureren: factureerbare tijd die nog niet als gefactureerd is gemarkeerd.
+				'open'    => (int) $r->open_fact,
 			);
 		}
 		usort( $per_klant, static fn( $a, $b ) => array( 0 === $a['id'], -$a['totaal'], $a['naam'] ) <=> array( 0 === $b['id'], -$b['totaal'], $b['naam'] ) );
@@ -134,6 +137,7 @@ final class Rapportage {
 
 		return array(
 			'filters'    => array( 'periode' => $sleutel, 'medewerker' => $medewerker, 'klant' => $klant, 'weergave' => $weergave ),
+			'markeren'   => $user->has_cap( 'mrw_beheer' ) && ! $medewerker,
 			'per_project'    => 'project' === $weergave ? self::per_project( $waar ) : array(),
 			'per_medewerker' => 'medewerker' === $weergave ? self::per_medewerker( $waar ) : array(),
 			'maand'      => $maand,
@@ -146,6 +150,40 @@ final class Rapportage {
 			'per_klant'  => $per_klant,
 			'contracten' => $contract['lijst'],
 		);
+	}
+
+	/**
+	 * Factureerbare uren van een klant in een periode als gefactureerd markeren (of dat terugdraaien).
+	 * Daarna zitten die regels op slot voor iedereen behalve beheer (T7).
+	 *
+	 * @return array{regels:int, tekst:string}|\WP_Error
+	 */
+	public static function markeer( \WP_User $user, string $periode, int $klant, bool $aan = true ) {
+		if ( ! Roles::is_team( $user ) || ! $user->has_cap( 'mrw_beheer' ) ) {
+			return new \WP_Error( 'mrw_verboden', 'Alleen beheer kan uren als gefactureerd markeren.', array( 'status' => 403 ) );
+		}
+		if ( $klant <= 0 || ! \MrwPortaal\Repositories\KlantRepository::vind( $klant ) ) {
+			return new \WP_Error( 'mrw_ongeldig', 'Kies een klant.', array( 'status' => 400, 'velden' => array( 'klant' => 'Kies een klant.' ) ) );
+		}
+		global $wpdb;
+		list( , $van, $tot, , $sleutel ) = self::maand( $periode );
+		$t = Schema::tabel( 'tijdregels' );
+		// phpcs:disable WordPress.DB.PreparedSQL -- tabellen zijn vast, waarden voorbereid.
+		$waar = $wpdb->prepare(
+			'factureerbaar = 1 AND eind_op IS NOT NULL AND start_op >= %s AND start_op < %s AND kaart_id IN (SELECT id FROM ' . Schema::tabel( 'kaarten' ) . ' WHERE klant_id = %d)',
+			$van,
+			$tot,
+			$klant
+		);
+		$aantal = $aan
+			? $wpdb->query( $wpdb->prepare( "UPDATE $t SET gefactureerd_op = %s WHERE gefactureerd_op IS NULL AND $waar", current_time( 'mysql', true ) ) )
+			: $wpdb->query( "UPDATE $t SET gefactureerd_op = NULL WHERE gefactureerd_op IS NOT NULL AND $waar" );
+		// phpcs:enable
+		$aantal = (int) $aantal;
+		$tekst  = $aan
+			? ( $aantal ? sprintf( '%d %s als gefactureerd gemarkeerd.', $aantal, 1 === $aantal ? 'tijdregel' : 'tijdregels' ) : 'Er was niets meer te factureren.' )
+			: sprintf( '%d %s weer open gezet.', $aantal, 1 === $aantal ? 'tijdregel' : 'tijdregels' );
+		return array( 'regels' => $aantal, 'tekst' => $tekst, 'periode' => $sleutel );
 	}
 
 	/** "21" of "21:30" (zonder "u"). */
@@ -347,10 +385,10 @@ final class Rapportage {
 			foreach ( $r['contracten'] as $c ) {
 				$contract[ $c['klant'] ] = $c;
 			}
-			$regels[] = array( 'Klant', 'Maand', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal (uur)', 'Contract', 'Tegoed (uur)', 'Buiten contract (uur)' );
+			$regels[] = array( 'Klant', 'Maand', 'Factureerbaar (uur)', 'Niet factureerbaar (uur)', 'Totaal (uur)', 'Contract', 'Tegoed (uur)', 'Buiten contract (uur)', 'Nog te factureren (uur)' );
 			foreach ( $r['per_klant'] as $p ) {
 				$c        = $contract[ $p['naam'] ] ?? null;
-				$regels[] = array( $p['naam'], $periode, self::kwartier( $p['fact'] ), self::kwartier( $p['niet'] ), self::kwartier( $p['totaal'] ), $c ? $c['contract'] : '', $c ? self::kwartier( $c['tegoed'] ) : '', $c ? self::kwartier( $c['buiten'] ) : '' );
+				$regels[] = array( $p['naam'], $periode, self::kwartier( $p['fact'] ), self::kwartier( $p['niet'] ), self::kwartier( $p['totaal'] ), $c ? $c['contract'] : '', $c ? self::kwartier( $c['tegoed'] ) : '', $c ? self::kwartier( $c['buiten'] ) : '', self::kwartier( $p['open'] ) );
 			}
 		}
 		$uit = "\xEF\xBB\xBF"; // BOM: Excel leest dan UTF-8.

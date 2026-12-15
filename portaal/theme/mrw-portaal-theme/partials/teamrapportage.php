@@ -131,9 +131,23 @@ $kaart  = array(
 								<span class="staaf__fact" style="width:<?php echo esc_attr( $p['breedte_fact'] ); ?>%"></span><span class="staaf__niet" style="width:<?php echo esc_attr( $p['breedte_niet'] ); ?>%"></span>
 							</span>
 							<span class="staaf__uren"><?php echo esc_html( $p['uren'] ); ?></span>
+							<?php if ( ! empty( $r['markeren'] ) && $p['id'] && $p['fact'] ) : ?>
+								<span class="staaf__factuur" x-data="mrwFactureer(<?php echo esc_attr( wp_json_encode( array( 'klant' => $p['id'], 'periode' => $r['filters']['periode'], 'open' => $p['open'] ) ) ); ?>)">
+									<?php if ( $p['open'] ) : ?>
+										<button type="button" class="knop knop--spook staaf__markeer" @click="zet(true)" :disabled="bezig"><?php echo esc_html( 'Markeer ' . \MrwPortaal\Services\Uren::duur( $p['open'] ) . ' als gefactureerd' ); ?></button>
+									<?php else : ?>
+										<span class="staaf__gefactureerd"><?php echo mrw_icoon( 'check' ); // phpcs:ignore ?> Gefactureerd</span>
+										<button type="button" class="knop knop--spook staaf__terug" @click="zet(false)" :disabled="bezig">Ongedaan maken</button>
+									<?php endif; ?>
+									<span class="veld__fout" role="alert" x-show="fout" x-text="fout" x-cloak></span>
+								</span>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
+				<?php if ( ! empty( $r['markeren'] ) ) : ?>
+					<p class="tekst-s secundair">Gefactureerde uren zitten op slot: alleen beheer kan ze nog aanpassen.</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</section>
 

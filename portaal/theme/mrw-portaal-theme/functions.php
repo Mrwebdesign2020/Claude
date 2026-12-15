@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MRW_THEMA_VERSIE = '0.16.1';
+const MRW_THEMA_VERSIE = '0.17.0';
 
 add_action(
 	'after_setup_theme',
