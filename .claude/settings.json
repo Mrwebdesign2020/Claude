@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "gtm-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "manojbajaj95/claude-gtm-plugin"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gtm-skills@gtm-plugins": true
+  }
+}
