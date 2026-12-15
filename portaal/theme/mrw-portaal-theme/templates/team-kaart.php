@@ -28,6 +28,13 @@ if ( ! $k ) {
 $bord    = Bord::voor( $user, $k['bord'], $filter, Bord::verfijning( wp_unslash( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification -- alleen weergavefilters.
 $basis   = home_url( '/team/' . $k['bord'] );
 $sluiten = add_query_arg( $bord['verfijn'], 'alles' === $bord['filter'] ? $basis : add_query_arg( 'filter', $bord['filter'], $basis ) );
+// Geopend vanuit de weergave Afgerond: daar ook naar terug (met de zoekterm).
+if ( 'afgerond' === ( $_GET['weergave'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- alleen weergave.
+	$sluiten = add_query_arg( array_filter( array( 'weergave' => 'afgerond', 'q' => sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) ) ) ), $basis ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+$mag_weg = \MrwPortaal\Services\Verwijderen::mag( $user );
+$gevolg  = $mag_weg ? \MrwPortaal\Services\Verwijderen::gevolgen( \MrwPortaal\Services\TeamKaart::kaart( $user, $k['nummer'] ) ) : null;
+$soort   = array( 'ticket' => 'ticket', 'project' => 'project', 'lead' => 'lead' )[ $k['type'] ] ?? 'kaart';
 $is_t    = 'ticket' === $k['type'];
 $p       = $k['project'];
 $ld      = $k['lead'];
@@ -78,6 +85,14 @@ get_template_part( 'partials/kop' );
 			</select>
 			<?php echo mrw_icoon( 'pijl-omlaag' ); // phpcs:ignore ?>
 		</label>
+		<?php endif; ?>
+		<?php if ( $mag_weg ) : ?>
+		<details class="teamkeuze kaartmenu" @keydown.escape.stop="$el.open = false; $el.querySelector('summary').focus()">
+			<summary aria-label="Meer acties"><span aria-hidden="true">⋯</span></summary>
+			<div class="teamkeuze__lijst">
+				<button type="button" class="kaartmenu__weg" @click="$el.closest('details').open = false; vraagWeg()"><?php echo esc_html( ucfirst( $soort ) ); ?> verwijderen</button>
+			</div>
+		</details>
 		<?php endif; ?>
 		<a class="paneel__sluit" href="<?php echo esc_url( $sluiten ); ?>" aria-label="Sluiten"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></a>
 	</header>
@@ -445,6 +460,37 @@ get_template_part( 'partials/kop' );
 		</div>
 		<p class="veld__fout" role="alert" x-show="fout || bijlageFout" x-text="fout || bijlageFout" x-cloak></p>
 	</form>
+	<?php if ( $mag_weg && $gevolg ) : ?>
+	<dialog class="t10 wegdialoog" x-ref="weg" @cancel.prevent="$refs.weg.close()" aria-labelledby="weg-titel">
+		<form class="t10__vorm" @submit.prevent="verwijderKaart()" novalidate>
+			<header class="t10__kop">
+				<h2 id="weg-titel" class="kop-h2"><?php echo esc_html( $k['nummer'] . ' verwijderen?' ); ?></h2>
+				<button type="button" class="paneel__sluit" @click="$refs.weg.close()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
+			</header>
+			<?php if ( $gevolg['gefactureerd'] ) : ?>
+				<p>Op dit <?php echo esc_html( $soort ); ?> staan uren die al gefactureerd zijn. Die moeten bewaard blijven, dus het kan niet weg.</p>
+				<p class="tekst-s secundair">Zet het op een afgeronde status, dan staat het onder Afgerond.</p>
+				<footer class="t10__voet">
+					<button type="button" class="knop knop--donker" @click="$refs.weg.close()">Begrepen</button>
+				</footer>
+			<?php else : ?>
+				<p><strong><?php echo esc_html( $k['titel'] ); ?></strong> en alles wat erbij hoort worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</p>
+				<ul class="wegdialoog__lijst">
+					<?php if ( $gevolg['berichten'] ) : ?><li><?php echo esc_html( sprintf( 1 === $gevolg['berichten'] ? '%d bericht of notitie' : '%d berichten en notities', $gevolg['berichten'] ) ); ?></li><?php endif; ?>
+					<?php if ( $gevolg['bijlagen'] ) : ?><li><?php echo esc_html( sprintf( 1 === $gevolg['bijlagen'] ? '%d bijlage' : '%d bijlagen', $gevolg['bijlagen'] ) ); ?></li><?php endif; ?>
+					<?php if ( $gevolg['minuten'] ) : ?><li><?php echo esc_html( \MrwPortaal\Services\Uren::duur( $gevolg['minuten'] ) . ' u geschreven tijd (verdwijnt ook uit de rapportage)' ); ?></li><?php endif; ?>
+					<li>het logboek<?php echo 'ticket' === $k['type'] && $k['klant'] ? ', en de klant ziet het ticket niet meer' : ''; ?></li>
+					<?php if ( $gevolg['tickets'] ) : ?><li><?php echo esc_html( sprintf( 1 === $gevolg['tickets'] ? '%d gekoppeld ticket blijft bestaan, los van een project' : '%d gekoppelde tickets blijven bestaan, los van een project', $gevolg['tickets'] ) ); ?></li><?php endif; ?>
+				</ul>
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout" x-cloak></p>
+				<footer class="t10__voet">
+					<button type="button" class="knop knop--spook" @click="$refs.weg.close()">Annuleren</button>
+					<button type="submit" class="knop knop--primair" :disabled="bezig" :aria-busy="bezig">Definitief verwijderen</button>
+				</footer>
+			<?php endif; ?>
+		</form>
+	</dialog>
+	<?php endif; ?>
 </section>
 <?php
 get_template_part( 'partials/voet' );

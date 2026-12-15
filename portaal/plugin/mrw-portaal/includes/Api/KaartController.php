@@ -13,6 +13,7 @@ use MrwPortaal\Services\Project;
 use MrwPortaal\Services\Sjablonen;
 use MrwPortaal\Services\TeamKaart;
 use MrwPortaal\Services\TeamTicket;
+use MrwPortaal\Services\Verwijderen;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,6 +59,14 @@ final class KaartController extends Controller {
 			)
 		);
 		$this->route( $nummer, 'GET', array( $this, 'toon' ), array( $this, 'team' ) );
+		$this->route( $nummer, 'DELETE', array( $this, 'verwijder' ), $this->cap( 'mrw_beheer' ) );
+		$this->route(
+			'/borden/(?P<bord>support|projecten|leads)/afgerond',
+			'GET',
+			array( $this, 'afgerond' ),
+			array( $this, 'team' ),
+			array( 'q' => array( 'type' => 'string', 'default' => '' ) )
+		);
 		$this->route(
 			$nummer,
 			'PATCH',
@@ -154,6 +163,22 @@ final class KaartController extends Controller {
 	public function toon( \WP_REST_Request $request ) {
 		$data = TeamKaart::voor( wp_get_current_user(), (string) $request['nummer'] );
 		return $data ? new \WP_REST_Response( $data, 200 ) : $this->niet_gevonden();
+	}
+
+	/** Alleen beheer: de kaart en alles wat erbij hoort definitief weg. */
+	public function verwijder( \WP_REST_Request $request ) {
+		$user  = wp_get_current_user();
+		$kaart = TeamKaart::kaart( $user, (string) $request['nummer'] );
+		if ( ! $kaart ) {
+			return $this->niet_gevonden();
+		}
+		$res = Verwijderen::kaart( $user, $kaart );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( null, 204 );
+	}
+
+	public function afgerond( \WP_REST_Request $request ) {
+		$data = Bord::afgerond( wp_get_current_user(), (string) $request['bord'], (string) $request['q'] );
+		return $data ? new \WP_REST_Response( $data, 200 ) : $this->verboden();
 	}
 
 	public function wijzig( \WP_REST_Request $request ) {

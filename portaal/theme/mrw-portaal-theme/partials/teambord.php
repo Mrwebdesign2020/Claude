@@ -16,6 +16,10 @@ $basis  = home_url( '/team/' . $sleutel_bord );
 $is_p   = 'projecten' === $sleutel_bord;
 $is_l   = 'leads' === $sleutel_bord;
 $lijst  = $lijst && ! $is_p && ! $is_l; // De lijstweergave is er voor tickets.
+// Weergave Afgerond: alle kaarten in een eindkolom, op elk bord. Wordt niet als voorkeur onthouden.
+$afgerond = 'afgerond' === ( $_GET['weergave'] ?? '' ) ? \MrwPortaal\Services\Bord::afgerond( wp_get_current_user(), $sleutel_bord, (string) wp_unslash( $_GET['q'] ?? '' ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification -- alleen weergave en zoeken.
+$lijst  = $lijst && ! $afgerond;
+$eind_naam = implode( ' en ', array_column( array_filter( $b['kolommen'], static fn( $c ) => $c['eind'] ), 'naam' ) );
 $nieuw  = $is_p ? 'project' : ( $is_l ? 'lead' : 'ticket' );
 $verfijn = $b['verfijn'] ?? array();
 $met_filter = static fn( string $url ) => add_query_arg( $verfijn, 'alles' === $filter ? $url : add_query_arg( 'filter', $filter, $url ) );
@@ -31,6 +35,7 @@ $keuzes  = $b['keuzes'] ?? array();
 	</header>
 
 	<div class="bordbalk">
+		<?php if ( ! $afgerond ) : ?>
 		<nav class="chips" aria-label="Filter">
 			<?php foreach ( $chips as $sleutel => $label ) : ?>
 				<a class="chip" href="<?php echo esc_url( add_query_arg( $verfijn, 'alles' === $sleutel ? $basis : add_query_arg( 'filter', $sleutel, $basis ) ) ); ?>"<?php echo $sleutel === $filter ? ' aria-current="true"' : ''; ?>>
@@ -107,18 +112,22 @@ $keuzes  = $b['keuzes'] ?? array();
 			<?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> <?php echo $lijst ? 'Tip: klik op een kolomkop om te sorteren' : 'Tip: sleep een kaart naar een andere kolom'; ?>
 			<button type="button" @click="verbergTip" aria-label="Tip verbergen"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
 		</p>
-		<?php if ( ! $is_p && ! $is_l ) : ?>
-		<nav class="segment" aria-label="Weergave">
-			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? '' : ' aria-current="true"'; ?>>Bord</a>
-			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
-		</nav>
 		<?php endif; ?>
+		<nav class="segment" aria-label="Weergave">
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'bord', $met_filter( $basis ) ) ); ?>"<?php echo $lijst || $afgerond ? '' : ' aria-current="true"'; ?>>Bord</a>
+			<?php if ( ! $is_p && ! $is_l ) : ?>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'lijst', $met_filter( $basis ) ) ); ?>"<?php echo $lijst ? ' aria-current="true"' : ''; ?>>Lijst</a>
+			<?php endif; ?>
+			<a class="segment__optie" href="<?php echo esc_url( add_query_arg( 'weergave', 'afgerond', $basis ) ); ?>"<?php echo $afgerond ? ' aria-current="true"' : ''; ?>>Afgerond</a>
+		</nav>
 	</div>
 
 	<p class="bordmelding" role="alert" x-show="fout" x-text="fout" x-cloak></p>
 	<p class="bordmelding bordmelding--info" role="status" x-show="veranderd && !fout" x-cloak>Er is iets veranderd op het bord. <button type="button" class="knop knop--spook" @click="ververs">Vernieuwen</button></p>
 
-	<?php if ( $lijst ) : ?>
+	<?php if ( $afgerond ) : ?>
+		<?php get_template_part( 'partials/teamafgerond', null, array( 'a' => $afgerond, 'basis' => $basis, 'open' => $open, 'eind' => $eind_naam ) ); ?>
+	<?php elseif ( $lijst ) : ?>
 		<?php get_template_part( 'partials/teamlijst', null, array( 'bord' => $b, 'open' => $open, 'met_filter' => $met_filter ) ); ?>
 	<?php else : ?>
 	<div class="kolommen" style="--n: <?php echo count( array_filter( $b['kolommen'], static fn( $c ) => ! $c['eind'] ) ); ?>">
@@ -129,6 +138,7 @@ $keuzes  = $b['keuzes'] ?? array();
 					<h2 class="kolom__naam"><?php echo esc_html( $k['naam'] ); ?></h2>
 					<span class="kolom__aantal" data-aantal><?php echo (int) $k['aantal']; ?></span>
 					<span class="tekst-s secundair"><?php echo $is_l ? 'deze maand' : 'deze week'; ?></span>
+					<a class="kolom__alles" href="<?php echo esc_url( add_query_arg( 'weergave', 'afgerond', $basis ) ); ?>">Bekijk alle</a>
 					<div class="kolom__kaarten kolom__kaarten--eind" data-kolom="<?php echo esc_attr( $k['sleutel'] ); ?>" data-eind aria-hidden="true"></div>
 				</section>
 			<?php else : ?>

@@ -1678,3 +1678,35 @@ a.dossier__tab:hover { color: var(--teal-800); }
 	.labellijst__rij > .labelchip, .labellijst__aantal { display: none; }
 	.labelbeheer__nieuw { grid-template-columns: 1fr; }
 }
+
+/* 0.19.0 — Afgerond (T2/T4/T5) en kaarten verwijderen (T3) */
+.kolom__alles { position: relative; z-index: 1; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--teal-800); text-decoration: underline; text-underline-offset: 3px; }
+.kolom__alles:hover { color: var(--roest-donker); }
+.afgerond { display: grid; gap: 0; }
+.afgerond__kop { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin: 16px 24px 0; }
+.afgerond__kop .tekst-s { margin: 4px 0 0; }
+.afgerond__zoek { display: flex; align-items: center; gap: 8px; }
+.afgerond__veld { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--creme-300); border-radius: var(--r-rond); background: var(--wit); color: var(--tekst-secundair); }
+.afgerond__veld:focus-within { border-color: var(--teal-500); box-shadow: var(--focus); }
+.afgerond__veld svg { width: 18px; height: 18px; flex: none; }
+.afgerond__veld input { width: 240px; min-height: 42px; border: 0; background: transparent; font: 500 15px var(--font-tekst); color: var(--tekst-primair); }
+.afgerond__veld input:focus { outline: none; }
+.afgerond .lijst__tabel th { height: 42px; padding: 0 12px; }
+.afgerond .lijst__tabel th:first-child { padding-left: 20px; }
+.afgerond .lijst__tabel th.lijst__getal { text-align: right; }
+.afgerond .lijst__tabel td { cursor: default; }
+.afgerond .lijst { margin-top: 12px; }
+.statuspil--opgelost .kolom__stip, .statuspil--afgerond .kolom__stip, .statuspil--opgeleverd .kolom__stip, .statuspil--gewonnen .kolom__stip { background: var(--succes); }
+.statuspil--verloren .kolom__stip { background: var(--tekst-secundair); }
+.kaartmenu summary { font-size: 20px; line-height: 1; }
+.kaartmenu .teamkeuze__lijst { min-width: 200px; }
+.kaartmenu__weg { min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-s); background: transparent; font: 600 14px var(--font-tekst); color: var(--roest-donker); text-align: left; cursor: pointer; }
+.kaartmenu__weg:hover, .kaartmenu__weg:focus-visible { background: var(--roest-zacht, var(--creme-200)); }
+.wegdialoog p { margin: 0; }
+.wegdialoog__lijst { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--tekst-secundair); font-size: 14px; }
+@media (max-width: 720px) {
+	.afgerond__kop { margin: 12px 16px 0; }
+	.afgerond__zoek { width: 100%; }
+	.afgerond__veld { flex: 1; min-width: 0; }
+	.afgerond__veld input { width: 100%; }
+}

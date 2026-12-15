@@ -1063,6 +1063,43 @@ Playwright t18:
 
 Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
 
+### Afgerond bekijken en kaarten verwijderen (versie 0.19.0)
+
+**Live gecontroleerd:** 0.18.0 staat op portaal.mrwebdesign.nl (plugin en thema 0.18.0).
+
+**Aanleiding:** na een test bleek dat een opgelost ticket nergens meer te zien was en ook niet weg kon. Een eindkolom (Opgelost, Afgerond, Gewonnen, Verloren) toont bewust alleen een aantal.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Weergave Afgerond (T2/T4/T5) | ✅ Op elk bord een derde knop "Afgerond" naast Bord en Lijst, en een link "Bekijk alle" in de eindkolom. Een tabel met alle kaarten in een eindkolom, de nieuwste bovenaan (laatste 200), zoeken op nummer, titel of klant. Een kaart openen en sluiten brengt je terug naar dezelfde lijst. Terugzetten kan gewoon via de status in het paneel | `Bord::afgerond()`, `partials/teamafgerond.php`, `GET /borden/{bord}/afgerond?q=` |
+| Kaart verwijderen (T3) | ✅ Alleen voor beheer: menu ⋯ in de kop van het paneel → "Ticket/Project/Lead verwijderen". Het venster noemt wat er meegaat (berichten, bijlagen, geschreven tijd, gekoppelde tickets) en vraagt om "Definitief verwijderen". Escape sluit alleen het venster | `Services/Verwijderen.php`, `DELETE /kaarten/{nummer}`, `templates/team-kaart.php` |
+
+**Wat er gebeurt bij verwijderen**
+- Weg: de kaart, berichten en notities, bijlagen (ook de bestanden), tijdregels, logboek, toewijzingen, labels en checklist. In één transactie: lukt iets niet, dan verandert er niets.
+- Blijft: tickets van een project worden losse tickets. Een project uit een lead verliest alleen die verwijzing. Een lead waarvan het project weg is, kan opnieuw worden omgezet. Inzendingen van het scanformulier blijven, zonder kaart.
+- Geweigerd (409): staan er uren op die al gefactureerd zijn, dan kan de kaart niet weg. Het venster legt dat uit.
+- De laatste 100 verwijderde kaarten (nummer, titel, wie, wanneer) worden bewaard in de optie `mrw_verwijderde_kaarten`. Daar is nog geen scherm voor.
+
+**Afwijkingen**
+- Afgerond toont de laatste 200. Oudere kaarten vind je met zoeken.
+- Geen prullenbak: verwijderen is definitief. Wie twijfelt, laat de kaart op een afgeronde status staan.
+
+**Getest:** PHPUnit 145 tests (1435 controles). Nieuw (`VerwijderenTest`):
+- alleen beheer (medewerker 403, klant geweigerd, uitgelogd 401);
+- alles gaat mee, ook het bestand; daarna 404; het log; de klant ziet het ticket niet meer;
+- gefactureerde uren geven 409 en er verandert niets;
+- project weg → ticket los en lead weer om te zetten; lead weg → project blijft;
+- Afgerond: ook ouder dan een week, per bord, zoeken op nummer en klant, de klant krijgt 403.
+
+Playwright t19:
+- "Bekijk alle" opent Afgerond (zonder filterchips), zoeken, openen en sluiten houdt de zoekterm;
+- verwijderen via het menu: het venster met gevolgen, Escape laat de kaart open, DELETE 204, terug in de lijst, de kaart-URL geeft 404;
+- gefactureerd: uitleg zonder verwijderknop;
+- Afgerond op Projecten en Leads;
+- mobiel 390 breed.
+
+Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

@@ -292,6 +292,68 @@ final class Bord {
 		}
 	}
 
+	/** Zoveel afgeronde kaarten toont de weergave Afgerond per keer. */
+	public const AFGEROND_MAX = 200;
+
+	/**
+	 * Weergave "Afgerond": kaarten in een eindkolom (Opgelost, Opgeleverd, Gewonnen, Verloren), nieuwste eerst.
+	 * Zoeken op nummer, titel of klant.
+	 *
+	 * @return array{bord:array{sleutel:string, titel:string}, q:string, kaarten:array<int, array<string,mixed>>, meer:bool}|null
+	 */
+	public static function afgerond( \WP_User $user, string $bord, string $q = '' ): ?array {
+		if ( ! Roles::is_team( $user ) || ! isset( self::TITELS[ $bord ] ) ) {
+			return null;
+		}
+		global $wpdb;
+		$k  = Schema::tabel( 'kaarten' );
+		$c  = Schema::tabel( 'kolommen' );
+		$b  = Schema::tabel( 'borden' );
+		$q  = trim( mb_substr( sanitize_text_field( $q ), 0, 80 ) );
+		$zoek = '';
+		$args = array( $bord );
+		if ( '' !== $q ) {
+			$like  = '%' . $wpdb->esc_like( $q ) . '%';
+			$zoek  = ' AND (k.nummer LIKE %s OR k.titel LIKE %s OR kl.naam LIKE %s)';
+			$args  = array_merge( $args, array( $like, $like, $like ) );
+		}
+		$args[] = self::AFGEROND_MAX + 1;
+		// phpcs:disable WordPress.DB.PreparedSQL -- tabellen zijn vast, waarden voorbereid.
+		$rijen = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT k.id, k.nummer, k.type, k.titel, k.gesloten_op, k.gewijzigd_op, kl.naam AS klant, c.sleutel AS kolom, c.naam AS kolomnaam,
+					(SELECT COALESCE(SUM(t.minuten), 0) FROM " . Schema::tabel( 'tijdregels' ) . " t WHERE t.kaart_id = k.id AND t.eind_op IS NOT NULL) AS minuten
+				FROM $k k JOIN $c c ON c.id = k.kolom_id JOIN $b b ON b.id = k.bord_id LEFT JOIN " . Schema::tabel( 'klanten' ) . " kl ON kl.id = k.klant_id
+				WHERE b.sleutel = %s AND c.is_eindstatus = 1$zoek
+				ORDER BY COALESCE(k.gesloten_op, k.gewijzigd_op) DESC, k.id DESC
+				LIMIT %d",
+				...$args
+			)
+		);
+		// phpcs:enable
+		$meer  = count( $rijen ) > self::AFGEROND_MAX;
+		$rijen = array_slice( $rijen, 0, self::AFGEROND_MAX );
+		$wie   = self::toegewezen( array_map( static fn( $r ) => (int) $r->id, $rijen ) );
+		return array(
+			'bord'    => array( 'sleutel' => $bord, 'titel' => self::TITELS[ $bord ] ),
+			'q'       => $q,
+			'meer'    => $meer,
+			'kaarten' => array_map(
+				static fn( $r ) => array(
+					'nummer'     => $r->nummer,
+					'titel'      => $r->titel,
+					'klant'      => $r->klant ?: '',
+					'status'     => array( 'sleutel' => $r->kolom, 'naam' => $r->kolomnaam ),
+					'afgerond'   => Tijd::datum( get_date_from_gmt( (string) ( $r->gesloten_op ?: $r->gewijzigd_op ) ) ),
+					'toegewezen' => $wie[ (int) $r->id ] ?? array(),
+					'tijd'       => Uren::duur( (int) $r->minuten ),
+					'url'        => self::url( $r->nummer ),
+				),
+				$rijen
+			),
+		);
+	}
+
 	/**
 	 * Stempel van een bord: verandert zodra er op dat bord iets gebeurt (kaart, logboek of tijd).
 	 * Het bord vraagt dit elke 30 s op en ververst alleen als het anders is (BOUWPLAN.md 1C).

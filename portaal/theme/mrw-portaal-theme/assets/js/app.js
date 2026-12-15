@@ -993,11 +993,22 @@
 				// Escape in een veld met tekst: eerst het veld verlaten, niet meteen sluiten.
 				if (e && e.target.matches('textarea, input') && e.target.value) { e.target.blur(); return; }
 				if (e && e.target.closest('details[open]')) { e.target.closest('details').open = false; return; }
+				// Een open venster (zoals Verwijderen) sluit zelf met Escape; de kaart blijft open.
+				if (document.querySelector('dialog[open]')) return;
 				window.location.assign(cfg.sluiten);
 			},
 
 			async neemAdviesOver() {
 				if (await this.opslaan('kaarten/' + cfg.nummer + '/prioriteit-overnemen', 'POST')) window.location.reload();
+			},
+
+			vraagWeg() {
+				this.fout = '';
+				this.$refs.weg.showModal();
+			},
+
+			async verwijderKaart() {
+				if (await this.opslaan('kaarten/' + cfg.nummer, 'DELETE')) window.location.assign(cfg.sluiten);
 			},
 
 			async opslaan(pad, methode, data) {
