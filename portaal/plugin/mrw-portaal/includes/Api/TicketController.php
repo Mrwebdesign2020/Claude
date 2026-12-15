@@ -8,6 +8,8 @@
 namespace MrwPortaal\Api;
 
 use MrwPortaal\Services\Gesprek;
+use MrwPortaal\Services\Intake;
+use MrwPortaal\Services\Rechten;
 use MrwPortaal\Services\TicketWeergave;
 use MrwPortaal\Services\Tickets;
 
@@ -28,9 +30,40 @@ final class TicketController extends Controller {
 				'velden'     => array( 'type' => 'object', 'default' => array() ),
 				'bijlagen'   => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ), 'default' => array() ),
 				'context'    => array( 'type' => 'object', 'default' => array() ),
+				'aanvullingen' => array( 'type' => 'array', 'default' => array() ),
+			)
+		);
+		$this->route(
+			'/tickets/intake',
+			'POST',
+			array( $this, 'intake' ),
+			array( $this, 'klant' ),
+			array(
+				'type'       => array( 'type' => 'string', 'required' => true, 'enum' => array_keys( Tickets::TYPES ) ),
+				'website_id' => array( 'type' => 'integer', 'default' => 0 ),
+				'titel'      => array( 'type' => 'string', 'default' => '' ),
+				'velden'     => array( 'type' => 'object', 'default' => array() ),
+				'bijlagen'   => array( 'type' => 'integer', 'default' => 0 ),
 			)
 		);
 		$this->registreer_ticketroutes();
+	}
+
+	/** Slimme intake: voorstellen en vervolgvragen terwijl de klant typt. Slaat niets op. */
+	public function intake( \WP_REST_Request $request ) {
+		$user     = wp_get_current_user();
+		$klant_id = Rechten::klant_id_van( $user );
+		if ( ! $klant_id || ! $user->has_cap( 'mrw_ticket_indienen' ) ) {
+			return new \WP_Error( 'mrw_verboden', 'Dit mag je niet doen.', array( 'status' => 403 ) );
+		}
+		$invoer = array(
+			'type'       => (string) $request['type'],
+			'website_id' => (int) $request['website_id'],
+			'titel'      => (string) $request['titel'],
+			'velden'     => (array) $request['velden'],
+			'bijlagen'   => (int) $request['bijlagen'],
+		);
+		return new \WP_REST_Response( Intake::analyseer( $invoer, Tickets::websites( $klant_id ) ), 200 );
 	}
 
 	public function registreer_ticketroutes(): void {

@@ -142,6 +142,9 @@
 			titel: '',
 			velden: { storing: {}, wijziging: {}, verzoek: {}, vraag: {} },
 			fouten: {}, fout: '', bezig: false, klaar: null, gewijzigd: false,
+			// Slimme intake (regels op de server): voorstellen voor lege velden en vervolgvragen.
+			intake: { voorstellen: {}, type: null, vragen: [] }, ingevuld: {}, afgewezen: {}, antwoorden: {},
+			typeNee: {}, intakeGezien: false, intakeTimer: null, intakeNr: 0,
 
 			init() {
 				// Concept bewaren in deze browsersessie: herladen of per ongeluk wegklikken kost niets.
@@ -152,11 +155,16 @@
 						this.titel = opgeslagen.titel || '';
 						if (!cfg.start && opgeslagen.type) this.type = opgeslagen.type;
 						if (opgeslagen.website) this.website = opgeslagen.website;
+						if (opgeslagen.antwoorden) this.antwoorden = opgeslagen.antwoorden;
 					}
 				} catch (e) { /* niets */ }
-				this.$watch('velden', () => this.bewaar(), { deep: true });
-				this.$watch('titel', () => this.bewaar());
-				this.$watch('type', () => this.bewaar());
+				this.$watch('velden', () => { this.bewaar(); this.planIntake(); }, { deep: true });
+				this.$watch('titel', () => { this.bewaar(); this.planIntake(); });
+				this.$watch('type', () => { this.bewaar(); this.intake = { voorstellen: {}, type: null, vragen: [] }; this.ingevuld = Object.fromEntries(Object.entries(this.ingevuld).filter(([n]) => n === 'titel' || n === 'website')); this.intakeGezien = false; this.planIntake(); });
+				this.$watch('antwoorden', () => this.bewaar(), { deep: true });
+				this.$watch('bestanden', () => this.planIntake());
+				this.$watch('website', () => this.planIntake());
+				this.planIntake();
 				window.addEventListener('paste', (e) => {
 					const files = [...(e.clipboardData?.files || [])];
 					if (files.length && this.type && !this.klaar) { e.preventDefault(); this.voegToe(files); }
@@ -168,14 +176,94 @@
 
 			bewaar() {
 				this.gewijzigd = !!(this.titel || Object.values(this.velden[this.type] || {}).some(Boolean) || this.bestanden.length);
-				try { sessionStorage.setItem(cfg.opslag, JSON.stringify({ type: this.type, titel: this.titel, velden: this.velden, website: this.website })); } catch (e) { /* vol */ }
+				try { sessionStorage.setItem(cfg.opslag, JSON.stringify({ type: this.type, titel: this.titel, velden: this.velden, website: this.website, antwoorden: this.antwoorden })); } catch (e) { /* vol */ }
+			},
+
+			/* ---- Slimme intake ---- */
+			planIntake() {
+				clearTimeout(this.intakeTimer);
+				if (!this.type || this.klaar) return;
+				this.intakeTimer = setTimeout(() => this.analyseer(), 600);
+			},
+
+			waarde(naam) {
+				if (naam === 'titel') return this.titel;
+				if (naam === 'website') return this.website;
+				return (this.velden[this.type] || {})[naam] || '';
+			},
+
+			zet(naam, w) {
+				if (naam === 'titel') this.titel = w;
+				else if (naam === 'website') this.website = Number(w);
+				else this.velden[this.type][naam] = w;
+			},
+
+			/** Staat dit veld nog op wat de intake invulde? Zodra de klant het aanpast, verdwijnt de hint. */
+			auto(naam) {
+				const i = this.ingevuld[naam];
+				return i && String(this.waarde(naam)) === String(i.waarde) ? i.waarom : '';
+			},
+
+			wisAuto(naam) {
+				this.afgewezen[this.type + '.' + naam] = true;
+				this.zet(naam, naam === 'website' ? 0 : '');
+				delete this.ingevuld[naam];
+			},
+
+			async analyseer() {
+				clearTimeout(this.intakeTimer); this.intakeTimer = null;
+				if (!this.type) return;
+				const nr = ++this.intakeNr, type = this.type;
+				let res;
+				try {
+					res = await api('tickets/intake', {
+						methode: 'POST',
+						data: { type, website_id: this.website, titel: this.titel, velden: this.velden[type], bijlagen: this.bestanden.filter((b) => !b.fout).length },
+					});
+				} catch (e) { return; } // de intake is een hulp: mislukt hij, dan werkt het formulier gewoon
+				if (nr !== this.intakeNr || type !== this.type) return;
+				for (const [naam, v] of Object.entries(res.voorstellen || {})) {
+					const leeg = !this.waarde(naam) || this.auto(naam);
+					if (leeg && !this.afgewezen[type + '.' + naam]) {
+						this.zet(naam, v.waarde);
+						this.ingevuld[naam] = { waarde: v.waarde, waarom: v.waarom };
+					}
+				}
+				// Vragen die al een antwoord hebben blijven staan, ook als ze niet meer van toepassing lijken.
+				const nieuw = res.vragen || [];
+				const bewaard = this.intake.vragen.filter((q) => (this.antwoorden[q.sleutel] || '').trim() && !nieuw.some((n) => n.sleutel === q.sleutel));
+				this.intake = { voorstellen: res.voorstellen || {}, type: res.type || null, vragen: [...nieuw, ...bewaard] };
+			},
+
+			get openVragen() {
+				return this.intake.vragen.filter((q) => (q.antwoord ? !(this.antwoorden[q.sleutel] || '').trim() : true));
+			},
+
+			naarVeld(q) {
+				const el = q.veld === 'bijlagen'
+					? this.$refs.formulier.querySelector('.sleepvak')
+					: document.getElementById('veld-' + this.type + '-' + q.veld);
+				if (!el) return;
+				el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+				(el.matches('label') ? el.querySelector('input') : el).focus({ preventScroll: true });
+			},
+
+			/** Ander type op voorstel van de intake: de beschrijving en de pagina gaan mee. */
+			wissel(naar) {
+				const hoofd = { storing: 'wat_gebeurt', wijziging: 'wat_veranderen', verzoek: 'doel', vraag: 'vraag' };
+				const van = this.velden[this.type] || {};
+				const doel = this.velden[naar];
+				if (!doel[hoofd[naar]] && van[hoofd[this.type]]) doel[hoofd[naar]] = van[hoofd[this.type]];
+				if ('pagina' in van && van.pagina && !doel.pagina && (naar === 'storing' || naar === 'wijziging')) doel.pagina = van.pagina;
+				this.kies(naar);
 			},
 
 			kies(type) {
 				this.type = type; this.fouten = {}; this.fout = '';
 				const url = new URL(window.location.href); url.searchParams.set('type', type);
 				history.replaceState(null, '', url);
-				this.$nextTick(() => this.$refs.formulier.querySelector('input:not([type=hidden]):not(.sr-only), select, textarea')?.focus({ preventScroll: window.innerWidth > 760 }));
+				// Niet via $refs: kies() kan komen van een knop die met het oude type verdwijnt.
+				this.$nextTick(() => document.querySelector('.nieuw .formvak')?.querySelector('input:not([type=hidden]):not(.sr-only), select, textarea')?.focus({ preventScroll: window.innerWidth > 760 }));
 			},
 
 			controleer() {
@@ -194,6 +282,13 @@
 				this.fout = '';
 				this.fouten = this.controleer();
 				if (Object.keys(this.fouten).length) { this.toonEersteFout(); return; }
+				if (this.intakeTimer) await this.analyseer();
+				// Eén keer laten zien wat ons nog zou helpen; nogmaals versturen gaat gewoon door.
+				if (this.openVragen.length && !this.intakeGezien) {
+					this.intakeGezien = true;
+					this.$nextTick(() => { const el = this.$refs.intake; if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } });
+					return;
+				}
 				this.bezig = true;
 				await this.wachtOpUploads();
 				try {
@@ -202,6 +297,7 @@
 						data: {
 							type: this.type, website_id: this.website, titel: this.titel, velden: this.velden[this.type],
 							bijlagen: this.bestanden.filter((b) => b.id).map((b) => b.id),
+							aanvullingen: this.intake.vragen.filter((q) => q.antwoord && (this.antwoorden[q.sleutel] || '').trim()).map((q) => ({ vraag: q.tekst, antwoord: this.antwoorden[q.sleutel].trim() })),
 							context: {
 								browser: navigator.userAgent, scherm: screen.width + 'x' + screen.height,
 								venster: window.innerWidth + 'x' + window.innerHeight, verwijzer: document.referrer, taal: navigator.language,
@@ -975,7 +1071,7 @@
 
 		/* T3 — kaart geopend: status, prioriteit, deadline, wie, notitie of reactie */
 		window.Alpine.data('mrwKaart', (cfg) => samen(bijlagenDeel(cfg), {
-			cfg, tab: 'gesprek', modus: 'intern', tekst: '', fout: '', bezig: false, wie: [...cfg.toegewezen],
+			cfg, tab: 'gesprek', modus: 'intern', tekst: '', fout: '', bezig: false, ookGefactureerd: false, wie: [...cfg.toegewezen],
 
 			init() {
 				try { this.tekst = sessionStorage.getItem(cfg.opslag) || ''; } catch (e) { /* niets */ }
@@ -1004,11 +1100,13 @@
 
 			vraagWeg() {
 				this.fout = '';
+				this.ookGefactureerd = false;
 				this.$refs.weg.showModal();
 			},
 
 			async verwijderKaart() {
-				if (await this.opslaan('kaarten/' + cfg.nummer, 'DELETE')) window.location.assign(cfg.sluiten);
+				const pad = 'kaarten/' + cfg.nummer + (this.ookGefactureerd ? (window.MRW.api.includes('?') ? '&' : '?') + 'ook_gefactureerd=1' : '');
+				if (await this.opslaan(pad, 'DELETE')) window.location.assign(cfg.sluiten);
 			},
 
 			async opslaan(pad, methode, data) {

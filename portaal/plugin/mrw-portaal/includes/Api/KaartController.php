@@ -59,7 +59,7 @@ final class KaartController extends Controller {
 			)
 		);
 		$this->route( $nummer, 'GET', array( $this, 'toon' ), array( $this, 'team' ) );
-		$this->route( $nummer, 'DELETE', array( $this, 'verwijder' ), $this->cap( 'mrw_beheer' ) );
+		$this->route( $nummer, 'DELETE', array( $this, 'verwijder' ), $this->cap( 'mrw_beheer' ), array( 'ook_gefactureerd' => array( 'type' => 'boolean', 'default' => false ) ) );
 		$this->route(
 			'/borden/(?P<bord>support|projecten|leads)/afgerond',
 			'GET',
@@ -172,7 +172,7 @@ final class KaartController extends Controller {
 		if ( ! $kaart ) {
 			return $this->niet_gevonden();
 		}
-		$res = Verwijderen::kaart( $user, $kaart );
+		$res = Verwijderen::kaart( $user, $kaart, (bool) $request['ook_gefactureerd'] );
 		return is_wp_error( $res ) ? $res : new \WP_REST_Response( null, 204 );
 	}
 

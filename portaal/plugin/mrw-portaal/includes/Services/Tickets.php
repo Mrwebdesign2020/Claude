@@ -142,6 +142,10 @@ final class Tickets {
 			$titel = self::titel_uit( (string) ( $velden[ $hoofdveld ] ?? '' ) );
 		}
 
+		$aanvullingen = self::aanvullingen( $invoer['aanvullingen'] ?? array() );
+		if ( $aanvullingen ) {
+			$velden['aanvullingen'] = $aanvullingen;
+		}
 		$velden['context'] = self::context( is_array( $invoer['context'] ?? null ) ? $invoer['context'] : array() );
 
 		$kolom     = self::kolom( 'support', 'nieuw' );
@@ -153,7 +157,7 @@ final class Tickets {
 				'klant_id'       => $klant_id,
 				'website_id'     => $website_id ?: null,
 				'titel'          => $titel,
-				'omschrijving'   => wpautop( esc_html( $velden[ $hoofdveld ] ?? '' ) ),
+				'omschrijving'   => wpautop( esc_html( $velden[ $hoofdveld ] ?? '' ) ) . self::aanvullingen_html( $aanvullingen ),
 				'subtype'        => $type,
 				'velden'         => $velden,
 				'klant_urgentie' => isset( $velden['last'] ) ? self::LAST[ $velden['last'] ][2] : null,
@@ -172,6 +176,42 @@ final class Tickets {
 		self::mail( $user, $kaart, $gekoppeld );
 
 		return array( 'id' => $kaart_id, 'nummer' => (string) $kaart->nummer );
+	}
+
+	public const MAX_AANVULLINGEN = 5;
+
+	/**
+	 * Antwoorden op de vervolgvragen van de intake: hooguit vijf, elk met vraag en antwoord.
+	 *
+	 * @param mixed $ruw
+	 * @return array<int, array{vraag:string, antwoord:string}>
+	 */
+	public static function aanvullingen( $ruw ): array {
+		$uit = array();
+		foreach ( is_array( $ruw ) ? $ruw : array() as $a ) {
+			if ( ! is_array( $a ) ) {
+				continue;
+			}
+			$vraag    = trim( sanitize_text_field( mb_substr( is_scalar( $a['vraag'] ?? null ) ? (string) $a['vraag'] : '', 0, 300 ) ) );
+			$antwoord = trim( sanitize_textarea_field( mb_substr( is_scalar( $a['antwoord'] ?? null ) ? (string) $a['antwoord'] : '', 0, 1000 ) ) );
+			if ( '' === $vraag || '' === $antwoord ) {
+				continue;
+			}
+			$uit[] = array( 'vraag' => $vraag, 'antwoord' => $antwoord );
+			if ( count( $uit ) >= self::MAX_AANVULLINGEN ) {
+				break;
+			}
+		}
+		return $uit;
+	}
+
+	/** De antwoorden onder de beschrijving, zodat team en klant ze in het eerste bericht lezen. */
+	public static function aanvullingen_html( array $aanvullingen ): string {
+		$html = '';
+		foreach ( $aanvullingen as $a ) {
+			$html .= '<p><strong>' . esc_html( $a['vraag'] ) . '</strong><br>' . nl2br( esc_html( $a['antwoord'] ) ) . '</p>';
+		}
+		return $html;
 	}
 
 	/** Eerste zin, hooguit 80 tekens. */

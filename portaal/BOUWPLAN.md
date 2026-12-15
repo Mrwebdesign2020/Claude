@@ -1100,6 +1100,38 @@ Playwright t19:
 
 Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
 
+### Slimme intake en gefactureerde uren verwijderen (versie 0.20.0)
+
+**Live gecontroleerd:** 0.19.0 staat op portaal.mrwebdesign.nl. T-1001 kon niet weg omdat er een tijdregel van 320 minuten op staat die in Rapportage als gefactureerd is gemarkeerd. Dat is de 409 van 0.19.0.
+
+**Keuzes van Ilias:** de intake werkt zonder AI, met vaste regels (geen externe dienst, geen sleutel). De klant ziet de voorstellen en vragen vóór het versturen in het formulier en stuurt één compleet ticket.
+
+| Onderdeel | Stand | Waar |
+|---|---|---|
+| Gefactureerde uren mee verwijderen (T3) | ✅ Staan er gefactureerde uren op een kaart, dan toont het verwijdervenster een waarschuwing met het aantal uren en een vinkje "de gefactureerde uren mogen ook weg". Zonder vinkje blijft de knop uit en geeft de API 409. Het log onthoudt hoeveel gefactureerde minuten meegingen. Losse gefactureerde tijdregels kon beheer al verwijderen in de tab Tijd | `Verwijderen::kaart( …, $ook_gefactureerd )`, `DELETE /kaarten/{nummer}?ook_gefactureerd=1` |
+| Slimme intake (K4/K6) | ✅ Terwijl de klant typt (na 0,6 s stilte) leest de server de tekst en vult **alleen lege velden** in: website en pagina uit een link, sinds wanneer, apparaat, hoeveel last, titel en deadline. Onder zo'n veld staat "Ingevuld uit je beschrijving" met een knop Wissen; gewist blijft leeg. Past de klant het veld aan, dan verdwijnt de hint | `Services/Intake.php`, `POST /tickets/intake` |
+| Ander type voorstellen | ✅ Klinkt een vraag, wijziging of idee als een storing ("werkt niet", "foutmelding", "500"), dan stelt een balk voor om er "Er is iets stuk" van te maken. De beschrijving en pagina gaan mee. Omgekeerd: een storing die over aanpassen gaat → "Iets aanpassen". Een hoe-vraag blijft een vraag | idem |
+| Vervolgvragen | ✅ Hooguit drie, nooit verplicht: de precieze foutmelding, een screenshot (als er geen bijlage is), alle of sommige bestellingen, met welk e-mailadres inloggen mislukt (nooit het wachtwoord), welk formulier of welke mail, welke stappen. Bij een wijziging: de nieuwe tekst of afbeelding. Bij een idee: waarom, een voorbeeldsite, een datum. Vragen met een tekstvak, of een knop "Naar het veld" | idem |
+| Eén keer laten zien | ✅ De eerste klik op versturen met open vragen scrolt naar het vak ("Wil je dit nog aanvullen? Het hoeft niet"). De knop heet dan "Toch versturen" en de tweede klik verstuurt | `mrwNieuwTicket` in `app.js` |
+| Antwoorden bij het ticket | ✅ Antwoorden komen als vraag + antwoord onder de beschrijving in het eerste bericht, zodat team en klant ze zien. Ook in `velden.aanvullingen` (hooguit vijf × 1000 tekens) | `Tickets::aanvullingen()` |
+
+**Afwijkingen**
+- Regels herkennen gewone Nederlandse zinnen ("sinds zaterdag", "vanochtend", "voor 24 december", "kan niemand bestellen"), geen spelfouten of Engels. Herkent de intake niets, dan werkt het formulier zoals altijd.
+- De intake slaat niets op. Het concept (met antwoorden) blijft zoals eerder in de browsersessie.
+
+**Getest:** PHPUnit 153 tests (1480 controles). Nieuw `IntakeTest`: voorstellen bij een storing, niets overschrijven, sinds per dagnaam en "al weken", cosmetisch, typevoorstel, deadline (ook "voor 3-1" in december → volgend jaar), te korte tekst, REST (401/403/200) en aanvullingen bij indienen (opgeschoond, hooguit vijf, geen HTML). `VerwijderenTest`: met `ook_gefactureerd` 204 en het log.
+
+Playwright t20:
+- vraag → typevoorstel → storing, met de beschrijving mee;
+- website, pagina, sinds, apparaat en titel vooraf ingevuld met hint;
+- eigen keuze wint, Wissen blijft leeg;
+- eerste klik toont de vragen ("Toch versturen"), er gaat niets weg; de tweede klik verstuurt;
+- het antwoord staat in de melding en de klant ziet het;
+- mobiel 390: "kan niemand meer bestellen" kiest "Niemand kan bestellen", geen horizontaal scrollen;
+- team: verwijderen met gefactureerde uren, knop uit tot het vinkje, daarna weg.
+
+K34 is aangepast aan de extra klik. Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

@@ -93,6 +93,17 @@ final class VerwijderenTest extends TestCase {
 		$this->assertSame( 'mrw_gefactureerd', $res->get_data()['code'] );
 		$this->assertNotNull( KaartRepository::vind( (int) $k->id ) );
 		$this->assertSame( 1, $this->tel( 'tijdregels', 'kaart_id = ' . (int) $k->id ) );
+		$this->assertSame( 30, Verwijderen::gevolgen( $k )['gefactureerd_minuten'] );
+
+		// 0.20.0: bewust aangevinkt, dan gaan de gefactureerde uren mee.
+		$mw = $this->gebruiker( Roles::MEDEWERKER );
+		wp_set_current_user( $mw->ID );
+		$this->assertSame( 403, $this->rest( 'DELETE', '/kaarten/' . $k->nummer, array( 'ook_gefactureerd' => true ) )->get_status() );
+		wp_set_current_user( $beheer->ID );
+		$this->assertSame( 204, $this->rest( 'DELETE', '/kaarten/' . $k->nummer, array( 'ook_gefactureerd' => true ) )->get_status() );
+		$this->assertNull( KaartRepository::vind( (int) $k->id ) );
+		$this->assertSame( 0, $this->tel( 'tijdregels', 'kaart_id = ' . (int) $k->id ) );
+		$this->assertSame( 30, Verwijderen::log()[0]['gefactureerde_minuten'] );
 	}
 
 	public function test_verwijzende_kaarten_blijven(): void {

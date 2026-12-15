@@ -1710,3 +1710,37 @@ a.dossier__tab:hover { color: var(--teal-800); }
 	.afgerond__veld { flex: 1; min-width: 0; }
 	.afgerond__veld input { width: 100%; }
 }
+
+/* 0.20.0 — slimme intake (K4/K6) en verwijderen met gefactureerde uren */
+.knop--klein { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.knop--spook.knop--klein { padding: 0 10px; }
+.veld__auto { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--teal-800); }
+.veld__auto > .icoon { width: 14px; height: 14px; flex: none; color: var(--roest); }
+.veld__auto-weg { min-height: 28px; padding: 0 6px; border: 0; background: transparent; font: 600 13px var(--font-tekst); color: var(--teal-800); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.veld__auto-weg:hover { color: var(--roest-donker); }
+.intake-type { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r-m, 12px); background: var(--creme-200); }
+.intake-type p { margin: 0; }
+.intake-type__knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.intake { display: grid; gap: 10px; padding: 18px 20px; border: 1.5px dashed var(--creme-300); border-radius: var(--r-l); background: var(--wit); scroll-margin: 120px; }
+.intake:focus { outline: none; }
+.intake:focus-visible { box-shadow: var(--focus); }
+.intake--let { border-style: solid; border-color: var(--roest); background: var(--roest-zacht); }
+.intake h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.intake h2 .icoon { width: 18px; height: 18px; color: var(--roest); }
+.intake > p { margin: 0; }
+.intake__lijst { display: grid; gap: 14px; margin: 4px 0 0; padding: 0; list-style: none; }
+.intake__vraag { display: grid; gap: 6px; padding-left: 14px; border-left: 3px solid var(--creme-300); }
+.intake__vraag--klaar { border-left-color: var(--succes); }
+.intake__vraag label { font-size: 14px; font-weight: 600; color: var(--tekst-primair); }
+.intake__vraag textarea { width: 100%; min-height: 72px; padding: 10px 14px; border: 1px solid var(--creme-300); border-radius: var(--r-m); background: var(--wit); font: 500 15px/1.5 var(--font-tekst); color: var(--tekst-primair); resize: vertical; }
+.intake__vraag textarea:focus { outline: none; border-color: var(--teal-500); box-shadow: var(--focus); }
+.intake__vraag textarea::placeholder { color: #8C9794; }
+.formvak__rij--twee > .veld { align-content: start; } /* een hint onder één veld duwt het buurveld niet omlaag */
+.intake__naar { justify-self: start; }
+.intake__nogmaals { margin: 0; font-weight: 600; color: var(--roest-donker); }
+.wegdialoog__let { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--r-s); background: var(--roest-zacht); color: var(--roest-donker); font-size: 14px; }
+.wegdialoog__let .vinkje { color: var(--tekst-primair); font-weight: 600; }
+@media (max-width: 760px) {
+	.intake { padding: 16px; }
+	.intake-type__knoppen .knop { flex: 1 1 auto; }
+}

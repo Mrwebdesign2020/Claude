@@ -467,13 +467,6 @@ get_template_part( 'partials/kop' );
 				<h2 id="weg-titel" class="kop-h2"><?php echo esc_html( $k['nummer'] . ' verwijderen?' ); ?></h2>
 				<button type="button" class="paneel__sluit" @click="$refs.weg.close()" aria-label="Annuleren"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>
 			</header>
-			<?php if ( $gevolg['gefactureerd'] ) : ?>
-				<p>Op dit <?php echo esc_html( $soort ); ?> staan uren die al gefactureerd zijn. Die moeten bewaard blijven, dus het kan niet weg.</p>
-				<p class="tekst-s secundair">Zet het op een afgeronde status, dan staat het onder Afgerond.</p>
-				<footer class="t10__voet">
-					<button type="button" class="knop knop--donker" @click="$refs.weg.close()">Begrepen</button>
-				</footer>
-			<?php else : ?>
 				<p><strong><?php echo esc_html( $k['titel'] ); ?></strong> en alles wat erbij hoort worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</p>
 				<ul class="wegdialoog__lijst">
 					<?php if ( $gevolg['berichten'] ) : ?><li><?php echo esc_html( sprintf( 1 === $gevolg['berichten'] ? '%d bericht of notitie' : '%d berichten en notities', $gevolg['berichten'] ) ); ?></li><?php endif; ?>
@@ -482,12 +475,20 @@ get_template_part( 'partials/kop' );
 					<li>het logboek<?php echo 'ticket' === $k['type'] && $k['klant'] ? ', en de klant ziet het ticket niet meer' : ''; ?></li>
 					<?php if ( $gevolg['tickets'] ) : ?><li><?php echo esc_html( sprintf( 1 === $gevolg['tickets'] ? '%d gekoppeld ticket blijft bestaan, los van een project' : '%d gekoppelde tickets blijven bestaan, los van een project', $gevolg['tickets'] ) ); ?></li><?php endif; ?>
 				</ul>
+				<?php if ( $gevolg['gefactureerd'] ) : ?>
+					<div class="wegdialoog__let">
+						<p><strong>Let op: hier staan gefactureerde uren op.</strong> <?php echo esc_html( \MrwPortaal\Services\Uren::duur( $gevolg['gefactureerd_minuten'] ) ); ?> u is al gefactureerd, bijvoorbeeld als onderdeel van een contract. Haal je die weg, dan klopt je rapportage niet meer met wat je hebt gefactureerd.</p>
+						<label class="vinkje">
+							<input type="checkbox" x-model="ookGefactureerd" class="wegdialoog__vink">
+							<span>Ik begrijp het: de gefactureerde uren mogen ook weg</span>
+						</label>
+					</div>
+				<?php endif; ?>
 				<p class="veld__fout" role="alert" x-show="fout" x-text="fout" x-cloak></p>
 				<footer class="t10__voet">
 					<button type="button" class="knop knop--spook" @click="$refs.weg.close()">Annuleren</button>
-					<button type="submit" class="knop knop--primair" :disabled="bezig" :aria-busy="bezig">Definitief verwijderen</button>
+					<button type="submit" class="knop knop--primair" :disabled="bezig<?php echo $gevolg['gefactureerd'] ? ' || !ookGefactureerd' : ''; ?>" :aria-busy="bezig">Definitief verwijderen</button>
 				</footer>
-			<?php endif; ?>
 		</form>
 	</dialog>
 	<?php endif; ?>

@@ -35,16 +35,8 @@ $placeholders = array(
 	'nieuwe_tekst' => 'Plak hier de nieuwe tekst, of voeg een bestand toe',
 );
 
-// "Sinds wanneer?": de afgelopen week bij naam, zoals in het ontwerp ("Zaterdag 12 december").
-$dagnamen = array( 'Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag' );
-$maanden  = array( 1 => 'januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december' );
-$sinds    = array( 'Vandaag', 'Gisteren' );
-for ( $i = 2; $i <= 6; $i++ ) {
-	$d       = ( new DateTimeImmutable( 'now', wp_timezone() ) )->modify( "-$i day" );
-	$sinds[] = $dagnamen[ (int) $d->format( 'w' ) ] . ' ' . $d->format( 'j' ) . ' ' . $maanden[ (int) $d->format( 'n' ) ];
-}
-$sinds[] = 'Langer dan een week';
-$sinds[] = 'Weet ik niet';
+// "Sinds wanneer?": de afgelopen week bij naam, zoals in het ontwerp ("Zaterdag 12 december"). De intake gebruikt dezelfde lijst.
+$sinds = \MrwPortaal\Services\Intake::sinds_opties();
 
 $config = array(
 	'start'     => $start,
@@ -56,8 +48,13 @@ $config = array(
 	'opslag'    => 'mrw-ticket-' . $user->ID,
 );
 
+/** Hint onder een veld dat de intake invulde, met een knop om het weer leeg te maken. */
+$auto = static function ( string $naam ): string {
+	return '<span class="veld__auto" x-show="auto(\'' . $naam . '\')" x-cloak>' . mrw_icoon( 'bliksem' ) . '<span>Ingevuld <span x-text="auto(\'' . $naam . '\')"></span></span><button type="button" class="veld__auto-weg" @click="wisAuto(\'' . $naam . '\')">Wissen</button></span>';
+};
+
 /** Eén veld uit de indeling. */
-$veld = static function ( string $type, string $naam ) use ( $websites, $placeholders, $sinds, $types ): void {
+$veld = static function ( string $type, string $naam ) use ( $websites, $placeholders, $sinds, $types, $auto ): void {
 	$id = "veld-$type-$naam";
 	$fout = "<span class=\"veld__fout\" id=\"$id-fout\" x-show=\"fouten.$naam\" x-text=\"fouten.$naam\" x-cloak></span>";
 	$aria = ":aria-invalid=\"fouten.$naam ? 'true' : 'false'\" aria-describedby=\"$id-fout\"";
@@ -70,11 +67,11 @@ $veld = static function ( string $type, string $naam ) use ( $websites, $placeho
 		foreach ( $websites as $w ) {
 			echo '<option value="' . (int) $w->id . '">' . esc_html( $w->domein ) . '</option>';
 		}
-		echo '</select>' . mrw_icoon( 'pijl-omlaag' ) . '</div>' . $fout . '</div>'; // phpcs:ignore
+		echo '</select>' . mrw_icoon( 'pijl-omlaag' ) . '</div>' . $auto( 'website' ) . $fout . '</div>'; // phpcs:ignore
 		return;
 	}
 	if ( 'titel' === $naam ) {
-		echo '<div class="veld veld--titel"><label for="' . esc_attr( $id ) . '">Korte titel *</label><input id="' . esc_attr( $id ) . '" type="text" maxlength="120" x-model="titel" placeholder="' . esc_attr( $types[ $type ][4] ) . '" ' . $aria . ' required>' . $fout . '</div>'; // phpcs:ignore
+		echo '<div class="veld veld--titel"><label for="' . esc_attr( $id ) . '">Korte titel *</label><input id="' . esc_attr( $id ) . '" type="text" maxlength="120" x-model="titel" placeholder="' . esc_attr( $types[ $type ][4] ) . '" ' . $aria . ' required>' . $auto( 'titel' ) . $fout . '</div>'; // phpcs:ignore
 		return;
 	}
 
@@ -89,7 +86,7 @@ $veld = static function ( string $type, string $naam ) use ( $websites, $placeho
 		foreach ( Tickets::LAST as $waarde => $tekst ) {
 			echo '<label class="keuzekaart keuzekaart--' . esc_attr( $waarde ) . '"><input type="radio" name="' . esc_attr( "$type-last" ) . '" value="' . esc_attr( $waarde ) . '" x-model="' . esc_attr( $model ) . '"><span class="keuzekaart__stip" aria-hidden="true"></span><span><strong>' . esc_html( $tekst[0] ) . '</strong><span>' . esc_html( $tekst[1] ) . '</span></span></label>';
 		}
-		echo '</div>' . $fout . '</fieldset>'; // phpcs:ignore
+		echo '</div>' . $auto( 'last' ) . $fout . '</fieldset>'; // phpcs:ignore
 		return;
 	}
 
@@ -109,7 +106,10 @@ $veld = static function ( string $type, string $naam ) use ( $websites, $placeho
 		echo '<input id="' . esc_attr( $id ) . '" type="' . ( 'pagina' === $naam ? 'text' : 'text' ) . '" inputmode="' . ( 'pagina' === $naam ? 'url' : 'text' ) . '" x-model="' . esc_attr( $model ) . '"' . $ph . ' ' . $aria . $vereist . '>'; // phpcs:ignore
 	}
 	if ( 'pagina' === $naam ) {
-		echo '<span class="veld__hulp">Kopieer de link uit je browser</span>';
+		echo '<span class="veld__hulp" x-show="!auto(\'pagina\')">Kopieer de link uit je browser</span>';
+	}
+	if ( 'tekstvak' !== $def[2] ) {
+		echo $auto( $naam ); // phpcs:ignore
 	}
 	echo $fout . '</div>'; // phpcs:ignore
 };
@@ -161,6 +161,17 @@ get_template_part( 'partials/klantkop', null, array( 'actief' => 'nieuw', 'titel
 									<p class="tekst-s secundair"><?php echo esc_html( $t[3] ); ?></p>
 								</div>
 							</div>
+							<div class="intake-type" role="status" x-show="intake.type && !typeNee['<?php echo esc_attr( $sleutel ); ?>']" x-cloak>
+								<p class="tekst-s"><span x-text="intake.type && intake.type.waarom"></span></p>
+								<div class="intake-type__knoppen">
+									<?php foreach ( $types as $naar => $n ) : ?>
+										<?php if ( $naar !== $sleutel ) : ?>
+											<button type="button" class="knop knop--secundair knop--klein" x-show="intake.type && intake.type.naar === '<?php echo esc_attr( $naar ); ?>'" @click="wissel('<?php echo esc_attr( $naar ); ?>')">Maak er "<?php echo esc_html( $n[1] ); ?>" van</button>
+										<?php endif; ?>
+									<?php endforeach; ?>
+									<button type="button" class="knop knop--spook knop--klein" @click="typeNee['<?php echo esc_attr( $sleutel ); ?>'] = true">Nee, klopt zo</button>
+								</div>
+							</div>
 							<?php
 							foreach ( $indeling[ $sleutel ] as $rij ) {
 								$zichtbaar = array_values( array_filter( $rij, static fn( $n ) => 'website' !== $n || count( $websites ) > 1 ) );
@@ -177,6 +188,25 @@ get_template_part( 'partials/klantkop', null, array( 'actief' => 'nieuw', 'titel
 						</div>
 					</template>
 				<?php endforeach; ?>
+
+				<section class="intake" x-ref="intake" tabindex="-1" aria-labelledby="intake-kop" x-show="type && intake.vragen.length" :class="{ 'intake--let': intakeGezien && openVragen.length }" x-cloak>
+					<h2 id="intake-kop" class="tekst-s-vet"><?php echo mrw_icoon( 'bliksem' ); // phpcs:ignore ?> Nog een paar dingen die ons helpen</h2>
+					<p class="tekst-s secundair">Niet verplicht. Hoe meer we nu weten, hoe minder we straks hoeven na te vragen.</p>
+					<ul class="intake__lijst" role="list">
+						<template x-for="q in intake.vragen" :key="q.sleutel">
+							<li class="intake__vraag" :class="{ 'intake__vraag--klaar': q.antwoord ? (antwoorden[q.sleutel] || '').trim() : false }">
+								<label :for="'intake-' + q.sleutel" x-text="q.tekst"></label>
+								<template x-if="q.antwoord">
+									<textarea :id="'intake-' + q.sleutel" rows="2" maxlength="1000" x-model="antwoorden[q.sleutel]" placeholder="Je antwoord (mag kort)"></textarea>
+								</template>
+								<template x-if="!q.antwoord && q.veld">
+									<button type="button" class="knop knop--secundair knop--klein intake__naar" @click="naarVeld(q)" x-text="q.veld === 'bijlagen' ? 'Bestand toevoegen' : 'Naar het veld'"></button>
+								</template>
+							</li>
+						</template>
+					</ul>
+					<p class="tekst-s intake__nogmaals" role="status" x-show="intakeGezien && openVragen.length">Wil je dit nog aanvullen? Het hoeft niet: klik nogmaals op versturen en je ticket gaat zo naar ons toe.</p>
+				</section>
 
 				<div class="bijlagen" x-show="type" x-cloak>
 					<p class="bijlagen__label"><span x-text="type === 'storing' ? 'Screenshots' : 'Bijlagen'"></span> <span class="bijlagen__hint" x-text="type === 'storing' ? 'helpt ons enorm' : 'optioneel'"></span></p>
@@ -213,7 +243,7 @@ get_template_part( 'partials/klantkop', null, array( 'actief' => 'nieuw', 'titel
 					<a class="knop knop--spook formvak__annuleer" href="<?php echo esc_url( home_url( '/portaal' ) ); ?>">Annuleren</a>
 					<button class="knop knop--primair formvak__verstuur" type="submit" :aria-busy="bezig" :disabled="bezig">
 						<?php echo mrw_icoon( 'versturen' ); // phpcs:ignore ?>
-						<span x-text="uploadsBezig ? 'Bezig met uploaden…' : (bezig ? 'Versturen…' : 'Ticket versturen')">Ticket versturen</span>
+						<span x-text="uploadsBezig ? 'Bezig met uploaden…' : (bezig ? 'Versturen…' : (intakeGezien && openVragen.length ? 'Toch versturen' : 'Ticket versturen'))">Ticket versturen</span>
 					</button>
 				</div>
 			</form>

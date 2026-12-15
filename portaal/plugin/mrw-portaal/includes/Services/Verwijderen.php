@@ -31,7 +31,7 @@ final class Verwijderen {
 	/**
 	 * Wat er meegaat, voor de bevestigingsvraag.
 	 *
-	 * @return array{berichten:int, bijlagen:int, minuten:int, tickets:int, gefactureerd:bool}
+	 * @return array{berichten:int, bijlagen:int, minuten:int, tickets:int, gefactureerd:bool, gefactureerd_minuten:int}
 	 */
 	public static function gevolgen( object $kaart ): array {
 		global $wpdb;
@@ -43,18 +43,25 @@ final class Verwijderen {
 			'minuten'      => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(minuten), 0) FROM $t WHERE kaart_id = %d", $id ) ), // phpcs:ignore WordPress.DB.PreparedSQL
 			'tickets'      => 'project' === $kaart->type ? (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . Schema::tabel( 'kaarten' ) . " WHERE parent_id = %d AND type = 'ticket'", $id ) ) : 0,
 			'gefactureerd' => (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE kaart_id = %d AND gefactureerd_op IS NOT NULL", $id ) ), // phpcs:ignore WordPress.DB.PreparedSQL
+			'gefactureerd_minuten' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(minuten), 0) FROM $t WHERE kaart_id = %d AND gefactureerd_op IS NOT NULL", $id ) ), // phpcs:ignore WordPress.DB.PreparedSQL
 		);
 	}
 
-	/** @return true|\WP_Error */
-	public static function kaart( \WP_User $user, object $kaart ) {
+	/**
+	 * Gefactureerde uren blijven standaard bewaard. Alleen als de beheerder dat bewust aanvinkt
+	 * ($ook_gefactureerd) gaan ze mee; de log onthoudt dan hoeveel minuten dat waren.
+	 *
+	 * @return true|\WP_Error
+	 */
+	public static function kaart( \WP_User $user, object $kaart, bool $ook_gefactureerd = false ) {
 		if ( ! self::mag( $user ) ) {
 			return new \WP_Error( 'mrw_verboden', 'Alleen een beheerder kan kaarten verwijderen.', array( 'status' => 403 ) );
 		}
-		if ( self::gevolgen( $kaart )['gefactureerd'] ) {
+		$gevolgen = self::gevolgen( $kaart );
+		if ( $gevolgen['gefactureerd'] && ! $ook_gefactureerd ) {
 			return new \WP_Error(
 				'mrw_gefactureerd',
-				'Op deze kaart staan uren die al gefactureerd zijn. Die moeten bewaard blijven, dus deze kaart kan niet weg. Zet de kaart op een afgeronde status.',
+				'Op deze kaart staan uren die al gefactureerd zijn. Vink aan dat die uren ook weg mogen, of zet de kaart op een afgeronde status.',
 				array( 'status' => 409 )
 			);
 		}
@@ -91,7 +98,7 @@ final class Verwijderen {
 		foreach ( $bijlagen as $b ) {
 			Bestanden::verwijder( $b );
 		}
-		self::onthoud( $user, $kaart );
+		self::onthoud( $user, $kaart, $gevolgen['gefactureerd_minuten'] );
 		return true;
 	}
 
@@ -122,7 +129,7 @@ final class Verwijderen {
 		}
 	}
 
-	private static function onthoud( \WP_User $user, object $kaart ): void {
+	private static function onthoud( \WP_User $user, object $kaart, int $gefactureerd = 0 ): void {
 		$log = self::log();
 		array_unshift(
 			$log,
@@ -131,6 +138,7 @@ final class Verwijderen {
 				'titel'  => (string) $kaart->titel,
 				'wie'    => $user->display_name,
 				'op'     => current_time( 'mysql', true ),
+				'gefactureerde_minuten' => $gefactureerd,
 			)
 		);
 		update_option( self::LOG_OPTIE, array_slice( $log, 0, self::LOG_MAX ), false );
