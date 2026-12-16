@@ -90,16 +90,16 @@ Each MOF page shows the manual way in full, then one box: "Doing this for a clie
 
 ### BOF: they are comparing tools
 
-Goal: convert. These pages get little traffic, but almost every visitor is ready to buy.
+Goal: convert. These pages get little traffic, but almost every visitor is ready to buy. The call to action on every BOF page is the **free scan**: no account, and it shows the exact price before the agency writes its quote. Every BOF page also carries the promise from the pricing spec: *"One payment per relaunch, everything until go-live included. Verified, or you don't pay."*
 
 | Page | Main keywords | Notes |
 |---|---|---|
 | **WooCommerce to WooCommerce migration** (main product landing) | woocommerce migration 50, migrate woocommerce to woocommerce 50, woocommerce migrate 50, woocommerce migration plugin 10 | LitExtension sits at #2 with a page aimed at platform switches; ours is the only one built for WooCommerce → redesigned WooCommerce |
 | **Relaunch vs WP All Import** | wp all import alternative, wp all import pro 170 (brand), wp all import orders | WP All Import needs one import per type plus manual linking; show the hours |
-| **Relaunch vs LitExtension / Cart2Cart** | litextension alternative, cart2cart alternative, litextension review, cart2cart review | Their per-migration pricing vs ours; Relaunch runs on your own server, the old store stays read-only |
+| **Relaunch vs LitExtension / Cart2Cart** | litextension alternative, cart2cart alternative, litextension review, cart2cart review | Both are built for switching platforms. Compare prices per relaunch (Small €149 / Medium €349 / Large €749, free under 100 products) and "verified or you don't pay". Relaunch runs on your own server and the old store stays read-only. |
 | **Relaunch vs cloning plugins (Duplicator, All-in-One WP Migration)** | all in one wp migration 720, duplicator pro 260, wordpress website migration plugin 590 | Big volume, different job: cloning overwrites the new design and loses orders placed since the copy. Explain when to use which. |
-| **Pricing** | (brand) | Per migration vs agency plans |
-| **Case study: [first client relaunch], X products, Y orders, 0 lost** | website migration case study, website redesign case study | Use the check report and the PDF from the pilot |
+| **Pricing** | (brand) | One price per relaunch, set by the free scan; prepaid balance for agencies (+20% / +30%) |
+| **Case study: [first client relaunch], X products, Y orders, 0 lost** | website migration case study, website redesign case study | Use the check report and the Relaunch Verified PDF from the January pilot |
 | **WordPress.org plugin listing** | the directory's own search: "migration", "woocommerce export", "import orders" | Title, short description and tags are BOF SEO too |
 
 ## 3. How the stages link
@@ -130,9 +130,9 @@ Goal: convert. These pages get little traffic, but almost every visitor is ready
 
 Traffic will stay modest, so success is measured in buyers, not visits.
 
-- **BOF:** product landing and comparison page visits, then trial or licence starts. This is the main metric.
+- **BOF:** product landing and comparison page visits, then **free scans**, then paid relaunches. Free scans are the main metric: agencies do about one WooCommerce relaunch a year (per the pricing research), so a scan done today may only turn into a payment months later.
 - **MOF:** clicks from guides to the product box; target 5% or more.
-- **TOF:** checklist and template downloads, then how many of those people start a trial within 90 days.
+- **TOF:** checklist and template downloads, then how many of those people run a free scan within 12 months. The email list matters because the buying moment comes about once a year.
 - **Rankings:** top 3 for the 10 BOF terms and top 10 for the TOF pillars within 6 months. Track with DataForSEO's rank tracking or Search Console.
 - **AI mentions:** whether Relaunch is named for the 5 core questions, checked monthly.
 
