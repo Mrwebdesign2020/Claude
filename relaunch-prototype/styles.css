@@ -364,25 +364,13 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .beta-pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--rl-mist); white-space: nowrap; }
 .beta-pill img { width: 8px; height: 8px; }
 
-/* Toast + modal (prototype-only feedback) */
+/* Toast (prototype-only feedback) */
 .toast {
   position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   padding: 12px 18px; border-radius: 10px; background: var(--rl-ink); color: var(--rl-white);
   font-size: 15px; line-height: 20px; font-weight: 500; transition: opacity .2s ease, transform .2s ease; z-index: 100;
 }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
-.modal { position: fixed; inset: 0; display: none; place-items: center; background: #14171f99; z-index: 90; }
-.modal.is-open { display: grid; }
-.modal__box { position: relative; width: 480px; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 20px; background: var(--rl-white); box-shadow: var(--shadow-card); }
-.modal__box input {
-  width: 100%; padding: 11px 14px; border: 1px solid var(--rl-rule); border-radius: 8px;
-  font: 400 15px/20px var(--font-sans); color: var(--rl-ink); background: var(--rl-paper);
-}
-.modal__box input:focus { outline: 2px solid var(--rl-green); outline-offset: 1px; }
-.modal__close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 8px; font-size: 20px; color: var(--rl-slate); }
-.modal__close:hover { background: var(--rl-rule); }
-.modal__result { display: none; flex-direction: column; gap: 10px; }
-.modal__result.is-shown { display: flex; }
 #syncLog { display: flex; flex-direction: column; gap: 12px; }
 
 /* 6–8. Feature scroll sequence: the section pins while three steps play through */

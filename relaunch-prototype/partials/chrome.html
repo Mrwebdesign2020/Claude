@@ -1,0 +1,90 @@
+<!--
+  Shared page chrome for the Relaunch prototype. Every page copies these blocks verbatim.
+  Set <body data-nav="..."> to how | verified | pricing | agencies | docs to mark the current nav link.
+  Routes (from the Figma sitemap):
+    /                 index.html            /how-it-works   how-it-works.html (#scan #map #rehearse #sync #verify #go-live)
+    /verified         verified.html (#sample)               /works-with     works-with.html
+    /pricing          pricing.html          /guarantee      guarantee.html
+    /agencies         agencies.html         /pilot          pilot.html
+    /docs             docs.html             /docs/mapping-fields  docs-mapping-fields.html
+    /runbook          runbook.html          /changelog      changelog.html
+    /about            about.html            /contact        contact.html
+    /security         security.html         /terms /privacy /dpa  legal.html#terms | #privacy | #dpa
+    /scan             scan.html             /signin         signin.html
+    /check            check.html            (not found)     404.html
+  A link to a page that isn't designed gets data-todo and href="#" (it shows a toast).
+-->
+
+<!-- HEAD (inside <head>, after <title>/<meta>) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/PAGE.css">
+
+<!-- ANNOUNCEMENT + NAV (first thing inside <div class="page">) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+<!-- CTA (the dark "Start with a free scan" card, last section of <main> on most pages) -->
+    <section class="cta">
+      <div class="cta__card">
+        <h2 class="t-display">Start with a free scan</h2>
+        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
+        </div>
+      </div>
+    </section>
+
+<!-- FOOTER (after </main>, last thing inside <div class="page">) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+
+<!-- END OF BODY (after </div class="page">) -->
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<!-- optional page script: <script src="js/PAGE.js"></script> -->

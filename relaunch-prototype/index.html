@@ -10,34 +10,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
 <div class="page">
 
-  <!-- 1. Announcement (17:38) -->
+  <!-- 1. Announcement (17:38) + 2. Nav (17:42) -->
   <div class="announcement">
     <div class="announcement__bar">
       <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
-      <a href="#report">See a sample</a>
+      <a href="verified.html#sample">See a sample</a>
     </div>
   </div>
 
-  <!-- 2. Nav (17:42) -->
   <header class="nav">
     <div class="nav__inner">
-      <a class="logo" href="#top" aria-label="Relaunch home">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
         <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
         <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
       </a>
       <nav class="nav__links t-button">
-        <a href="#how">How it works</a>
-        <a href="#report">Verified report</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#docs">Docs</a>
-        <a href="#faq">FAQ</a>
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--secondary" href="#signin">Sign in</a>
-        <a class="btn btn--primary" href="#scan">Start a free scan</a>
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
       </div>
     </div>
   </header>
@@ -49,8 +48,8 @@
       <h1 class="t-display">Every field moved.<br>Proof nothing was lost.</h1>
       <p class="t-body">Relaunch moves your client’s products, customers and orders into the rebuilt store, then hands you a signed report that proves it.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
-        <a class="btn btn--secondary" href="#report">See a sample report</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
       </div>
       <p class="t-label slate">Scan, mapping and a full trial run are free. Pay per store only when you go live.</p>
     </section>
@@ -174,19 +173,19 @@
               <span class="eyebrow t-label">Map</span>
               <h2 class="t-h1">Map every field to its new home</h2>
               <p class="t-body">Point every old field at its new home. Split one size field into width and height, turn “rood”, “rood ” and “Red” into one colour, and rebuild the category tree. Rehearse it as often as you like.</p>
-              <a class="btn btn--secondary" href="#docs">How mapping works <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+              <a class="btn btn--secondary" href="how-it-works.html#map">How mapping works <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
             <div class="feature__copy seq__copy" data-step="1">
               <span class="eyebrow t-label">Rehearse &amp; sync</span>
               <h2 class="t-h1">Rehearse, then stay in sync</h2>
               <p class="t-body">Run the full migration on staging, free, as often as you need. Until go-live, new orders, customers and stock come across every 15 minutes, and any run can be undone in one click.</p>
-              <a class="btn btn--secondary" href="#golive">See the go-live flow <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+              <a class="btn btn--secondary" href="how-it-works.html#go-live">See the go-live flow <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
             <div class="feature__copy seq__copy" data-step="2">
               <span class="eyebrow t-label">Verify</span>
               <h2 class="t-h1">Prove nothing was lost, field by field</h2>
               <p class="t-body">Counts per type and status, order totals per year, every link between records and a field-by-field sample. When it all matches, you get a signed report to hand to your client.</p>
-              <a class="btn btn--secondary" href="#report">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+              <a class="btn btn--secondary" href="verified.html#sample">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
             </div>
           </div>
@@ -242,7 +241,7 @@
             <li><img src="assets/dot-bright-8.svg" width="8" height="8" alt="">One-page summary, details per section</li>
             <li><img src="assets/dot-bright-8.svg" width="8" height="8" alt="">A mismatch version that says exactly what to fix</li>
           </ul>
-          <div class="actions"><a class="btn btn--on-dark" href="#sample" data-open-report>See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a></div>
+          <div class="actions"><a class="btn btn--on-dark" href="verified.html#sample">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a></div>
         </div>
 
         <div class="report-pages" id="reportPages" title="Click to flip pages">
@@ -436,7 +435,7 @@
             <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
           </ul>
           <div class="tier__spacer"></div>
-          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
         </article>
         <article class="tier" data-max="50000">
           <p class="t-label slate">Medium</p>
@@ -449,7 +448,7 @@
             <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
           </ul>
           <div class="tier__spacer"></div>
-          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
         </article>
         <article class="tier" data-max="250000">
           <p class="t-label slate">Large</p>
@@ -462,7 +461,7 @@
             <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
           </ul>
           <div class="tier__spacer"></div>
-          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
         </article>
         <article class="tier" data-max="Infinity">
           <p class="t-label slate">Very large</p>
@@ -475,7 +474,7 @@
             <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
           </ul>
           <div class="tier__spacer"></div>
-          <a class="btn btn--secondary" href="#scan">Scan for a quote <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="scan.html">Scan for a quote <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
         </article>
       </div>
       <!-- Prototype-only: record estimator that highlights the matching tier (not in the Figma frame) -->
@@ -497,7 +496,7 @@
           <span class="eyebrow t-label">FAQ</span>
           <h2 class="t-h1">Agency questions</h2>
           <p class="t-body">Something else? Send us the store you are rebuilding and we will run the scan with you.</p>
-          <a class="btn btn--secondary" href="#contact">Talk to us <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="contact.html">Talk to us <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
         </div>
         <div class="accordion" id="accordion">
           <div class="acc-item is-open">
@@ -535,8 +534,8 @@
         <h2 class="t-display">Start with a free scan</h2>
         <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
         <div class="cta__actions">
-          <button class="btn btn--primary" data-open-scan>Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
-          <a class="btn btn--secondary" href="#report">See a sample report</a>
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
         </div>
       </div>
     </section>
@@ -547,15 +546,15 @@
     <div class="footer__card">
       <div class="footer__top">
         <div class="footer__brand">
-          <a class="logo-28" href="#top" aria-label="Relaunch home">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
             <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
             <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
           </a>
           <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
         </div>
-        <div class="footer__col"><p class="t-label slate">Product</p><a href="#how">Scan</a><a href="#how">Map</a><a href="#golive">Rehearse &amp; sync</a><a href="#report">Verify</a><a href="#pricing">Pricing</a></div>
-        <div class="footer__col"><p class="t-label slate">Resources</p><a href="#report">Sample report</a><a href="#golive">Go-live runbook</a><a href="#docs">Docs</a><a href="#changelog">Changelog</a></div>
-        <div class="footer__col"><p class="t-label slate">Company</p><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
       </div>
       <div class="footer__bottom">
         <p class="t-data slate">© 2026 Relaunch</p>
@@ -565,22 +564,9 @@
   </footer>
 </div>
 
-<!-- Prototype-only: free scan modal -->
-<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
-  <div class="modal__box">
-    <button class="modal__close" data-close aria-label="Close">×</button>
-    <span class="eyebrow t-label">Free scan</span>
-    <h3 class="t-h2" id="scanTitle">Scan your client's store</h3>
-    <p class="t-body">Read-only. Nothing in the old store changes.</p>
-    <form id="scanForm" style="display:flex;flex-direction:column;gap:12px">
-      <input id="storeUrl" type="text" placeholder="shop.example.nl" required>
-      <button class="btn btn--primary" type="submit" style="justify-content:center">Start scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
-    </form>
-    <div class="modal__result t-data" id="scanResult"></div>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script src="app.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
