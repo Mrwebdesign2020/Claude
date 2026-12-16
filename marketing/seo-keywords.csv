@@ -1,0 +1,60 @@
+stage,page,keyword,market,monthly_volume,difficulty,intent,cpc_usd
+TOF,Website relaunch checklist,website relaunch checklist,US,140,6,informational,5.33
+TOF,Website relaunch checklist,website launch checklist,US,140,6,informational,5.33
+TOF,Website relaunch checklist,website redesign checklist,US,90,-,informational,10.37
+TOF,Website relaunch checklist,website relaunch,US,30,-,informational,-
+TOF,SEO during a website redesign,website redesign seo,US,390,7,commercial,107.56
+TOF,SEO during a website redesign,seo friendly website redesign,US,320,4,informational,-
+TOF,SEO website migration checklist,seo website migration,US,260,8,commercial,19.21
+TOF,SEO website migration checklist,website migration checklist seo,US,210,31,informational,-
+TOF,SEO website migration checklist,website migration checklist,US,140,17,informational,-
+TOF,SEO website migration checklist,what is website migration,US,50,11,informational,-
+TOF,Ecommerce replatforming,replatforming,US,480,3,informational,-
+TOF,Ecommerce replatforming,ecommerce replatforming,US,140,-,commercial,-
+TOF,Ecommerce replatforming,ecommerce migration,US,90,1,commercial,-
+TOF,Ecommerce website redesign,ecommerce website redesign,US,90,-,commercial,4.64
+TOF,Ecommerce website redesign,ecommerce website redesign services,US,210,4,commercial,49.49
+TOF,Redesign proposal template,website redesign proposal template,US,170,9,informational,4.41
+TOF,Redesign proposal template,website redesign rfp,US,390,-,navigational,13.5
+TOF,Website redesign cost,website redesign cost,US,260,2,commercial,33.28
+TOF,Website redesign cost,how much does a website redesign cost,US,110,16,informational,15.08
+MOF,Export WooCommerce orders,woocommerce export orders,US,140,28,commercial,4.56
+MOF,Export WooCommerce orders,how to export woocommerce orders,US,70,18,informational,-
+MOF,Export WooCommerce orders,export woocommerce orders csv,US,40,-,transactional,12.13
+MOF,Import orders into WooCommerce,import orders into woocommerce,US,40,-,transactional,6.19
+MOF,Import orders into WooCommerce,woocommerce import orders,US,40,-,navigational,6.19
+MOF,Import products into WooCommerce,woocommerce import products,US,170,40,navigational,3.28
+MOF,Import products into WooCommerce,woocommerce csv import,US,50,30,navigational,-
+MOF,Export/import WooCommerce customers,export woocommerce customers,US,50,-,commercial,-
+MOF,Export/import WooCommerce customers,import customers into woocommerce,US,20,6,informational,-
+MOF,Move WooCommerce products to another site,woocommerce export products,US,110,30,commercial,-
+MOF,Move WooCommerce products to another site,transfer woocommerce products to another site,US,10,-,informational,-
+MOF,WooCommerce redirects after a redesign,woocommerce redirects,US,10,49,navigational,-
+MOF,WooCommerce redirects after a redesign,website migration seo,US,260,17,commercial,19.21
+MOF,Keep orders when pushing staging live,woocommerce staging site,US,10,65,navigational,-
+MOF,Keep orders when pushing staging live,woocommerce staging,US,10,64,commercial,-
+MOF,HPOS migration explained,woocommerce hpos,US,30,-,navigational,-
+MOF,HPOS migration explained,hpos woocommerce,US,20,-,navigational,-
+BOF,WooCommerce to WooCommerce migration (landing),woocommerce migration,US,50,9,commercial,14.95
+BOF,WooCommerce to WooCommerce migration (landing),migrate woocommerce to woocommerce,US,50,21,commercial,14.95
+BOF,WooCommerce to WooCommerce migration (landing),woocommerce migrate,US,50,21,commercial,14.95
+BOF,WooCommerce to WooCommerce migration (landing),migrate woocommerce,US,50,18,commercial,14.95
+BOF,WooCommerce to WooCommerce migration (landing),woocommerce migration plugin,US,10,57,commercial,-
+BOF,Relaunch vs WP All Import,wp all import alternative,US,10,-,commercial,-
+BOF,Relaunch vs WP All Import,wp all import pro,US,170,23,navigational,12.40
+BOF,Relaunch vs WP All Import,wp all import orders,US,10,-,navigational,-
+BOF,Relaunch vs LitExtension / Cart2Cart,litextension alternative,US,<10,-,-,-
+BOF,Relaunch vs LitExtension / Cart2Cart,cart2cart alternative,US,10,-,commercial,-
+BOF,Relaunch vs LitExtension / Cart2Cart,litextension review,US,10,1,informational,2.43
+BOF,Relaunch vs LitExtension / Cart2Cart,cart2cart review,US,10,9,informational,-
+BOF,Relaunch vs cloning plugins,all in one wp migration,US,720,33,commercial,13.98
+BOF,Relaunch vs cloning plugins,duplicator pro,US,260,14,transactional,4.08
+BOF,Relaunch vs cloning plugins,wordpress website migration plugin,US,590,28,commercial,11.17
+BOF,Case study,website migration case study,US,30,-,commercial,-
+NL,Dutch pages,website redesign,NL,1900,12,commercial,7.38
+NL,Dutch pages,seo migratie,NL,70,-,commercial,11.42
+NL,Dutch pages,website migratie,NL,50,-,navigational,6.49
+NL,Dutch pages,website vernieuwen,NL,50,-,informational,8.53
+NL,Dutch pages,website verhuizen,NL,50,-,commercial,22.97
+NL,Dutch pages,webshop migratie,NL,10,-,commercial,-
+NL,Dutch pages,website migratie checklist,NL,10,-,informational,-
