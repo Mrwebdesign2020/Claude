@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping fields · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs article on mapping fields: how old WooCommerce store fields are pointed at the new store, splitting one field into two, and testing the mapping in a trial run. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI check command.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-mapping-fields">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button" href="#" data-todo>Getting started</a>
+          <a class="docs-nav__link t-button" href="#" data-todo>The scan and the price</a>
+          <a class="docs-nav__link t-button is-current" href="docs-mapping-fields.html" aria-current="page">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button" href="#" data-todo>Trial runs and undo</a>
+          <a class="docs-nav__link t-button" href="#" data-todo>Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="#" data-todo>The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="#" data-todo>WP-CLI reference</a>
+          <a class="docs-nav__link t-button" href="#" data-todo>Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#before">Before the relaunch</a></p>
+        <h1 class="t-display">Mapping fields</h1>
+        <p class="t-body">The mapping tells Relaunch where every field of the old store goes in the new one. You set it up once, test it in a trial run, and change it as often as you need before go-live.</p>
+        <p class="t-data slate">Updated [date]</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="how-mapping-works">How mapping works</h2>
+        <p class="t-body ink">After the scan, Relaunch lists every field it found in the old store: product data, attributes, custom fields and order meta. For each one you pick a destination in the new store. Fields with the same name and type are matched for you; the rest wait for your choice.</p>
+        <figure class="article__figure">
+          <div class="map-stage">
+            <div class="card panel">
+              <p class="t-h3">Mapping · products</p>
+              <div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30">&#8203;</span><span class="w-150">New field</span><span class="w-124"><span class="w-90">Transform</span></span></div>
+              <div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
+              <div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
+              <div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
+              <div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
+              <div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
+            </div>
+          </div>
+          <figcaption class="t-body">A mapping for products: one field split in two, one cleaned up, one rebuilt.</figcaption>
+        </figure>
+
+        <h2 class="t-h2" id="split">Split one field into two</h2>
+        <p class="t-body ink">Old stores often keep two values in one field, such as a size field holding "40 x 60". Choose split, give the separator, and point each part at its own field in the new store.</p>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">Tip: values that do not fit the split are listed in the trial run's problem report, so nothing is dropped without you knowing.</p>
+        </div>
+
+        <h2 class="t-h2" id="trial-run">Test it in a trial run</h2>
+        <p class="t-body ink">Run a trial run on staging and look at the problem report. When it is clean, run the check against the staging store:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch check --sample=all" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch check --sample=all</p>
+          <p class="white dim">Comparing old store → new store</p>
+          <p class="green-bright pre">fields   12,480 / 12,480   MATCH</p>
+        </div>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="#" data-todo><span class="t-label slate">Previous</span>
+            <span class="t-h3">The scan and the price</span></a>
+          <a class="pager__card pager__card--next" href="#" data-todo><span class="t-label slate">Next</span>
+            <span class="t-h3">Trial runs and undo</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#how-mapping-works">How mapping works</a>
+        <a class="toc__link t-body" href="#split">Split one field into two</a>
+        <a class="toc__link t-body" href="#trial-run">Test it in a trial run</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

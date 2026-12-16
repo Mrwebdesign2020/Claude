@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs · Relaunch</title>
+  <meta name="claude:search" content="Documentation index for Relaunch, the WooCommerce relaunch and migration tool. Visitors search and filter the docs list, jump between sections and open guides such as Mapping fields.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/docs.css">
+</head>
+<body data-nav="docs" data-page="docs">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero (32:124) -->
+    <section class="docs-hero">
+      <span class="eyebrow eyebrow--center t-label">Docs</span>
+      <h1 class="t-display">Relaunch docs</h1>
+      <p class="t-body">Everything you need from the first scan to the signed report.</p>
+      <label class="docs-search">
+        <img src="assets/docs-search.svg" width="20" height="20" alt="">
+        <input id="docsSearch" type="search" class="t-body" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+        <kbd class="docs-search__kbd t-data">⌘ K</kbd>
+      </label>
+    </section>
+
+    <!-- Start here (32:137) -->
+    <section class="docs-start">
+      <div class="docs-start__grid">
+        <a class="start-card" href="#" data-todo>
+          <div class="start-card__visual start-card__visual--grad"><span class="icon-tile"><img src="assets/docs-icon-play.svg" width="22" height="22" alt=""></span></div>
+          <div class="start-card__copy"><h3 class="t-h3">Getting started</h3><p class="t-body">Install, connect both stores and run your first scan.</p></div>
+        </a>
+        <a class="start-card" href="#" data-todo>
+          <div class="start-card__visual"><span class="icon-tile"><img src="assets/docs-icon-tag.svg" width="22" height="22" alt=""></span></div>
+          <div class="start-card__copy"><h3 class="t-h3">The scan and the price</h3><p class="t-body">How records are counted and how the price is set.</p></div>
+        </a>
+        <a class="start-card" href="runbook.html">
+          <div class="start-card__visual"><span class="icon-tile"><img src="assets/docs-icon-globe.svg" width="22" height="22" alt=""></span></div>
+          <div class="start-card__copy"><h3 class="t-h3">Go-live</h3><p class="t-body">The runbook for the night you switch, step by step.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- All docs (32:167) -->
+    <section class="docs-all" id="all">
+      <div class="docs-all__inner">
+        <nav class="docs-sections" aria-label="Doc sections">
+          <p class="t-label slate">Sections</p>
+          <a class="docs-sections__link t-button is-active" href="#before">Before the relaunch</a>
+          <a class="docs-sections__link t-button" href="#during">During the relaunch</a>
+          <a class="docs-sections__link t-button" href="#after">After the relaunch</a>
+          <a class="docs-sections__link t-button" href="#reference">Reference</a>
+        </nav>
+        <div class="docs-groups">
+          <div class="docs-group" id="before">
+            <h2 class="t-h2">Before the relaunch</h2>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Getting started</h3><p class="t-body">Install the plugin on both stores and connect them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">The scan and the price</h3><p class="t-body">What the scan counts, and how it sets the price.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-mapping-fields.html"><div class="doc-row__text"><h3 class="t-h3">Mapping fields</h3><p class="t-body">Point every old field at its place in the new store.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+          </div>
+          <div class="docs-group" id="during">
+            <h2 class="t-h2">During the relaunch</h2>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Trial runs and undo</h3><p class="t-body">Run the full migration on staging and roll it back.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Sync until go-live</h3><p class="t-body">Keep new orders, customers and stock in step.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="runbook.html"><div class="doc-row__text"><h3 class="t-h3">Go-live</h3><p class="t-body">The runbook for the night you switch.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+          </div>
+          <div class="docs-group" id="after">
+            <h2 class="t-h2">After the relaunch</h2>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">The check report</h3><p class="t-body">What each check means, and what to do on a mismatch.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+          </div>
+          <div class="docs-group" id="reference">
+            <h2 class="t-h2">Reference</h2>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">WP-CLI reference</h3><p class="t-body">Every command, with examples.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Troubleshooting</h3><p class="t-body">Common problems and how to solve them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+          </div>
+          <div class="docs-empty" id="docsEmpty" hidden>
+            <h3 class="t-h3">No docs match “<span id="docsQuery"></span>”</h3>
+            <p class="t-body">Try another word, or <button type="button" class="docs-empty__clear" id="docsClear">clear the search</button>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help (32:251) -->
+    <section class="docs-help">
+      <div class="docs-help__card">
+        <span class="icon-tile"><img src="assets/docs-icon-chat.svg" width="22" height="22" alt=""></span>
+        <div class="docs-help__text">
+          <h3 class="t-h3">Can't find what you need?</h3>
+          <p class="t-body">Send us the store you are rebuilding and we will look at it with you.</p>
+        </div>
+        <a class="btn btn--secondary" href="contact.html">Talk to us <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+      </div>
+    </section>
+
+    <!-- CTA (32:263, shared) -->
+    <section class="cta">
+      <div class="cta__card">
+        <h2 class="t-display">Start with a free scan</h2>
+        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (32:270, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/docs.js"></script>
+</body>
+</html>
