@@ -1,5 +1,5 @@
 <title>SDR-belhulp kozijnbedrijven</title>
-<meta name="claude:search" content="Een belhulp voor een SDR die kozijnbedrijven belt: vul één keer de gegevens van een prospect in en alle belscripts, WhatsApp-berichten, e-mails en de overdrachtsnotitie worden automatisch ingevuld. Met doorzoekbare bezwaren en antwoorden, een kwalificatie-checklist en spelregels. Lijkt op een sales playbook of call script tool, in donkergroen en crème.">
+<meta name="claude:search" content="Een belhulp voor een SDR die kozijnbedrijven belt, met een bellijst van bedrijven per regio en per bedrijf feitelijke openingszinnen. Kies een bedrijf of vul één keer de gegevens van een prospect in en alle belscripts, WhatsApp-berichten, e-mails en de overdrachtsnotitie worden automatisch ingevuld. Met doorzoekbare bezwaren en antwoorden, een kwalificatie-checklist en spelregels. Lijkt op een sales playbook of call script tool, in donkergroen en crème.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
@@ -124,6 +124,26 @@ ul.r{padding-left:20px;margin:8px 0}ul.r li{margin:6px 0}
 .stages span.il{border-style:dashed}
 .legal{font-size:14px;color:var(--soft);margin-top:10px}
 footer{color:var(--soft);font-size:13px}
+/* call list */
+.banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;background:var(--head);color:#F5F3EB;border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.banner b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.05;color:var(--lime)}
+.banner span{font-size:13.5px;color:#cfdcd6}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.pc.on{outline:3px solid var(--hi);outline-offset:-1px}
+.pc header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pc h3{font-size:18px}
+.pc .sub{font-size:14px;color:var(--soft);margin-top:3px}
+.prio{flex:none;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.prio.A{background:var(--hi);color:#fff}.prio.B{background:var(--lime);color:#0D3B3B}
+.pc .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px}
+.pc .links a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.pc ul{margin:0;padding-left:18px;font-size:14.5px}.pc li{margin:3px 0}
+.pc .facts{font-size:13.5px;color:var(--soft)}
+.pc .chk{display:block;border:1px dashed var(--hi);background:transparent;color:var(--hi);font-size:13.5px;padding:8px 10px;border-radius:10px;cursor:default}
+.load{margin-top:auto;align-self:flex-start;border:0;background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.ls{margin-top:18px;border:1px dashed var(--line);border-radius:16px;padding:14px 18px;font-size:14.5px}
+.ls b{color:var(--hi)}
 @media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.fields{grid-template-columns:minmax(0,1fr)}.targets b{font-size:26px}}
 @media(prefers-reduced-motion:no-preference){details.o,.copy{transition:background .15s}}
@@ -133,7 +153,7 @@ footer{color:var(--soft);font-size:13px}
  <div class="wrap hgrid">
   <div>
    <h1>Belhulp kozijnbedrijven</h1>
-   <p class="lead">Jij boekt het <b>ontwerpgesprek</b>, Ilias laat daarin de nieuwe homepage zien en sluit. Vul rechts de prospect in, dan vullen alle scripts en berichten zichzelf.</p>
+   <p class="lead">Jij boekt het <b>ontwerpgesprek</b>, Ilias laat daarin de nieuwe homepage zien en sluit. Kies een bedrijf uit de bellijst, of vul rechts zelf een prospect in. Alle scripts en berichten vullen zichzelf.</p>
    <ol class="flow">
     <li class="me">Voorbereiden</li><li class="me">Koude call</li><li class="me">Scan sturen</li><li class="me">Scan doornemen</li><li class="il">Ontwerpgesprek</li><li class="il">Getekend</li>
    </ol>
@@ -156,6 +176,15 @@ footer{color:var(--soft);font-size:13px}
 <nav aria-label="Onderdelen"><div class="in" id="tabs"></div></nav>
 
 <main>
+ <section class="band" id="lijst"><div class="wrap">
+  <h2>Bellijst</h2>
+  <p class="intro">Opgehaald met Apify uit Google Maps, de websites op een telefoonscherm en het zoekvolume in Google. Kies een bedrijf en klik op <b>Laad in belhulp</b>: de scripts hieronder zijn dan ingevuld. Vraag zelf naar de naam van de eigenaar, die staat er niet bij.</p>
+  <div id="rbanner"></div>
+  <div class="tools"><div id="pfilter" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+  <div class="plist" id="plist"><p class="none">Bellijst laden…</p></div>
+  <div id="leadsites"></div>
+ </div></section>
+
  <section class="band" id="bellen"><div class="wrap">
   <h2>Belscripts</h2>
   <p class="intro">Rustig en kort: je praat met een vakman die waarschijnlijk op de steiger staat. Bel bij voorkeur tussen 7:30 en 8:15, tussen 12:00 en 13:00 of na 16:30. Luister meer dan je praat en schrijf letterlijk op wat ze zeggen over leadkosten en gemiste aanvragen.</p>
@@ -255,12 +284,13 @@ label.jaarbedrag='jaarbedrag';
 const num=v=>{const n=parseFloat(String(v||'').replace(/\./g,'').replace(',','.'));return isFinite(n)?n:0};
 const eur=n=>'€ '+Math.round(n).toLocaleString('nl-NL');
 function val(k){
+ if(k.endsWith('_')){const v=val(k.slice(0,-1));return v?v[0].toLowerCase()+v.slice(1):''}
  if(k==='jaarbedrag'){const t=num(P.leads)*num(P.prijs)*12;return t?eur(t):''}
  if(k==='opdracht'||k==='prijs'){return P[k]?eur(num(P[k])):''}
  return (P[k]||'').trim();
 }
-const fill=t=>esc(t).replace(/\{(\w+)\}/g,(m,k)=>{const v=val(k);return v?`<span class="ph">${esc(v)}</span>`:`<span class="ph e">${esc(label[k]||k)}</span>`});
-const plain=t=>t.replace(/\{(\w+)\}/g,(m,k)=>val(k)||'['+(label[k]||k)+']');
+const fill=t=>esc(t).replace(/\{(\w+)\}/g,(m,k)=>{const v=val(k);return v?`<span class="ph">${esc(v)}</span>`:`<span class="ph e">${esc(label[k.replace(/_$/,'')]||k)}</span>`});
+const plain=t=>t.replace(/\{(\w+)\}/g,(m,k)=>val(k)||'['+(label[k.replace(/_$/,'')]||k)+']');
 
 document.getElementById('fields').innerHTML=F.map(([k,l,ph,w])=>`<label class="${w||''}" for="f_${k}">${esc(l)}<input id="f_${k}" name="${k}" placeholder="${esc(ph)}" ${['x','leads','prijs','opdracht'].includes(k)?'inputmode="decimal"':''}></label>`).join('');
 F.forEach(([k])=>{document.getElementById('f_'+k).value=P[k]||''});
@@ -268,13 +298,13 @@ F.forEach(([k])=>{document.getElementById('f_'+k).value=P[k]||''});
 /* call scripts */
 const CALLS=[
  {t:'Koude call',goal:'Toestemming om de scan te sturen en door te nemen. Je verkoopt geen website.',len:'3 tot 5 minuten',steps:[
-  {h:'Opening, eerste 15 seconden',say:['Goedemorgen, je spreekt met {sdr} van Mr. Webdesign. Spreek ik {voornaam}?','Ik val je even onaangekondigd lastig. Mag ik in 30 seconden zeggen waarom ik bel? Dan mag jij daarna zeggen of het iets is.'],note:'Wacht op ja. De meeste mensen zeggen "kort dan".'},
-  {h:'Reden van bellen',say:['Ik heb vanochtend naar kozijnbedrijven in {regio} gekeken. In {plaats} zoeken elke maand zo\'n {x} mensen naar kozijnen. Wat me bij jullie opviel: {haakje}.','Veel kozijnbedrijven die we spreken kopen er dan leads bij via platforms, en die delen ze met drie of vier concurrenten. Herken je dat, of komt bij jullie alles via mond-tot-mond?']},
+  {h:'Opening, eerste 15 seconden',say:['Goedemorgen, je spreekt met {sdr} van Mr. Webdesign. Spreek ik {voornaam}?','Ik val je even onaangekondigd lastig. Mag ik in 30 seconden zeggen waarom ik bel? Dan mag jij daarna zeggen of het iets is.'],note:'Wacht op ja. De meeste mensen zeggen "kort dan". <b>Geen naam bekend?</b> Vraag: "Spreek ik met de eigenaar van {bedrijf}?" en vul de naam rechtsboven in.'},
+  {h:'Reden van bellen',say:['Ik heb vanochtend naar kozijnbedrijven in {regio} gekeken. In {plaats} wordt elke maand zo\'n {x} keer naar kozijnen gezocht. Wat me bij jullie opviel: {haakje_}.','Veel kozijnbedrijven die we spreken kopen er dan leads bij via platforms, en die delen ze met drie of vier concurrenten. Herken je dat, of komt bij jullie alles via mond-tot-mond?']},
   {h:'Doorvragen, kies er 2 of 3',q:['Waar komen jullie aanvragen nu vooral vandaan?','Koop je leads? Wat kost je dat ongeveer per maand?','Hoeveel aanvragen levert je eigen website je per maand op? Of weet je dat eigenlijk niet?','Wat gebeurt er met een aanvraag die \'s avonds binnenkomt?','Hoe druk verwacht je het dit voorjaar?'],note:'<b>Vul leads, prijs en opdracht rechtsboven in</b> zodra ze het noemen: de rekensom in de tweede call gebruikt ze.'},
   {h:'Afsluiten met de scan',say:['Ik heb al een korte scan van jullie regio gemaakt: hoeveel er gezocht wordt, hoe je site het doet op een telefoon en waar je concurrent beter scoort. Er staan drie verbeterpunten in die je ook zelf kunt oppakken. Zal ik hem per WhatsApp sturen? Dan bel ik {dag} even om hem in vijf minuten door te lopen.'],note:'Bij ja: stuur de scan binnen 10 minuten en spreek een tijd af ("{dag} om {tijd}, past dat?").'}
  ]},
  {t:'Scan doornemen',goal:'Het ontwerpgesprek met Ilias plannen.',len:'5 tot 10 minuten',steps:[
-  {h:'De drie punten',say:['Je hebt de scan kunnen zien? Ik loop de drie punten even met je langs.','{x} mensen per maand zoeken in jouw regio naar kozijnen. Dat is de vraag die er al is.','Op een telefoon: {haakje}. Daar haken mensen af en vragen ze een offerte aan bij een ander.','{concurrent} staat bovenaan in de kaart omdat {reden}.']},
+  {h:'De drie punten',say:['Je hebt de scan kunnen zien? Ik loop de drie punten even met je langs.','In {plaats} wordt elke maand zo\'n {x} keer naar kozijnen gezocht. Dat is de vraag die er al is.','Wat ons opviel: {haakje_}. Dat kost aanvragen, want op een telefoon kiezen mensen in een paar seconden wie ze bellen.','{concurrent} valt in Google meer op, omdat {reden}.']},
   {h:'De rekensom, met hun eigen getallen',say:['Je zei dat je ongeveer {leads} leads per maand koopt voor {prijs}. Dat is zo\'n {jaarbedrag} per jaar, en zodra je stopt met betalen stopt het. Wij bouwen een site die die aanvragen alleen naar jou stuurt. Eén extra opdracht van {opdracht} betaalt de hele site al terug.'],note:'Kopen ze geen leads? Sla dit over en vraag wat één opdracht oplevert.'},
   {h:'Overstap naar het ontwerpgesprek',say:['Het volgende stapje kost je niks. Ilias, onze oprichter, maakt het ontwerp van jouw nieuwe homepage en laat het je zien in een gesprek van 20 minuten, ook \'s avonds als dat beter uitkomt. Vind je het niks, dan stopt het daar.','En we werken maar met één kozijnbedrijf per regio, en {regio} is nog vrij. Past donderdag om half acht?'],note:'<b>Zeg alleen dat de regio vrij is als je dat hebt gecheckt.</b> Plan met de eigenaar zelf; beslist een partner mee, nodig die ook uit.'}
  ]},
@@ -323,11 +353,11 @@ document.getElementById('q').addEventListener('input',renderObj);
 
 /* messages */
 const MSG=[
- ['WhatsApp','Na een voicemail of geen gehoor','',"Hoi {voornaam}, {sdr} van Mr. Webdesign. Ik heb net gebeld. Ik heb gekeken hoeveel mensen in {plaats} naar kozijnen zoeken (zo'n {x} per maand) en hoe jullie site het daar doet. Zal ik de korte scan sturen? Kost niks."],
+ ['WhatsApp','Na een voicemail of geen gehoor','',"Hoi {voornaam}, {sdr} van Mr. Webdesign. Ik heb net gebeld. Ik heb gekeken hoe vaak er in {plaats} naar kozijnen wordt gezocht (zo'n {x} keer per maand) en hoe jullie daar in Google staan. Zal ik de korte scan sturen? Kost niks."],
  ['WhatsApp','Bij het versturen van de scan','',"Hier is de scan voor {bedrijf}. Punt 2 is de snelste winst. Ik bel je {dag} om {tijd} om hem in 5 minuten door te lopen. Past dat niet, laat het even weten."],
  ['WhatsApp','Laatste bericht, na 2 keer geen reactie','',"Ik laat het hierbij, {voornaam}. De scan blijft van jou. Mocht je voor het voorjaar nog iets willen doen aan je aanvragen: {regio} is nu nog vrij bij ons. Groet, {sdr}"],
- ['E-mail','Mail 1 · dag 1','kozijnen in {plaats}',"In {plaats} zoeken elke maand zo'n {x} mensen naar kozijnen. {haakje}.\nDe meeste kozijnbedrijven kopen dan leads bij, die ze delen met drie concurrenten.\nIk heb een korte scan van jullie regio gemaakt. Zal ik hem sturen?\n\n{sdr}\nMr. Webdesign\n\nLiever geen mail meer van ons? Antwoord met \"stop\"."],
- ['E-mail','Mail 2 · dag 4','re: kozijnen in {plaats}',"Nog één ding uit de scan: {haakje2}.\nOp een telefoon is dat het moment waarop mensen kiezen wie ze bellen.\nInteresse in de hele scan?\n\n{sdr}\n\nLiever geen mail meer? Antwoord met \"stop\"."],
+ ['E-mail','Mail 1 · dag 1','kozijnen in {plaats}',"In {plaats} wordt elke maand zo'n {x} keer naar kozijnen gezocht. {haakje}.\nDe meeste kozijnbedrijven kopen dan leads bij, die ze delen met drie concurrenten.\nIk heb een korte scan van jullie regio gemaakt. Zal ik hem sturen?\n\n{sdr}\nMr. Webdesign\n\nLiever geen mail meer van ons? Antwoord met \"stop\"."],
+ ['E-mail','Mail 2 · dag 4','re: kozijnen in {plaats}',"Nog één ding uit de scan: {haakje2_}.\nOp een telefoon is dat het moment waarop mensen kiezen wie ze bellen.\nInteresse in de hele scan?\n\n{sdr}\n\nLiever geen mail meer? Antwoord met \"stop\"."],
  ['E-mail','Mail 3 · dag 9','gedeelde leads',"Een kozijnbedrijf dat 20 leads per maand koopt à € 40, betaalt bijna € 10.000 per jaar.\nStopt het budget, dan stoppen de aanvragen.\nIs dat een rekensom die bij jullie speelt?\n\n{sdr}\n\nLiever geen mail meer? Antwoord met \"stop\"."],
  ['E-mail','Mail 4 · dag 15, afsluiter','{regio}',"Ik mail je hierna niet meer.\nWe werken met één kozijnbedrijf per regio, en {regio} is nog vrij. Wil je voor het voorjaar live staan, dan moeten we vóór 1 februari starten.\nZal ik de scan toch sturen?\n\n{sdr}"]
 ];
@@ -401,7 +431,7 @@ document.getElementById('pf').addEventListener('submit',e=>e.preventDefault());
 document.getElementById('reset').addEventListener('click',()=>{P={};F.forEach(([k])=>document.getElementById('f_'+k).value='');CHK.forEach(c=>document.getElementById('c_'+c[0]).checked=false);HF.forEach(k=>document.getElementById('h_'+k).value='');try{localStorage.removeItem(KEY)}catch(_){}all()});
 
 /* tabs */
-const T=[['bellen','Belscripts'],['bezwaren','Bezwaren'],['berichten','WhatsApp en e-mail'],['kwalificeren','Kwalificeren'],['regels','Spelregels']];
+const T=[['lijst','Bellijst'],['bellen','Belscripts'],['bezwaren','Bezwaren'],['berichten','WhatsApp en e-mail'],['kwalificeren','Kwalificeren'],['regels','Spelregels']];
 document.getElementById('tabs').innerHTML=T.map(([id,l])=>`<a href="#${id}" data-t="${id}">${l}</a>`).join('');
 const tabs=[...document.querySelectorAll('#tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(a=>a.toggleAttribute('aria-current',a.dataset.t===en.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
@@ -409,5 +439,48 @@ T.forEach(([id])=>io.observe(document.getElementById(id)));
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('bezwaren').scrollIntoView();document.getElementById('q').focus()}});
 
 all();
+
+/* call list from Apify data */
+let LIST=null,RI=0,PF='Alles',CUR=null;
+const PRI={A:'Eerst bellen',B:'Daarna',C:'Lage prioriteit'};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:null;
+const n1=v=>v==null?'':String(v).replace('.',',');
+function renderList(){
+ const el=document.getElementById('plist');
+ if(!LIST||!LIST.regions||!LIST.regions.length){el.innerHTML='<p class="none">Nog geen bellijst.</p>';return}
+ const r=LIST.regions[RI];
+ const vol=Object.entries(r.volume||{}).map(([k,v])=>`"${k}" ${v}`).join(' + ');
+ document.getElementById('rbanner').innerHTML=`<div class="banner">
+  <div><b>${esc(r.region)}</b><span>Regio · opgehaald ${esc(r.scraped)}</span></div>
+  <div><b>~${esc(r.x)}</b><span>zoekopdrachten per maand (${esc(vol)})</span></div>
+  <div><b>${r.prospects.length}</b><span>kozijnbedrijven op de lijst</span></div>
+  <div><b>${r.leadsites.length}</b><span>vergelijkingssites op Google Maps</span></div></div>`;
+ const fs=['Alles','A','B','C'];
+ document.getElementById('pfilter').innerHTML=(LIST.regions.length>1?LIST.regions.map((g,i)=>`<button type="button" class="chip" data-r="${i}" aria-pressed="${i===RI}">${esc(g.region)}</button>`).join(''):'')+fs.map(f=>`<button type="button" class="chip" data-f="${f}" aria-pressed="${f===PF}">${f==='Alles'?'Alles':esc(f+' · '+PRI[f])}</button>`).join('');
+ const list=r.prospects.filter(p=>PF==='Alles'||p.prioriteit===PF);
+ el.innerHTML=list.map(p=>{
+  const site=safeUrl(p.website),maps=safeUrl(p.maps),telnr=(p.telefoon||'').replace(/[^0-9+]/g,'');
+  const hk=[p.haakje,p.haakje2,...(p.extraHaakjes||[])].filter(Boolean);
+  return `<article class="pc${CUR===p.id?' on':''}">
+  <header><div><h3>${esc(p.bedrijf)}</h3><p class="sub">${esc(p.plaats)}${p.score!=null?` · ${esc(n1(p.score))} sterren, ${esc(p.reviews)} reviews`:' · geen reviews'}</p></div><span class="prio ${esc(p.prioriteit)}">${esc(p.prioriteit)} · ${esc(PRI[p.prioriteit]||'')}</span></header>
+  <div class="links">${telnr?`<a href="tel:${esc(telnr)}">${esc(p.telefoon)}</a>`:'<span>Geen telefoon op Google</span>'}${site?`<a href="${esc(site)}" target="_blank" rel="noopener">Website</a>`:'<span>Geen website</span>'}${maps?`<a href="${esc(maps)}" target="_blank" rel="noopener">Google Maps</a>`:''}</div>
+  ${p.checkEerst?`<p class="chk">Eerst checken: ${esc(p.checkEerst)}. Mogelijk geen echt kozijnbedrijf.</p>`:''}
+  ${hk.length?`<ul>${hk.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:`<p class="facts">${esc(p.tip||'')}</p>`}
+  <p class="facts">${esc(p.rechtsvorm)}${p.kvk?` · KvK ${esc(p.kvk)}`:''}${p.mailOk&&p.email?` · mail mag: ${esc(p.email)}`:''}</p>
+  <button type="button" class="load" data-id="${esc(p.id)}">${CUR===p.id?'Geladen ✓':'Laad in belhulp'}</button></article>`}).join('')||'<p class="none">Geen bedrijven in deze groep.</p>';
+ document.getElementById('leadsites').innerHTML=r.leadsites.length?`<div class="ls"><b>Niet bellen, wel noemen in het gesprek.</b> Deze vergelijkingssites staan in ${esc(r.region)} op Google Maps alsof het kozijnbedrijven zijn: ${r.leadsites.map(l=>esc(l.name)).join(', ')}. Wie daar een aanvraag doet, krijgt offertes van meerdere bedrijven. Dat is precies het verhaal van gedeelde leads.</div>`:'';
+}
+document.getElementById('pfilter').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.r!=null){RI=+b.dataset.r;PF='Alles'}else PF=b.dataset.f;renderList()});
+document.getElementById('plist').addEventListener('click',e=>{
+ const b=e.target.closest('.load');if(!b)return;
+ const p=LIST.regions[RI].prospects.find(x=>x.id===b.dataset.id);if(!p)return;
+ Object.assign(P,{bedrijf:p.bedrijf,plaats:p.xPlaats||p.plaats,regio:p.regio,x:String(p.x||''),concurrent:p.concurrent||'',reden:p.reden||'',haakje:p.haakje||'',haakje2:p.haakje2||'',rechtsvorm:p.rechtsvorm||'',voornaam:'',leads:'',prijs:'',opdracht:''});
+ F.forEach(([k])=>{document.getElementById('f_'+k).value=P[k]||''});
+ CHK.forEach(c=>document.getElementById('c_'+c[0]).checked=false);HF.forEach(k=>document.getElementById('h_'+k).value='');
+ try{localStorage.setItem(KEY,JSON.stringify(P))}catch(_){}
+ CUR=p.id;all();renderList();
+ document.getElementById('bellen').scrollIntoView();
+});
+fetch('prospects.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LIST=d;renderList()}).catch(()=>{document.getElementById('plist').innerHTML='<p class="none">De bellijst kon niet laden. Je kunt de prospect ook rechtsboven zelf invullen.</p>'});
 }
 </script>
