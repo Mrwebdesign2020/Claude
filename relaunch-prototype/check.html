@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a Relaunch report · Relaunch</title>
+  <meta name="claude:search" content="Report check page of Relaunch: enter the ID from a Relaunch Verified PDF to see whether the report is genuine and unchanged, not found, or changed since signing. Try RLV-2026-0417 for a genuine sample report.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/check.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body data-page="check">
+<div class="page">
+
+  <!-- Header (36:244): own header, no site nav -->
+  <header class="k-header">
+    <a class="logo-28" href="index.html" aria-label="Relaunch home">
+      <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+      <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+    </a>
+    <a class="k-header__link t-button" href="verified.html">What is Relaunch Verified?</a>
+  </header>
+
+  <main>
+    <!-- Check (36:253) -->
+    <section class="k-check">
+      <span class="eyebrow eyebrow--center t-label">Report check</span>
+      <h1 class="t-display">Check a Relaunch report</h1>
+      <p class="t-body">Enter the report ID from the first page of the PDF.</p>
+      <form class="k-form" id="checkForm" novalidate>
+        <label class="field k-field">
+          <span class="k-input">
+            <img src="assets/check-search.svg" width="18" height="18" alt="">
+            <input name="id" type="text" value="RLV-2026-0417" placeholder="RLV-2026-0417" autocomplete="off" spellcheck="false" aria-label="Report ID">
+          </span>
+          <span class="field__error"></span>
+        </label>
+        <button class="btn btn--primary" type="submit">Check</button>
+      </form>
+    </section>
+
+    <!-- Result (36:269) -->
+    <section class="k-result" aria-live="polite">
+      <!-- Genuine and unchanged: as designed (36:270) -->
+      <div class="k-card" id="resultGenuine">
+        <div class="k-card__head">
+          <div class="k-card__title">
+            <h2 class="t-h2 green">Genuine and unchanged</h2>
+            <p class="t-body">This report matches the original signed by Relaunch.</p>
+          </div>
+          <span class="status status--lg"><img src="assets/check-dot-6.svg" width="6.4" height="6.4" alt="">MATCH</span>
+        </div>
+        <div class="k-meta">
+          <div><p class="t-label slate">STORE</p><p class="t-data">demolen.nl</p></div>
+          <div><p class="t-label slate">AGENCY</p><p class="t-data">Studio Voorbeeld</p></div>
+          <div><p class="t-label slate">REPORT</p><p class="t-data">RLV-2026-0417</p></div>
+          <div><p class="t-label slate">SIGNED</p><p class="t-data">after final sync</p></div>
+        </div>
+        <div class="k-checks">
+          <div class="k-row"><span class="t-body ink">Counts</span><span class="t-data slate">1,248 / 1,248 products …</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div>
+          <div class="k-row"><span class="t-body ink">Order totals per year</span><span class="t-data slate">7 / 7</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div>
+          <div class="k-row"><span class="t-body ink">Links between records</span><span class="t-data slate">39,712</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div>
+          <div class="k-row"><span class="t-body ink">Redirects</span><span class="t-data slate">1,412 / 1,412</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div>
+          <div class="k-row"><span class="t-body ink">Field-level check</span><span class="t-data slate">12,480 / 12,480</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div>
+        </div>
+      </div>
+
+      <!-- Not found, shown in the result area for any other well-formed ID (prototype addition) -->
+      <div class="k-card k-card--missing" id="resultMissing" hidden>
+        <div class="k-state-title">
+          <img src="assets/check-x.svg" width="20" height="20" alt="">
+          <h2 class="t-h2 slate">Report not found</h2>
+        </div>
+        <p class="t-body">There is no Relaunch report with the ID <span class="t-data ink" id="missingId">RLV-0000-0000</span>. Check the ID on the first page of the PDF. IDs look like RLV-2026-0417.</p>
+        <div><button class="btn btn--secondary" type="button" id="trySample">Try the sample ID</button></div>
+      </div>
+
+      <!-- Other states (36:322) -->
+      <div class="k-states">
+        <div class="k-state">
+          <p class="t-label slate faint">STATE</p>
+          <div class="k-state__title"><img src="assets/check-x.svg" width="20" height="20" alt=""><h3 class="t-h3 slate">Report not found</h3></div>
+          <p class="t-body">Check the ID on the first page of the PDF. IDs look like RLV-2026-0417.</p>
+        </div>
+        <div class="k-state">
+          <p class="t-label slate faint">STATE</p>
+          <div class="k-state__title"><img src="assets/check-alert.svg" width="20" height="20" alt=""><h3 class="t-h3">Changed since signing</h3></div>
+          <p class="t-body">This copy differs from the signed original. Ask the agency for the original PDF.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/check.js"></script>
+</body>
+</html>

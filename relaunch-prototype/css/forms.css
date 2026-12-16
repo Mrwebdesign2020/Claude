@@ -11,7 +11,7 @@
 .input::placeholder { color: var(--rl-slate); opacity: .6; }
 .input:hover { border-color: #cfd3d8; }
 .input:focus { outline: none; border-color: var(--rl-green); box-shadow: 0 0 0 3px var(--rl-mist); }
-textarea.input { height: 140px; padding: 14px; resize: vertical; }
+textarea.input { height: 140px; padding: 14px; resize: none; }
 .select { position: relative; }
 .select .input { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
 .select .input.is-placeholder { color: rgba(91, 97, 112, .6); }
