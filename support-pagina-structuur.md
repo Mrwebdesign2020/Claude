@@ -30,33 +30,36 @@
 
 ## 3. Het klantportaal, scherm voor scherm (kern van de pagina)
 
-Afwisselend tekst links en screenshot rechts (op mobiel onder elkaar). Per blok een korte kop, 2 à 3 zinnen en één screenshot.
+Afwisselend tekst links en screenshot rechts (op mobiel onder elkaar). Per blok een korte kop, 2 à 3 zinnen en één screenshot. Screenshots komen uit het Figma-ontwerp (demo-klant "Bakkerij Jansen") en staan in `support-screenshots/web/`.
 
-| # | Kop | Waar het over gaat | 📸 |
+| # | Kop | Waar het over gaat | 📸 bestand |
 |---|---|---|---|
-| 3a | Inloggen zonder wachtwoord | Vul je e-mailadres in en je krijgt een inloglink. | Inlogscherm |
-| 3b | Je overzicht | Al je meldingen, afspraken en bestanden op één plek. | Dashboard |
-| 3c | Een melding doen | Kies wat er speelt: storing, aanpassing of nieuwe wens `[types bevestigen]`. | Formulier nieuwe melding met de typekeuze |
-| 3d | Laat zien wat je bedoelt | Voeg screenshots, bestanden of een schermopname toe. Dan hoeven we niet terug te vragen. | Formulier met bijlagen |
-| 3e | Zie waar je melding staat | Status en berichten per melding, zodat je niet hoeft te bellen of mailen om te vragen hoe het ervoor staat. | Ticketdetail met status en berichten |
-| 3f | Afspraken en bestanden terugvinden | Alles wat we samen afspraken staat op één plek. | Afspraken- of bestandenoverzicht |
+| 3a | Inloggen zonder wachtwoord | Vul je e-mailadres in en je krijgt een inloglink die 15 minuten geldig is. Liever een wachtwoord? Kan ook. | `02-inloggen-desktop.webp` |
+| 3b | Je overzicht | "Waar kunnen we mee helpen?" Je kiest uit vier knoppen, ziet je lopende tickets en wat er op jou wacht. | `01-overzicht-dashboard.webp` |
+| 3c | Een melding doen | Kies wat er aan de hand is en vul in wat er gebeurt en wat je had verwacht. Geef ook aan hoeveel last je ervan hebt: van "niemand kan bestellen" tot "het is cosmetisch". | `03-nieuw-ticket-storing.webp` |
+| 3d | Laat zien wat je bedoelt | Sleep screenshots erin of plak ze met Ctrl+V. Video kan ook, tot 25 MB. We sturen automatisch je browser en schermgrootte mee. | Uitsnede van `03-nieuw-ticket-storing.webp` (uploadvak) |
+| 3e | Zie waar je melding staat | Een tijdlijn van Ontvangen → Ingepland → In behandeling → Opgelost. Je ziet wie eraan werkt, en alle berichten en bestanden staan bij het ticket. | `05-ticket-bekijken.webp` |
+| 3f | Al je tickets op één plek | Lopende en afgeronde tickets, met status, terug te vinden. | `04-mijn-tickets.webp` |
+| 3g | Ook op je telefoon | Een melding doe je net zo makkelijk vanaf je telefoon. | `06-mobiel-nieuw-ticket.webp` en `07-mobiel-ticket-bekijken.webp` naast elkaar |
+
+**Extra blok (optioneel), "Je project en onderhoud in één oogopslag":** het dashboard laat ook de projectvoortgang zien (Intake → Design → Bouw → Feedback → Live) en de status van je onderhoud. Gebruik daarvoor een uitsnede van de rechterkolom van `01-overzicht-dashboard.webp`.
 
 ## 4. Wat valt waaronder (met reactietijden)
 
-Tabel of 3 à 4 kaarten:
+De vier types zijn dezelfde als in het portaal, zodat de klant ze herkent:
 
-| Soort | Voorbeeld | Reactietijd | Kosten |
+| Type in portaal | Voorbeeld | Reactietijd | Kosten |
 |---|---|---|---|
-| Storing (spoed) | Website offline, formulier werkt niet | `[ ]` | `[binnen onderhoud]` |
-| Fout | Iets wordt verkeerd weergegeven | `[ ]` | `[ ]` |
-| Kleine aanpassing | Tekst, foto of openingstijden wijzigen | `[ ]` | `[ ]` |
-| Nieuwe wens | Nieuwe pagina of functie | Voorstel binnen `[ ]` | Offerte vooraf |
+| Er is iets stuk | Storing of foutmelding, formulier werkt niet | `[ ]` (site plat: bellen) | `[binnen onderhoud?]` |
+| Iets aanpassen | Tekst, foto of pagina wijzigen | `[ ]` | `[ ]` |
+| Nieuw idee | Nieuwe functie of pagina | Voorstel binnen `[ ]` | Offerte vooraf |
+| Vraag stellen | Even iets navragen | `[ ]` | Gratis |
 
-Dit blok neemt de vraag "wat kost dit me?" weg voordat iemand hem stelt.
+Leg kort uit dat de klant bij "Er is iets stuk" aangeeft hoeveel last hij ervan heeft (alles ligt stil / een deel werkt niet / cosmetisch), en dat dit bepaalt hoe snel jullie het oppakken.
 
-## 5. Onderhoud: wat we doen zonder dat je het vraagt `[alleen als jullie dit aanbieden]`
+## 5. Onderhoud: wat we doen zonder dat je het vraagt
 
-Vier iconen: updates · dagelijkse back-ups · beveiliging · monitoring (uptime). Eén zin per item, met een link naar het pakket of de dienst Groei en optimalisatie.
+Het portaal toont al een pakket "Onderhoud Plus" (up-to-date en veilig, laatste update, spoednummer). Vier iconen: updates · dagelijkse back-ups · beveiliging · monitoring (uptime). Eén zin per item, met een link naar het pakket of de dienst Groei en optimalisatie.
 
 ## 6. Bereikbaarheid
 
@@ -81,30 +84,29 @@ Vier iconen: updates · dagelijkse back-ups · beveiliging · monitoring (uptime
 
 ---
 
-## Screenshotplan
+## Screenshots
 
-| # | Scherm | Gebruikt in |
+Ze zijn geëxporteerd uit Figma (*Mr. Webdesign Portaal — Ontwerp v1*, pagina Klantportaal) op 2x. Alleen het inlogscherm is een echte screenshot van de live site. De webversies (WebP, max. 1440 px breed) staan in `support-screenshots/web/`, de originelen (PNG) in `support-screenshots/`.
+
+| Bestand | Figma-frame | Gebruikt in |
 |---|---|---|
-| 1 | Dashboard (desktop) | Hero + 3b |
-| 2 | Inlogscherm | 3a |
-| 3 | Nieuwe melding, typekeuze | 3c |
-| 4 | Nieuwe melding met bijlagen | 3d |
-| 5 | Ticketdetail met status en berichten | 3e |
-| 6 | Afspraken of bestanden | 3f |
-| 7 | Dashboard op mobiel | Hero (mobiel) of 3b |
+| `01-overzicht-dashboard` | K3 · Overzicht | Hero + 3b |
+| `02-inloggen-desktop` / `-mobiel` | live site | 3a |
+| `02b-check-je-mail` | K2 · Check je mail | optioneel bij 3a |
+| `03-nieuw-ticket-storing` | K4 · Nieuw ticket (Storing) | 3c + 3d |
+| `04-mijn-tickets` | K7 · Mijn tickets | 3f |
+| `05-ticket-bekijken` | K5 · Ticket bekijken | 3e |
+| `06-mobiel-nieuw-ticket` | K6 | 3g |
+| `07-mobiel-ticket-bekijken` | K9 | 3g |
 
-**Afspraken voor de screenshots:**
-- Maak ze met een **demo-klantaccount met fictieve data** (bijv. "Demo Kozijnen BV"), nooit met echte klantgegevens.
-- Desktop op 1440 px breed, retina (2x), geëxporteerd als WebP. Mobiel op 390 px.
-- Steeds hetzelfde browserframe, en op de pagina niet groter tonen dan ~900 px breed.
-- Gebruik een eventuele highlight of nummering in de huisstijlkleur (oranje accent `#C94A28`).
-- Alt-tekst per screenshot, bijv. "Klantportaal Mr. Webdesign: een nieuwe melding doen met screenshot".
+**Let op:** dit is ontwerp v1. Wijkt het live portaal inmiddels af (teksten, statussen of knoppen)? Exporteer dan opnieuw, of vervang de afwijkende schermen door echte screenshots.
+
+**Afspraken:** toon de screenshots in een browserframe, niet breder dan ~900 px. Zet eventuele highlights in het oranje accent `#C94A28`. Geef elk beeld een alt-tekst, bijv. "Klantportaal Mr. Webdesign: een storing melden met screenshot".
 
 ## Open punten
 
 1. Reactietijden per soort melding
-2. Welke meldingtypes het portaal precies heeft
-3. Bieden jullie onderhoudspakketten aan, en wat zit erin?
+2. Wat zit er precies in Onderhoud Plus, en zijn er meer pakketten?
+3. Komt het live portaal overeen met Figma v1?
 4. Spoedregeling buiten werktijden
 5. Support-e-mailadres
-6. Demo-account voor de screenshots
