@@ -178,6 +178,19 @@ final class Schema {
   inhoud longtext NOT NULL,
   aangemaakt_op datetime NOT NULL,
   bewerkt_op datetime DEFAULT NULL,
+  bron varchar(20) DEFAULT NULL,
+  PRIMARY KEY  (id),
+  KEY kaart_id (kaart_id)
+) $c;",
+			"CREATE TABLE {$t('concepten')} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  kaart_id bigint(20) unsigned NOT NULL,
+  user_id bigint(20) unsigned NOT NULL,
+  tekst longtext,
+  kolom varchar(40) DEFAULT NULL,
+  bron varchar(20) NOT NULL DEFAULT 'claude',
+  aangemaakt_op datetime NOT NULL,
+  gewijzigd_op datetime NOT NULL,
   PRIMARY KEY  (id),
   KEY kaart_id (kaart_id)
 ) $c;",

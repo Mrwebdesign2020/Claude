@@ -277,8 +277,14 @@ final class Tickets {
 	}
 
 	/** @param array<string,mixed> $data */
+	/** Wordt gezet tijdens een schrijfactie via de Claude-koppeling: komt in het logboek en bij berichten. */
+	public static ?string $via = null;
+
 	public static function log( int $kaart_id, ?int $user_id, string $actie, array $data = array() ): void {
 		global $wpdb;
+		if ( null !== self::$via ) {
+			$data['via'] = self::$via;
+		}
 		$wpdb->insert(
 			Schema::tabel( 'activiteit' ),
 			array( 'kaart_id' => $kaart_id, 'user_id' => $user_id, 'actie' => $actie, 'data' => wp_json_encode( $data ), 'aangemaakt_op' => current_time( 'mysql', true ) )

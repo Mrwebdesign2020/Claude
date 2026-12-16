@@ -48,6 +48,7 @@ final class BerichtRepository {
 				'zichtbaarheid' => 'klant' === $zichtbaarheid ? 'klant' : 'intern',
 				'inhoud'        => wp_kses( $inhoud, self::toegestane_html() ),
 				'aangemaakt_op' => current_time( 'mysql', true ),
+				'bron'          => \MrwPortaal\Services\Tickets::$via,
 			)
 		);
 		return (int) $wpdb->insert_id;

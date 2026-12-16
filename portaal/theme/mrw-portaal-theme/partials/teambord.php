@@ -164,6 +164,9 @@ $keuzes  = $b['keuzes'] ?? array();
 									<?php endif; ?>
 								</div>
 								<a class="bordkaart__titel" href="<?php echo esc_url( $met_filter( $c['url'] ) ); ?>"><?php echo esc_html( $c['titel'] ); ?></a>
+								<?php if ( ! empty( $c['concept'] ) ) : ?>
+									<p class="bordkaart__concept"><?php echo mrw_icoon( 'bericht' ); // phpcs:ignore ?> Concept klaar om te versturen</p>
+								<?php endif; ?>
 								<?php if ( ! empty( $c['labels'] ) ) : ?>
 									<ul class="bordkaart__labels" role="list" aria-label="Labels">
 										<?php foreach ( $c['labels'] as $lb ) : ?><li class="labelchip labelchip--<?php echo esc_attr( $lb['kleur'] ); ?>"><?php echo esc_html( $lb['naam'] ); ?></li><?php endforeach; ?>

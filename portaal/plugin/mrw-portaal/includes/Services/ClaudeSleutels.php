@@ -55,6 +55,7 @@ final class ClaudeSleutels {
 				'naam'    => (string) $s['naam'],
 				'gemaakt' => Tijd::datum( Tijd::lokaal( (string) $s['gemaakt'] ) ),
 				'gebruikt' => empty( $s['gebruikt'] ) ? 'nog niet' : Tijd::relatief( (string) $s['gebruikt'] ),
+				'schrijven' => ! empty( $s['schrijven'] ),
 			);
 		}
 		return $uit;
@@ -63,9 +64,10 @@ final class ClaudeSleutels {
 	/**
 	 * Nieuwe sleutel. Geeft de sleutel één keer terug.
 	 *
-	 * @return array{sleutel:string, id:string, naam:string}|\WP_Error
+	 * @param bool $schrijven Ook schrijven: status, notities, tijd en concepten (0.23.0).
+	 * @return array{sleutel:string, id:string, naam:string, schrijven:bool}|\WP_Error
 	 */
-	public static function maak( \WP_User $user, string $naam = '' ) {
+	public static function maak( \WP_User $user, string $naam = '', bool $schrijven = false ) {
 		if ( ! self::mag( $user ) ) {
 			return new \WP_Error( 'mrw_verboden', 'Dit mag je niet doen.', array( 'status' => 403 ) );
 		}
@@ -85,9 +87,10 @@ final class ClaudeSleutels {
 			'hash'     => self::hash( $geheim ),
 			'gemaakt'  => current_time( 'mysql', true ),
 			'gebruikt' => null,
+			'schrijven' => $schrijven,
 		);
 		self::bewaar( $alle );
-		return array( 'sleutel' => 'mrwc_' . $id . '_' . $geheim, 'id' => $id, 'naam' => $naam );
+		return array( 'sleutel' => 'mrwc_' . $id . '_' . $geheim, 'id' => $id, 'naam' => $naam, 'schrijven' => $schrijven );
 	}
 
 	/** Eigen sleutel intrekken. @return true|\WP_Error */
@@ -112,6 +115,12 @@ final class ClaudeSleutels {
 
 	/** De eigenaar van een geldige sleutel, als die nog in het team zit. */
 	public static function controleer( string $sleutel ): ?\WP_User {
+		$s = self::sleutel( $sleutel );
+		return $s ? $s['user'] : null;
+	}
+
+	/** @return array{user:\WP_User, schrijven:bool, id:string}|null Eigenaar en rechten van een geldige sleutel. */
+	public static function sleutel( string $sleutel ): ?array {
 		if ( ! preg_match( '/^mrwc_([a-f0-9]{12})_([A-Za-z0-9]{40})$/', trim( $sleutel ), $m ) ) {
 			return null;
 		}
@@ -129,7 +138,7 @@ final class ClaudeSleutels {
 			$alle[ $m[1] ]['gebruikt'] = $nu;
 			self::bewaar( $alle );
 		}
-		return $user;
+		return array( 'user' => $user, 'schrijven' => ! empty( $s['schrijven'] ), 'id' => $m[1] );
 	}
 
 	/** Gegevens voor het tabblad in de instellingen. @return array<string,mixed>|null */

@@ -440,7 +440,7 @@ $rollen = Instellingen::ROLLEN;
 		<?php elseif ( 'claude' === $tab ) : ?>
 			<div x-data="mrwClaudeKoppeling(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" class="instellingen__vorm">
 				<h2 id="i-titel" class="kop-h2">Claude Code</h2>
-				<p class="instellingen__uitleg">Met deze koppeling leest Claude Code de tickets en projecten uit het portaal, inclusief screenshots en bestanden. Zo kun je in de map van een klantwebsite zeggen: "pak de open tickets van project P-1004 op". Claude kan alleen lezen, niets wijzigen.</p>
+				<p class="instellingen__uitleg">Met deze koppeling leest Claude Code de tickets en projecten uit het portaal, inclusief screenshots en bestanden. Zo kun je in de map van een klantwebsite zeggen: "pak de open tickets van project P-1004 op". Met een sleutel die mag schrijven kan Claude ook de status, prioriteit, interne notities en tijd bijwerken. Reacties aan klanten worden altijd een concept dat jij verstuurt.</p>
 
 				<section class="koppelstap" aria-labelledby="kc-1">
 					<h3 id="kc-1" class="kop-h3"><span class="koppelstap__nr">1</span> Persoonlijke sleutel maken</h3>
@@ -450,6 +450,7 @@ $rollen = Instellingen::ROLLEN;
 						<input id="kc-naam" class="veld__invoer" x-model="naam" maxlength="60" placeholder="Bijvoorbeeld: MacBook Ilias" @keydown.enter.prevent="nieuweSleutel()">
 						<button type="button" class="knop knop--secundair" :disabled="bezig || d.sleutels.length >= d.max" @click="nieuweSleutel()">Sleutel maken</button>
 					</div>
+					<label class="claudesleutel__vink"><input type="checkbox" x-model="schrijven"> <span><strong>Mag ook schrijven</strong><br><span class="tekst-s secundair">Status, prioriteit, toewijzen, interne notities, tijd en checklist direct. Reacties aan klanten en statussen waarbij de klant mail krijgt, worden een concept dat je in het portaal verstuurt.</span></span></label>
 					<p class="tekst-s secundair" x-show="d.sleutels.length >= d.max" x-text="'Je hebt al ' + d.max + ' sleutels. Trek eerst een oude in.'"></p>
 				</section>
 
@@ -472,17 +473,18 @@ $rollen = Instellingen::ROLLEN;
 						<li>"Welke open tickets heeft project P-1004?"</li>
 						<li>"Lees ticket T-1042, bekijk de screenshots en los het op."</li>
 						<li>"Welke tickets van bakkerijjansen.nl staan op Ingepland?"</li>
+						<li>Met schrijven: "Zet T-1042 op Bezig, schrijf 45 minuten en zet een reactie voor de klant klaar."</li>
 					</ul>
 					<p class="tekst-s secundair">Tip: zet in de <code>CLAUDE.md</code> van een klantwebsite een regel als "Project in het portaal: P-1004". Dan weet Claude welke tickets erbij horen.</p>
 				</section>
 
 				<div class="instellingen__tabel" x-show="d.sleutels.length">
 					<table class="lijst__tabel">
-						<thead><tr><th scope="col" class="cel">Jouw sleutels</th><th scope="col" class="cel">Gemaakt</th><th scope="col" class="cel">Laatst gebruikt</th><th scope="col" class="cel"><span class="sr-only">Intrekken</span></th></tr></thead>
+						<thead><tr><th scope="col" class="cel">Jouw sleutels</th><th scope="col" class="cel">Mag</th><th scope="col" class="cel">Gemaakt</th><th scope="col" class="cel">Laatst gebruikt</th><th scope="col" class="cel"><span class="sr-only">Intrekken</span></th></tr></thead>
 						<tbody>
 							<template x-for="s in d.sleutels" :key="s.id">
 								<tr :data-sleutel="s.naam">
-									<td x-text="s.naam"></td><td x-text="s.gemaakt"></td><td x-text="s.gebruikt"></td>
+									<td x-text="s.naam"></td><td x-text="s.schrijven ? 'Lezen en schrijven' : 'Alleen lezen'"></td><td x-text="s.gemaakt"></td><td x-text="s.gebruikt"></td>
 									<td class="lijst__getal"><button type="button" class="knop knop--spook" :disabled="bezig" @click="trekIn(s)">Intrekken</button></td>
 								</tr>
 							</template>

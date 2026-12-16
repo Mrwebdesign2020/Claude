@@ -1780,3 +1780,20 @@ dialog[open]::backdrop { animation: mrw-achter .2s ease-out; }
 .claudesleutel__maak .veld__invoer { flex: 1 1 240px; max-width: 360px; }
 .claudesleutel__voorbeelden { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .sleutelnieuw__regel code { word-break: break-all; }
+
+/* 0.23.0 — Concepten (via Claude Code) */
+.concept { display: grid; gap: 10px; padding: 14px 16px; border: 1.5px dashed var(--teal-500); border-radius: var(--r-m); background: var(--creme-100); }
+.concept > * { margin: 0; }
+.concept__kop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.concept__kop .icoon { color: var(--teal-500); }
+.concept__kop .kop-h3 { margin: 0; }
+.concept__uitleg { color: var(--teal-800); }
+.concept__tekst { width: 100%; min-height: 110px; resize: vertical; font: inherit; }
+.concept__balk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.concept__kolom { width: auto; min-width: 160px; }
+.concept__ruimte { flex: 1 1 auto; }
+.bordkaart__concept { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 2px 8px; border-radius: 999px; background: var(--lime, #E7EFB1); color: var(--teal-800); font-size: 12px; font-weight: 600; justify-self: start; width: fit-content; }
+.bordkaart__concept .icoon { width: 14px; height: 14px; }
+.tbericht__label--via { background: var(--lime, #E7EFB1); color: var(--teal-800); }
+.claudesleutel__vink { display: flex; gap: 10px; align-items: flex-start; max-width: 560px; }
+.claudesleutel__vink input { margin-top: 4px; }

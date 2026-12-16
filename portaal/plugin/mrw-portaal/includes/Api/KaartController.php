@@ -59,6 +59,17 @@ final class KaartController extends Controller {
 			)
 		);
 		$this->route( $nummer, 'GET', array( $this, 'toon' ), array( $this, 'team' ) );
+		$this->route(
+			"$nummer/concepten/(?P<id>[0-9]+)/versturen",
+			'POST',
+			array( $this, 'concept_versturen' ),
+			$this->cap( 'mrw_reageren' ),
+			array(
+				'tekst' => array( 'type' => array( 'string', 'null' ), 'default' => null ),
+				'kolom' => array( 'type' => array( 'string', 'null' ), 'default' => null ),
+			)
+		);
+		$this->route( "$nummer/concepten/(?P<id>[0-9]+)", 'DELETE', array( $this, 'concept_weg' ), $this->cap( 'mrw_reageren' ) );
 		$this->route( $nummer, 'DELETE', array( $this, 'verwijder' ), $this->cap( 'mrw_beheer' ), array( 'ook_gefactureerd' => array( 'type' => 'boolean', 'default' => false ) ) );
 		$this->route(
 			'/borden/(?P<bord>support|projecten|leads)/afgerond',
@@ -222,6 +233,26 @@ final class KaartController extends Controller {
 	}
 
 	/** @return object|\WP_Error Een projectkaart (checklists horen bij projecten). */
+	/* ------------------------------------------------------------------ Concepten (0.23.0) */
+
+	public function concept_versturen( \WP_REST_Request $request ) {
+		$kaart = TeamKaart::kaart( wp_get_current_user(), (string) $request['nummer'] );
+		if ( ! $kaart ) {
+			return $this->niet_gevonden();
+		}
+		$res = \MrwPortaal\Services\Concepten::verstuur( wp_get_current_user(), $kaart, (int) $request['id'], array( 'tekst' => $request['tekst'], 'kolom' => $request['kolom'] ) );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	public function concept_weg( \WP_REST_Request $request ) {
+		$kaart = TeamKaart::kaart( wp_get_current_user(), (string) $request['nummer'] );
+		if ( ! $kaart ) {
+			return $this->niet_gevonden();
+		}
+		$res = \MrwPortaal\Services\Concepten::gooi_weg( wp_get_current_user(), $kaart, (int) $request['id'] );
+		return is_wp_error( $res ) ? $res : new \WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
 	private function project( \WP_REST_Request $request ) {
 		$kaart = TeamKaart::kaart( wp_get_current_user(), (string) $request['nummer'] );
 		return $kaart && 'project' === $kaart->type ? $kaart : $this->niet_gevonden();

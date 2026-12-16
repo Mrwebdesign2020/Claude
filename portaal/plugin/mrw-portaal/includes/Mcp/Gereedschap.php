@@ -37,8 +37,13 @@ final class Gereedschap {
 
 	public const MAX_LIMIET = 100;
 
-	/** @return array<int, array<string,mixed>> De definities voor tools/list. */
-	public static function lijst(): array {
+	/** @return array<int, array<string,mixed>> De definities voor tools/list; met schrijven ook de schrijfgereedschappen. */
+	public static function lijst( bool $schrijven = false ): array {
+		return $schrijven ? array_merge( self::lezen(), Schrijven::lijst() ) : self::lezen();
+	}
+
+	/** @return array<int, array<string,mixed>> */
+	private static function lezen(): array {
 		$lezen = array( 'readOnlyHint' => true, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false );
 		return array(
 			array(
@@ -121,6 +126,9 @@ final class Gereedschap {
 				return null === $t ? self::fout( 'Geen ticket of project gevonden met nummer "' . sanitize_text_field( (string) ( $args['nummer'] ?? '' ) ) . '".' ) : self::tekst( $t );
 			case 'bijlage':
 				return self::bijlage( $user, (int) ( $args['id'] ?? 0 ) );
+		}
+		if ( in_array( $naam, Schrijven::namen(), true ) ) {
+			return Schrijven::voer_uit( $user, $naam, $args );
 		}
 		return self::fout( 'Onbekend gereedschap: ' . sanitize_key( $naam ) );
 	}
@@ -316,6 +324,15 @@ final class Gereedschap {
 		}
 		$r[] = '- Bestede tijd: ' . $d['totaal'] . ' uur';
 		$r[] = '- In het portaal: ' . Bord::url( $d['nummer'] );
+		$r[] = '- Mogelijke statussen: ' . implode( ', ', array_map( static fn( $c ) => $c['sleutel'] . ' (' . $c['naam'] . ( \MrwPortaal\Services\Concepten::mailt_klant( $kaart, $c['sleutel'] ) ? ', klant krijgt mail' : '' ) . ')', $d['kolommen'] ) );
+
+		if ( $d['concepten'] ) {
+			$r[] = '';
+			$r[] = '## Concepten die nog verstuurd moeten worden';
+			foreach ( $d['concepten'] as $c ) {
+				$r[] = '- Van ' . $c['wie'] . ' via ' . $c['bron'] . ', ' . $c['wanneer'] . ( $c['kolom'] ? ' · daarna status ' . $c['kolom']['naam'] : '' ) . ( '' !== $c['tekst'] ? ":\n  > " . str_replace( "\n", "\n  > ", $c['tekst'] ) : '' );
+			}
+		}
 
 		if ( 'ticket' === $d['type'] && count( $d['melding'] ) > 0 ) {
 			$r[] = '';
@@ -337,7 +354,7 @@ final class Gereedschap {
 				$r[] = '';
 				$r[] = '### Checklist';
 				foreach ( $p['checklist'] as $c ) {
-					$r[] = '- [' . ( $c['gedaan'] ? 'x' : ' ' ) . '] ' . $c['tekst'];
+					$r[] = '- [' . ( $c['gedaan'] ? 'x' : ' ' ) . '] ' . $c['tekst'] . ' (id ' . $c['id'] . ')';
 				}
 			}
 			$r[] = '';
@@ -357,7 +374,7 @@ final class Gereedschap {
 		}
 		foreach ( $d['gesprek'] as $b ) {
 			$r[] = '';
-			$r[] = '### ' . ( $b['volledig'] ?: $b['naam'] ) . ( $b['team'] ? ' (team)' : ' (klant)' ) . ' · ' . $b['dag_uur'] . ( $b['intern'] ? ' · **interne notitie, klant ziet dit niet**' : '' );
+			$r[] = '### ' . ( $b['volledig'] ?: $b['naam'] ) . ( $b['team'] ? ' (team)' : ' (klant)' ) . ' · ' . $b['dag_uur'] . ( ! empty( $b['via'] ) ? ' · via ' . $b['via'] : '' ) . ( $b['intern'] ? ' · **interne notitie, klant ziet dit niet**' : '' );
 			$tekst = self::naar_tekst( (string) $b['html'] );
 			$r[]   = '' === $tekst ? '_(geen tekst)_' : $tekst;
 			foreach ( $b['bijlagen'] as $f ) {

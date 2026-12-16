@@ -1218,6 +1218,51 @@ Daaronder staan je eigen sleutels met "laatst gebruikt" en Intrekken. Net als de
 - curl: de downloadlink geeft de PDF als bijlage; een aangepaste link geeft 403.
 - Playwright t22: sleutel maken, opdracht klopt, kopiëren, intrekken, mobiel zonder horizontaal scrollen. Regressies e2e, k34, t5b, t9, t15 en t16 gaven alleen de bekende foutcodes.
 
+### Schrijven via de Claude-koppeling (versie 0.23.0)
+
+**Vraag van Ilias:** naast lezen ook schrijven vanuit Claude Code, bijvoorbeeld statussen aanpassen en reacties aan klanten. **Keuze:** reacties als concept.
+
+**Regel:** wat de klant ziet of mailt, gaat niet rechtstreeks. Een reactie aan de klant, of een statuswissel waarbij de klant mail krijgt (kolom met "klant mailen"), wordt een **concept**. Een teamlid leest dat na en verstuurt het in het portaal. Al het andere voert Claude direct uit.
+
+**Sleutelrechten:** bij het maken van een sleutel kies je "Mag ook schrijven". Bestaande sleutels en sleutels zonder vinkje blijven alleen lezen. Een leessleutel ziet de schrijfgereedschappen niet, en een poging geeft een nette foutmelding. In de sleutellijst staat de kolom "Mag".
+
+**Schrijfgereedschappen** (`Mcp/Schrijven.php`), voor tickets en projecten (niet voor leads):
+
+| Gereedschap | Wat het doet |
+|---|---|
+| `notitie` | Interne notitie, alleen voor het team |
+| `status` | Direct naar een andere kolom; als de klant daarvan mail krijgt, wordt het een concept |
+| `prioriteit` | P1–P4 of "geen" |
+| `toewijzen` | "ik" of een naam; toevoegen, verwijderen of alleen deze persoon |
+| `tijd_schrijven` | Tijdregel van vandaag; factureerbaar volgt het contract tenzij opgegeven |
+| `checklist` | Checklistpunt afvinken of terugzetten (alleen projecten) |
+| `concept_reactie` | Reactie aan de klant klaarzetten, eventueel met de status die erna volgt |
+
+Alles wat via Claude gebeurt, staat in het logboek met "(via Claude Code)". Notities krijgen het label "via Claude Code". De actie staat op naam van de eigenaar van de sleutel.
+
+**Concepten** (`Services/Concepten.php`, tabel `concepten`, databaseversie 4):
+- per kaart één concept per teamlid; een nieuw concept vervangt het vorige en houdt de eerder gekozen status of tekst als die niet wordt meegegeven;
+- in het kaartpaneel onder het gesprek: tekst aanpassen, "Daarna status" kiezen, en dan Weggooien of "Versturen naar klant";
+- versturen gebeurt op naam van wie op de knop drukt, met de gewone klantmail; het concept wordt eerst verwijderd, zodat dubbel versturen niet kan (de tweede keer geeft 404);
+- op het bord staat "Concept klaar om te versturen" op de kaart;
+- de klant ziet concepten nooit;
+- routes: `POST /kaarten/{nr}/concepten/{id}/versturen` (tekst, kolom) en `DELETE /kaarten/{nr}/concepten/{id}`.
+
+**Database:** `berichten.bron` (waar een bericht vandaan kwam) en de nieuwe tabel `concepten`. De migratie draait vanzelf bij de update.
+
+**Getest:**
+- PHPUnit `ClaudeSchrijvenTest`, 6 tests:
+  - lees- en schrijfsleutel;
+  - directe acties met "via" in het logboek;
+  - status direct of als concept;
+  - versturen door een collega met aangepaste tekst en klantmail, daarna 404;
+  - concept met alleen een status, en weggooien;
+  - projecten, leads en tickets zonder klant.
+- Volledige suite: 169 tests OK.
+- Echte proef met Claude Code: "pak T-1103 op, zet op bezig, wijs aan mij toe, schrijf 20 minuten, zet een reactie klaar". Claude gebruikte `ticket`, `status`, `toewijzen`, `tijd_schrijven` en `concept_reactie`. De reactie bleef een concept, zonder termijnen.
+- Playwright t23: badge op het bord, concept in het paneel aanpassen en versturen met een andere status, weggooien, vinkje en "Mag"-kolom in de instellingen, mobiel 390 px zonder horizontaal scrollen.
+- Regressies e2e, k34, t2, t5b, t9, t15, t16, t19, t21 en t22 gaven alleen de bekende foutcodes.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

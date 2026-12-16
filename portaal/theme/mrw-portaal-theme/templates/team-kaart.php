@@ -306,6 +306,7 @@ get_template_part( 'partials/kop' );
 						<span class="bericht__naam"><?php echo esc_html( $g['volledig'] ?: $g['naam'] ); ?></span>
 						<time class="tekst-s secundair"><?php echo esc_html( $g['dag_uur'] ); ?></time>
 						<?php if ( $g['intern'] ) : ?><span class="tbericht__label"><?php echo mrw_icoon( 'slot' ); // phpcs:ignore ?> Intern</span><?php endif; ?>
+						<?php if ( ! empty( $g['via'] ) ) : ?><span class="tbericht__label tbericht__label--via"><?php echo esc_html( 'via ' . $g['via'] ); ?></span><?php endif; ?>
 						<?php if ( 'melding' === $g['id'] ) : ?><span class="tbericht__label tbericht__label--melding">Melding</span><?php endif; ?>
 					</header>
 					<div class="tbericht__ballon">
@@ -331,6 +332,32 @@ get_template_part( 'partials/kop' );
 			<?php if ( ! $k['gesprek'] ) : ?>
 				<p class="secundair">Nog geen berichten.</p>
 			<?php endif; ?>
+			<?php foreach ( $k['concepten'] as $c ) : ?>
+				<section class="concept" id="<?php echo esc_attr( 'concept-' . $c['id'] ); ?>" aria-labelledby="<?php echo esc_attr( 'concept-kop-' . $c['id'] ); ?>"
+					x-data="mrwConcept(<?php echo esc_attr( wp_json_encode( array( 'nummer' => $k['nummer'], 'id' => $c['id'], 'tekst' => $c['tekst'], 'kolom' => $c['kolom']['sleutel'] ?? '' ) ) ); ?>)">
+					<header class="concept__kop">
+						<?php echo mrw_icoon( 'bericht' ); // phpcs:ignore ?>
+						<h3 id="<?php echo esc_attr( 'concept-kop-' . $c['id'] ); ?>" class="kop-h3">Concept voor de klant</h3>
+						<span class="tekst-s secundair"><?php echo esc_html( 'via ' . $c['bron'] . ' · ' . $c['wie'] . ' · ' . $c['wanneer'] ); ?></span>
+					</header>
+					<p class="tekst-s concept__uitleg">De klant krijgt pas iets als je op Versturen klikt. Lees het na en pas het aan waar nodig.</p>
+					<label class="sr-only" for="<?php echo esc_attr( 'concept-tekst-' . $c['id'] ); ?>">Reactie aan de klant</label>
+					<textarea id="<?php echo esc_attr( 'concept-tekst-' . $c['id'] ); ?>" class="veld__invoer concept__tekst" rows="5" x-model="tekst" placeholder="Geen reactie, alleen de status wijzigen"></textarea>
+					<div class="concept__balk">
+						<label class="tekst-s" for="<?php echo esc_attr( 'concept-kolom-' . $c['id'] ); ?>">Daarna status</label>
+						<select id="<?php echo esc_attr( 'concept-kolom-' . $c['id'] ); ?>" class="veld__invoer concept__kolom" x-model="kolom">
+							<option value="">Niet wijzigen</option>
+							<?php foreach ( $k['kolommen'] as $kol ) : ?>
+								<option value="<?php echo esc_attr( $kol['sleutel'] ); ?>"><?php echo esc_html( $kol['naam'] ); ?></option>
+							<?php endforeach; ?>
+						</select>
+						<span class="concept__ruimte"></span>
+						<button type="button" class="knop knop--spook" :disabled="bezig" @click="weg()">Weggooien</button>
+						<button type="button" class="knop knop--primair" :disabled="bezig || (!tekst.trim() && !kolom)" @click="verstuur()">Versturen naar klant</button>
+					</div>
+					<p class="veld__fout" role="alert" x-show="fout" x-text="fout" x-cloak></p>
+				</section>
+			<?php endforeach; ?>
 		</div>
 
 		<?php if ( $p ) : ?>

@@ -23,6 +23,9 @@ final class TeamKaart {
 		'aangemaakt'           => 'heeft het ticket ingediend',
 		'labels_gewijzigd'     => 'zette de labels op %s',
 		'status_gewijzigd'     => 'zette de status op %s',
+		'concept_gemaakt'      => 'zette een concept voor de klant klaar',
+		'concept_verstuurd'    => 'verstuurde het concept naar de klant',
+		'concept_weggegooid'   => 'gooide het concept weg',
 		'bericht_klant'        => 'reageerde',
 		'bericht_naar_klant'   => 'stuurde een bericht naar de klant',
 		'notitie_intern'       => 'schreef een interne notitie',
@@ -95,6 +98,7 @@ final class TeamKaart {
 				return $t && (int) $t->kaart_id === (int) $kaart->id ? Timer::weergave( $t ) : null;
 			} )(),
 			'open'       => ! $kaart->gesloten_op,
+			'concepten'  => Concepten::voor_kaart( $kaart ),
 			'labels'     => Labels::van_kaarten( array( (int) $kaart->id ) )[ (int) $kaart->id ] ?? array(),
 			'alle_labels' => Labels::voor_bord( array( 'ticket' => 'support', 'project' => 'projecten', 'lead' => 'leads' )[ $kaart->type ] ),
 			'type'       => $kaart->type,
@@ -166,7 +170,7 @@ final class TeamKaart {
 		foreach ( BerichtRepository::voor_kaart( $user, (int) $kaart->id ) as $b ) {
 			$uit[] = array_merge(
 				TicketWeergave::bericht( $user, (int) $b->user_id, (string) $b->aangemaakt_op, (string) $b->inhoud, $per[ (int) $b->id ] ?? array(), 'b' . $b->id ),
-				array( 'intern' => 'klant' !== $b->zichtbaarheid, 'dag_uur' => Tijd::dag_uur( (string) $b->aangemaakt_op ) )
+				array( 'intern' => 'klant' !== $b->zichtbaarheid, 'dag_uur' => Tijd::dag_uur( (string) $b->aangemaakt_op ), 'via' => (string) ( $b->bron ?? '' ) )
 			);
 		}
 		return $uit;
@@ -217,7 +221,7 @@ final class TeamKaart {
 			$u     = $r->user_id ? get_userdata( (int) $r->user_id ) : null;
 			$uit[] = array(
 				'wie'     => $u ? $u->display_name : 'Systeem',
-				'wat'     => sprintf( $tekst, $arg ),
+				'wat'     => sprintf( $tekst, $arg ) . ( ! empty( $data['via'] ) ? ' (via ' . $data['via'] . ')' : '' ),
 				'wanneer' => Tijd::dag_uur( (string) $r->aangemaakt_op ),
 			);
 		}

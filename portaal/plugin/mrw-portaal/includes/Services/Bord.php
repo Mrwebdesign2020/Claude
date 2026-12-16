@@ -189,7 +189,8 @@ final class Bord {
 		foreach ( $kolommen as $c ) {
 			$statussen[ (int) $c->id ] = array( 'sleutel' => $c->sleutel, 'naam' => $c->naam );
 		}
-		$maak = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null ) + array( 'labels' => $labels[ (int) $r->id ] ?? array() ) + ( $extra[ (int) $r->id ] ?? array() );
+		$concepten = Concepten::kaarten_met( array_map( static fn( $r ) => (int) $r->id, $rijen ) );
+		$maak      = static fn( $r ) => self::kaart( $r, $toegewezen[ (int) $r->id ] ?? array(), $statussen[ (int) $r->kolom_id ] ?? null ) + array( 'labels' => $labels[ (int) $r->id ] ?? array(), 'concept' => isset( $concepten[ (int) $r->id ] ) ) + ( $extra[ (int) $r->id ] ?? array() );
 
 		$kol_uit = array();
 		foreach ( $kolommen as $c ) {

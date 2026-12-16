@@ -27,6 +27,9 @@ final class McpController extends Controller {
 	/** Foute sleutels per IP per 15 minuten. */
 	public const LIMIET_FOUT = 20;
 
+	/** Mag de sleutel van dit verzoek schrijven? */
+	private static bool $schrijven = false;
+
 	public function routes(): void {
 		$this->route( '/mcp', 'POST', array( $this, 'post' ), array( $this, 'sleutel' ) );
 		$this->route( '/mcp', 'GET, DELETE', array( $this, 'geen_stroom' ), '__return_true' );
@@ -42,7 +45,16 @@ final class McpController extends Controller {
 			)
 		);
 		$this->route( '/instellingen/claude', 'GET', array( $this, 'scherm' ), array( $this, 'team' ) );
-		$this->route( '/instellingen/claude/sleutels', 'POST', array( $this, 'maak' ), array( $this, 'team' ), array( 'naam' => array( 'type' => 'string', 'default' => '' ) ) );
+		$this->route(
+			'/instellingen/claude/sleutels',
+			'POST',
+			array( $this, 'maak' ),
+			array( $this, 'team' ),
+			array(
+				'naam'      => array( 'type' => 'string', 'default' => '' ),
+				'schrijven' => array( 'type' => 'boolean', 'default' => false ),
+			)
+		);
 		$this->route( '/instellingen/claude/sleutels/(?P<id>[a-f0-9]{12})', 'DELETE', array( $this, 'trek_in' ), array( $this, 'team' ) );
 	}
 
@@ -69,8 +81,9 @@ final class McpController extends Controller {
 		if ( (int) get_transient( $ip_sleutel ) >= self::LIMIET_FOUT ) {
 			return new \WP_Error( 'mrw_te_vaak', 'Te veel pogingen met een foute sleutel. Probeer het over een kwartier opnieuw.', array( 'status' => 429 ) );
 		}
-		$ruw  = self::lees_sleutel( $request );
-		$user = '' === $ruw ? null : ClaudeSleutels::controleer( $ruw );
+		$ruw    = self::lees_sleutel( $request );
+		$gevond = '' === $ruw ? null : ClaudeSleutels::sleutel( $ruw );
+		$user   = $gevond ? $gevond['user'] : null;
 		if ( ! $user ) {
 			set_transient( $ip_sleutel, (int) get_transient( $ip_sleutel ) + 1, 15 * MINUTE_IN_SECONDS );
 			return new \WP_Error( 'mrw_sleutel_ongeldig', '' === $ruw ? 'Geen sleutel meegestuurd. Gebruik de header "Authorization: Bearer <sleutel>".' : 'Deze sleutel werkt niet (meer). Maak een nieuwe in het portaal: Instellingen → Claude Code.', array( 'status' => 401 ) );
@@ -81,6 +94,7 @@ final class McpController extends Controller {
 			return new \WP_Error( 'mrw_te_vaak', 'Even rustig aan: te veel aanroepen. Probeer het over een paar minuten opnieuw.', array( 'status' => 429 ) );
 		}
 		set_transient( $teller, $aantal + 1, 5 * MINUTE_IN_SECONDS );
+		self::$schrijven = $gevond['schrijven'];
 		wp_set_current_user( $user->ID );
 		return true;
 	}
@@ -92,9 +106,9 @@ final class McpController extends Controller {
 		}
 		$user = wp_get_current_user();
 		if ( is_array( $bericht ) && array_is_list( $bericht ) && $bericht ) {
-			$uit = array_values( array_filter( array_map( static fn( $b ) => Server::verwerk( $b, $user ), $bericht ) ) );
+			$uit = array_values( array_filter( array_map( static fn( $b ) => Server::verwerk( $b, $user, self::$schrijven ), $bericht ) ) );
 		} else {
-			$uit = Server::verwerk( $bericht, $user );
+			$uit = Server::verwerk( $bericht, $user, self::$schrijven );
 		}
 		if ( null === $uit || array() === $uit ) {
 			return new \WP_REST_Response( null, 202 );
@@ -141,7 +155,7 @@ final class McpController extends Controller {
 
 	public function maak( \WP_REST_Request $request ) {
 		$user = wp_get_current_user();
-		$res  = ClaudeSleutels::maak( $user, (string) $request['naam'] );
+		$res  = ClaudeSleutels::maak( $user, (string) $request['naam'], (bool) $request['schrijven'] );
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}

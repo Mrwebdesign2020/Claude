@@ -1494,9 +1494,30 @@
 			},
 		}));
 
+		/* 0.23.0 — Concept voor de klant (klaargezet via Claude Code): nalezen, versturen of weggooien */
+		window.Alpine.data('mrwConcept', (cfg) => ({
+			tekst: cfg.tekst || '', kolom: cfg.kolom || '', bezig: false, fout: '',
+			async verstuur() {
+				if (this.bezig) return;
+				this.bezig = true; this.fout = '';
+				try {
+					await api('kaarten/' + cfg.nummer + '/concepten/' + cfg.id + '/versturen', { methode: 'POST', data: { tekst: this.tekst, kolom: this.kolom } });
+					window.location.reload();
+				} catch (e) { this.fout = Object.values(e.velden || {})[0] || e.bericht; this.bezig = false; }
+			},
+			async weg() {
+				if (this.bezig || !window.confirm('Dit concept weggooien? De klant krijgt niets.')) return;
+				this.bezig = true; this.fout = '';
+				try {
+					await api('kaarten/' + cfg.nummer + '/concepten/' + cfg.id, { methode: 'DELETE' });
+					window.location.reload();
+				} catch (e) { this.fout = e.bericht; this.bezig = false; }
+			},
+		}));
+
 		/* T15 — Koppelingen → Claude Code: persoonlijke sleutels voor de MCP-koppeling (0.22.0) */
 		window.Alpine.data('mrwClaudeKoppeling', (start) => ({
-			d: start, naam: '', nieuw: null, gekopieerd: false, fout: '', ok: '', bezig: false,
+			d: start, naam: '', schrijven: false, nieuw: null, gekopieerd: false, fout: '', ok: '', bezig: false,
 			get opdracht() {
 				return this.nieuw ? 'claude mcp add --transport http --scope user portaal ' + this.d.url + ' --header "Authorization: Bearer ' + this.nieuw.sleutel + '"' : '';
 			},
@@ -1504,8 +1525,8 @@
 				if (this.bezig) return;
 				this.bezig = true; this.fout = ''; this.ok = '';
 				try {
-					const r = await api('instellingen/claude/sleutels', { methode: 'POST', data: { naam: this.naam } });
-					this.nieuw = r.nieuw; delete r.nieuw; this.d = r; this.naam = ''; this.gekopieerd = false;
+					const r = await api('instellingen/claude/sleutels', { methode: 'POST', data: { naam: this.naam, schrijven: this.schrijven } });
+					this.nieuw = r.nieuw; delete r.nieuw; this.d = r; this.naam = ''; this.schrijven = false; this.gekopieerd = false;
 				} catch (e) { this.fout = Object.values(e.velden || {})[0] || e.bericht; }
 				finally { this.bezig = false; }
 			},
