@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "the open portal tickets with the highest priority first: P-label, title, client, deadline; count of P1/P2 for today", "asked": "", "theme": false, "build": "tasks",
+"things": ["priority flag", "ticket stub", "kanban card", "triage tag", "deadline stamp", "traffic light"],
+"ideas": [
+ {"name": "Triage tags", "body": "each row led by a small square tag with P1/P2/P3/P4, red, orange, blue, gray", "holds": "tag holds priority, row holds title and client with deadline", "detail": "no boxes around rows", "own": false, "ground": "#FFFFFF #1A1C22 #D93025 #E8710A #1A73E8 dark #15171C", "type": "default", "rows": "tag, title over client and deadline", "fit": 5},
+ {"name": "Today stack", "body": "big count of P1+P2 today on a red band at top, list under", "holds": "band holds today count", "detail": "no chart", "own": false, "ground": "#C62828 #FFFFFF #1A1C22 dark #8E1B1B", "type": "default", "rows": "dot, title, deadline right", "fit": 4},
+ {"name": "Kanban column", "body": "rows as small cards with colored left edge", "holds": "edge color is priority", "detail": "no column names", "own": false, "ground": "#F2F4F7 #FFFFFF #1A1C22 dark #121419", "type": "rounded", "rows": "card with edge", "fit": 3},
+ {"name": "Calm list", "body": "white card, ink and gray text, red for P1 tag only", "holds": "count header, rows", "detail": "no color but accent", "own": false, "ground": "#FFFFFF #1A1C22 #6B7280 dark #000000", "type": "default", "rows": "tag text, title, meta", "fit": 4, "calm": true}
+]}
