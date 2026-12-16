@@ -1,0 +1,81 @@
+/* For agencies page (Figma 31:38 "Relaunch — For agencies (desktop)") */
+
+/* Hero (31:55) */
+.ag-hero { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; padding: 96px 96px 0; }
+.ag-hero h1 { width: 960px; }
+.ag-hero__row { display: flex; gap: 48px; align-items: flex-end; width: 100%; }
+.ag-hero__row .t-body { flex: 1 0 0; min-width: 0; }
+.ag-hero__actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+/* Quote stage (31:71) */
+.ag-stage-wrap { padding: 72px 32px 0; scroll-margin-top: 110px; }
+.ag-stage {
+  display: flex; justify-content: center; padding: 80px 0; border-radius: 20px; overflow: hidden;
+  background-image: linear-gradient(156.84deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+}
+.ag-quote {
+  width: 640px; display: flex; flex-direction: column; padding: 24px 28px 16px;
+  border-radius: 16px; background: var(--rl-white); box-shadow: 0 4px 80px 0 #231f2314;
+}
+.ag-quote__head { display: flex; align-items: center; padding-bottom: 16px; }
+.ag-quote__head .t-h3 { flex: 1 0 0; min-width: 0; }
+.ag-quote__row { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rl-rule); color: var(--rl-slate); }
+.ag-quote__row .t-body { flex: 1 0 0; min-width: 0; }
+.ag-quote__row .t-data { white-space: nowrap; }
+.ag-quote__fixed {
+  display: flex; gap: 12px; align-items: center; width: 100%; padding: 14px; border-radius: 10px;
+  background: var(--rl-mist); text-align: left; transition: box-shadow .15s ease;
+}
+.ag-quote__fixed:hover { box-shadow: inset 0 0 0 1px var(--rl-green); }
+.ag-quote__fixed .t-body { flex: 1 0 0; min-width: 0; color: var(--rl-ink); }
+.ag-quote__fixed .t-data { white-space: nowrap; min-width: 37px; text-align: right; }
+.ag-fixed { padding: 4px 8px; border-radius: 6px; background: var(--rl-green); color: var(--rl-white); white-space: nowrap; }
+.ag-price-flash { animation: agFlash .4s ease; }
+@keyframes agFlash { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Statement (31:91) */
+.ag-statement { display: flex; justify-content: center; padding: 140px 96px 20px; }
+.ag-statement p { width: 880px; text-align: center; font-size: 36px; line-height: 46px; font-weight: 700; letter-spacing: -0.54px; color: var(--rl-ink); }
+
+/* Story (31:93) */
+.ag-story { display: flex; gap: 96px; align-items: flex-start; padding: 120px 96px 0; }
+.ag-story__side { width: 360px; flex-shrink: 0; display: flex; flex-direction: column; }
+.ag-story__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+/* Facts (31:103) */
+.ag-facts { display: flex; flex-direction: column; padding: 96px 96px 0; }
+.ag-fact { display: flex; gap: 48px; align-items: center; padding: 24px 0; border-top: 1px solid var(--rl-rule); }
+.ag-fact > .t-body { flex: 1 0 0; min-width: 0; }
+.ag-fact__num { width: 560px; flex-shrink: 0; }
+.ag-fact__num .t-display { white-space: nowrap; }
+
+/* Who does what (31:120) */
+.ag-roles { display: flex; flex-direction: column; gap: 48px; padding: 120px 96px 0; scroll-margin-top: 110px; }
+.ag-roles .split-head h2 { width: 640px; }
+.ag-roles__cards { display: flex; gap: 24px; align-items: stretch; }
+.ag-role {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 32px;
+  border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+}
+.ag-role--mist { border: 0; background: var(--rl-mist); }
+.ag-role h3 { white-space: nowrap; }
+.ag-tick { display: flex; gap: 10px; align-items: center; color: var(--rl-ink); white-space: nowrap; }
+.ag-tick img { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Deliverable (31:165) */
+.ag-deliverable { padding: 120px 32px 0; }
+.ag-deliverable .dark-band h2 { width: 640px; }
+.ag-deliver-cards { display: flex; gap: 24px; align-items: stretch; }
+.ag-deliver-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 28px;
+  border: 1px solid #ffffff1a; border-radius: 16px; background: #ffffff0d; color: var(--rl-white);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.ag-deliver-card:hover { border-color: #ffffff33; background: #ffffff14; }
+.ag-deliver-card h3 { white-space: nowrap; }
+.ag-deliver-card .t-body { color: var(--rl-white); opacity: .64; }
+.ag-icon { display: flex; padding: 10px; border-radius: 10px; background: #ffffff0f; }
+.ag-icon img { width: 22px; height: 22px; }
+
+/* FAQ (31:197): reuses the shared .faq / .accordion / .acc-item styles */
+.ag-faq { scroll-margin-top: 110px; }

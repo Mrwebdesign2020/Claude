@@ -1,0 +1,17 @@
+/* Legal page: Terms · Privacy · DPA (Figma 35:223 template frame). */
+
+/* Hero (35:240): 336 px */
+.l-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.l-hero h1 { width: 900px; }
+.l-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--rl-rule); border-radius: 12px; background: var(--rl-white); }
+.l-tab { padding: 8px 16px; border-radius: 8px; color: var(--rl-slate); white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+.l-tab:hover { color: var(--rl-ink); background: var(--rl-paper); }
+.l-tab.is-active { background: var(--rl-ink); color: var(--rl-white); }
+
+/* Body (35:253): 994 px. Bottom padding stands in for the 104 px designer note (35:278), which is not rendered. */
+.l-body { display: flex; flex-direction: column; align-items: center; min-height: 994px; padding: 72px 96px 0; margin-bottom: 104px; }
+.l-doc { width: 720px; display: flex; flex-direction: column; gap: 40px; scroll-margin-top: 120px; }
+.l-doc[hidden] { display: none; }
+.l-doc.is-entering { animation: rise .35s ease; }
+.l-block { display: flex; flex-direction: column; gap: 12px; }
+.l-block .t-body { opacity: .7; }

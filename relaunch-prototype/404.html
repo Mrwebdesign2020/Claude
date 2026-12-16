@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Relaunch</title>
+  <meta name="claude:search" content="Relaunch 404 page shown when a page cannot be found. Visitors can go back to the homepage or search the docs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/404.css">
+</head>
+<body class="nf-body">
+<div class="page">
+
+  <!-- Announcement (36:341) + Nav (36:345): shared chrome -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Not found (36:357). The frame has no CTA or footer. -->
+    <section class="nf">
+      <p class="t-data green-bright">404</p>
+      <h1 class="t-display">This page didn't<br>make the move</h1>
+      <p class="t-body">It may have moved, or it never existed. Every other page is where it should be.</p>
+      <div class="nf__actions">
+        <a class="btn btn--on-dark" href="index.html">Back to the homepage <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+        <a class="btn nf__ghost" href="docs.html">Search the docs</a>
+      </div>
+    </section>
+  </main>
+
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

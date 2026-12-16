@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Relaunch</title>
+  <meta name="claude:search" content="Contact page of Relaunch, a WooCommerce relaunch and migration tool. Visitors see the general, support, pilot and security channels and can send a message through a validated contact form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body data-page="contact">
+<div class="page">
+
+  <!-- Announcement + Nav (shared chrome) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (34:222) -->
+    <section class="c-hero">
+      <span class="eyebrow eyebrow--center t-label">Contact</span>
+      <h1 class="t-display">Get in touch</h1>
+      <p class="t-body">Send us the store you are rebuilding. We reply within a few working days.</p>
+    </section>
+
+    <!-- Channels (34:228) -->
+    <section class="c-channels">
+      <div class="c-channels__grid">
+        <article class="c-channel">
+          <div class="c-channel__head">
+            <div class="c-channel__title"><h3 class="t-h3">General</h3><p class="t-data green">[email]</p></div>
+            <span class="icon-box"><img src="assets/contact-mail.svg" width="22" height="22" alt=""></span>
+          </div>
+          <p class="t-body">Questions about Relaunch, pricing or a relaunch you are planning.</p>
+        </article>
+        <article class="c-channel">
+          <div class="c-channel__head">
+            <div class="c-channel__title"><h3 class="t-h3">Support</h3><p class="t-data green">[email]</p></div>
+            <span class="icon-box"><img src="assets/contact-support.svg" width="22" height="22" alt=""></span>
+          </div>
+          <p class="t-body">Help with a scan, a mapping, a trial run or a report.</p>
+        </article>
+        <a class="c-channel c-channel--link" href="pilot.html">
+          <div class="c-channel__head">
+            <div class="c-channel__title"><h3 class="t-h3">Pilot programme</h3><p class="t-data green">Apply online</p></div>
+            <span class="icon-box"><img src="assets/contact-flag.svg" width="22" height="22" alt=""></span>
+          </div>
+          <p class="t-body">For agencies who want to run their next relaunch with us.</p>
+        </a>
+        <article class="c-channel">
+          <div class="c-channel__head">
+            <div class="c-channel__title"><h3 class="t-h3">Security and data</h3><p class="t-data green">[email]</p></div>
+            <span class="icon-box"><img src="assets/contact-shield.svg" width="22" height="22" alt=""></span>
+          </div>
+          <p class="t-body">Questions about data handling or the data processing agreement.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Form (34:274) -->
+    <section class="c-form" id="message">
+      <div class="c-form__card">
+        <form class="c-form__form" id="contactForm" novalidate>
+          <h2 class="t-h2">Send a message</h2>
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label t-label">Your name</span>
+              <input class="input" name="name" type="text" placeholder="Jan de Vries" autocomplete="name">
+              <span class="field__error"></span>
+            </label>
+            <label class="field">
+              <span class="field__label t-label">Agency</span>
+              <input class="input" name="agency" type="text" placeholder="Studio Voorbeeld" autocomplete="organization">
+              <span class="field__error"></span>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label t-label">Email</span>
+              <input class="input" name="email" type="email" placeholder="jan@studio.nl" autocomplete="email">
+              <span class="field__error"></span>
+            </label>
+            <label class="field">
+              <span class="field__label t-label">Topic</span>
+              <span class="select">
+                <select class="input is-placeholder" name="topic">
+                  <option value="planning" selected>A relaunch I am planning</option>
+                  <option value="support">Help with a scan or a report</option>
+                  <option value="pilot">The pilot programme</option>
+                  <option value="security">Security and data</option>
+                  <option value="other">Something else</option>
+                </select>
+                <img src="assets/contact-chevron.svg" width="18" height="18" alt="">
+              </span>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label t-label">Store URL (optional)</span>
+            <input class="input" name="store" type="url" placeholder="https://" autocomplete="url">
+            <span class="field__error"></span>
+          </label>
+          <label class="field">
+            <span class="field__label t-label">Message</span>
+            <textarea class="input" name="message" placeholder="Tell us about the store and the relaunch"></textarea>
+            <span class="field__error"></span>
+          </label>
+          <button class="btn btn--primary btn--block" type="submit">Send message <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+        </form>
+
+        <!-- Prototype addition: simulated "sent" state -->
+        <div class="c-sent" id="contactSent" hidden>
+          <span class="c-sent__icon"><img src="assets/scan-check.svg" width="18" height="18" alt=""></span>
+          <h2 class="t-h2">Message sent</h2>
+          <p class="t-body" id="contactSentText">Thanks. We reply within a few working days.</p>
+          <div class="c-sent__summary t-data" id="contactSummary"></div>
+          <button class="btn btn--secondary" type="button" id="contactAgain">Send another message</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (34:309, standard) -->
+    <section class="cta">
+      <div class="cta__card">
+        <h2 class="t-display">Start with a free scan</h2>
+        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (34:316, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

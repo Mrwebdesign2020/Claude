@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works · Relaunch</title>
+  <meta name="claude:search" content="How it works page of Relaunch, a WooCommerce relaunch tool: the five steps Scan, Map, Rehearse, Sync and Verify, what happens on go-live night, what the scan flags before you pay, and process FAQs. Visitors can jump between steps, undo trial runs, browse the scan flags and open FAQ answers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/how-it-works.css">
+</head>
+<body data-nav="how">
+<div class="page">
+
+  <!-- Announcement (25:39) + Nav (25:43): shared chrome -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="signin.html">Sign in</a>
+        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prototype addition: compact step bar that follows you through the five step sections -->
+  <nav class="hiw-stepbar" id="stepbar" aria-label="Steps">
+    <a class="hiw-stepbar__item t-button" href="#scan" data-step="scan"><span class="t-data">01</span>Scan</a>
+    <a class="hiw-stepbar__item t-button" href="#map" data-step="map"><span class="t-data">02</span>Map</a>
+    <a class="hiw-stepbar__item t-button" href="#rehearse" data-step="rehearse"><span class="t-data">03</span>Rehearse</a>
+    <a class="hiw-stepbar__item t-button" href="#sync" data-step="sync"><span class="t-data">04</span>Sync</a>
+    <a class="hiw-stepbar__item t-button" href="#verify" data-step="verify"><span class="t-data">05</span>Verify</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- Hero (25:67) -->
+    <section class="hiw-hero">
+      <span class="eyebrow eyebrow--center t-label">How it works</span>
+      <h1 class="t-display">From old store to<br>verified relaunch</h1>
+      <p class="t-body">Five steps from the free scan to the signed report. The old store keeps selling the whole time, and nothing is charged before the trial run.</p>
+      <div class="hiw-actions">
+        <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
+      </div>
+    </section>
+
+    <!-- Step stage (25:82): each card jumps to its step; the ink card marks the current step -->
+    <section class="hiw-stage-wrap">
+      <div class="hiw-stage" id="stepStage">
+        <a class="hiw-step" href="#scan" data-step="scan">
+          <span class="hiw-step__top t-data"><span class="hiw-step__num">01</span><span class="hiw-step__hash">#scan</span></span>
+          <span class="t-h2">Scan</span>
+          <span class="hiw-step__rule"></span>
+          <span class="t-data">21,370 records</span>
+          <span class="t-data hiw-step__accent">Medium · €349</span>
+        </a>
+        <a class="hiw-step" href="#map" data-step="map">
+          <span class="hiw-step__top t-data"><span class="hiw-step__num">02</span><span class="hiw-step__hash">#map</span></span>
+          <span class="t-h2">Map</span>
+          <span class="hiw-step__rule"></span>
+          <span class="t-data">46 fields mapped</span>
+          <span class="t-data hiw-step__accent">2 need a choice</span>
+        </a>
+        <a class="hiw-step" href="#rehearse" data-step="rehearse">
+          <span class="hiw-step__top t-data"><span class="hiw-step__num">03</span><span class="hiw-step__hash">#rehearse</span></span>
+          <span class="t-h2">Rehearse</span>
+          <span class="hiw-step__rule"></span>
+          <span class="t-data">Trial run R-0888</span>
+          <span class="t-data hiw-step__accent">0 problems</span>
+        </a>
+        <a class="hiw-step" href="#sync" data-step="sync">
+          <span class="hiw-step__top t-data"><span class="hiw-step__num">04</span><span class="hiw-step__hash">#sync</span></span>
+          <span class="t-h2">Sync</span>
+          <span class="hiw-step__rule"></span>
+          <span class="t-data">Every 15 min</span>
+          <span class="t-data hiw-step__accent">old store unchanged</span>
+        </a>
+        <a class="hiw-step is-current" href="#verify" data-step="verify">
+          <span class="hiw-step__top t-data"><span class="hiw-step__num">05</span><span class="hiw-step__hash">#verify</span></span>
+          <span class="t-h2">Verify</span>
+          <span class="hiw-step__rule"></span>
+          <span class="t-data">12,480 / 12,480</span>
+          <span class="t-data hiw-step__accent">fields equal</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Principles (25:124) -->
+    <section class="hiw-principles">
+      <div class="hiw-principle">
+        <span class="hiw-icon-box"><img src="assets/how-it-works-shield.svg" width="24" height="24" alt=""></span>
+        <h3 class="t-h3">The old store is read-only</h3>
+        <p class="t-body">Relaunch only reads from the current shop. It keeps taking orders until the moment you switch.</p>
+      </div>
+      <div class="hiw-principle">
+        <span class="hiw-icon-box"><img src="assets/how-it-works-undo.svg" width="24" height="24" alt=""></span>
+        <h3 class="t-h3">Every run can be undone</h3>
+        <p class="t-body">Trial runs land on staging and roll back in one click. Rehearse as often as the mapping needs.</p>
+      </div>
+      <div class="hiw-principle">
+        <span class="hiw-icon-box"><img src="assets/how-it-works-file-check.svg" width="24" height="24" alt=""></span>
+        <h3 class="t-h3">Proof at the end</h3>
+        <p class="t-body">The relaunch ends with a signed report your client can check, or you don't pay.</p>
+      </div>
+    </section>
+
+    <!-- Statement (25:148) -->
+    <section class="hiw-statement">
+      <p><span class="slate">A relaunch used to end with "looks fine to me". </span>Now it ends with a number your client can check: every record counted, every link followed, every changed URL redirected.</p>
+    </section>
+
+    <!-- Step · Scan (26:257) -->
+    <section class="hiw-step-section hiw-step-section--first" id="scan" data-step="scan">
+      <div class="hiw-copy">
+        <div class="hiw-copy__meta"><span class="eyebrow t-label">Step 01 · Scan</span><span class="t-data slate">01 / 05</span></div>
+        <h2 class="t-h1">Know the price before you quote</h2>
+        <p class="t-body">Install the plugin on the old store and run the free scan. It counts every product, variation, customer and order, flags anything out of scope, and sets one fixed price for the relaunch.</p>
+        <ul class="hiw-bullets t-body">
+          <li>Counts per type and status</li>
+          <li>Flags subscriptions, bookings and memberships</li>
+          <li>One price per store, shown up front</li>
+          <li>Reads only, changes nothing</li>
+        </ul>
+        <div class="hiw-copy__cta"><a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a></div>
+      </div>
+      <div class="hiw-visual grad-mist-white">
+        <div class="hiw-widget">
+          <p class="t-h3">Scan · demolen.nl</p>
+          <div class="hiw-kv t-data"><span class="slate">products</span><span>1,248</span></div>
+          <div class="hiw-kv t-data"><span class="slate">variations</span><span>6,310</span></div>
+          <div class="hiw-kv t-data"><span class="slate">customers</span><span>4,902</span></div>
+          <div class="hiw-kv t-data"><span class="slate">orders</span><span>8,912</span></div>
+          <div class="hiw-kv t-button"><span>Records</span><span>21,370</span></div>
+          <div class="hiw-price"><span class="t-data green">Medium · up to 50,000</span><span class="t-h3">€349</span></div>
+          <div class="hiw-scope"><span class="t-data slate">out-of-scope data: none</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step · Map (26:284) -->
+    <section class="hiw-step-section" id="map" data-step="map">
+      <div class="hiw-visual grad-mist-sand">
+        <div class="panel card hiw-map">
+          <p class="t-h3">Mapping · products</p>
+          <div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30"></span><span class="w-150">New field</span><span class="w-124">Transform</span></div>
+          <div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
+        </div>
+      </div>
+      <div class="hiw-copy">
+        <div class="hiw-copy__meta"><span class="eyebrow t-label">Step 02 · Map</span><span class="t-data slate">02 / 05</span></div>
+        <h2 class="t-h1">Map every field to its new home</h2>
+        <p class="t-body">Point every old field at its new home. Split one size field into width and height, clean up attribute values and rebuild the category tree. The mapping is saved and reused on every run.</p>
+        <ul class="hiw-bullets t-body">
+          <li>Split and merge fields</li>
+          <li>Clean up attribute values</li>
+          <li>Rebuild categories and tags</li>
+          <li>Saved and reused per run</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step · Rehearse (26:306) -->
+    <section class="hiw-step-section" id="rehearse" data-step="rehearse">
+      <div class="hiw-copy">
+        <div class="hiw-copy__meta"><span class="eyebrow t-label">Step 03 · Rehearse</span><span class="t-data slate">03 / 05</span></div>
+        <h2 class="t-h1">Rehearse until it is boring</h2>
+        <p class="t-body">Run the full migration on the new store's staging site, free and as often as you like. Each trial run lists what did not fit, record by record, and undoes in one click.</p>
+        <ul class="hiw-bullets t-body">
+          <li>A full trial run, not a sample</li>
+          <li>Problems listed per record</li>
+          <li>Undo any run in one click</li>
+          <li>Free until go-live</li>
+        </ul>
+      </div>
+      <div class="hiw-visual grad-mist-sand">
+        <div class="hiw-widget" id="trialRuns">
+          <p class="t-h3">Trial runs · staging.demolen.nl</p>
+          <div class="hiw-run">
+            <div class="hiw-run__text t-data"><span>R-0886</span><span class="slate">3 attributes left empty</span></div>
+            <span class="status status--warning"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Warning</span>
+            <button class="hiw-undo t-label" type="button">Undo</button>
+          </div>
+          <div class="hiw-run">
+            <div class="hiw-run__text t-data"><span>R-0887</span><span class="slate">1 order without customer</span></div>
+            <span class="status status--warning"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Warning</span>
+            <button class="hiw-undo t-label" type="button">Undo</button>
+          </div>
+          <div class="hiw-run">
+            <div class="hiw-run__text t-data"><span>R-0888</span><span class="slate">21,370 records placed</span></div>
+            <span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span>
+            <button class="hiw-undo t-label" type="button">Undo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step · Sync (26:328) -->
+    <section class="hiw-step-section" id="sync" data-step="sync">
+      <div class="hiw-visual grad-sand-mist">
+        <div class="panel panel--dark card hiw-sync">
+          <div class="sync-head"><p class="t-h3">Sync until go-live</p><span class="pill-bright t-data">every 15 min</span></div>
+          <p class="t-data green-bright" id="hiwSyncStatus">Last synced 06:04 · old store never changed</p>
+          <div id="hiwSyncLog" class="hiw-sync__log">
+            <div class="sync-row t-data"><span class="slate">06:04</span><span>+ 38 orders · + 11 customers</span></div>
+            <div class="sync-row t-data"><span class="slate">05:49</span><span>+ 4 orders · stock 212 SKUs</span></div>
+            <div class="sync-row t-data"><span class="slate">05:34</span><span>+ 2 orders · 1 refund</span></div>
+            <div class="sync-row t-data"><span class="slate">05:19</span><span>Trial run R-0008 undone</span></div>
+            <div class="sync-row t-data"><span class="slate">04:50</span><span>Trial run R-0008 · 0 problems</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-copy">
+        <div class="hiw-copy__meta"><span class="eyebrow t-label">Step 04 · Sync</span><span class="t-data slate">04 / 05</span></div>
+        <h2 class="t-h1">Keep both stores in step</h2>
+        <p class="t-body">Between the last trial run and go-live, new orders, customers and stock come across every 15 minutes. Your client keeps selling and nobody has to freeze the shop.</p>
+        <ul class="hiw-bullets t-body">
+          <li>New orders and customers</li>
+          <li>Stock levels</li>
+          <li>Every 15 minutes, until you switch</li>
+          <li>The old store never changes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Step · Verify (26:350) -->
+    <section class="hiw-step-section" id="verify" data-step="verify">
+      <div class="hiw-copy">
+        <div class="hiw-copy__meta"><span class="eyebrow t-label">Step 05 · Verify</span><span class="t-data slate">05 / 05</span></div>
+        <h2 class="t-h1">Prove nothing was lost</h2>
+        <p class="t-body">After the final sync Relaunch compares old and new: counts, order totals, links, redirects and a field-level sample. When it all matches, you get a signed report to hand to your client.</p>
+        <ul class="hiw-bullets t-body">
+          <li>Counts per type and status</li>
+          <li>Order totals per year</li>
+          <li>Links between records</li>
+          <li>Redirects for changed URLs</li>
+          <li>Field-level spot check</li>
+        </ul>
+        <div class="hiw-copy__cta"><a class="btn btn--secondary" href="verified.html#sample">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a></div>
+      </div>
+      <div class="hiw-visual grad-mist-white">
+        <div class="panel card hiw-verify">
+          <div class="hiw-verify__head"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span><p class="t-h3 green">Everything matches</p></div>
+          <div class="row t-data"><span class="w-190">Counts per type and status</span><span class="w-150">14 / 14</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Order totals per year</span><span class="w-150">7 / 7</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Links between records</span><span class="w-150">39,712</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Spot check, 10 orders</span><span class="w-150">10 / 10</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row row--plain t-data"><span class="w-190">Field-level check</span><span class="w-150">12,480 / 12,480</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Go-live (27:92) -->
+    <section class="hiw-golive" id="go-live">
+      <div class="split-head">
+        <div>
+          <span class="eyebrow t-label">Go-live</span>
+          <h2 class="t-h1">What happens on go-live night</h2>
+        </div>
+        <a class="btn btn--secondary" href="runbook.html">Read the go-live runbook <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+      </div>
+      <div class="hiw-golive__body">
+        <!-- Only "Final sync" has a description in Figma; the other four are prototype copy -->
+        <div class="hiw-gl-list" id="goliveList">
+          <div class="hiw-gl-item is-open" data-row="0">
+            <button class="hiw-gl-item__q" type="button" aria-expanded="true"><img src="assets/how-it-works-gl-sync.svg" width="20" height="20" alt=""><span class="t-h3">Final sync</span></button>
+            <div class="hiw-gl-item__a"><p class="t-body">The last sync runs, and Relaunch confirms there are no conflicts before anything else happens.</p></div>
+          </div>
+          <div class="hiw-gl-item" data-row="1">
+            <button class="hiw-gl-item__q" type="button" aria-expanded="false"><img src="assets/how-it-works-gl-redirect.svg" width="20" height="20" alt=""><span class="t-h3">Redirects go live</span></button>
+            <div class="hiw-gl-item__a"><p class="t-body">Every changed URL gets a 301 to its new address, so old links and search results keep working.</p></div>
+          </div>
+          <div class="hiw-gl-item" data-row="2">
+            <button class="hiw-gl-item__q" type="button" aria-expanded="false"><img src="assets/how-it-works-gl-card.svg" width="20" height="20" alt=""><span class="t-h3">Test order, paid and refunded</span></button>
+            <div class="hiw-gl-item__a"><p class="t-body">One real order runs through the payment provider and is refunded straight away, to prove checkout works.</p></div>
+          </div>
+          <div class="hiw-gl-item" data-row="3">
+            <button class="hiw-gl-item__q" type="button" aria-expanded="false"><img src="assets/how-it-works-gl-globe.svg" width="20" height="20" alt=""><span class="t-h3">DNS points to the new store</span></button>
+            <div class="hiw-gl-item__a"><p class="t-body">You or your host switch the domain. Relaunch watches for the change and tells you when it has landed.</p></div>
+          </div>
+          <div class="hiw-gl-item" data-row="4">
+            <button class="hiw-gl-item__q" type="button" aria-expanded="false"><img src="assets/how-it-works-gl-report.svg" width="20" height="20" alt=""><span class="t-h3">Final check and signed report</span></button>
+            <div class="hiw-gl-item__a"><p class="t-body">Old and new are compared one last time. When everything matches, the signed report is ready to send.</p></div>
+          </div>
+        </div>
+        <div class="hiw-gl-visual">
+          <div class="hiw-widget hiw-gl-widget" id="goliveWidget">
+            <div class="hiw-gl-widget__head"><p class="t-h3">Go-live · demolen.nl</p><span class="t-data green" id="goliveCount">4 of 5</span></div>
+            <div class="hiw-gl-row" data-row="0"><img src="assets/how-it-works-check.svg" width="18" height="18" alt=""><span class="t-data">Final sync, 0 conflicts</span><span class="t-data slate">23:02</span></div>
+            <div class="hiw-gl-row" data-row="1"><img src="assets/how-it-works-check.svg" width="18" height="18" alt=""><span class="t-data">1,412 redirects live</span><span class="t-data slate">23:05</span></div>
+            <div class="hiw-gl-row" data-row="2"><img src="assets/how-it-works-check.svg" width="18" height="18" alt=""><span class="t-data">Test order paid and refunded</span><span class="t-data slate">23:11</span></div>
+            <div class="hiw-gl-row" data-row="3"><img src="assets/how-it-works-check.svg" width="18" height="18" alt=""><span class="t-data">DNS points to new store</span><span class="t-data slate">23:20</span></div>
+            <div class="hiw-gl-row is-running" data-row="4" id="finalCheck"><img src="assets/how-it-works-gl-clock.svg" width="18" height="18" alt=""><span class="t-data slate">Final check</span><span class="t-data green">running</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scan flags (27:172) -->
+    <section class="hiw-flags">
+      <div class="hiw-flags__band">
+        <div class="hiw-flags__head">
+          <div>
+            <span class="eyebrow t-label">Before you pay</span>
+            <h2 class="t-h1">What the scan flags before you pay</h2>
+            <p class="t-body">Some stores are not a fit for version 1. The scan finds them first, so you never pay for a relaunch Relaunch cannot verify.</p>
+          </div>
+          <div class="hiw-flags__nav">
+            <button class="hiw-round" id="flagsPrev" type="button" aria-label="Previous"><img src="assets/how-it-works-chev-left.svg" width="20" height="20" alt=""></button>
+            <button class="hiw-round" id="flagsNext" type="button" aria-label="Next"><img src="assets/how-it-works-chev-right.svg" width="20" height="20" alt=""></button>
+          </div>
+        </div>
+        <div class="hiw-flags__track" id="flagsTrack">
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-subscriptions.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Subscriptions</h3><p class="t-body">Recurring payments and renewal schedules are out of scope in v1.</p></div>
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-bookings.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Bookings</h3><p class="t-body">Booking calendars and reserved slots are out of scope in v1.</p></div>
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-memberships.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Memberships</h3><p class="t-body">Member levels and restricted content are out of scope in v1.</p></div>
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-multilingual.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Multilingual stores</h3><p class="t-body">Not in v1. The first thing we add if the pilots need it.</p></div>
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-cards.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Saved payment cards</h3><p class="t-body">Stored card tokens stay with the payment provider and are not moved.</p></div>
+          <div class="hiw-flag"><span class="hiw-flag__icon"><img src="assets/how-it-works-flag-multisite.svg" width="22" height="22" alt=""></span><h3 class="t-h3">Multisite</h3><p class="t-body">Network installs are out of scope in v1.</p></div>
+        </div>
+        <p class="hiw-flags__note t-body">Moving from another shop platform, or copying a site unchanged? That is not what Relaunch is for: see <a href="works-with.html">Works with</a>.</p>
+      </div>
+    </section>
+
+    <!-- FAQ (27:247): shared .acc-item accordion. Answers 2–5 are prototype copy (only the first is in Figma). -->
+    <section class="faq hiw-faq">
+      <div class="faq__inner">
+        <div class="faq__intro">
+          <span class="eyebrow t-label">FAQ</span>
+          <h2 class="t-h1">Process questions</h2>
+          <p class="t-body">The docs cover every step in detail.</p>
+          <a class="btn btn--secondary" href="docs.html">Read the docs <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+        </div>
+        <div class="accordion">
+          <div class="acc-item is-open">
+            <button class="acc-q t-h3" aria-expanded="true"><span>Can I change the mapping and run again?</span><img src="assets/faq-minus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Yes. Trial runs are free and can be undone, so you can adjust the mapping and run again as often as you need.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>What happens when a trial run finds problems?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Each problem is listed per record with the reason. Fix the mapping or the data, undo the run and rehearse again.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>Does my client need to do anything?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">No. Their shop keeps selling as normal. They only receive the signed report at the end.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>Who switches the DNS on go-live night?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">You or the host do. Relaunch watches for the change, then runs the final check on its own.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>How does my client check the report?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Every report is signed. Your client uploads the PDF on the check page and sees straight away whether it is genuine.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (27:287): shared -->
+    <section class="cta">
+      <div class="cta__card">
+        <h2 class="t-display">Start with a free scan</h2>
+        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (27:294): shared -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/how-it-works.js"></script>
+</body>
+</html>

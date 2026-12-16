@@ -1,0 +1,11 @@
+/* 404 page (Figma 36:340 "Relaunch — 404 (desktop)"): the whole frame sits on Ink */
+.nf-body { background: var(--rl-ink); }
+.nf {
+  display: flex; flex-direction: column; gap: 24px; align-items: center; justify-content: center;
+  height: 764px; text-align: center; color: var(--rl-white);
+}
+.nf h1 { width: 900px; }
+.nf .t-body { width: 560px; color: var(--rl-white); opacity: .72; }
+.nf__actions { display: flex; gap: 12px; align-items: flex-start; }
+.nf__ghost { padding: 10px 16px; background: #ffffff14; color: var(--rl-white); }
+.nf__ghost:hover { background: #ffffff24; }
