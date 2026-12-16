@@ -159,66 +159,73 @@
       </div>
     </section>
 
-    <!-- 6. Feature · Map (18:56) -->
-    <section class="feature">
-      <div class="feature__copy">
-        <span class="eyebrow t-label">Map</span>
-        <h2 class="t-h1">Map every field to its new home</h2>
-        <p class="t-body">Point every old field at its new home. Split one size field into width and height, turn “rood”, “rood ” and “Red” into one colour, and rebuild the category tree. Rehearse it as often as you like.</p>
-        <a class="btn btn--secondary" href="#docs">How mapping works <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-      </div>
-      <div class="feature__visual grad-mist-sand">
-        <div class="card panel">
-          <p class="t-h3">Mapping · products</p>
-          <div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30"></span><span class="w-150">New field</span><span class="w-124">Transform</span></div>
-          <div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
-          <div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
-          <div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
-          <div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
-          <div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Feature · Sync (18:129) -->
-    <section class="feature">
-      <div class="feature__copy">
-        <span class="eyebrow t-label">Rehearse &amp; sync</span>
-        <h2 class="t-h1">Rehearse, then stay in sync</h2>
-        <p class="t-body">Run the full migration on staging, free, as often as you need. Until go-live, new orders, customers and stock come across every 15 minutes, and any run can be undone in one click.</p>
-        <a class="btn btn--secondary" href="#golive">See the go-live flow <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-      </div>
-      <div class="feature__visual grad-sand-mist">
-        <div class="card panel panel--dark">
-          <div class="sync-head"><p class="t-h3">Sync until go-live</p><span class="pill-bright t-data">every 15 min</span></div>
-          <p class="t-data green-bright" id="syncStatus">Last synced 06:04 · old store never changed</p>
-          <div id="syncLog">
-            <div class="sync-row t-data"><span class="slate">06:04</span><span>+ 38 orders · + 11 customers</span></div>
-            <div class="sync-row t-data"><span class="slate">05:49</span><span>+ 4 orders · stock 212 SKUs</span></div>
-            <div class="sync-row t-data"><span class="slate">05:34</span><span>+ 2 orders · 1 refund</span></div>
-            <div class="sync-row t-data"><span class="slate">05:19</span><span>Trial run R-0008 undone</span></div>
-            <div class="sync-row t-data"><span class="slate">04:50</span><span>Trial run R-0008 · 0 problems</span></div>
+    <!-- 6–8. Features as one pinned scroll sequence (Figma 18:56, 18:129, 18:162) -->
+    <section class="seq" id="features" style="--steps:3">
+      <div class="seq__sticky">
+        <div class="seq__row">
+          <div class="seq__left">
+            <div class="seq__rail" role="tablist" aria-label="Feature steps">
+              <button class="seq__tab" role="tab" data-step="0"><span class="seq__bar"><i></i></span><span class="t-label">Map</span></button>
+              <button class="seq__tab" role="tab" data-step="1"><span class="seq__bar"><i></i></span><span class="t-label">Rehearse &amp; sync</span></button>
+              <button class="seq__tab" role="tab" data-step="2"><span class="seq__bar"><i></i></span><span class="t-label">Verify</span></button>
+            </div>
+            <div class="seq__copies">
+            <div class="feature__copy seq__copy" data-step="0">
+              <span class="eyebrow t-label">Map</span>
+              <h2 class="t-h1">Map every field to its new home</h2>
+              <p class="t-body">Point every old field at its new home. Split one size field into width and height, turn “rood”, “rood ” and “Red” into one colour, and rebuild the category tree. Rehearse it as often as you like.</p>
+              <a class="btn btn--secondary" href="#docs">How mapping works <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+            <div class="feature__copy seq__copy" data-step="1">
+              <span class="eyebrow t-label">Rehearse &amp; sync</span>
+              <h2 class="t-h1">Rehearse, then stay in sync</h2>
+              <p class="t-body">Run the full migration on staging, free, as often as you need. Until go-live, new orders, customers and stock come across every 15 minutes, and any run can be undone in one click.</p>
+              <a class="btn btn--secondary" href="#golive">See the go-live flow <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+            <div class="feature__copy seq__copy" data-step="2">
+              <span class="eyebrow t-label">Verify</span>
+              <h2 class="t-h1">Prove nothing was lost, field by field</h2>
+              <p class="t-body">Counts per type and status, order totals per year, every link between records and a field-by-field sample. When it all matches, you get a signed report to hand to your client.</p>
+              <a class="btn btn--secondary" href="#report">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Feature · Verify (18:162) -->
-    <section class="feature">
-      <div class="feature__copy">
-        <span class="eyebrow t-label">Verify</span>
-        <h2 class="t-h1">Prove nothing was lost, field by field</h2>
-        <p class="t-body">Counts per type and status, order totals per year, every link between records and a field-by-field sample. When it all matches, you get a signed report to hand to your client.</p>
-        <a class="btn btn--secondary" href="#report">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-      </div>
-      <div class="feature__visual grad-mist-white">
-        <div class="card panel">
-          <div class="sync-head"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span><p class="t-h3 green">Everything matches</p></div>
-          <div class="row t-data"><span class="w-190">Counts per type and status</span><span class="w-150">14 / 14</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
-          <div class="row t-data"><span class="w-190">Order totals per year</span><span class="w-150">7 / 7</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
-          <div class="row t-data"><span class="w-190">Links between records</span><span class="w-150">39,712</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
-          <div class="row t-data"><span class="w-190">Spot check, 10 orders</span><span class="w-150">10 / 10</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
-          <div class="row row--plain t-data"><span class="w-190">Field-level check</span><span class="w-150">12,480 / 12,480</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="seq__visuals">
+            <div class="feature__visual seq__visual grad-mist-sand" data-step="0">
+              <div class="card panel">
+                <p class="t-h3">Mapping · products</p>
+                <div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30"></span><span class="w-150">New field</span><span class="w-124">Transform</span></div>
+                <div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
+                <div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
+                <div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
+                <div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
+                <div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
+              </div>
+            </div>
+            <div class="feature__visual seq__visual grad-sand-mist" data-step="1">
+              <div class="card panel panel--dark">
+                <div class="sync-head"><p class="t-h3">Sync until go-live</p><span class="pill-bright t-data">every 15 min</span></div>
+                <p class="t-data green-bright" id="syncStatus">Last synced 06:04 · old store never changed</p>
+                <div id="syncLog">
+                  <div class="sync-row t-data"><span class="slate">06:04</span><span>+ 38 orders · + 11 customers</span></div>
+                  <div class="sync-row t-data"><span class="slate">05:49</span><span>+ 4 orders · stock 212 SKUs</span></div>
+                  <div class="sync-row t-data"><span class="slate">05:34</span><span>+ 2 orders · 1 refund</span></div>
+                  <div class="sync-row t-data"><span class="slate">05:19</span><span>Trial run R-0008 undone</span></div>
+                  <div class="sync-row t-data"><span class="slate">04:50</span><span>Trial run R-0008 · 0 problems</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="feature__visual seq__visual grad-mist-white" data-step="2">
+              <div class="card panel">
+                <div class="sync-head"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span><p class="t-h3 green">Everything matches</p></div>
+                <div class="row t-data"><span class="w-190">Counts per type and status</span><span class="w-150">14 / 14</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+                <div class="row t-data"><span class="w-190">Order totals per year</span><span class="w-150">7 / 7</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+                <div class="row t-data"><span class="w-190">Links between records</span><span class="w-150">39,712</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+                <div class="row t-data"><span class="w-190">Spot check, 10 orders</span><span class="w-150">10 / 10</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+                <div class="row row--plain t-data"><span class="w-190">Field-level check</span><span class="w-150">12,480 / 12,480</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

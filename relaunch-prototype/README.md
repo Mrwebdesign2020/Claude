@@ -7,6 +7,7 @@ Open `index.html` in a browser. There is no build step. Fonts load from Google F
 ## What's interactive
 
 - Sticky nav whose active link follows the scroll; links to pages that don't exist yet show a toast
+- Map → Rehearse & sync → Verify play as one pinned scroll sequence: copy hands over with a staggered rise, visuals cross-fade, rows stagger in, a progress rail in the left gutter jumps between steps
 - Product stage tabs (Scan / Map / Rehearse / Sync / Verify) and a check log that types itself out
 - Live sync feed: a new entry every 5 s, with matching clock and bars in the Go-live card
 - Report pages: hover fans them out, click brings the summary page to the front

@@ -384,3 +384,63 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .modal__result { display: none; flex-direction: column; gap: 10px; }
 .modal__result.is-shown { display: flex; }
 #syncLog { display: flex; flex-direction: column; gap: 12px; }
+
+/* 6–8. Feature scroll sequence: the section pins while three steps play through */
+.seq { position: relative; height: calc(var(--steps) * 100vh); }
+.seq__sticky {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; align-items: center; padding-top: 98px; /* clears the sticky nav */
+}
+.seq__row { position: relative; display: flex; gap: 64px; align-items: center; width: 100%; padding: 0 32px 0 96px; }
+.seq__left { position: relative; width: 500px; flex-shrink: 0; }
+
+/* Progress rail in the left gutter */
+.seq__rail { position: absolute; left: -64px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
+.seq__tab { padding: 4px 10px; border-radius: 6px; }
+.seq__tab:focus-visible { outline: 2px solid var(--rl-green); }
+.seq__tab .t-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.seq__bar { display: block; width: 3px; height: 48px; border-radius: 2px; background: var(--rl-rule); overflow: hidden; }
+.seq__bar i { display: block; width: 100%; height: calc(var(--fill, 0) * 100%); background: var(--rl-green); }
+
+/* Copy: the three blocks share one grid cell and hand over with a staggered rise */
+.seq__copies { display: grid; }
+.seq__copy { grid-area: 1 / 1; align-self: center; pointer-events: none; }
+.seq__copy > * {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.seq__copy.is-past > * { transform: translateY(-28px); }
+.seq__copy.is-active { pointer-events: auto; }
+.seq__copy.is-active > * {
+  opacity: 1; transform: none;
+  transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--d, 0) * 70ms + 150ms);
+}
+.seq__copy > :nth-child(2) { --d: 1; } .seq__copy > :nth-child(3) { --d: 2; } .seq__copy > :nth-child(4) { --d: 3; }
+
+/* Visuals: gradients cross-fade, the card lifts in, then its rows stagger in */
+.seq__visuals { position: relative; flex: 1 0 0; min-width: 0; height: 520px; border-radius: 20px; overflow: hidden; }
+.seq__visual { position: absolute; inset: 0; height: auto; opacity: 0; transition: opacity .7s ease; }
+.seq__visual.is-active { opacity: 1; }
+.seq__visual > .card {
+  translate: 0 var(--drift, 0px); /* scrubbed by scroll, no transition */
+  opacity: 0; transform: translateY(56px) scale(.94);
+  transition: opacity .45s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.seq__visual.is-past > .card { transform: translateY(-56px) scale(.96); }
+.seq__visual.is-active > .card { opacity: 1; transform: none; transition-delay: .1s; }
+.seq__visual [data-stagger] {
+  opacity: 0; transform: translateX(-14px);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.seq__visual.is-active [data-stagger] {
+  opacity: 1; transform: none;
+  transition-delay: calc(var(--i, 0) * 60ms + 320ms);
+}
+#syncLog .sync-row:not([data-stagger]) { animation: rise .4s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seq__copy > *, .seq__visual > .card, .seq__visual [data-stagger] { transform: none !important; transition: opacity .2s ease !important; transition-delay: 0s !important; }
+  .seq__visual > .card { translate: none; }
+}
+.seq + .report-section { padding-top: 0; } /* the pinned frame already leaves room below */

@@ -71,6 +71,45 @@
   let next = 11;
   setInterval(() => { next = next <= 1 ? 15 : next - 1; $('#syncNext').textContent = `last sync · next in ${next} min`; }, 2000);
 
+  // Feature scroll sequence (Map → Rehearse & sync → Verify)
+  const seq = $('#features');
+  if (seq) {
+    const steps = +getComputedStyle(seq).getPropertyValue('--steps') || 3;
+    const copies = $$('.seq__copy', seq), visuals = $$('.seq__visual', seq), tabs = $$('.seq__tab', seq);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Give every row inside a card an index so they stagger in order
+    visuals.forEach((v) => {
+      $$('.panel > *, #syncLog > *', v).filter((el) => el.id !== 'syncLog').forEach((el, i) => { el.dataset.stagger = ''; el.style.setProperty('--i', i); });
+    });
+    let current = -1, ticking = false;
+    const range = () => { const top = seq.getBoundingClientRect().top + scrollY; return { top, total: seq.offsetHeight - innerHeight }; };
+    const render = () => {
+      ticking = false;
+      const { top, total } = range();
+      const prog = Math.min(1, Math.max(0, (scrollY - top) / total));
+      const pos = prog * steps;
+      const step = Math.min(steps - 1, Math.floor(pos));
+      const local = pos - step;
+      tabs.forEach((t, i) => t.style.setProperty('--fill', Math.min(1, Math.max(0, pos - i)).toFixed(3)));
+      if (!reduce) visuals[step].style.setProperty('--drift', `${((0.5 - local) * 28).toFixed(1)}px`);
+      if (step !== current) {
+        current = step;
+        [copies, visuals].forEach((list) => list.forEach((el, i) => {
+          el.classList.toggle('is-active', i === step);
+          el.classList.toggle('is-past', i < step);
+        }));
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === step)));
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
+    addEventListener('resize', render);
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      const { top, total } = range();
+      scrollTo({ top: top + ((i + 0.15) / steps) * total, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    render();
+  }
+
   // Report pages: click to bring the summary to the front
   $('#reportPages').addEventListener('click', (e) => e.currentTarget.classList.toggle('is-swapped'));
 
