@@ -22,7 +22,7 @@ Install Relaunch on the **new** store. It reads the old store through the WooCom
 4. **Trial run** – everything through the mapping, nothing written.
 5. **Migrate** – products, variations, images, customers, orders (with refunds and notes), coupons, reviews, and the order history in WooCommerce Analytics. Every run can be undone exactly.
 6. **Sync until go-live** – every 15 minutes, new orders, customers and stock from the old store. Go-live checklist.
-7. **Check & redirects** – old against new, to the cent; links; a 10-order spot check; redirects for changed URLs (CSV, Redirection, Rank Math, .htaccess, nginx); PDF report for the client.
+7. **Check & redirects** – old against new, to the cent; links; a 10-order spot check; a field-level check of a sample of products, customers and orders; redirects for changed URLs (CSV, Redirection, Rank Math, .htaccess, nginx); PDF report for the client.
 
 Safety rules: the old store is only read; no emails leave the new store during a run or while sync is on; no payment calls (refunds are copied as records); existing products are only updated when the mapping says so; everything is tagged with its run.
 

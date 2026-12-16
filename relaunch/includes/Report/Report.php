@@ -98,6 +98,7 @@ class Report {
 			'status' => __( 'Orders per status', 'relaunch' ),
 			'year'   => __( 'Orders per year', 'relaunch' ),
 			'links'  => __( 'Links', 'relaunch' ),
+			'fields' => __( 'Field-level check', 'relaunch' ),
 		);
 		foreach ( $groups as $group => $title ) {
 			$rows = array_filter( $check['rows'], function ( $r ) use ( $group ) {
@@ -108,6 +109,7 @@ class Report {
 			}
 		}
 
+		$this->fields( $check );
 		$this->spot( $check['spot'] ?? array() );
 		$this->redirects( $redirects );
 
@@ -178,6 +180,39 @@ class Report {
 			$p->line( self::MARGIN, $this->y, $right, $this->y );
 		}
 		$this->y += 14;
+	}
+
+	/**
+	 * What the field-level check compared, and where it found differences: which item and which
+	 * field, never the values (they can be customer data).
+	 */
+	private function fields( array $check ) {
+		if ( empty( $check['fields'] ) ) {
+			return;
+		}
+		$this->para( __( 'Field-level check: a random sample of products, customers and orders was read again from the old store and compared with the new store field by field, after the mapping: names, prices, stock, mapped custom fields, every billing and shipping field, payment details and every order line. This catches data that landed in the wrong field while all counts and totals still match.', 'relaunch' ), 8.5 );
+		$diffs = $check['field_diffs'] ?? array();
+		if ( ! $diffs ) {
+			return;
+		}
+		$p     = $this->pdf;
+		$right = Pdf::W - self::MARGIN;
+		$this->heading( __( 'Field-level differences', 'relaunch' ) );
+		foreach ( array_slice( $diffs, 0, 40 ) as $d ) {
+			$this->room( 16 );
+			$p->text( self::MARGIN + 4, $this->y + 11, $p->fit( ucfirst( $d['type'] ) . ' ' . $d['ref'], 200, 9 ), 9 );
+			$where = $d['found_label'] ? sprintf( /* translators: %s: field */ __( 'value found in: %s', 'relaunch' ), $d['found_label'] ) : '';
+			$p->text( self::MARGIN + 210, $this->y + 11, $p->fit( $d['label'], 200, 9 ), 9, false, self::RED );
+			$p->text( $right - 4, $this->y + 11, $p->fit( $where, 110, 8 ), 8, false, self::MUTED, 'right' );
+			$this->y += 16;
+			$p->line( self::MARGIN, $this->y, $right, $this->y );
+		}
+		$more = count( $diffs ) - min( 40, count( $diffs ) ) + (int) ( $check['field_diffs_more'] ?? 0 );
+		if ( $more ) {
+			/* translators: %d: number */
+			$this->para( sprintf( __( 'And %d more.', 'relaunch' ), $more ) );
+		}
+		$this->y += 10;
 	}
 
 	private function spot( array $spot ) {

@@ -152,3 +152,4 @@
 .relaunch-spot td { vertical-align: top; }
 .relaunch-redirects { margin-bottom: 8px; }
 .relaunch-redirects code { word-break: break-all; }
+.relaunch-error-text { color: #b32d2e; }

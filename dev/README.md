@@ -32,13 +32,15 @@ wp --path=dev/sites/new relaunch mapping     # the suggested mapping
 wp --path=dev/sites/new relaunch trial       # runs everything through the mapping, writes nothing
 wp --path=dev/sites/new relaunch mapping --set=duplicate_sku=suffix   # the seed's duplicate SKU blocks until you pick this
 wp --path=dev/sites/new relaunch migrate     # products, variations, images, customers, orders (refunds, notes), coupons, reviews, Analytics
-wp --path=dev/sites/new relaunch check       # old vs new: counts, per status, per year, links, 10-order spot check; builds the redirects
+wp --path=dev/sites/new relaunch check       # old vs new: counts, per status, per year, links, 10-order spot check, field-level check of 20 items per type; builds the redirects
+wp --path=dev/sites/new relaunch check --sample=all   # the field-level check on every moved product, customer and order
 wp --path=dev/sites/new relaunch redirects --format=nginx   # or csv, redirection, rankmath, htaccess
 wp --path=dev/sites/new relaunch pdf report.pdf             # the check as a PDF for the client
 wp --path=dev/sites/new relaunch sync --enable              # sync until go-live: every 15 min via WP-Cron, first sync now
 wp --path=dev/sites/new relaunch sync                       # one sync now
 wp --path=dev/sites/new relaunch sync --status              # last sync, conflicts, go-live checklist
 wp --path=dev/sites/new relaunch sync --disable
+wp --path=dev/sites/new relaunch sync --done=maintenance   # tick a go-live step done by hand (maintenance, redirects, domain, test_order)
 wp --path=dev/sites/new relaunch runs
 wp --path=dev/sites/new relaunch undo last --yes
 ```

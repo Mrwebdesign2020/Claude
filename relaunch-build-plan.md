@@ -43,6 +43,9 @@ relaunch/
   includes/
     Source/RestSource.php      reads the old store (0.9)
     Source/AgentSource.php     reads through the source agent (later)
+    Migrate/PostWriter.php     any post type, fields, terms, media (1.1)
+    Migrate/References.php     second pass: converts IDs in fields and blocks (1.1)
+    Migrate/ContentUrls.php    rewrites old-domain links and image URLs (1.1)
     Scan/Scanner.php           counts + custom field discovery
     Mapping/Rules.php          fixed rules that suggest mappings
     Mapping/Transforms.php     split, extract number, value table, copy
@@ -89,7 +92,7 @@ Christmas: 24–27 Dec off.
 
 | Day | Session | Done when |
 |---|---|---|
-| Mon 28 Dec | **The API part:** source agent plugin for the old store, pairing key, signed HTTPS endpoints. Adds passwords (same hash), custom tables and all meta. Screen 1 becomes the main path again, API keys stay as the fallback. | Same seeded migration through the agent; customers can log in with their old password |
+| Mon 28 Dec | **The API part:** source agent plugin for the old store, pairing key, signed HTTPS endpoints. Adds passwords (same hash), custom tables and all meta. **Endpoints are content-agnostic** (any post type, taxonomy, user, attachment; spec: "Source agent endpoints"), so 1.1 needs no new agent. The scan report gets its "Other content on this site" list. Screen 1 becomes the main path again, API keys stay as the fallback. | Same seeded migration through the agent; customers can log in with their old password; the scan lists the seeded posts, pages and one custom post type |
 | Tue 29 Dec | AI mapping suggestions for the fields the rules don't cover: product field names and sample product values only, agency's own API key, never applied below high confidence | The 5 seeded "unknown" fields get sensible suggestions; nothing customer- or order-related is sent |
 | Wed 30 Dec | Second real store test (different client, ideally the other order storage type). Fixes. **Tag 1.0** | Both pilot stores pass the check screen |
 
@@ -112,6 +115,20 @@ Christmas: 24–27 Dec off.
   - hours saved compared with WP All Import
   - the first paid founding customer
 
+### Version 1.1: WordPress content (February – March 2027)
+
+Spec: "Version 1.1: WordPress content". Starts after the pilot review. If the pilot shows multilingual is needed more urgently, the two swap places. Order of the work, one session each:
+
+| Session | What | Done when |
+|---|---|---|
+| 1 | Seed: posts, pages with hierarchy, a custom post type with ACF fields (relationship, gallery, file), a custom taxonomy, an Elementor page, internal links | The seed is the test, as for the store |
+| 2 | "What to bring along" screen: post types, statuses, merge or rename; scan per post type | Tick posts and the custom post type, untick pages |
+| 3 | General writer: items, fields through the mapping, terms, authors, featured images; trial run | Seeded content migrates; undo removes it all |
+| 4 | Second pass: ID references (known ACF types, "this field contains IDs of"), unresolved references in the trial run | Every relationship and gallery points to the new items |
+| 5 | URLs in content and blocks, shortcodes listed, page builder choice (plain text or fields only) | No link in the new content points to the old domain |
+| 6 | Check report, redirects and sync per post type | Check screen matches; every old post URL has a redirect |
+| 7 | Real site test on a non-shop client relaunch, then fixes. **Tag 1.1** | A real content relaunch passes the check screen |
+
 ## Risks and how we keep them small
 
 | Risk | What we do |
@@ -121,10 +138,11 @@ Christmas: 24–27 Dec off.
 | Images make runs slow or time out | Separate image queue in small batches. A failed image is logged and skipped, never blocks the run. |
 | Emails sent to real customers during testing | Email block active for every run plus a mail catcher in wp-env. Tested on day 4, not at the end. |
 | Two launches in one week spread us thin | Simplified Admin is already in beta: its January work is packaging and the landing page. Relaunch launches as a guided pilot, not self-serve. |
+| Content (1.1) creeps into 1.0 | 1.0 only gets the content-agnostic agent and the "Other content" list in the scan. Everything else waits for 1.1, after the pilot. |
 | "A couple of days" turns into two weeks | 0.9 scope is fixed above. Anything new goes onto the 0.95 or 1.0 list, not into the current day. |
 
 ## Decisions for you
 
 1. **Which client store do we copy for the real test on 18 Dec?** Ideally a recent relaunch where you know what went wrong with WP All Import.
-2. **Payment for the founding offer:** a manual payment link for January, or a proper licence system (Freemius, Lemon Squeezy) from the start?
+2. **Payment for the founding offer:** decided in the spec ("Pricing" → Rollout): no billing during the January pilot, but a real price quoted after each scan as a price test; a manual payment link with a prepaid balance on our server in February; Freemius and the premium build in 1.1.
 3. **Name:** "Relaunch" is still a working name. Check it before the landing page goes up.

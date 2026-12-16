@@ -11,7 +11,9 @@ defined( 'ABSPATH' ) || exit;
  * Screen 7: reads the old store again and puts its numbers next to what is on the new store.
  * Products, variations, customers, orders per status, and per year the order count, the order
  * total and the refunds, to the cent. Then the links (order → customer, line → product or
- * text, variation → parent), a 10-order spot check, and the old URLs for the redirects.
+ * text, variation → parent), a 10-order spot check, the field-level check (FieldCheck: a
+ * sample of products, customers and orders compared field by field), and the old URLs for the
+ * redirects.
  */
 class Check {
 
@@ -19,6 +21,7 @@ class Check {
 	const PER_PAGE = 100;
 	const NEW_PAGE = 200;
 	const SPOT     = 10;
+	const FIELD_BATCH = 50;
 
 	/** @var SourceInterface|null */
 	private $source;
@@ -36,8 +39,22 @@ class Check {
 		return $s && 'done' === $s['status'] ? $s : null;
 	}
 
-	public function start() {
+	/**
+	 * @param int|string $sample Items per type for the field-level check, or 'all'.
+	 */
+	public function start( $sample = FieldCheck::SAMPLE ) {
+		$queue = array();
+		foreach ( FieldCheck::pick( $sample ) as $type => $ids ) {
+			foreach ( array_chunk( $ids, self::FIELD_BATCH ) as $chunk ) {
+				$queue[] = array( $type, $chunk );
+			}
+		}
 		$state = array(
+			'sample'       => $sample,
+			'fields_queue' => $queue,
+			'fields_total' => count( $queue ),
+			'fields'       => array(),
+			'field_diffs'  => array(),
 			'status'     => 'running',
 			'started_at' => time(),
 			'step'       => 'products',
@@ -235,7 +252,74 @@ class Check {
 				$s['spot'][] = array( 'old_id' => (int) $o['id'], 'new_id' => (int) $new_id, 'old' => $a, 'new' => $b, 'diff' => $diff );
 			}
 		}
-		return $this->next( $s, 'new', __( 'Counting on this store', 'relaunch' ), 60 );
+		return $this->next( $s, 'fields', __( 'Field-level check: comparing values one by one', 'relaunch' ), 59 );
+	}
+
+	/**
+	 * One batch of the field-level check: up to 50 moved items of one type, read again from the
+	 * old store and compared field by field with what is on this store.
+	 */
+	private function step_fields( array $s ) {
+		if ( ! $s['fields_queue'] ) {
+			return $this->next( $s, 'new', __( 'Counting on this store', 'relaunch' ), 60 );
+		}
+		list( $type, $ids ) = array_shift( $s['fields_queue'] );
+		$include = implode( ',', $ids );
+		if ( 'product' === $type ) {
+			$mapping = \Relaunch\Mapping\Mapping::get();
+			$report  = \Relaunch\Scan\Scanner::report();
+			$mapper  = $mapping ? new \Relaunch\Mapping\Mapper( $mapping, \Relaunch\Mapping\Targets::attributes(), \Relaunch\Mapping\Targets::categories(), $report['category_list'] ?? array() ) : null;
+			$old     = (array) $this->source->get( 'wc/v3/products', array( 'include' => $include, 'per_page' => count( $ids ), 'status' => 'any' ) )['body'];
+			foreach ( $old as $p ) {
+				$new_id  = IdMap::get( 'product', $p['id'] );
+				$product = $new_id ? wc_get_product( $new_id ) : null;
+				if ( ! $product ) {
+					continue; // gone since: the counts already show it
+				}
+				$expected = FieldCheck::expected_product_core( $p );
+				$targets  = array();
+				if ( $mapper ) {
+					list( $add, $targets, $replace ) = FieldCheck::expected_mapped( $mapper->product( $p )['fields'] );
+					$expected = array_merge( array_diff_key( $expected, array_flip( $replace ) ), $add );
+				}
+				$diffs = FieldCheck::diff( $expected, FieldCheck::actual_product( $product, $targets ) );
+				FieldCheck::tally( $s, 'product', array( $p['id'], $new_id, wp_specialchars_decode( $p['name'] ) ), $expected, $diffs );
+			}
+		} elseif ( 'customer' === $type ) {
+			$old = (array) $this->source->get( 'wc/v3/customers', array( 'include' => $include, 'per_page' => count( $ids ), 'role' => 'all' ) )['body'];
+			foreach ( $old as $c ) {
+				$new_id = IdMap::get( 'customer', $c['id'] );
+				if ( ! $new_id || ! get_userdata( $new_id ) ) {
+					continue;
+				}
+				$expected = FieldCheck::expected_customer( $c );
+				$diffs    = FieldCheck::diff( $expected, FieldCheck::actual_customer( $new_id ) );
+				// The old store's id, not the name or email: the PDF for the client lists this.
+				FieldCheck::tally( $s, 'customer', array( $c['id'], $new_id, '#' . $c['id'] ), $expected, $diffs );
+			}
+		} else {
+			$old       = (array) $this->source->get( 'wc/v3/orders', array( 'include' => $include, 'per_page' => count( $ids ), 'status' => 'any' ) )['body'];
+			$customers = IdMap::get_many( 'customer', array_values( array_filter( array_map( 'strval', array_column( $old, 'customer_id' ) ) ) ) );
+			foreach ( $old as $o ) {
+				$new_id = IdMap::get( 'order', $o['id'] );
+				$order  = $new_id ? wc_get_order( $new_id ) : null;
+				if ( ! $order ) {
+					continue;
+				}
+				$lines = array();
+				foreach ( (array) $o['line_items'] as $li ) {
+					$lines[] = ! empty( $li['variation_id'] ) ? IdMap::get( 'variation', $li['variation_id'] ) : ( ! empty( $li['product_id'] ) ? IdMap::get( 'product', $li['product_id'] ) : 0 );
+				}
+				$expected = FieldCheck::expected_order( $o, $o['customer_id'] ? ( $customers[ (string) $o['customer_id'] ] ?? 0 ) : 0, $lines );
+				$diffs    = FieldCheck::diff( $expected, FieldCheck::actual_order( $order ) );
+				FieldCheck::tally( $s, 'order', array( $o['id'], $new_id, '#' . $o['number'] ), $expected, $diffs );
+			}
+		}
+		$done          = $s['fields_total'] - count( $s['fields_queue'] );
+		$s['progress'] = 59 + (int) ( $done / max( 1, $s['fields_total'] ) );
+		/* translators: 1: batches done, 2: batches in all */
+		$s['label']    = sprintf( __( 'Field-level check: batch %1$d of %2$d', 'relaunch' ), $done, $s['fields_total'] );
+		return $s;
 	}
 
 	private static function money( $v ) {
@@ -322,6 +406,8 @@ class Check {
 		}
 		$s['rows']        = self::compare( $s['old'], $s['new'] );
 		$s['rows'][]      = self::duplicate_numbers( $s['numbers'] ?? array(), $s['moved'] ?? array() );
+		$s['rows']        = array_merge( $s['rows'], FieldCheck::rows( $s['fields'] ?? array() ) );
+		unset( $s['fields_queue'] );
 		$s['rows'][]      = array( 'group' => 'spot', 'label' => 'Spot check: orders that look the same on both stores', 'old' => count( $s['spot'] ), 'new' => count( array_filter( $s['spot'], function ( $x ) {
 			return ! $x['diff'];
 		} ) ), 'money' => false );

@@ -148,12 +148,16 @@ class Sync {
 		$s      = self::state();
 		$frozen = (int) ( $s['checklist']['maintenance'] ?? 0 );
 		$check  = \Relaunch\Check\Check::report();
+		$domain = (int) ( $s['checklist']['domain'] ?? 0 );
 		return array(
-			'maintenance' => array( __( 'Put the old store in maintenance mode', 'relaunch' ), __( 'So no new orders come in while you switch. Tick this when it is done.', 'relaunch' ), $frozen, true ),
+			'maintenance' => array( __( 'Close the old store', 'relaunch' ), __( 'So no new orders come in while you switch. Use the freeze snippet from the runbook, not WordPress\'s own maintenance mode: that also blocks the API the final sync reads. Tick this when it is done.', 'relaunch' ), $frozen, true ),
 			'final_sync'  => array( __( 'Final sync', 'relaunch' ), __( 'Ticks itself after a sync that ran after the old store stopped taking orders.', 'relaunch' ), $frozen && $s['last_at'] >= $frozen ? $s['last_at'] : 0, false ),
-			'check'       => array( __( 'Check report: everything matches', 'relaunch' ), __( 'Ticks itself after a check with no differences, run after the final sync.', 'relaunch' ), $frozen && $check && ! $check['mismatches'] && $check['finished_at'] > $s['last_at'] && $s['last_at'] >= $frozen ? $check['finished_at'] : 0, false ),
-			'domain'      => array( __( 'Switch the domain to the new store', 'relaunch' ), __( 'At your host or DNS provider. Tick this when it is done.', 'relaunch' ), (int) ( $s['checklist']['domain'] ?? 0 ), true ),
+			'check'       => array( __( 'Check report: everything matches', 'relaunch' ), __( 'Ticks itself after a check with no differences, run after the final sync: counts, totals, links and the field-level check.', 'relaunch' ), $frozen && $check && ! $check['mismatches'] && $check['finished_at'] > $s['last_at'] && $s['last_at'] >= $frozen ? $check['finished_at'] : 0, false ),
+			'redirects'   => array( __( 'Put the redirects live', 'relaunch' ), __( 'Download them from the check screen and install them on the new store (Redirection, Rank Math, .htaccess or nginx). Tick this when it is done.', 'relaunch' ), (int) ( $s['checklist']['redirects'] ?? 0 ), true ),
+			'domain'      => array( __( 'Switch the domain to the new store', 'relaunch' ), __( 'At your host or DNS provider. Tick this when it is done.', 'relaunch' ), $domain, true ),
 			'sync_off'    => array( __( 'Switch off sync', 'relaunch' ), __( 'Emails come back on: the new store is the live shop now.', 'relaunch' ), ! $s['enabled'] && $s['last_at'] ? (int) ( $s['disabled_at'] ?? $s['last_at'] ) : 0, false ),
+			'indexing'    => array( __( 'Let search engines in', 'relaunch' ), __( 'Settings → Reading: untick "Discourage search engines". Ticks itself once that is done after the domain switch.', 'relaunch' ), $domain && get_option( 'blog_public' ) ? $domain : 0, false ),
+			'test_order'  => array( __( 'Place a real test order', 'relaunch' ), __( 'On the live new store, with a real payment: checks payments, emails and stock. Refund it afterwards. Tick this when it is done.', 'relaunch' ), (int) ( $s['checklist']['test_order'] ?? 0 ), true ),
 		);
 	}
 

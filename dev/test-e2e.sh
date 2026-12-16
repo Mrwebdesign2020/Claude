@@ -6,6 +6,7 @@
 # Exits non-zero on the first failure. Usage: ./dev/test-e2e.sh
 set -uo pipefail
 DEV="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(dirname "$DEV")"
 SITES="$DEV/sites"
 W="wp --allow-root --path=$SITES/new"
 O="wp --allow-root --path=$SITES/old"
@@ -75,6 +76,25 @@ echo "Check"
 OUT="$(run $W relaunch check)"; has "everything matches" "Everything matches" "$OUT"
 has "orders linked to customers" "Orders linked to their customer" "$OUT"
 eq "spot check: 10 orders the same on both stores" "10 10" "$(val '$r=\Relaunch\Check\Check::report(); echo count($r["spot"])." ".count(array_filter($r["spot"],function($x){return !$x["diff"];}));')"
+echo "Field-level check"
+OUT="$(run $W relaunch check --sample=all)"
+has "every field of every product matches (after the mapping)" "Product fields compared (62 products)" "$OUT"
+eq "no field-level differences" 0 "$(val '$r=\Relaunch\Check\Check::report(); echo count($r["field_diffs"]);')"
+read -r FC_USER FC_ORDER FC_PRODUCT <<<"$(val 'global $wpdb; $t=\Relaunch\Migrate\IdMap::table(); echo $wpdb->get_var("SELECT new_id FROM $t WHERE type=\"customer\" AND created=1 ORDER BY id LIMIT 1")." ".$wpdb->get_var("SELECT new_id FROM $t WHERE type=\"order\" ORDER BY id LIMIT 1")." ".$wpdb->get_var("SELECT new_id FROM $t WHERE type=\"product\" ORDER BY id LIMIT 1");')"
+# Data in the wrong field, which no count or total can see: billing city written into shipping.
+val "\$c=new WC_Customer($FC_USER); \$c->set_shipping_city(\$c->get_billing_city()); \$c->set_billing_city(''); \$c->save(); \$o=wc_get_order($FC_ORDER); \$o->set_billing_postcode('9999 ZZ'); \$o->save(); update_post_meta($FC_PRODUCT,'rank_math_title','wrong');" >/dev/null
+OUT="$($W relaunch check --sample=all 2>&1)"
+eq "counts still match, so only the field-level check can see it" "yes" "$(val '$r=\Relaunch\Check\Check::report(); $ok=true; foreach($r["rows"] as $row){ if("fields"!==$row["group"] && !$row["ok"]) $ok=false; } echo $ok?"yes":"no";')"
+has "the check fails" "Error: 3 numbers differ" "$OUT"
+eq "the moved billing city is found in the shipping city" "shipping_city" "$(val '$r=\Relaunch\Check\Check::report(); foreach($r["field_diffs"] as $d){ if("billing_city"===$d["field"]) echo $d["found_in"]; }')"
+eq "4 differences: billing city, shipping city, an order postcode, a mapped SEO title" "billing_city billing_postcode mapped:meta:rank_math_title shipping_city" "$(val '$r=\Relaunch\Check\Check::report(); $f=array_column($r["field_diffs"],"field"); sort($f); echo implode(" ",$f);')"
+run $W relaunch pdf "$TMP/fields.pdf" >/dev/null
+if command -v pdftotext >/dev/null; then
+  PDF="$(pdftotext -layout "$TMP/fields.pdf" -)"
+  has "the PDF lists where the value was found" "value found in: Shipping city" "$PDF"
+  grep -q "9999 ZZ" <<<"$PDF" && fail "the PDF shows a customer value" || ok "the PDF shows fields, not customer values"
+fi
+
 old_dump after
 DIFF="$(old_same before after)"
 [ -z "$DIFF" ] && ok "the old store was not changed by scan, trial, migrate or check" || fail "the old store changed" "$DIFF"
@@ -83,7 +103,7 @@ echo "Run again"
 OUT="$(run $W relaunch migrate)"
 eq "a second run creates no products" 0 "$(val 'echo (int)(\Relaunch\Migrate\Migrator::state()["counts"]["product"]["created"] ?? 0);')"
 eq "a second run updates the 360 orders" 360 "$(val 'echo (int)(\Relaunch\Migrate\Migrator::state()["counts"]["order"]["updated"] ?? 0);')"
-has "still everything matches" "Everything matches" "$(run $W relaunch check)"
+has "still everything matches, every field too" "Everything matches" "$(run $W relaunch check --sample=all)"
 
 echo "Redirects and report"
 eq "changed category URLs have a redirect" 3 "$(val 'echo count(\Relaunch\Redirects\Redirects::get()["rows"]);')"
@@ -125,6 +145,30 @@ eq "taking the old store's version settles it" "0 0611111111" "$(val "echo count
 run $W relaunch sync --disable >/dev/null
 eq "sync off: no cron left" "false" "$(val 'var_export(wp_next_scheduled("relaunch_sync_tick"));')"
 has "after sync everything still matches" "Everything matches" "$(run $W relaunch check)"
+
+echo "Go-live (the runbook, end to end)"
+OUT="$($O maintenance-mode activate 2>&1; $W relaunch sync --enable 2>&1; $O maintenance-mode deactivate 2>&1)"
+has "WordPress's own maintenance mode blocks the final sync (why the runbook uses the freeze)" "Briefly unavailable" "$OUT"
+run $W relaunch sync >/dev/null; ok "sync is on again"
+read -r OID2 _ _ _ <<<"$($O eval-file "$DEV/test-old-order.php" 2>/dev/null)"
+ln -sfn "$ROOT/docs/old-store-freeze.php" "$SITES/old/wp-content/mu-plugins/relaunch-freeze.php"
+eq "freeze: the old shop answers 503" 503 "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/)"
+eq "freeze: no checkout through the Store API" 503 "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8081/wp-json/wc/store/v1/checkout)"
+run $W relaunch sync --done=maintenance >/dev/null
+sleep 1
+run $W relaunch sync >/dev/null; ok "final sync reads the frozen store"
+eq "the order placed just before the freeze arrived" "yes" "$(val "echo \\Relaunch\\Migrate\\IdMap::get('order',$OID2) ? 'yes':'no';")"
+has "check after the final sync: everything matches, every field" "Everything matches" "$(run $W relaunch check --sample=all)"
+run $W relaunch sync --done=redirects >/dev/null
+run $W relaunch sync --done=domain >/dev/null
+run $W relaunch sync --disable >/dev/null
+$W option update blog_public 1 >/dev/null
+run $W relaunch sync --done=test_order >/dev/null
+eq "every go-live step is ticked, in order" "maintenance final_sync check redirects domain sync_off indexing test_order" "$(val 'echo implode(" ",array_keys(array_filter(\Relaunch\Sync\Sync::checklist(),function($i){return $i[2];})));')"
+has "a step that ticks itself can't be ticked by hand" "Not a step you tick by hand" "$($W relaunch sync --done=check 2>&1)"
+rm -f "$SITES/old/wp-content/mu-plugins/relaunch-freeze.php"
+$W option update blog_public 0 >/dev/null
+eq "roll-back: removing the freeze opens the old shop again" 200 "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/)"
 
 echo "Old order numbers and Analytics"
 # HPOS has a search filter for the old number; the old order tables search the meta keys the plugin adds.

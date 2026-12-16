@@ -161,6 +161,7 @@ $order_url = function ( $id ) {
 	<div class="relaunch-side">
 		<div class="relaunch-card" id="golive">
 			<h2><?php esc_html_e( 'Go-live checklist', 'relaunch' ); ?></h2>
+			<p class="relaunch-muted relaunch-small"><?php esc_html_e( 'The short version of the go-live runbook. Plan the day with the full runbook: who does what, the timings, and how to go back if something is wrong.', 'relaunch' ); ?></p>
 			<ol class="relaunch-checks relaunch-golive">
 				<?php
 				$n = 0;
@@ -181,6 +182,12 @@ $order_url = function ( $id ) {
 									<input type="hidden" name="done" value="<?php echo $done ? '' : '1'; ?>">
 									<button type="submit" class="button-link"><?php echo $done ? esc_html__( 'Not done yet', 'relaunch' ) : esc_html__( 'Mark as done', 'relaunch' ); ?></button>
 								</form>
+							<?php endif; ?>
+							<?php if ( 'redirects' === $key && ! $done ) : ?>
+								<a href="<?php echo esc_url( Admin::url( 'check' ) . '#redirects' ); ?>"><?php esc_html_e( 'Download the redirects', 'relaunch' ); ?></a>
+							<?php endif; ?>
+							<?php if ( 'indexing' === $key && ! $done && $checklist['domain'][2] ) : ?>
+								<a href="<?php echo esc_url( admin_url( 'options-reading.php' ) ); ?>"><?php esc_html_e( 'Open Settings → Reading', 'relaunch' ); ?></a>
 							<?php endif; ?>
 							<?php if ( 'check' === $key && ! $done && $checklist['final_sync'][2] ) : ?>
 								<a href="<?php echo esc_url( Admin::url( 'check', array( 'autostart' => 1 ) ) ); ?>"><?php esc_html_e( 'Run the check', 'relaunch' ); ?></a>
