@@ -358,7 +358,7 @@ get_template_part( 'partials/kop' );
 					<template x-for="c in items" :key="c.id">
 						<li class="checklist__item" :data-id="c.id" :class="{ 'checklist__item--af': c.gedaan }">
 							<span class="checklist__greep" aria-hidden="true" title="Sleep om te verplaatsen">⋮⋮</span>
-							<input type="checkbox" :id="'cl-' + c.id" :checked="c.gedaan" @change="zet(c, { gedaan: $event.target.checked })">
+							<input type="checkbox" :id="'cl-' + c.id" :checked="c.gedaan" @change="zet(c, { gedaan: $event.target.checked }, $event.target)">
 							<label :for="'cl-' + c.id" class="sr-only" x-text="c.tekst"></label>
 							<input class="checklist__tekst" :value="c.tekst" maxlength="255" :aria-label="'Tekst van ' + c.tekst" @change="zet(c, { tekst: $event.target.value })" @keydown.enter.prevent="$event.target.blur()">
 							<button type="button" class="knop knop--spook checklist__weg" @click="weg(c)" :aria-label="'Verwijder ' + c.tekst"><?php echo mrw_icoon( 'kruis' ); // phpcs:ignore ?></button>

@@ -22,6 +22,69 @@
 	}
 	window.mrwApi = api;
 
+	/*
+	 * Micro-animaties (0.21.0). Confetti alleen bij echt werk dat af is: een ticket opgelost, een project
+	 * opgeleverd of afgerond, een lead gewonnen, een checklist helemaal af. Kort, in de huiskleuren, vanaf
+	 * de plek waar het gebeurde. Wie minder beweging wil (prefers-reduced-motion) krijgt geen confetti.
+	 */
+	const rustig = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const FEEST_KOLOMMEN = ['opgelost', 'afgerond', 'opgeleverd', 'gewonnen'];
+	const FEEST_KLEUREN = ['#C94A28', '#E7EFB1', '#2F7D74', '#F5F3EB', '#0D3B3B'];
+	function feest(el, { aantal = 36, kracht = 1 } = {}) {
+		if (!el || rustig()) return;
+		const r = el.getBoundingClientRect();
+		const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+		const doek = document.createElement('canvas');
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		doek.className = 'confetti'; doek.setAttribute('aria-hidden', 'true');
+		doek.width = innerWidth * dpr; doek.height = innerHeight * dpr;
+		document.body.appendChild(doek);
+		const c = doek.getContext('2d'); c.scale(dpr, dpr);
+		const deeltjes = Array.from({ length: aantal }, (_, i) => {
+			const hoek = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+			const v = (4 + Math.random() * 5) * kracht;
+			return {
+				x: x0, y: y0, vx: Math.cos(hoek) * v, vy: Math.sin(hoek) * v,
+				w: 4 + Math.random() * 4, h: 6 + Math.random() * 6, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+				kleur: FEEST_KLEUREN[i % FEEST_KLEUREN.length], rond: Math.random() < 0.3,
+			};
+		});
+		const start = performance.now(), duur = 1100;
+		const stap = (nu) => {
+			const t = (nu - start) / duur;
+			c.clearRect(0, 0, innerWidth, innerHeight);
+			if (t >= 1) { doek.remove(); return; }
+			c.globalAlpha = t < 0.7 ? 1 : 1 - (t - 0.7) / 0.3;
+			for (const d of deeltjes) {
+				d.vy += 0.22; d.vx *= 0.985; d.vy *= 0.985;
+				d.x += d.vx; d.y += d.vy; d.rot += d.vr;
+				c.save(); c.translate(d.x, d.y); c.rotate(d.rot); c.fillStyle = d.kleur;
+				if (d.rond) { c.beginPath(); c.arc(0, 0, d.w / 2, 0, Math.PI * 2); c.fill(); }
+				else c.fillRect(-d.w / 2, -d.h / 2, d.w, d.h * 0.6);
+				c.restore();
+			}
+			requestAnimationFrame(stap);
+		};
+		requestAnimationFrame(stap);
+	}
+	/** Korte "pop" via een CSS-klasse; opnieuw af te spelen. */
+	function pop(el, klasse = 'is-pop') {
+		if (!el) return;
+		el.classList.remove(klasse); void el.offsetWidth; el.classList.add(klasse);
+		el.addEventListener('animationend', () => el.classList.remove(klasse), { once: true });
+	}
+	/* Na een herlaadactie: het feest dat net voor het herladen werd aangekondigd. */
+	const FEEST_SLEUTEL = 'mrw-feest';
+	const kondigFeestAan = (selector) => { try { sessionStorage.setItem(FEEST_SLEUTEL, selector); } catch (e) { /* niets */ } };
+	const vierAangekondigd = () => {
+		let sel = null;
+		try { sel = sessionStorage.getItem(FEEST_SLEUTEL); sessionStorage.removeItem(FEEST_SLEUTEL); } catch (e) { /* niets */ }
+		const el = sel && document.querySelector(sel);
+		if (el) setTimeout(() => { pop(el); feest(el); }, 250);
+	};
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vierAangekondigd); else vierAangekondigd();
+	window.mrwFeest = feest;
+
 	/** Bijlagen: slepen, plakken, kiezen; direct uploaden als concept met voortgang (K4, K5). */
 	const bijlagenDeel = (cfg) => ({
 		bestanden: [], slepen: false, bijlageFout: '',
@@ -227,6 +290,7 @@
 					if (leeg && !this.afgewezen[type + '.' + naam]) {
 						this.zet(naam, v.waarde);
 						this.ingevuld[naam] = { waarde: v.waarde, waarom: v.waarom };
+						this.$nextTick(() => pop(document.getElementById('veld-' + type + '-' + naam)?.closest('.veld, fieldset'), 'is-ingevuld'));
 					}
 				}
 				// Vragen die al een antwoord hebben blijven staan, ook als ze niet meer van toepassing lijken.
@@ -368,6 +432,7 @@
 				this.bezig = true;
 				try {
 					await api('tickets/' + cfg.nummer + '/sluiten', { methode: 'POST' });
+					kondigFeestAan('.band--klaar .icoon');
 					window.location.reload();
 				} catch (e) { this.fout = e.bericht; this.bezig = false; }
 			},
@@ -639,13 +704,23 @@
 					na: kaart.nextElementSibling?.dataset.nummer || null,
 				};
 				this.fout = '';
+				const eind = e.to.closest('.kolom--eind');
 				this.tel();
+				if (eind) {
+					// De kaart verdwijnt in de teller: die tikt op, en bij opgelost/afgerond/gewonnen een beetje confetti.
+					const teller = eind.querySelector('[data-aantal]');
+					pop(teller);
+					if (FEEST_KOLOMMEN.includes(data.kolom)) feest(teller);
+				} else {
+					pop(kaart, 'is-geland');
+				}
 				try {
 					await api('kaarten/' + kaart.dataset.nummer + '/verplaats', { methode: 'POST', data });
 					if (this.tip) this.verbergTip();
 					// T14: een lead naar Gewonnen slepen opent meteen het omzetten naar een project.
 					if (data.kolom === 'gewonnen' && kaart.dataset.nummer.startsWith('L-')) {
-						window.location.href = (window.MRW.thuis || '/') + 'team/leads/' + kaart.dataset.nummer + '/?omzetten=1';
+						const naar = (window.MRW.thuis || '/') + 'team/leads/' + kaart.dataset.nummer + '/?omzetten=1';
+						setTimeout(() => { window.location.href = naar; }, rustig() ? 0 : 700); // eerst het feestje zien
 					}
 				} catch (err) {
 					// Terugzetten kan alleen betrouwbaar door opnieuw te laden.
@@ -896,9 +971,16 @@
 				this.bezig = false;
 				if (res) { this.items = res.checklist; this.nieuw = ''; }
 			},
-			async zet(c, data) {
+			async zet(c, data, el) {
+				const was = this.klaar;
 				const res = await this.doe(() => api(this.pad('/' + c.id), { methode: 'PATCH', data }));
-				if (res) this.items = res.checklist;
+				if (!res) return;
+				this.items = res.checklist;
+				if (data.gedaan && el) pop(el);
+				// Alles afgevinkt (en er was nog iets open): klein feestje bij de teller.
+				if (data.gedaan && this.items.length > 1 && this.klaar === this.items.length && was < this.items.length) {
+					this.$nextTick(() => { const v = this.$root.querySelector('.checklist__voortgang'); pop(v); feest(v, { aantal: 24, kracht: 0.8 }); });
+				}
 			},
 			async weg(c) {
 				const res = await this.doe(() => api(this.pad('/' + c.id), { methode: 'DELETE' }));
@@ -1127,7 +1209,10 @@
 			},
 
 			async status(kolom) {
-				if (await this.opslaan('kaarten/' + cfg.nummer + '/verplaats', 'POST', { kolom })) window.location.reload();
+				if (await this.opslaan('kaarten/' + cfg.nummer + '/verplaats', 'POST', { kolom })) {
+					if (FEEST_KOLOMMEN.includes(kolom)) kondigFeestAan('.paneel__kop .pilkeuze');
+					window.location.reload();
+				}
 			},
 
 			wissel(id) {

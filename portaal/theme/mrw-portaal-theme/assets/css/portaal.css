@@ -1744,3 +1744,33 @@ a.dossier__tab:hover { color: var(--teal-800); }
 	.intake { padding: 16px; }
 	.intake-type__knoppen .knop { flex: 1 1 auto; }
 }
+
+/* 0.21.0 — micro-animaties. Kort en rustig; bij prefers-reduced-motion staat alles stil. */
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+@keyframes mrw-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 70% { transform: scale(.96); } 100% { transform: scale(1); } }
+@keyframes mrw-geland { 0% { transform: scale(1.03); box-shadow: 0 10px 24px rgba(13, 59, 59, .18); } 100% { transform: scale(1); } }
+@keyframes mrw-ingevuld { 0% { background: var(--lime); } 100% { background: transparent; } }
+@keyframes mrw-venster { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes mrw-achter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mrw-cirkel { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } to { transform: scale(1); } }
+@keyframes mrw-vink { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes mrw-binnen { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.is-pop { animation: mrw-pop .45s cubic-bezier(.3, .7, .4, 1.2); }
+.kolom__aantal.is-pop { display: inline-block; }
+@keyframes mrw-pop-zacht { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+.band.is-pop, .checklist__voortgang.is-pop { animation-name: mrw-pop-zacht; transform-origin: left center; }
+.is-geland { animation: mrw-geland .35s ease-out; }
+.is-ingevuld { animation: mrw-ingevuld 1.2s ease-out; border-radius: var(--r-m); }
+.knop:active:not([disabled]), .rondknop:active, .typeknop:active, .invoer__verstuur:active { transform: scale(.97); }
+.knop, .rondknop, .typeknop, .invoer__verstuur { transition-property: background-color, border-color, color, transform; transition-duration: .15s; }
+dialog[open] { animation: mrw-venster .2s ease-out; }
+dialog[open]::backdrop { animation: mrw-achter .2s ease-out; }
+.bevestiging__icoon { animation: mrw-cirkel .45s cubic-bezier(.3, .7, .4, 1.2) both; }
+.bevestiging__icoon .icoon { stroke-dasharray: 24; animation: mrw-vink .35s .3s ease-out both; }
+.bevestiging > :not(.bevestiging__icoon) { animation: mrw-binnen .35s .15s ease-out both; }
+.checklist input[type="checkbox"].is-pop { animation-duration: .35s; }
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+	.knop:active:not([disabled]), .rondknop:active, .typeknop:active, .invoer__verstuur:active { transform: none; }
+}
+.band .icoon.is-pop { transform-origin: center; }

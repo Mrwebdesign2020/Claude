@@ -1137,6 +1137,37 @@ K34 is aangepast aan de extra klik. Alle eerdere regressies draaiden opnieuw, me
 - **Logo in alle mails:** het basissjabloon (`templates/emails/basis.php`) toont nu het logo (beeldmerk + MR. WEBDESIGN + ondertitel) als PNG in plaats van de tekst "Mr. Webdesign". Het bestand staat in de plugin (`assets/email/logo.png`, 3× scherp voor retina, getoond op 193 × 41) en wordt met een volledige URL geladen. Klikt iemand erop, dan gaat hij naar het portaal. Laadt een mailprogramma geen afbeeldingen, dan staat er "Mr. Webdesign" als alt-tekst. SVG werkt niet in Gmail en Outlook, daarom PNG.
 - **Site icon:** `portaal/merk/site-icon-512.png` (en SVG, 180 en 32 px). Instellen via Weergave → Customizer → Site-identiteit → Site-pictogram.
 
+### Micro-animaties en confetti (versie 0.21.0)
+
+**Vraag van Ilias:** leuke micro-animaties, en confetti als een ticket is opgelost. Geen gimmick.
+
+**Uitgangspunt:** confetti alleen als er echt iets af is, kort (ruim een seconde), in de huiskleuren, vanaf de plek waar het gebeurde. Geen bibliotheek: een klein canvas dat zichzelf weer opruimt. Wie in het besturingssysteem "minder beweging" aan heeft staan, krijgt geen confetti en geen animaties.
+
+| Moment | Wat je ziet | Waar |
+|---|---|---|
+| Kaart naar Opgelost, Afgerond, Opgeleverd of Gewonnen slepen | De teller van de eindkolom tikt op en er springt confetti uit. Naar Verloren: alleen de teller | `mrwBord.verplaats()` |
+| Status in het kaartpaneel naar een van die kolommen | Na het herladen springt de statuspil op en komt de confetti eruit | `mrwKaart.status()` |
+| Lead naar Gewonnen slepen | Confetti, daarna (0,7 s later) het omzetten naar een project | idem |
+| Klant zet zijn ticket zelf op opgelost | Confetti uit het vinkje in de groene balk | `mrwTicket.sluit()` |
+| Laatste punt van een checklist afgevinkt | Klein feestje bij "x van x afgevinkt"; elk vinkje springt even | `mrwChecklist.zet()` |
+| Kaart naar een andere kolom slepen | De kaart "landt" met een korte schaduw | `is-geland` |
+| Nieuw ticket verstuurd | Het groene rondje groeit, het vinkje tekent zich, de tekst schuift in | `.bevestiging` |
+| Intake vult een veld in | Het veld licht even lime op | `is-ingevuld` |
+| Vensters (dialogen) | Kort invagen en omhoog schuiven | `dialog[open]` |
+| Knoppen | Geven bij indrukken iets mee (97 %) | `.knop:active` |
+
+**Afwijkingen:** confetti komt nooit terug bij herladen of bij het openen van een al opgelost ticket. De klant ziet geen confetti als het team een ticket oplost; alleen als hij het zelf afsluit.
+
+**Getest:** Playwright t21:
+- slepen naar Opgelost: de teller gaat van 1 naar 2, één confetti-doek, en het doek is daarna weer weg;
+- gewoon verplaatsen geeft geen confetti;
+- status in het paneel: confetti na het herladen, niet opnieuw bij nog een keer herladen;
+- checklist helemaal af: één keer confetti;
+- klant sluit zijn ticket op mobiel: confetti;
+- met "minder beweging" geen confetti.
+
+K34, t2, t19, t20 en de overige regressies draaiden opnieuw.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
