@@ -13,7 +13,9 @@ defined( 'ABSPATH' ) || exit;
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F3EB;padding:32px 16px;">
 <tr><td align="center">
 	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
-		<tr><td style="padding:0 0 20px;font-family:'Hanken Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;color:#0D3B3B;">Mr. Webdesign</td></tr>
+		<tr><td style="padding:0 0 20px;font-family:'Hanken Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;color:#0D3B3B;">
+			<a href="<?php echo esc_url( home_url( '/portaal' ) ); ?>" style="color:#0D3B3B;text-decoration:none;"><img src="<?php echo esc_url( plugins_url( 'assets/email/logo.png', MRW_PORTAAL_BESTAND ) ); ?>" width="193" height="41" alt="Mr. Webdesign" style="display:block;border:0;outline:none;width:193px;height:41px;color:#0D3B3B;font-family:'Hanken Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;"></a>
+		</td></tr>
 		<tr><td style="background:#FFFFFF;border-radius:12px;padding:32px;font-size:15px;line-height:1.6;">
 			<?php echo $inhoud; // phpcs:ignore WordPress.Security.EscapeOutput -- sjablonen escapen zelf. ?>
 		</td></tr>

@@ -1132,6 +1132,11 @@ Playwright t20:
 
 K34 is aangepast aan de extra klik. Alle eerdere regressies draaiden opnieuw, met alleen de verwachte 4xx.
 
+### Logo in de mails en site icon (versie 0.20.1)
+
+- **Logo in alle mails:** het basissjabloon (`templates/emails/basis.php`) toont nu het logo (beeldmerk + MR. WEBDESIGN + ondertitel) als PNG in plaats van de tekst "Mr. Webdesign". Het bestand staat in de plugin (`assets/email/logo.png`, 3× scherp voor retina, getoond op 193 × 41) en wordt met een volledige URL geladen. Klikt iemand erop, dan gaat hij naar het portaal. Laadt een mailprogramma geen afbeeldingen, dan staat er "Mr. Webdesign" als alt-tekst. SVG werkt niet in Gmail en Outlook, daarom PNG.
+- **Site icon:** `portaal/merk/site-icon-512.png` (en SVG, 180 en 32 px). Instellen via Weergave → Customizer → Site-identiteit → Site-pictogram.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).
