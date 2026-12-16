@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Relaunch</title>
+  <meta name="claude:search" content="Sign-in page of Relaunch, a WooCommerce relaunch tool, next to the cover of a Relaunch Verified report. Visitors enter email and password for a simulated sign-in, or go on to start a free scan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/signin.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="signin">
+<div class="auth">
+
+  <!-- Form side (36:190) -->
+  <div class="auth__form-side">
+    <a class="logo-28 auth__logo" href="index.html" aria-label="Relaunch home">
+      <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+      <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+    </a>
+
+    <div class="auth__main">
+      <form class="auth__panel" id="signinForm" novalidate>
+        <h1 class="t-h1">Sign in</h1>
+        <p class="t-body">Welcome back. Your relaunches are where you left them.</p>
+        <label class="field">
+          <span class="field__label t-label">Email</span>
+          <input class="input" name="email" type="email" placeholder="jan@studio.nl" autocomplete="email">
+          <span class="field__error"></span>
+        </label>
+        <label class="field">
+          <span class="field__label t-label">Password</span>
+          <input class="input" name="password" type="password" placeholder="••••••••••••" autocomplete="current-password">
+          <span class="field__error"></span>
+        </label>
+        <div><a class="t-body green forgot" href="#" data-todo>Forgot your password?</a></div>
+        <button class="btn btn--primary btn--block" type="submit">Sign in <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+        <div class="notice" id="signinOk" hidden>
+          <img src="assets/scan-check.svg" width="18" height="18" alt="">
+          <span class="t-body" id="signinOkText">Signed in.</span>
+        </div>
+        <p class="t-body auth__alt">New to Relaunch? <a href="scan.html">Start a free scan</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Visual side (36:199): report cover page (36:217) -->
+  <div class="auth__visual">
+    <a class="cover" href="verified.html#sample" aria-label="See a sample Relaunch Verified report">
+      <img class="cover__bg" src="assets/signin-symbol-bg.svg" width="361.007" height="336.532" alt="">
+      <div class="cover__top">
+        <div class="cover__stacked">
+          <img class="sym" src="assets/signin-symbol-reversed.svg" width="56.5055" height="52.6746" alt="">
+          <img class="wm" src="assets/signin-wordmark-white.svg" width="68.8244" height="13.3808" alt="">
+        </div>
+        <p class="cover__verified">Verified</p>
+      </div>
+      <div class="cover__mid">
+        <p class="cv-label">Store relaunch · data verification report</p>
+        <p class="cv-title">Webshop De Molen</p>
+        <p class="cv-body">Every product, customer and order on the old store was moved to the new store and checked, field by field.</p>
+      </div>
+      <div class="cover__bottom">
+        <div class="cover__meta">
+          <div><p class="cv-label">Verification ID</p><p class="cv-data">RLV-2026-0417</p></div>
+          <div><p class="cv-label">Issued</p><p class="cv-data">14 Jan 2027 · 06:18 CET</p></div>
+          <div><p class="cv-label">Old store</p><p class="cv-data">shop.demolen.nl</p></div>
+          <div><p class="cv-label">New store</p><p class="cv-data">demolen.nl</p></div>
+        </div>
+        <div class="cover__status">
+          <span class="cv-pill"><img src="assets/signin-dot.svg" width="2.66033" height="2.66033" alt=""><span class="cv-label">MATCH</span></span>
+          <p class="cv-data">Everything matches · 5 of 5 checks passed</p>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/signin.js"></script>
+</body>
+</html>

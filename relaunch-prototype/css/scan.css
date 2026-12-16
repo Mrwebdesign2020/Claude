@@ -1,0 +1,30 @@
+/* Start a free scan (Figma 36:38 Account, 36:128 Connect; step 3 Scan is a prototype addition). Layout lives in auth.css. */
+
+/* Connect steps card (36:151) */
+.connect-list { display: flex; flex-direction: column; padding: 4px 20px; border: 1px solid var(--rl-rule); border-radius: 16px; background: var(--rl-white); }
+.connect-row { display: flex; gap: 12px; align-items: center; padding: 14px 0; }
+.connect-row + .connect-row { border-top: 1px solid var(--rl-rule); }
+.connect-row .t-body { flex: 1 0 0; min-width: 0; }
+.connect-row.is-done .t-data { color: var(--rl-green); }
+
+/* Connection key (36:165) */
+.key-box { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--rl-ink); }
+.key-box .t-data { flex: 1 0 0; min-width: 0; overflow: hidden; white-space: nowrap; }
+.key-box__copy { display: flex; border-radius: 4px; transition: opacity .15s ease, transform .15s ease; }
+.key-box__copy:hover { opacity: .75; }
+.key-box__copy:active { transform: scale(.9); }
+.key-box__copy:focus-visible { outline: 2px solid var(--rl-green-bright); outline-offset: 3px; }
+
+/* Waiting / connected notice (36:170) */
+.spin-slow { animation: scan-spin 2.4s linear infinite; }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+.notice.is-connected { animation: rise .35s ease; }
+#startScan[hidden] { display: none; }
+
+/* Step 3 · simulated scan */
+.scan-progress { display: flex; flex-direction: column; gap: 10px; }
+.scan-progress__bar { height: 8px; border-radius: 4px; background: var(--rl-rule); overflow: hidden; }
+.scan-progress__bar i { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--rl-green); transition: width .25s linear; }
+.scan-actions { display: flex; gap: 10px; }
+.scan-actions[hidden] { display: none; }
+.wprice.is-ready { animation: rise .35s ease; }

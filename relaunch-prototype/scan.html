@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a free scan · Relaunch</title>
+  <meta name="claude:search" content="Start a free scan with Relaunch, a WooCommerce relaunch tool. In three steps a visitor creates an account, connects the old store with a read-only plugin and connection key, and sees a simulated scan with record counts and a fixed price.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/scan.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="scan">
+<div class="auth">
+
+  <!-- Form side (36:39 / 36:129) -->
+  <div class="auth__form-side">
+    <a class="logo-28 auth__logo" href="index.html" aria-label="Relaunch home">
+      <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+      <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+    </a>
+
+    <div class="auth__main">
+      <div class="steps" aria-label="Steps">
+        <span class="chip is-active" data-step="1"><span class="t-data">1</span><span class="t-label">Account</span></span>
+        <span class="chip" data-step="2"><span class="t-data">2</span><span class="t-label">Connect</span></span>
+        <span class="chip" data-step="3"><span class="t-data">3</span><span class="t-label">Scan</span></span>
+      </div>
+
+      <!-- Step 1 · Account (36:38) -->
+      <form class="auth__panel" data-panel="1" id="accountForm" novalidate>
+        <h1 class="t-h1">Start a free scan</h1>
+        <p class="t-body">No card needed. You see the size and the price of the store before you pay anything.</p>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label t-label">Name</span>
+            <input class="input" name="name" type="text" placeholder="Jan de Vries" autocomplete="name">
+            <span class="field__error"></span>
+          </label>
+          <label class="field">
+            <span class="field__label t-label">Agency</span>
+            <input class="input" name="agency" type="text" placeholder="Studio Voorbeeld" autocomplete="organization">
+            <span class="field__error"></span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label t-label">Work email</span>
+          <input class="input" name="email" type="email" placeholder="jan@studio.nl" autocomplete="email">
+          <span class="field__error"></span>
+        </label>
+        <label class="field">
+          <span class="field__label t-label">Password</span>
+          <input class="input" name="password" type="password" placeholder="At least 12 characters" autocomplete="new-password">
+          <span class="field__error"></span>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Create account <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+        <p class="t-body auth__alt">Already have an account? <a href="signin.html">Sign in</a></p>
+      </form>
+
+      <!-- Step 2 · Connect (36:128) -->
+      <div class="auth__panel" data-panel="2" hidden>
+        <h1 class="t-h1">Connect the old store</h1>
+        <p class="t-body">Install the Relaunch plugin on the old store. It only reads, so nothing changes for the shop or its customers.</p>
+        <div class="connect-list">
+          <div class="connect-row">
+            <span class="t-data green">1</span>
+            <span class="t-body ink">Download the plugin</span>
+            <button class="btn btn--secondary" type="button" id="downloadBtn">relaunch.zip</button>
+          </div>
+          <div class="connect-row"><span class="t-data green">2</span><span class="t-body ink">Upload and activate it in the old store</span></div>
+          <div class="connect-row"><span class="t-data green">3</span><span class="t-body ink">Paste this connection key</span></div>
+        </div>
+        <div class="key-box">
+          <span class="t-data white" id="keyText">rl_live_7Hq2·····························</span>
+          <button class="key-box__copy" type="button" id="copyKey" aria-label="Copy connection key" title="Copy connection key"><img src="assets/scan-copy.svg" width="18" height="18" alt=""></button>
+        </div>
+        <div class="notice" id="connectStatus">
+          <img class="spin-slow" src="assets/scan-clock.svg" width="18" height="18" alt="">
+          <span class="t-body ink nowrap">Waiting for the old store to connect…</span>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" id="startScan" hidden>Start the scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+      </div>
+
+      <!-- Step 3 · Scan (not designed in Figma: prototype addition) -->
+      <div class="auth__panel" data-panel="3" hidden>
+        <h1 class="t-h1" id="scanTitle">Scanning the old store</h1>
+        <p class="t-body" id="scanLead">Relaunch is counting every product, customer and order on demolen.nl. This takes a moment.</p>
+        <div class="scan-progress">
+          <div class="scan-progress__bar"><i id="scanBar"></i></div>
+          <p class="t-data slate" id="scanStep">reading products…</p>
+        </div>
+        <div class="scan-actions" id="scanActions" hidden>
+          <a class="btn btn--primary" href="verified.html#sample">See a sample report <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--secondary" href="index.html">Back to the homepage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual side (36:51 / 36:138) -->
+  <div class="auth__visual">
+    <!-- Step 1 visual: scan widget + ticks (36:91, 36:115) -->
+    <div class="auth__scene" data-scene="1">
+      <div class="widget-card">
+        <p class="t-h3">Scan · demolen.nl</p>
+        <div class="wrow t-data"><span class="slate">products</span><span>1,248</span></div>
+        <div class="wrow t-data"><span class="slate">variations</span><span>6,310</span></div>
+        <div class="wrow t-data"><span class="slate">customers</span><span>4,902</span></div>
+        <div class="wrow t-data"><span class="slate">orders</span><span>8,912</span></div>
+        <div class="wrow wrow--total"><span>Records</span><span>21,370</span></div>
+        <div class="wprice"><span class="t-data green">Medium · up to 50,000</span><span class="t-h3">€349</span></div>
+        <div class="wfoot"><div class="wrow"><span class="t-data slate">out-of-scope data: none</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div></div>
+      </div>
+      <ul class="ticks t-body">
+        <li><img src="assets/scan-check.svg" width="18" height="18" alt="">Counts every product, customer and order</li>
+        <li><img src="assets/scan-check.svg" width="18" height="18" alt="">Flags anything out of scope</li>
+        <li><img src="assets/scan-check.svg" width="18" height="18" alt="">Shows one fixed price for the relaunch</li>
+      </ul>
+    </div>
+
+    <!-- Step 2 visual: two stores (36:175) -->
+    <div class="auth__scene" data-scene="2" hidden>
+      <div class="widget-card">
+        <p class="t-h3">Two stores, one connection</p>
+        <div class="wrow wrow--store">
+          <div class="wrow__stack t-data"><span class="slate">Old store</span><span>demolen.nl</span></div>
+          <span class="wtag t-label">READ-ONLY</span>
+        </div>
+        <div class="wrow wrow--store">
+          <div class="wrow__stack t-data"><span class="slate">New store</span><span>staging.demolen.nl</span></div>
+          <span class="wtag t-label">WRITES HERE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 visual: live scan result in the step-1 widget style (prototype addition) -->
+    <div class="auth__scene" data-scene="3" hidden>
+      <div class="widget-card">
+        <p class="t-h3">Scan · demolen.nl</p>
+        <div class="wrow t-data"><span class="slate">products</span><span data-count="1248">0</span></div>
+        <div class="wrow t-data"><span class="slate">variations</span><span data-count="6310">0</span></div>
+        <div class="wrow t-data"><span class="slate">customers</span><span data-count="4902">0</span></div>
+        <div class="wrow t-data"><span class="slate">orders</span><span data-count="8912">0</span></div>
+        <div class="wrow wrow--total"><span>Records</span><span data-count="21370">0</span></div>
+        <div class="wprice"><span class="t-data green" id="tierText">sizing the store…</span><span class="t-h3" id="priceText">—</span></div>
+        <div class="wfoot"><div class="wrow"><span class="t-data slate" id="scopeText">out-of-scope data: checking…</span><span class="status" id="scopeStatus" hidden><img src="assets/dot-white-5.svg" width="5" height="5" alt="">MATCH</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>

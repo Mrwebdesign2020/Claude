@@ -87,3 +87,6 @@
 .notice { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--rl-mist); color: var(--rl-ink); }
 .notice[hidden] { display: none; }
 .notice img { width: 18px; height: 18px; flex-shrink: 0; }
+.steps { margin-bottom: 20px; }
+.ink { color: var(--rl-ink); }
+.nowrap { white-space: nowrap; }
