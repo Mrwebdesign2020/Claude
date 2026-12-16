@@ -33,9 +33,22 @@ Navigation and links follow the Figma **Sitemap** page: the main nav is How it w
 
 - `styles.css`: design tokens, type styles, shared components, announcement/nav/CTA/footer, and the homepage sections
 - `partials/chrome.html`: the shared announcement, nav, CTA and footer markup every page copies, plus the route table
+- `motion.css`, `motion.js`: micro animations on every page (see below)
 - `app.js`: shared behaviour (placeholder-link toasts, active nav item, FAQ accordion, `window.RL` helpers); `home.js`: homepage only
 - `css/<page>.css`, `js/<page>.js`: per-page styles and interactions; `css/forms.css`, `js/forms.js` and `css/auth.css` are shared by the form and sign-in/scan pages
 - `assets/`: SVGs exported from Figma (page-specific ones are prefixed with the page slug)
+
+## Micro animations
+
+Shared by every page through `motion.css` and `motion.js`, and switched off when the visitor's system asks for reduced motion:
+
+- Page fade on load and between pages; hero headline words rise in one after another
+- Headings, copy, buttons, cards and grid items fade and rise in as they scroll into view, staggered left to right
+- Numbers (prices, counts, report stats) count up when they appear; MATCH status pills pop in; live status dots breathe
+- Nav gains a soft shadow once the page scrolls; logo symbol tilts on hover; nav and footer links draw their underline
+- Buttons press down on click and their arrow nudges forward on hover; visible focus rings for keyboard users
+- FAQ icons turn as answers open and the answer text fades in; form fields shake when they turn invalid
+- A thin green reading-progress bar on the long article pages (docs article, guarantee, legal, security, runbook, changelog)
 
 ## Not in the Figma design (prototype additions)
 
