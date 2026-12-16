@@ -27,4 +27,11 @@ Getest met een nagebouwde tabel met Invoice Number en Barcode: op 1100, 1280 en 
 Let op: de `src/` van de plugin stond niet op de server. `build/order.js` is daarom direct
 in de gebouwde code aangepast. Neem dezelfde wijziging over in de bron (de `Print`-component
 naast `OrderActions` in de header van het orderscherm), anders overschrijft de volgende
-build hem. Verhoog ook het versienummer in de pluginheader.
+build hem.
+
+## Installeerbare zip
+
+`dist/simplified-admin-for-woocommerce-0.11.3.zip` is de complete plugin: alle bestanden zoals ze
+op ibaysa.com staan, plus de wijzigingen hierboven. Versie verhoogd naar 0.11.3 (pluginheader,
+`SAWC_VERSION`, `Stable tag` en changelog in `readme.txt`). Installeren via Plugins › Nieuwe
+plugin › Plugin uploaden › "Huidige vervangen door geüploade".
