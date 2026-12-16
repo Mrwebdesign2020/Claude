@@ -28,11 +28,13 @@ final class Router {
 		BriefingController::class,
 		LeadController::class,
 		LabelController::class,
+		McpController::class,
 	);
 
 	public static function registreer(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_filter( 'rest_request_after_callbacks', array( self::class, 'foutformaat' ), 10, 3 );
+		McpController::registreer();
 		add_action( 'mrw_portaal_opruimen', array( BijlageController::class, 'ruim_concepten_op' ) );
 		add_action( 'mrw_portaal_opruimen', array( \MrwPortaal\Services\Timer::class, 'controleer_lange' ) );
 		add_action( 'mrw_portaal_opruimen', array( \MrwPortaal\Services\Maandoverzicht::class, 'controleer' ) );

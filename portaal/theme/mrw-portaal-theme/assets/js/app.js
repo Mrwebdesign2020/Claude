@@ -1494,6 +1494,39 @@
 			},
 		}));
 
+		/* T15 — Koppelingen → Claude Code: persoonlijke sleutels voor de MCP-koppeling (0.22.0) */
+		window.Alpine.data('mrwClaudeKoppeling', (start) => ({
+			d: start, naam: '', nieuw: null, gekopieerd: false, fout: '', ok: '', bezig: false,
+			get opdracht() {
+				return this.nieuw ? 'claude mcp add --transport http --scope user portaal ' + this.d.url + ' --header "Authorization: Bearer ' + this.nieuw.sleutel + '"' : '';
+			},
+			async nieuweSleutel() {
+				if (this.bezig) return;
+				this.bezig = true; this.fout = ''; this.ok = '';
+				try {
+					const r = await api('instellingen/claude/sleutels', { methode: 'POST', data: { naam: this.naam } });
+					this.nieuw = r.nieuw; delete r.nieuw; this.d = r; this.naam = ''; this.gekopieerd = false;
+				} catch (e) { this.fout = Object.values(e.velden || {})[0] || e.bericht; }
+				finally { this.bezig = false; }
+			},
+			async trekIn(s) {
+				if (this.bezig || !window.confirm('Sleutel "' + s.naam + '" intrekken? Claude Code op die computer kan het portaal daarna niet meer lezen.')) return;
+				this.bezig = true; this.fout = ''; this.ok = '';
+				try {
+					this.d = await api('instellingen/claude/sleutels/' + s.id, { methode: 'DELETE' });
+					if (this.nieuw && this.nieuw.id === s.id) this.nieuw = null;
+					this.ok = 'De sleutel is ingetrokken.';
+				} catch (e) { this.fout = e.bericht; }
+				finally { this.bezig = false; }
+			},
+			async kopieer() {
+				try { await navigator.clipboard.writeText(this.opdracht); this.gekopieerd = true; } catch (e) {
+					const r = document.createRange(); r.selectNodeContents(this.$refs.opdracht);
+					const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+				}
+			},
+		}));
+
 		/* T15 — Beveiliging: 2FA verplicht, sessies per teamlid */
 		window.Alpine.data('mrwBeveiliging', (start) => ({
 			d: start, fout: '', ok: '',

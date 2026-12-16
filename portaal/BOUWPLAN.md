@@ -1168,6 +1168,56 @@ K34 is aangepast aan de extra klik. Alle eerdere regressies draaiden opnieuw, me
 
 K34, t2, t19, t20 en de overige regressies draaiden opnieuw.
 
+### Claude-koppeling voor Claude Code (versie 0.22.0)
+
+**Vraag van Ilias:** tickets vanuit Claude kunnen uitlezen, inclusief screenshots en bestanden, zodat je bijvoorbeeld de tickets van één project vanuit Claude Code oppakt. Vooral in Claude Code.
+
+**Keuze:** een eigen MCP-server in de plugin, los van WPVibe. WPVibe kan wel databasetabellen lezen, maar geeft geen afbeeldingen door en kent de portaalrechten niet. Via MCP komen screenshots als echte afbeelding bij Claude aan.
+
+**Route:** `POST /api/mrw/v1/mcp` (Streamable HTTP, zonder sessies: elke POST is één JSON-RPC-bericht met direct een JSON-antwoord). `GET` en `DELETE` geven 405. Notificaties geven 202 zonder inhoud.
+
+**Sleutels** (`Services/ClaudeSleutels.php`):
+- persoonlijk, per teamlid, maximaal 5 (één per computer);
+- vorm `mrwc_<id>_<geheim>`; in de optie `mrw_claude_sleutels` staat alleen een HMAC-hash;
+- meesturen als `Authorization: Bearer …`, of als `X-Mrw-Sleutel` voor servers die Authorization weghalen;
+- de sleutel werkt alleen op deze route en logt nergens anders in; de koppeling ziet wat dat teamlid ziet;
+- werkt niet meer als iemand geen teamlid meer is; bij verwijderen van de gebruiker gaan de sleutels weg;
+- grenzen: 300 aanroepen per 5 minuten per persoon; 20 foute sleutels per IP per kwartier geeft 429;
+- "laatst gebruikt" wordt hooguit eens per 5 minuten bijgewerkt.
+
+**Gereedschappen** (`Mcp/Gereedschap.php`), alle alleen lezen (`readOnlyHint`):
+
+| Gereedschap | Wat het geeft |
+|---|---|
+| `projecten` | Projecten met klant, fase, open tickets en budget. Filters: zoek, klant, ook_afgerond |
+| `tickets` | Tickets, belangrijkste eerst. Filters: project (P-nummer), klant, website, status (open/afgerond/alles), kolom, prioriteit, toegewezen ("ik" of naam), zoek, limiet |
+| `ticket` | Alles van één ticket of project: velden, melding, gesprek inclusief interne notities (gemarkeerd), bijlagen met id, logboek. Bij een project ook checklist en gekoppelde tickets |
+| `bijlage` | Afbeeldingen als beeld (groter dan 1568 px of 3 MB wordt verkleind). Tekstbestanden als tekst. PDF, Office en video als downloadlink van 15 minuten (`GET /mcp/bestand/{id}` met HMAC-handtekening, altijd als download) |
+
+De instructies van de server vragen Claude om geen persoonsgegevens van klanten in code, commits of openbare tekst over te nemen.
+
+**Scherm:** Instellingen → Koppelingen → Claude Code:
+1. sleutel maken met een naam;
+2. de opdracht kopiëren: `claude mcp add --transport http --scope user portaal https://portaal.mrwebdesign.nl/api/mrw/v1/mcp --header "Authorization: Bearer …"`;
+3. voorbeeldvragen en de tip om het projectnummer in de `CLAUDE.md` van een klantwebsite te zetten.
+
+Daaronder staan je eigen sleutels met "laatst gebruikt" en Intrekken. Net als de rest van Instellingen alleen voor beheerders.
+
+**Ook gewijzigd:** `BijlageController::stuur()` levert bijlagen nu voor zowel de gewone route als de downloadlink.
+
+**Getest:**
+- PHPUnit `ClaudeKoppelingTest`, 10 tests:
+  - sleutels: hash, intrekken, maximaal 5, alleen het team, weg na rolwijziging of verwijderen;
+  - de route: 401 en 429, de eigen header, protocolversie, 202, 405, en de sleutel logt niet in op andere routes;
+  - projecten en tickets per project, website en toegewezen;
+  - ticket met interne notitie en links;
+  - bijlagen: klein beeld, verkleind beeld (3000×1500 naar 1568×784), tekst en PDF-link;
+  - downloadlink: geldig, aangepast, verlopen, klant.
+- Volledige suite: 163 tests OK.
+- Echte proef met Claude Code 2.1: `claude mcp list` geeft "Connected". De vraag "welke open tickets heeft project P-0088, bekijk de screenshots" liet Claude `tickets`, `ticket` en `bijlage` gebruiken, en Claude las de foutmelding letterlijk van de screenshot.
+- curl: de downloadlink geeft de PDF als bijlage; een aangepaste link geeft 403.
+- Playwright t22: sleutel maken, opdracht klopt, kopiëren, intrekken, mobiel zonder horizontaal scrollen. Regressies e2e, k34, t5b, t9, t15 en t16 gaven alleen de bekende foutcodes.
+
 ### Installeren op portaal.mrwebdesign.nl
 
 WPVibe kan alleen plugins uit de WordPress-bibliotheek installeren, dus de eigen plugin en het thema gaan via een upload. Later zetten we dit om naar uitrollen via SSH/Git (§12).

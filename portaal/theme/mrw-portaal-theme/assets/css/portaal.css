@@ -1774,3 +1774,9 @@ dialog[open]::backdrop { animation: mrw-achter .2s ease-out; }
 	.knop:active:not([disabled]), .rondknop:active, .typeknop:active, .invoer__verstuur:active { transform: none; }
 }
 .band .icoon.is-pop { transform-origin: center; }
+
+/* 0.22.0 — Instellingen → Claude Code */
+.claudesleutel__maak { display: flex; flex-wrap: wrap; gap: 8px; justify-self: stretch; }
+.claudesleutel__maak .veld__invoer { flex: 1 1 240px; max-width: 360px; }
+.claudesleutel__voorbeelden { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.sleutelnieuw__regel code { word-break: break-all; }

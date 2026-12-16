@@ -22,6 +22,7 @@ $nav   = array(
 	'Koppelingen'  => array(
 		'scanformulier' => array( 'Scanformulier', 'bliksem' ),
 		'briefing'    => array( 'Ochtendbriefing', 'zon' ),
+		'claude'      => array( 'Claude Code', 'bericht' ),
 		'email'       => array( 'E-mails & meldingen', 'mail' ),
 		'beveiliging' => array( 'Beveiliging', 'slot' ),
 	),
@@ -431,6 +432,63 @@ $rollen = Instellingen::ROLLEN;
 					<p class="secundair">Maak in Claude Code een geplande taak voor elke dag om 05:00 (Europe/Amsterdam) met de instructies uit <code>portaal/briefing/PROMPT.md</code> in de repository. De taak gebruikt deze API:</p>
 					<p><code x-text="d.api"></code></p>
 				</section>
+
+				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
+				<p class="instellingen__ok" role="status" x-text="ok"></p>
+			</div>
+
+		<?php elseif ( 'claude' === $tab ) : ?>
+			<div x-data="mrwClaudeKoppeling(<?php echo esc_attr( wp_json_encode( $data ) ); ?>)" class="instellingen__vorm">
+				<h2 id="i-titel" class="kop-h2">Claude Code</h2>
+				<p class="instellingen__uitleg">Met deze koppeling leest Claude Code de tickets en projecten uit het portaal, inclusief screenshots en bestanden. Zo kun je in de map van een klantwebsite zeggen: "pak de open tickets van project P-1004 op". Claude kan alleen lezen, niets wijzigen.</p>
+
+				<section class="koppelstap" aria-labelledby="kc-1">
+					<h3 id="kc-1" class="kop-h3"><span class="koppelstap__nr">1</span> Persoonlijke sleutel maken</h3>
+					<p class="secundair">Eén sleutel per computer. Hij werkt alleen voor deze koppeling (niet om in te loggen) en ziet wat jij als teamlid ziet.</p>
+					<div class="claudesleutel__maak">
+						<label class="sr-only" for="kc-naam">Naam van de sleutel</label>
+						<input id="kc-naam" class="veld__invoer" x-model="naam" maxlength="60" placeholder="Bijvoorbeeld: MacBook Ilias" @keydown.enter.prevent="nieuweSleutel()">
+						<button type="button" class="knop knop--secundair" :disabled="bezig || d.sleutels.length >= d.max" @click="nieuweSleutel()">Sleutel maken</button>
+					</div>
+					<p class="tekst-s secundair" x-show="d.sleutels.length >= d.max" x-text="'Je hebt al ' + d.max + ' sleutels. Trek eerst een oude in.'"></p>
+				</section>
+
+				<section class="koppelstap" aria-labelledby="kc-2" :class="{ 'koppelstap--uit': !nieuw }">
+					<h3 id="kc-2" class="kop-h3"><span class="koppelstap__nr">2</span> Toevoegen aan Claude Code</h3>
+					<template x-if="nieuw">
+						<div class="sleutelnieuw">
+							<p><strong>Kopieer deze opdracht nu</strong> en plak hem in je terminal. De sleutel zie je maar één keer.</p>
+							<div class="sleutelnieuw__regel"><code x-ref="opdracht" x-text="opdracht"></code><button type="button" class="knop knop--spook" @click="kopieer()" x-text="gekopieerd ? 'Gekopieerd' : 'Kopiëren'"></button></div>
+							<p class="tekst-s secundair">Daarna werkt de koppeling "portaal" in al je projecten. Controleer met <code>claude mcp list</code>. Plak de sleutel nergens anders, en niet in een repository.</p>
+						</div>
+					</template>
+					<p class="secundair" x-show="!nieuw">Na stap 1 verschijnt hier de opdracht om te plakken.</p>
+				</section>
+
+				<section class="koppelstap" aria-labelledby="kc-3">
+					<h3 id="kc-3" class="kop-h3"><span class="koppelstap__nr">3</span> Gebruiken</h3>
+					<p class="secundair">Vraag het gewoon in Claude Code, bijvoorbeeld:</p>
+					<ul class="claudesleutel__voorbeelden">
+						<li>"Welke open tickets heeft project P-1004?"</li>
+						<li>"Lees ticket T-1042, bekijk de screenshots en los het op."</li>
+						<li>"Welke tickets van bakkerijjansen.nl staan op Ingepland?"</li>
+					</ul>
+					<p class="tekst-s secundair">Tip: zet in de <code>CLAUDE.md</code> van een klantwebsite een regel als "Project in het portaal: P-1004". Dan weet Claude welke tickets erbij horen.</p>
+				</section>
+
+				<div class="instellingen__tabel" x-show="d.sleutels.length">
+					<table class="lijst__tabel">
+						<thead><tr><th scope="col" class="cel">Jouw sleutels</th><th scope="col" class="cel">Gemaakt</th><th scope="col" class="cel">Laatst gebruikt</th><th scope="col" class="cel"><span class="sr-only">Intrekken</span></th></tr></thead>
+						<tbody>
+							<template x-for="s in d.sleutels" :key="s.id">
+								<tr :data-sleutel="s.naam">
+									<td x-text="s.naam"></td><td x-text="s.gemaakt"></td><td x-text="s.gebruikt"></td>
+									<td class="lijst__getal"><button type="button" class="knop knop--spook" :disabled="bezig" @click="trekIn(s)">Intrekken</button></td>
+								</tr>
+							</template>
+						</tbody>
+					</table>
+				</div>
 
 				<p class="veld__fout" role="alert" x-show="fout" x-text="fout"></p>
 				<p class="instellingen__ok" role="status" x-text="ok"></p>

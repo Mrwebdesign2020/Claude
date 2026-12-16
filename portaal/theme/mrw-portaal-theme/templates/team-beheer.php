@@ -34,6 +34,7 @@ if ( 'instellingen' === $scherm && Instellingen::mag( $user ) ) {
 		'email'       => Instellingen::email( $user ),
 		'beveiliging' => Instellingen::beveiliging( $user ),
 		'briefing'    => Instellingen::briefing( $user ),
+		'claude'      => \MrwPortaal\Services\ClaudeSleutels::scherm( $user ),
 		'checklists'  => Instellingen::checklists( $user ),
 		'scanformulier' => \MrwPortaal\Services\Leads::scherm( $user ),
 		default       => null,

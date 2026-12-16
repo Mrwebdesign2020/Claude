@@ -84,7 +84,16 @@ final class BijlageController extends Controller {
 		if ( ! $bijlage || ! $pad || ! is_readable( $pad ) ) {
 			return new \WP_Error( 'mrw_niet_gevonden', 'Niet gevonden.', array( 'status' => 404 ) );
 		}
-		$inline = (bool) preg_match( '#^(image/(png|jpeg|webp|gif)|application/pdf|video/(mp4|webm))$#', (string) $bijlage->mime );
+		return self::stuur( $bijlage, $pad );
+	}
+
+	/**
+	 * Levert een bijlage uit de privé-opslag. Afbeeldingen, PDF en video inline, de rest als download.
+	 *
+	 * @return \WP_REST_Response|never
+	 */
+	public static function stuur( object $bijlage, string $pad, bool $download = false ) {
+		$inline = ! $download && (bool) preg_match( '#^(image/(png|jpeg|webp|gif)|application/pdf|video/(mp4|webm))$#', (string) $bijlage->mime );
 		$naam   = str_replace( array( '"', "\r", "\n" ), '', (string) $bijlage->bestandsnaam_origineel );
 
 		if ( defined( 'MRW_PORTAAL_TESTS' ) && MRW_PORTAAL_TESTS ) {
