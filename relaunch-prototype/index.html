@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relaunch: verified WooCommerce relaunches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. Announcement (17:38) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="#report">See a sample</a>
+    </div>
+  </div>
+
+  <!-- 2. Nav (17:42) -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="#top" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="#how">How it works</a>
+        <a href="#report">Verified report</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#docs">Docs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--secondary" href="#signin">Sign in</a>
+        <a class="btn btn--primary" href="#scan">Start a free scan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. Hero (17:68) -->
+    <section class="hero">
+      <span class="eyebrow eyebrow--center t-label">Verified WooCommerce relaunches</span>
+      <h1 class="t-display">Every field moved.<br>Proof nothing was lost.</h1>
+      <p class="t-body">Relaunch moves your client’s products, customers and orders into the rebuilt store, then hands you a signed report that proves it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        <a class="btn btn--secondary" href="#report">See a sample report</a>
+      </div>
+      <p class="t-label slate">Scan, mapping and a full trial run are free. Pay per store only when you go live.</p>
+    </section>
+
+    <!-- 4. Product stage (17:84) -->
+    <section class="stage-wrap" id="how">
+      <div class="stage">
+        <div class="stage__tabs t-button" role="tablist">
+          <button class="stage__tab" role="tab" data-tab="scan">Scan</button>
+          <button class="stage__tab" role="tab" data-tab="map">Map</button>
+          <button class="stage__tab" role="tab" data-tab="rehearse">Rehearse</button>
+          <button class="stage__tab" role="tab" data-tab="sync">Sync</button>
+          <button class="stage__tab is-active" role="tab" data-tab="verify">Verify</button>
+        </div>
+
+        <!-- Verify: as designed -->
+        <div class="stage__panel stage-card card is-active" data-panel="verify">
+          <div class="stage-card__dark">
+            <p class="t-button">Field-level check</p>
+            <div class="stage-card__big"><span class="t-h2">12,480 / 12,480</span><span class="t-data green-bright">fields equal</span></div>
+            <div class="stage-card__bars">
+              <span style="width:136px;background:var(--rl-green-bright)"></span>
+              <span style="width:56px;background:var(--rl-mist)"></span>
+              <span style="width:136px;background:var(--rl-white)"></span>
+            </div>
+            <div class="stage-card__legend t-data">
+              <span><img src="assets/dot-green.svg" width="7" height="7" alt="">Products 5,040</span>
+              <span><img src="assets/dot-2.svg" width="7" height="7" alt="">Customers 2,160</span>
+              <span><img src="assets/dot-3.svg" width="7" height="7" alt="">Orders 5,280</span>
+            </div>
+          </div>
+          <div class="stage-card__foot"><span class="t-h3">demolen.nl</span><span class="t-data slate">after final sync · 06:12</span></div>
+        </div>
+
+        <!-- Other steps: prototype content in the same card pattern (not in the Figma frame) -->
+        <div class="stage__panel stage-card card" data-panel="scan">
+          <div class="stage-card__dark">
+            <p class="t-button">Store scan</p>
+            <div class="stage-card__big"><span class="t-h2">1,248 products</span><span class="t-data green-bright">found</span></div>
+            <div class="stage-card__legend t-data">
+              <span><img src="assets/dot-green.svg" width="7" height="7" alt="">ACF groups 6</span>
+              <span><img src="assets/dot-2.svg" width="7" height="7" alt="">Attributes 14</span>
+              <span><img src="assets/dot-3.svg" width="7" height="7" alt="">HPOS on</span>
+            </div>
+          </div>
+          <div class="stage-card__foot"><span class="t-h3">demolen.nl</span><span class="t-data slate">scanned · 02:41</span></div>
+        </div>
+        <div class="stage__panel stage-card card" data-panel="map">
+          <div class="stage-card__dark">
+            <p class="t-button">Field mapping</p>
+            <div class="stage-card__big"><span class="t-h2">212 / 212</span><span class="t-data green-bright">fields mapped</span></div>
+            <div class="stage-card__legend t-data">
+              <span><img src="assets/dot-green.svg" width="7" height="7" alt="">Split 3</span>
+              <span><img src="assets/dot-2.svg" width="7" height="7" alt="">Merged 9</span>
+              <span><img src="assets/dot-3.svg" width="7" height="7" alt="">Copied 200</span>
+            </div>
+          </div>
+          <div class="stage-card__foot"><span class="t-h3">demolen.nl</span><span class="t-data slate">mapping v4 · 03:15</span></div>
+        </div>
+        <div class="stage__panel stage-card card" data-panel="rehearse">
+          <div class="stage-card__dark">
+            <p class="t-button">Trial run R-0008</p>
+            <div class="stage-card__big"><span class="t-h2">0 problems</span><span class="t-data green-bright">on staging</span></div>
+            <div class="stage-card__legend t-data">
+              <span><img src="assets/dot-green.svg" width="7" height="7" alt="">Duration 11 min</span>
+              <span><img src="assets/dot-3.svg" width="7" height="7" alt="">Undo ready</span>
+            </div>
+          </div>
+          <div class="stage-card__foot"><span class="t-h3">demolen.nl</span><span class="t-data slate">trial run · 04:50</span></div>
+        </div>
+        <div class="stage__panel stage-card card" data-panel="sync">
+          <div class="stage-card__dark">
+            <p class="t-button">Sync until go-live</p>
+            <div class="stage-card__big"><span class="t-h2">+ 38 orders</span><span class="t-data green-bright">last 15 min</span></div>
+            <div class="stage-card__legend t-data">
+              <span><img src="assets/dot-green.svg" width="7" height="7" alt="">Customers + 11</span>
+              <span><img src="assets/dot-3.svg" width="7" height="7" alt="">Stock 212 SKUs</span>
+            </div>
+          </div>
+          <div class="stage-card__foot"><span class="t-h3">demolen.nl</span><span class="t-data slate">last synced · 06:04</span></div>
+        </div>
+      </div>
+
+      <div class="check-log">
+<pre id="checkLog"><span class="line"><span class="ln">01</span>  <span class="ln">$ wp relaunch check --sample=all</span></span>
+<span class="line"><span class="ln">02</span>  Comparing old store → new store</span>
+<span class="line"><span class="ln">03</span>  </span>
+<span class="line"><span class="ln">04</span>  products      1,248 / 1,248    <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">05</span>  variations    6,310 / 6,310    <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">06</span>  customers     4,902 / 4,902    <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">07</span>  orders        8,912 / 8,912    <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">08</span>  totals/year   7 / 7            <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">09</span>  links         39,712           <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">10</span>  fields        12,480 / 12,480  <span class="green">MATCH</span></span>
+<span class="line"><span class="ln">11</span>  </span>
+<span class="line"><span class="ln">12</span>  <span class="green">Everything matches.</span></span>
+<span class="line"><span class="ln">13</span>  Report signed  RLV-2026-0417</span></pre>
+      </div>
+    </section>
+
+    <!-- 5. Works with (17:124) -->
+    <section class="works">
+      <p class="t-label">Works with the stack you already use</p>
+      <div class="works__list t-h3">
+        <span>WooCommerce</span><span>HPOS</span><span>Advanced Custom Fields</span><span>Redirection</span><span>Rank Math</span><span>WP-CLI</span>
+      </div>
+    </section>
+
+    <!-- 6. Feature · Map (18:56) -->
+    <section class="feature">
+      <div class="feature__copy">
+        <span class="eyebrow t-label">Map</span>
+        <h2 class="t-h1">Map every field to its new home</h2>
+        <p class="t-body">Point every old field at its new home. Split one size field into width and height, turn “rood”, “rood ” and “Red” into one colour, and rebuild the category tree. Rehearse it as often as you like.</p>
+        <a class="btn btn--secondary" href="#docs">How mapping works <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+      </div>
+      <div class="feature__visual grad-mist-sand">
+        <div class="card panel">
+          <p class="t-h3">Mapping · products</p>
+          <div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30"></span><span class="w-150">New field</span><span class="w-124">Transform</span></div>
+          <div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
+          <div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Feature · Sync (18:129) -->
+    <section class="feature">
+      <div class="feature__copy">
+        <span class="eyebrow t-label">Rehearse &amp; sync</span>
+        <h2 class="t-h1">Rehearse, then stay in sync</h2>
+        <p class="t-body">Run the full migration on staging, free, as often as you need. Until go-live, new orders, customers and stock come across every 15 minutes, and any run can be undone in one click.</p>
+        <a class="btn btn--secondary" href="#golive">See the go-live flow <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+      </div>
+      <div class="feature__visual grad-sand-mist">
+        <div class="card panel panel--dark">
+          <div class="sync-head"><p class="t-h3">Sync until go-live</p><span class="pill-bright t-data">every 15 min</span></div>
+          <p class="t-data green-bright" id="syncStatus">Last synced 06:04 · old store never changed</p>
+          <div id="syncLog">
+            <div class="sync-row t-data"><span class="slate">06:04</span><span>+ 38 orders · + 11 customers</span></div>
+            <div class="sync-row t-data"><span class="slate">05:49</span><span>+ 4 orders · stock 212 SKUs</span></div>
+            <div class="sync-row t-data"><span class="slate">05:34</span><span>+ 2 orders · 1 refund</span></div>
+            <div class="sync-row t-data"><span class="slate">05:19</span><span>Trial run R-0008 undone</span></div>
+            <div class="sync-row t-data"><span class="slate">04:50</span><span>Trial run R-0008 · 0 problems</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Feature · Verify (18:162) -->
+    <section class="feature">
+      <div class="feature__copy">
+        <span class="eyebrow t-label">Verify</span>
+        <h2 class="t-h1">Prove nothing was lost, field by field</h2>
+        <p class="t-body">Counts per type and status, order totals per year, every link between records and a field-by-field sample. When it all matches, you get a signed report to hand to your client.</p>
+        <a class="btn btn--secondary" href="#report">See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+      </div>
+      <div class="feature__visual grad-mist-white">
+        <div class="card panel">
+          <div class="sync-head"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span><p class="t-h3 green">Everything matches</p></div>
+          <div class="row t-data"><span class="w-190">Counts per type and status</span><span class="w-150">14 / 14</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Order totals per year</span><span class="w-150">7 / 7</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Links between records</span><span class="w-150">39,712</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row t-data"><span class="w-190">Spot check, 10 orders</span><span class="w-150">10 / 10</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+          <div class="row row--plain t-data"><span class="w-190">Field-level check</span><span class="w-150">12,480 / 12,480</span><span class="w-80"><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Report showcase (20:132) -->
+    <section class="report-section" id="report">
+      <div class="report-card">
+        <div class="report-card__text">
+          <span class="eyebrow t-label">Relaunch Verified</span>
+          <h2 class="t-h1">The report your client actually reads</h2>
+          <p class="t-body">Every relaunch ends with a signed report: counts per type, order totals per year, links between records, redirects and a field-level spot check. Plain language up front, the raw numbers behind it.</p>
+          <ul class="points t-body">
+            <li><img src="assets/dot-bright-8.svg" width="8" height="8" alt="">Signed, with a report ID your client can check</li>
+            <li><img src="assets/dot-bright-8.svg" width="8" height="8" alt="">One-page summary, details per section</li>
+            <li><img src="assets/dot-bright-8.svg" width="8" height="8" alt="">A mismatch version that says exactly what to fix</li>
+          </ul>
+          <div class="actions"><a class="btn btn--on-dark" href="#sample" data-open-report>See a sample report <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a></div>
+        </div>
+
+        <div class="report-pages" id="reportPages" title="Click to flip pages">
+          <!-- Page 2 · Summary -->
+          <div class="rpage rpage--summary">
+            <div class="rp-head">
+              <div class="rp-brand"><img src="assets/logo-symbol-small.svg" width="7.43991" height="7.19192" alt=""><span class="rp-label slate">Relaunch Verified report</span></div>
+              <span class="rp-data slate">RLV-2026-0417</span>
+            </div>
+            <p class="rp-h">Summary</p>
+            <div class="rp-body-wrap">
+              <div class="rp-callout">
+                <div class="rp-inline"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span><span class="rp-h4 green">Everything matches</span></div>
+                <p class="rp-body">The new store contains every product, customer and order from the old store. All five checks passed on 14 January 2027 at 06:12 CET, after the final sync and before the domain switch.</p>
+              </div>
+              <div class="rp-stats">
+                <div class="rp-stat"><span class="rp-label slate">Products</span><span class="rp-stat__num">1,248</span><span class="rp-data slate">+ 6,310 variations</span></div>
+                <div class="rp-stat"><span class="rp-label slate">Customers</span><span class="rp-stat__num">4,902</span><span class="rp-data slate">accounts</span></div>
+                <div class="rp-stat"><span class="rp-label slate">Orders</span><span class="rp-stat__num">8,912</span><span class="rp-data slate">2021 – 2027</span></div>
+                <div class="rp-stat"><span class="rp-label slate">Order value</span><span class="rp-stat__num">€1.84 M</span><span class="rp-data slate">€1,842,316.40</span></div>
+              </div>
+              <div class="rp-table">
+                <p class="rp-h4">The five checks</p>
+                <div>
+                  <div class="rp-tr rp-tr--head rp-label slate"><span class="rp-c1">Check</span><span class="rp-c2">Result</span><span class="rp-c3">Status</span></div>
+                  <div class="rp-tr"><span class="rp-c1 rp-body">Counts per type and status</span><span class="rp-c2 rp-data">14 / 14 groups equal</span><span class="rp-c3"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span></span></div>
+                  <div class="rp-tr"><span class="rp-c1 rp-body">Order totals per year</span><span class="rp-c2 rp-data">7 / 7 years equal</span><span class="rp-c3"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span></span></div>
+                  <div class="rp-tr"><span class="rp-c1 rp-body">Links between records</span><span class="rp-c2 rp-data">39,712 / 39,712 resolved</span><span class="rp-c3"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span></span></div>
+                  <div class="rp-tr"><span class="rp-c1 rp-body">Spot check, 10 random orders</span><span class="rp-c2 rp-data">10 / 10 identical</span><span class="rp-c3"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span></span></div>
+                  <div class="rp-tr"><span class="rp-c1 rp-body">Field-level check</span><span class="rp-c2 rp-data">12,480 / 12,480 fields equal</span><span class="rp-c3"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span></span></div>
+                </div>
+              </div>
+              <div class="rp-table">
+                <p class="rp-h4">Project details</p>
+                <div>
+                  <div class="rp-tr rp-tr--head rp-label slate"><span class="rp-d1">Project</span><span class="rp-d2">&#8203;</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">Agency</span><span class="rp-d2 rp-data">Studio Voorbeeld · project #1042</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">Old store</span><span class="rp-d2 rp-data">shop.demolen.nl · WooCommerce 8.9 · HPOS off</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">New store</span><span class="rp-d2 rp-data">demolen.nl · WooCommerce 9.4 · HPOS on</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">Final sync</span><span class="rp-d2 rp-data">14 Jan 2027 · 06:04 CET · 38 orders, 11 customers</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">Mapping</span><span class="rp-d2 rp-data">version 7 · 212 fields mapped · 6 transforms</span></div>
+                  <div class="rp-tr"><span class="rp-d1 rp-body">Relaunch</span><span class="rp-d2 rp-data">1.0.3 · run R-0009</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="rp-foot rp-data"><span>RLV-2026-0417 · Webshop De Molen</span><span>Page 2 of 6</span></div>
+          </div>
+
+          <!-- Page 1 · Cover -->
+          <div class="rpage rpage--cover">
+            <img class="bg-symbol" src="assets/logo-symbol-reversed-bg.svg" width="283.648" height="264.418" alt="">
+            <div class="rp-cover-top">
+              <div class="rp-stacked">
+                <img class="sym" src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt="">
+                <img class="wm" src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt="">
+              </div>
+              <p class="rp-verified">Verified</p>
+            </div>
+            <div class="rp-cover-mid">
+              <p class="rp-label green-bright">Store relaunch · data verification report</p>
+              <p class="rp-h">Webshop De Molen</p>
+              <p class="rp-body">Every product, customer and order on the old store was moved to the new store and checked, field by field.</p>
+            </div>
+            <div class="rp-cover-bottom">
+              <div class="rp-meta">
+                <div><span class="rp-label green-bright">Verification ID</span><span class="rp-data white">RLV-2026-0417</span></div>
+                <div><span class="rp-label green-bright">Issued</span><span class="rp-data white">14 Jan 2027 · 06:18 CET</span></div>
+                <div><span class="rp-label green-bright">Old store</span><span class="rp-data white">shop.demolen.nl</span></div>
+                <div><span class="rp-label green-bright">New store</span><span class="rp-data white">demolen.nl</span></div>
+              </div>
+              <div class="rp-inline"><span class="rp-status rp-label"><img src="assets/dot-white-2.svg" width="2.09026" height="2.09026" alt="">Match</span><span class="rp-data white">Everything matches · 5 of 5 checks passed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Proof (20:296) -->
+    <section class="proof">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--center t-label">The check</span>
+        <h2 class="t-h1">From "looks fine" to proof</h2>
+        <p class="t-body">Spot-checking a few products is not a migration test. Relaunch checks every record three ways and shows you where anything differs.</p>
+      </div>
+      <div class="cards3">
+        <article class="proof-card">
+          <div class="widget t-data">
+            <div class="widget__row"><span class="slate">products</span><span>1,248 / 1,248</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+            <div class="widget__row"><span class="slate">orders</span><span>8,912 / 8,912</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+            <div class="widget__row"><span class="slate">totals 2025</span><span>7 / 7 years</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+          </div>
+          <div class="proof-card__copy"><h3 class="t-h3">Counts and totals</h3><p class="t-body">Products, variations, customers and orders per status, plus order totals per year. Old store against new, number for number.</p></div>
+        </article>
+        <article class="proof-card">
+          <div class="widget t-data">
+            <div class="widget__row"><span>orders → customers</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+            <div class="widget__row"><span>variations → products</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+            <div class="widget__row"><span>reviews → orders</span><span class="status"><img src="assets/dot-white-5.svg" width="5" height="5" alt="">Match</span></div>
+          </div>
+          <div class="proof-card__copy"><h3 class="t-h3">Links between records</h3><p class="t-body">Every order still belongs to the right customer, every variation to its product, every review to its order.</p></div>
+        </article>
+        <article class="proof-card">
+          <div class="widget">
+            <p class="t-h2" data-count="12480">12,480 / 12,480</p>
+            <p class="t-data green">fields equal</p>
+            <div class="widget__bar"></div>
+          </div>
+          <div class="proof-card__copy"><h3 class="t-h3">Field-level check</h3><p class="t-body">A sample of records compared field by field, so a price in the wrong field or a lost attribute shows up before your client finds it.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11. Our promise (20:355) -->
+    <section class="promise">
+      <div class="split-head">
+        <div>
+          <span class="eyebrow t-label">Our promise</span>
+          <h2 class="t-h1" style="width:560px">Four promises, in writing</h2>
+        </div>
+        <p class="t-body">The risk of a relaunch should sit with us, not with your agency. So these are part of the terms, not the marketing.</p>
+      </div>
+      <div class="cards4">
+        <article class="promise-card"><span class="t-data green">01</span><h3 class="t-h3">We never touch the old store</h3><p class="t-body">Relaunch only reads from the current shop. It keeps selling as normal until you switch.</p></article>
+        <article class="promise-card"><span class="t-data green">02</span><h3 class="t-h3">Nothing to pay before the trial run</h3><p class="t-body">Scan, mapping and a full trial run on staging are free. You see the result first.</p></article>
+        <article class="promise-card"><span class="t-data green">03</span><h3 class="t-h3">One price, from the free scan</h3><p class="t-body">The scan counts the records and sets one fixed price per store. No hourly rates.</p></article>
+        <article class="promise-card promise-card--highlight"><span class="t-data green">04</span><h3 class="t-h3">Verified, or you don't pay</h3><p class="t-body">Refunded in full if the final check shows a mismatch we can't resolve with you within 5 working days.</p></article>
+      </div>
+      <p class="t-label slate">Guarantee applies once the trial run is done and to data within the scanned scope.</p>
+    </section>
+
+    <!-- 12. Go-live (22:132) -->
+    <section class="golive" id="golive">
+      <div class="dark-band">
+        <div class="split-head">
+          <div>
+            <span class="eyebrow t-label">Go-live</span>
+            <h2 class="t-h1">A go-live checklist that ticks itself</h2>
+          </div>
+          <p class="t-body">The runbook from your trial run becomes the go-live checklist. Relaunch checks each step itself, so nothing depends on someone remembering it at midnight.</p>
+        </div>
+        <div class="dark-cards">
+          <article class="dark-card">
+            <div class="dark-widget t-data">
+              <div class="check-item"><img src="assets/check-done.svg" width="18" height="18" alt=""><span>Final sync, 0 conflicts</span></div>
+              <div class="check-item"><img src="assets/check-done.svg" width="18" height="18" alt=""><span>1,412 redirects live</span></div>
+              <div class="check-item"><img src="assets/check-done.svg" width="18" height="18" alt=""><span>Test order paid and refunded</span></div>
+              <div class="check-item check-item--btn is-pending" id="dnsStep" title="Click to simulate the DNS switch"><img src="assets/check-pending.svg" width="18" height="18" alt=""><span>DNS points to new store</span></div>
+            </div>
+            <div class="dark-card__copy"><h3 class="t-h3">Runbook, checked</h3><p class="t-body">Final sync, redirects, a test order through the payment provider, DNS. Each step turns green once Relaunch has seen it done.</p></div>
+          </article>
+          <article class="dark-card">
+            <div class="dark-widget">
+              <p class="t-h2" id="syncClock">06:04</p>
+              <p class="t-data green-bright" id="syncNext">last sync · next in 11 min</p>
+              <div class="sync-bars" id="syncBars">
+                <span style="height:10px"></span><span style="height:18px"></span><span style="height:8px"></span><span style="height:24px"></span><span style="height:14px"></span><span style="height:30px"></span><span style="height:12px"></span><span style="height:20px"></span><span style="height:9px"></span><span style="height:26px"></span><span style="height:16px"></span><span style="height:34px"></span><span style="height:11px"></span><span style="height:22px"></span>
+              </div>
+            </div>
+            <div class="dark-card__copy"><h3 class="t-h3">Sync until the switch</h3><p class="t-body">New orders, customers and stock keep coming across every 15 minutes, right up to the moment you switch.</p></div>
+          </article>
+          <article class="dark-card">
+            <div class="dark-widget t-data">
+              <p style="opacity:.8">/product/rode-trui</p>
+              <p class="green-bright">→ /shop/truien/rode-trui</p>
+              <p style="opacity:.8">/categorie/sale</p>
+              <p class="green-bright">→ /shop/sale</p>
+              <p class="t-label" style="opacity:.5">1,412 rows · redirects.csv</p>
+            </div>
+            <div class="dark-card__copy"><h3 class="t-h3">Redirects, ready to use</h3><p class="t-body">Every changed URL gets a 301. Export for Redirection or Rank Math, or let Relaunch write them.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Pricing (22:195) -->
+    <section class="pricing" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--center t-label">Pricing</span>
+        <h2 class="t-h1">One price per store. The free scan tells you which.</h2>
+        <p class="t-body">One payment per relaunch, everything until go-live included. Put it on your quote as a fixed line.</p>
+      </div>
+      <div class="tiers" id="tiers">
+        <article class="tier" data-max="5000">
+          <p class="t-label slate">Small</p>
+          <div class="tier__price"><p class="t-h1">€149</p><p class="t-data slate">up to 5,000 records</p></div>
+          <div class="tier__rule"></div>
+          <ul class="tier__list t-body">
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Scan, mapping and trial runs</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Sync until go-live</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Checklist and redirects</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
+          </ul>
+          <div class="tier__spacer"></div>
+          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        </article>
+        <article class="tier" data-max="50000">
+          <p class="t-label slate">Medium</p>
+          <div class="tier__price"><p class="t-h1">€349</p><p class="t-data slate">up to 50,000 records</p></div>
+          <div class="tier__rule"></div>
+          <ul class="tier__list t-body">
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Scan, mapping and trial runs</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Sync until go-live</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Checklist and redirects</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
+          </ul>
+          <div class="tier__spacer"></div>
+          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        </article>
+        <article class="tier" data-max="250000">
+          <p class="t-label slate">Large</p>
+          <div class="tier__price"><p class="t-h1">€749</p><p class="t-data slate">up to 250,000 records</p></div>
+          <div class="tier__rule"></div>
+          <ul class="tier__list t-body">
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Scan, mapping and trial runs</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Sync until go-live</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Checklist and redirects</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
+          </ul>
+          <div class="tier__spacer"></div>
+          <a class="btn btn--primary" href="#scan">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+        </article>
+        <article class="tier" data-max="Infinity">
+          <p class="t-label slate">Very large</p>
+          <div class="tier__price"><p class="t-h2">from €1,500</p><p class="t-data slate">quoted after the scan</p></div>
+          <div class="tier__rule"></div>
+          <ul class="tier__list t-body">
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Scan, mapping and trial runs</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Sync until go-live</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Checklist and redirects</li>
+            <li><img src="assets/check-green.svg" width="16" height="16" alt="">Signed Verified report</li>
+          </ul>
+          <div class="tier__spacer"></div>
+          <a class="btn btn--secondary" href="#scan">Scan for a quote <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+        </article>
+      </div>
+      <!-- Prototype-only: record estimator that highlights the matching tier (not in the Figma frame) -->
+      <div class="estimator t-data slate">
+        <label for="records">Records in your client's store</label>
+        <input type="range" id="records" min="0" max="300000" step="1000" value="12000">
+        <output id="recordsOut" for="records"></output>
+      </div>
+      <div class="free-note">
+        <p class="t-body">Free for small stores: up to 100 products and no orders migrate at no cost. The scan, the mapping and a full trial run are always free.</p>
+        <p class="t-h3 green" style="white-space:nowrap">Verified, or you don't pay.</p>
+      </div>
+    </section>
+
+    <!-- 14. FAQ (22:318) -->
+    <section class="faq" id="faq">
+      <div class="faq__inner">
+        <div class="faq__intro">
+          <span class="eyebrow t-label">FAQ</span>
+          <h2 class="t-h1">Agency questions</h2>
+          <p class="t-body">Something else? Send us the store you are rebuilding and we will run the scan with you.</p>
+          <a class="btn btn--secondary" href="#contact">Talk to us <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+        </div>
+        <div class="accordion" id="accordion">
+          <div class="acc-item is-open">
+            <button class="acc-q t-h3" aria-expanded="true"><span>Does Relaunch change anything in the old store?</span><img src="assets/faq-minus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">No. Relaunch reads from the old store and only writes to the new one. The old store keeps taking orders until you switch.</p></div>
+          </div>
+          <!-- Answers 2–6 are placeholders: the Figma frame only shows the first answer. -->
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>What counts as a record?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Every product, variation, customer and order is one record. The free scan counts them and tells you which price applies.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>What happens to orders placed during the rebuild?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">They come across automatically. Until go-live, new orders, customers and stock sync every 15 minutes.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>Which plugins does the mapping understand?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">WooCommerce with HPOS, Advanced Custom Fields, Redirection and Rank Math, plus any custom meta the scan finds.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>What if the final check shows a mismatch?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">You get a mismatch report that says exactly what to fix. If we can't resolve it with you within 5 working days, you get a full refund.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>Can my client check the report?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Yes. Every report is signed and carries a verification ID your client can look up.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. CTA (22:363) -->
+    <section class="cta" id="scan">
+      <div class="cta__card">
+        <h2 class="t-display">Start with a free scan</h2>
+        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <div class="cta__actions">
+          <button class="btn btn--primary" data-open-scan>Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+          <a class="btn btn--secondary" href="#report">See a sample report</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 16. Footer (22:376) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="#top" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="#how">Scan</a><a href="#how">Map</a><a href="#golive">Rehearse &amp; sync</a><a href="#report">Verify</a><a href="#pricing">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="#report">Sample report</a><a href="#golive">Go-live runbook</a><a href="#docs">Docs</a><a href="#changelog">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Prototype-only: free scan modal -->
+<div class="modal" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+  <div class="modal__box">
+    <button class="modal__close" data-close aria-label="Close">×</button>
+    <span class="eyebrow t-label">Free scan</span>
+    <h3 class="t-h2" id="scanTitle">Scan your client's store</h3>
+    <p class="t-body">Read-only. Nothing in the old store changes.</p>
+    <form id="scanForm" style="display:flex;flex-direction:column;gap:12px">
+      <input id="storeUrl" type="text" placeholder="shop.example.nl" required>
+      <button class="btn btn--primary" type="submit" style="justify-content:center">Start scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></button>
+    </form>
+    <div class="modal__result t-data" id="scanResult"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
