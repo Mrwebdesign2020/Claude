@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="css/legal.css">
 </head>
 <body data-page="legal">
@@ -38,7 +39,31 @@
       </nav>
       <div class="nav__actions">
         <a class="btn btn--secondary" href="signin.html">Sign in</a>
-        <a class="btn btn--primary" href="scan.html">Start a free scan</a>
+        <a class="btn btn--primary" href="scan.html"><span class="d-only">Start a free scan</span><span class="m-only">Free scan</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="scan.html">Start a free scan <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+              <a class="rl-menu__signin" href="signin.html">Sign in</a>
+            </div>
+          </div>
+        </dialog>
       </div>
     </div>
   </header>
@@ -125,6 +150,7 @@
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>
 <script src="motion.js"></script>
+<script src="menu.js"></script>
 <script src="js/legal.js"></script>
 </body>
 </html>
