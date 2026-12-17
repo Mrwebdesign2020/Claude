@@ -19,8 +19,12 @@
   html, body { overflow-x: clip; }
 
   /* Mobile type styles (Relaunch/Mobile/…) */
-  .t-display { font-size: 44px; line-height: 48px; letter-spacing: -1.54px; }
-  .t-h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.68px; }
+  /* Scaled down from the Figma 44/34 px after review: easier to read at 360-390 px */
+  .t-display { font-size: 36px; line-height: 40px; letter-spacing: -1.08px; }
+  .t-h1 { font-size: 28px; line-height: 34px; letter-spacing: -0.56px; }
+  /* Desktop line breaks in headings give awkward wraps on a phone: let them wrap naturally */
+  .t-display br, .t-h1 br { display: none; }
+  .t-display, .t-h1, .t-h2 { text-wrap: balance; }
   .t-body { font-size: 16px; line-height: 26px; }
   h1, h2, h3, p { overflow-wrap: break-word; }
 
@@ -53,6 +57,17 @@
   .cta__card { padding: 64px 20px; text-align: center; }
   .cta__card h2, .cta__card .t-body { width: 100%; }
   .cta__actions { flex-wrap: wrap; align-self: stretch; }
+
+  /* Button pairs (hero, CTA, 404): stacked, full width and centred, so they line up
+     the same way under centred and left-aligned headings */
+  .page :is(.hero__actions, .hiw-actions, .vr-hero__actions, .ag-hero__actions, .cta__actions, .nf__actions) {
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start;
+    gap: 12px; align-self: stretch; width: 100%; max-width: 420px; margin-inline: auto;
+  }
+  .page :is(.hero__actions, .hiw-actions, .vr-hero__actions, .ag-hero__actions, .cta__actions, .nf__actions) > .btn {
+    justify-content: center; width: 100%;
+  }
+  .page .ag-hero__actions { margin-inline: 0; }
 
   /* Footer (43:835) */
   .footer { padding: 32px 20px; }

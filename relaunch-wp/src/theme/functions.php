@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RL_VER', '1.1.0' );
+define( 'RL_VER', '1.1.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );

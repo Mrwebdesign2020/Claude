@@ -10,7 +10,7 @@
   .proof .m-dots, .promise .m-dots, .pricing .m-dots, .golive .m-dots { margin-top: 0; }
 
   /* Hero (43:192): left-aligned note under the buttons */
-  .hero > p.t-label { align-self: stretch; text-align: left; }
+  .hero > p.t-label { align-self: stretch; text-align: center; }
 
   /* Product stage (43:200) */
   .stage-wrap { flex-direction: column; gap: 20px; padding: 0 20px; }
