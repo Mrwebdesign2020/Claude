@@ -1,0 +1,5 @@
+/* Sign in (Figma 36:189). Layout and the report cover live in auth.css. */
+.forgot { display: inline-block; }
+.forgot:hover { text-decoration: underline; }
+.cover { cursor: pointer; }
+#signinOk { animation: rise .35s ease; }

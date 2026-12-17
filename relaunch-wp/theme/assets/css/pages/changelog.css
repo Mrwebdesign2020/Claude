@@ -1,0 +1,33 @@
+/* Changelog page (Figma 33:329 "Relaunch — Changelog (desktop)") */
+
+/* Hero (33:346), 276 high */
+.cl-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.cl-hero h1 { width: 900px; }
+.cl-hero .t-body { width: 600px; }
+
+/* Entries (33:352), 737 high */
+.cl-entries { display: flex; justify-content: center; padding: 72px 96px 0; }
+.cl-list { width: 960px; display: flex; flex-direction: column; }
+.cl-entry { display: flex; gap: 48px; align-items: flex-start; padding: 40px 0; border-top: 1px solid var(--rl-rule); scroll-margin-top: 110px; transition: opacity .2s ease; }
+.cl-meta { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; white-space: nowrap; }
+.cl-version {
+  padding: 4px 10px; border: 1px solid var(--rl-rule); border-radius: 999px; background: var(--rl-white); color: var(--rl-ink);
+  transition: border-color .15s ease;
+}
+.cl-version:hover { border-color: var(--rl-green); }
+.cl-version--latest { border: 0; background: var(--rl-green); color: var(--rl-white); }
+.cl-version--latest:hover { background: #096a52; }
+.cl-changes { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cl-changes h2 { white-space: nowrap; }
+.cl-row { display: flex; gap: 12px; align-items: center; white-space: nowrap; transition: opacity .2s ease; }
+.cl-row .t-body { color: var(--rl-ink); }
+
+/* Change-type tags; prototype: clicking one filters every entry to that type */
+.cl-tag { padding: 3px 8px; border-radius: 6px; white-space: nowrap; cursor: pointer; transition: box-shadow .15s ease; }
+.cl-tag--new { background: var(--rl-mist); color: var(--rl-green); }
+.cl-tag--improved { border: 1px solid var(--rl-rule); background: var(--rl-paper); color: var(--rl-ink); }
+.cl-tag--fixed { border: 1px solid var(--rl-rule); background: var(--rl-paper); color: var(--rl-slate); }
+.cl-tag:hover { box-shadow: 0 0 0 2px var(--rl-mist); }
+.cl-list.is-filtered .cl-row:not(.is-match) { opacity: .3; }
+.cl-list.is-filtered .cl-entry:not(.has-match) { opacity: .45; }
+.cl-list.is-filtered .cl-row.is-match .cl-tag { box-shadow: 0 0 0 2px var(--rl-green); }

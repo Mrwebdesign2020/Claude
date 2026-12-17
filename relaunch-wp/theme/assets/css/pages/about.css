@@ -1,0 +1,69 @@
+/* About (Figma 34:38 "Relaunch — About (desktop)") */
+.about-head { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.about-head h2 { width: 640px; }
+
+/* Hero (34:55) */
+.about-hero { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; min-height: 312px; padding: 96px 96px 0; }
+.about-hero h1 { width: 1100px; }
+
+/* Visual (34:60): dark brand stage with the horizontal reversed logo */
+.about-visual { padding: 64px 32px 0; }
+.brand-stage {
+  --mx: 50%; --my: 50%;
+  display: flex; align-items: center; justify-content: center; height: 520px; border-radius: 20px; overflow: hidden;
+  background:
+    radial-gradient(688px 260px at var(--mx) var(--my), rgba(52,199,154,.35) 0%, rgba(11,122,94,.08) 60%, rgba(20,23,31,0) 100%),
+    var(--rl-ink);
+}
+.logo-h-reversed { position: relative; width: 483.109px; height: 120px; flex-shrink: 0; }
+.logo-h-reversed__symbol { position: absolute; left: 0; top: 0; width: 128.727px; height: 120px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.logo-h-reversed__wordmark { position: absolute; left: 169.53px; top: 32.18px; width: 313.583px; height: 60.9667px; }
+.brand-stage:hover .logo-h-reversed__symbol { transform: rotate(-8deg); }
+
+/* Statement (34:71) */
+.about-statement { display: flex; justify-content: center; min-height: 344px; padding: 140px 96px 20px; }
+.statement { width: 880px; font-size: 36px; line-height: 46px; font-weight: 700; letter-spacing: -0.54px; text-align: center; color: var(--rl-ink); }
+
+/* Story (34:73) */
+.about-story { display: flex; gap: 96px; align-items: flex-start; min-height: 564px; padding: 120px 96px 0; }
+.about-story__aside { width: 360px; flex-shrink: 0; display: flex; }
+.about-story__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+/* Commitments (34:85) */
+.about-commit { display: flex; flex-direction: column; gap: 48px; padding: 120px 96px 0; }
+.commit-list { list-style: none; display: flex; flex-direction: column; }
+.commit { display: flex; gap: 48px; align-items: center; padding: 28px 0; border-top: 1px solid var(--rl-rule); }
+.commit__num { width: 160px; flex-shrink: 0; color: var(--rl-green); transition: color .2s ease; }
+.commit p { flex: 1 0 0; min-width: 0; transition: transform .25s ease; }
+.commit:hover .commit__num { color: var(--rl-green-bright); }
+.commit:hover p { transform: translateX(6px); }
+
+/* Who it is for (34:105) */
+.about-who { padding: 120px 32px 0; }
+.who-band { display: flex; flex-direction: column; gap: 48px; padding: 96px 64px; border-radius: 20px; background: var(--rl-ink); color: var(--rl-white); }
+.who-band__head { display: flex; gap: 48px; align-items: flex-end; }
+.who-band__head .about-head { flex: 1 0 0; min-width: 0; }
+.who-band__head > .t-body { width: 420px; flex-shrink: 0; color: var(--rl-white); opacity: .72; }
+.who-cards { display: flex; gap: 24px; align-items: stretch; }
+.who-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 28px;
+  border: 1px solid #ffffff1a; border-radius: 16px; background: #ffffff0d; transition: background-color .2s ease, border-color .2s ease;
+}
+.who-card:hover { background: #ffffff14; border-color: #ffffff33; }
+.who-card__icon { display: inline-flex; padding: 10px; border-radius: 10px; background: #ffffff0f; }
+.who-card__icon img { width: 22px; height: 22px; }
+.who-card h3 { white-space: nowrap; }
+.who-card .t-body { color: var(--rl-white); opacity: .64; }
+
+/* Team (34:136) */
+.about-team { display: flex; flex-direction: column; gap: 48px; padding: 120px 96px 0; }
+.team-cards { display: flex; gap: 24px; }
+.team-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 24px;
+  border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.team-card__photo { display: flex; align-items: center; justify-content: center; height: 300px; border-radius: 14px; background: var(--rl-mist); }
+.team-card__photo img { width: 48px; height: 48px; }
+.team-card__copy { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 0 16px; white-space: nowrap; }

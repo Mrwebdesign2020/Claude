@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "spacing": { "blockGap": null, "margin": false, "padding": false },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "palette": [
+        { "slug": "ink", "name": "Ink", "color": "#14171f" },
+        { "slug": "slate", "name": "Slate", "color": "#5b6170" },
+        { "slug": "rule", "name": "Rule", "color": "#e3e5e8" },
+        { "slug": "mist", "name": "Mist", "color": "#e7f2ee" },
+        { "slug": "green", "name": "Green", "color": "#0b7a5e" },
+        { "slug": "green-bright", "name": "Green bright", "color": "#34c79a" },
+        { "slug": "sand", "name": "Sand", "color": "#f4e7c7" },
+        { "slug": "white", "name": "White", "color": "#ffffff" },
+        { "slug": "paper", "name": "Paper", "color": "#fafaf7" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": false,
+      "customFontSize": false,
+      "fontFamilies": [
+        {
+          "slug": "inter", "name": "Inter", "fontFamily": "Inter, system-ui, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Inter", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2"] },
+            { "fontFamily": "Inter", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/inter/files/inter-latin-500-normal.woff2"] },
+            { "fontFamily": "Inter", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/inter/files/inter-latin-600-normal.woff2"] },
+            { "fontFamily": "Inter", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/inter/files/inter-latin-700-normal.woff2"] }
+          ]
+        },
+        {
+          "slug": "mono", "name": "JetBrains Mono", "fontFamily": "\"JetBrains Mono\", ui-monospace, monospace",
+          "fontFace": [
+            { "fontFamily": "JetBrains Mono", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2"] },
+            { "fontFamily": "JetBrains Mono", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": ["https://fonts.bunny.net/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2"] }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--inter)" }
+  },
+  "templateParts": [
+    { "name": "announcement", "area": "uncategorized", "title": "Announcement bar" },
+    { "name": "header", "area": "header", "title": "Header" },
+    { "name": "footer", "area": "footer", "title": "Footer" }
+  ],
+  "customTemplates": [
+    { "name": "page-blank", "title": "Blank (no header or footer)", "postTypes": ["page"] }
+  ]
+}

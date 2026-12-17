@@ -1,0 +1,66 @@
+/* Docs index (Figma 32:98 "Relaunch — Docs (desktop)") */
+
+/* Hero (32:124) */
+.docs-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; min-height: 374px; padding: 96px 96px 0; text-align: center; }
+.docs-hero h1 { width: 900px; max-width: 100%; }
+.docs-hero .t-body { width: 600px; max-width: 100%; }
+.docs-search {
+  display: flex; align-items: center; gap: 12px; width: 620px; padding: 16px 16px 16px 20px;
+  border: 1px solid var(--rl-rule); border-radius: 14px; background: var(--rl-white);
+  box-shadow: 0 4px 80px 0 #231f2314; cursor: text; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.docs-search:focus-within { border-color: var(--rl-green); box-shadow: 0 4px 80px 0 #231f2314, 0 0 0 3px var(--rl-mist); }
+.docs-search img { width: 20px; height: 20px; flex-shrink: 0; }
+.docs-search input {
+  flex: 1 0 0; min-width: 1px; border: 0; outline: 0; background: none; color: var(--rl-ink); font-family: var(--font-sans);
+}
+.docs-search input::placeholder { color: var(--rl-slate); opacity: 1; }
+.docs-search input::-webkit-search-cancel-button { cursor: pointer; }
+.docs-search__kbd { padding: 4px 8px; border: 1px solid var(--rl-rule); border-radius: 6px; background: var(--rl-paper); color: var(--rl-slate); white-space: nowrap; }
+
+/* Shared icon tile (white square with a 22px green icon) */
+.icon-tile { display: inline-flex; padding: 10px; border: 1px solid var(--rl-rule); border-radius: 10px; background: var(--rl-white); flex-shrink: 0; }
+.icon-tile img { width: 22px; height: 22px; }
+
+/* Start here (32:137) */
+.docs-start { padding: 72px 96px 0; }
+.docs-start__grid { display: flex; gap: 20px; align-items: stretch; }
+.start-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 28px;
+  border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.start-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.start-card__visual { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 140px; padding: 24px 20px; border-radius: 14px; background: var(--rl-mist); }
+.start-card__visual--grad { background-image: linear-gradient(155.54deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%); }
+.start-card__copy { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 0; }
+
+/* All docs (32:167) */
+.docs-all { min-height: 1382px; padding: 96px 96px 0; scroll-margin-top: 96px; }
+.docs-all__inner { display: flex; gap: 64px; align-items: flex-start; }
+.docs-sections { position: sticky; top: 112px; width: 220px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
+.docs-sections__link { padding: 8px 12px; border-radius: 8px; color: var(--rl-slate); white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+.docs-sections__link:hover { color: var(--rl-ink); }
+.docs-sections__link.is-active { background: var(--rl-white); color: var(--rl-ink); }
+.docs-sections__link.is-empty { opacity: .4; }
+.docs-groups { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
+.docs-group { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 112px; }
+.docs-group[hidden], .doc-row[hidden] { display: none; }
+.doc-row {
+  display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+  border: 1px solid var(--rl-rule); border-radius: 14px; background: var(--rl-white);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.doc-row img { width: 20px; height: 20px; flex-shrink: 0; transition: transform .2s ease; }
+.doc-row:hover { border-color: var(--rl-green); box-shadow: 0 4px 24px 0 #14171f0f; }
+.doc-row:hover img { transform: translateX(3px); }
+.doc-row__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.doc-row mark { background: var(--rl-sand); color: inherit; border-radius: 3px; }
+.docs-empty { display: flex; flex-direction: column; gap: 8px; padding: 32px; border: 1px dashed var(--rl-rule); border-radius: 14px; background: var(--rl-white); }
+.docs-empty[hidden] { display: none; }
+.docs-empty__clear { color: var(--rl-green); text-decoration: underline; font: inherit; }
+
+/* Help (32:251) */
+.docs-help { padding: 96px 96px 0; }
+.docs-help__card { display: flex; align-items: center; gap: 24px; padding: 32px; border-radius: 20px; background: var(--rl-mist); }
+.docs-help__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }

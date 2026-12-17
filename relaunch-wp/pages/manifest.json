@@ -1,0 +1,311 @@
+{
+ "home": {
+  "title": "Home",
+  "template": null,
+  "parent": null,
+  "css": [],
+  "js": [
+   "home.js"
+  ],
+  "data": {
+   "page": "home"
+  },
+  "class": []
+ },
+ "how-it-works": {
+  "title": "How it works",
+  "template": null,
+  "parent": null,
+  "css": [
+   "how-it-works.css"
+  ],
+  "js": [
+   "how-it-works.js"
+  ],
+  "data": {
+   "nav": "how"
+  },
+  "class": []
+ },
+ "verified": {
+  "title": "Verified report",
+  "template": null,
+  "parent": null,
+  "css": [
+   "verified.css"
+  ],
+  "js": [
+   "verified.js"
+  ],
+  "data": {
+   "nav": "verified",
+   "page": "verified"
+  },
+  "class": []
+ },
+ "works-with": {
+  "title": "Works with",
+  "template": null,
+  "parent": null,
+  "css": [
+   "works-with.css"
+  ],
+  "js": [
+   "works-with.js"
+  ],
+  "data": {
+   "page": "works-with"
+  },
+  "class": []
+ },
+ "pricing": {
+  "title": "Pricing",
+  "template": null,
+  "parent": null,
+  "css": [
+   "pricing.css"
+  ],
+  "js": [
+   "pricing.js"
+  ],
+  "data": {
+   "nav": "pricing"
+  },
+  "class": []
+ },
+ "guarantee": {
+  "title": "Guarantee terms",
+  "template": null,
+  "parent": null,
+  "css": [
+   "guarantee.css"
+  ],
+  "js": [
+   "guarantee.js"
+  ],
+  "data": {},
+  "class": []
+ },
+ "agencies": {
+  "title": "For agencies",
+  "template": null,
+  "parent": null,
+  "css": [
+   "agencies.css"
+  ],
+  "js": [
+   "agencies.js"
+  ],
+  "data": {
+   "nav": "agencies"
+  },
+  "class": []
+ },
+ "pilot": {
+  "title": "Pilot programme",
+  "template": null,
+  "parent": null,
+  "css": [
+   "pilot.css"
+  ],
+  "js": [
+   "pilot.js"
+  ],
+  "data": {},
+  "class": []
+ },
+ "docs": {
+  "title": "Docs",
+  "template": null,
+  "parent": null,
+  "css": [
+   "docs.css"
+  ],
+  "js": [
+   "docs.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs"
+  },
+  "class": []
+ },
+ "mapping-fields": {
+  "title": "Mapping fields",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-mapping-fields"
+  },
+  "class": []
+ },
+ "runbook": {
+  "title": "Go-live runbook",
+  "template": null,
+  "parent": null,
+  "css": [
+   "runbook.css"
+  ],
+  "js": [
+   "runbook.js"
+  ],
+  "data": {},
+  "class": []
+ },
+ "changelog": {
+  "title": "Changelog",
+  "template": null,
+  "parent": null,
+  "css": [
+   "changelog.css"
+  ],
+  "js": [
+   "changelog.js"
+  ],
+  "data": {},
+  "class": []
+ },
+ "about": {
+  "title": "About",
+  "template": null,
+  "parent": null,
+  "css": [
+   "about.css"
+  ],
+  "js": [
+   "about.js"
+  ],
+  "data": {
+   "page": "about"
+  },
+  "class": []
+ },
+ "contact": {
+  "title": "Contact",
+  "template": null,
+  "parent": null,
+  "css": [
+   "contact.css",
+   "forms.css"
+  ],
+  "js": [
+   "forms.js",
+   "contact.js"
+  ],
+  "data": {
+   "page": "contact"
+  },
+  "class": []
+ },
+ "security": {
+  "title": "Security and data",
+  "template": null,
+  "parent": null,
+  "css": [
+   "security.css"
+  ],
+  "js": [],
+  "data": {
+   "page": "security"
+  },
+  "class": []
+ },
+ "terms": {
+  "title": "Terms of service",
+  "template": null,
+  "parent": null,
+  "css": [
+   "legal.css"
+  ],
+  "js": [],
+  "data": {
+   "page": "legal"
+  },
+  "class": []
+ },
+ "privacy": {
+  "title": "Privacy policy",
+  "template": null,
+  "parent": null,
+  "css": [
+   "legal.css"
+  ],
+  "js": [],
+  "data": {
+   "page": "legal"
+  },
+  "class": []
+ },
+ "dpa": {
+  "title": "Data processing agreement",
+  "template": null,
+  "parent": null,
+  "css": [
+   "legal.css"
+  ],
+  "js": [],
+  "data": {
+   "page": "legal"
+  },
+  "class": []
+ },
+ "scan": {
+  "title": "Start a free scan",
+  "template": "page-blank",
+  "parent": null,
+  "css": [
+   "scan.css",
+   "forms.css",
+   "auth.css"
+  ],
+  "js": [
+   "forms.js",
+   "scan.js"
+  ],
+  "data": {
+   "page": "scan"
+  },
+  "class": []
+ },
+ "signin": {
+  "title": "Sign in",
+  "template": "page-blank",
+  "parent": null,
+  "css": [
+   "signin.css",
+   "forms.css",
+   "auth.css"
+  ],
+  "js": [
+   "forms.js",
+   "signin.js"
+  ],
+  "data": {
+   "page": "signin"
+  },
+  "class": []
+ },
+ "check": {
+  "title": "Check a report",
+  "template": "page-blank",
+  "parent": null,
+  "css": [
+   "check.css",
+   "forms.css"
+  ],
+  "js": [
+   "check.js"
+  ],
+  "data": {
+   "page": "check"
+  },
+  "class": []
+ }
+}

@@ -1,0 +1,78 @@
+/* Pricing page (Figma 30:216 "Relaunch — Pricing (desktop)") */
+#prices, #included, #prepaid, #guarantee, #faq { scroll-margin-top: 110px; }
+
+/* Hero (30:242), 312 high */
+.pr-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 96px 96px 0; text-align: center; }
+.pr-hero h1 { width: 960px; }
+.pr-hero .t-body { width: 620px; }
+
+/* Prices (30:248), 736 high in Figma (+ the prototype estimator row) */
+.pr-prices { display: flex; flex-direction: column; gap: 48px; padding: 64px 96px 0; }
+.pr-tiers { display: flex; gap: 20px; }
+.pr-tier {
+  flex: 1 0 0; min-width: 0; height: 520px; display: flex; flex-direction: column; gap: 20px;
+  padding: 8px 8px 28px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white); overflow: hidden;
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.pr-tier:hover { box-shadow: var(--shadow-card); transform: translateY(-4px); }
+.pr-tier.is-recommended { border-color: var(--rl-green); box-shadow: 0 0 0 1px var(--rl-green); }
+.pr-tier.is-recommended:hover { box-shadow: 0 0 0 1px var(--rl-green), var(--shadow-card); }
+.pr-tier__head {
+  display: flex; flex-direction: column; gap: 6px; height: 154px; flex-shrink: 0;
+  padding: 20px 20px 22px; border-radius: 14px; white-space: nowrap;
+}
+.pr-tier__head--mist { background: var(--rl-mist); }
+.pr-tier__head--grad { background-image: linear-gradient(145.4deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%); }
+.pr-tier__head--ink { background: var(--rl-ink); }
+.pr-dim { opacity: .7; }
+.pr-tier__body { flex: 1 0 0; min-height: 0; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
+.pr-tier__example { height: 84px; flex-shrink: 0; }
+.pr-tier__body .btn { width: 100%; }
+.pr-list { display: flex; flex-direction: column; gap: 10px; }
+.pr-list li { list-style: none; display: flex; gap: 8px; align-items: center; color: var(--rl-ink); white-space: nowrap; }
+.pr-list img { width: 16px; height: 16px; flex-shrink: 0; }
+
+.pr-estimator { display: flex; gap: 16px; align-items: center; padding: 0 4px; margin: -24px 0 -8px; }
+.pr-estimator input[type=range] { flex: 1; accent-color: var(--rl-green); cursor: pointer; }
+.pr-estimator output { min-width: 300px; text-align: right; color: var(--rl-ink); }
+
+.pr-free-note { display: flex; gap: 24px; align-items: center; padding: 24px 28px; border-radius: 16px; background: var(--rl-mist); }
+.pr-free-note .t-body { flex: 1 0 0; min-width: 0; color: var(--rl-ink); }
+
+/* Included (30:368) 816 high, Prepaid balance (30:417) 480 high */
+.pr-section { display: flex; flex-direction: column; gap: 48px; padding: 120px 96px 0; }
+.pr-split { display: flex; gap: 48px; align-items: flex-end; }
+.pr-split > div { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.pr-split h2 { width: 640px; }
+.pr-split > .t-body { width: 420px; flex-shrink: 0; }
+
+.pr-included { display: flex; flex-wrap: wrap; gap: 20px; }
+.pr-inc {
+  width: 296px; height: 230px; display: flex; flex-direction: column; gap: 10px;
+  padding: 24px; border: 1px solid var(--rl-rule); border-radius: 16px; background: var(--rl-white);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.pr-inc:hover { border-color: var(--rl-green); transform: translateY(-3px); }
+.pr-inc img { width: 20px; height: 20px; }
+.pr-inc h3 { white-space: nowrap; }
+
+.pr-prepaid { display: flex; gap: 20px; }
+.pr-pack {
+  flex: 1 0 0; min-width: 0; display: flex; gap: 24px; align-items: center;
+  padding: 28px 32px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.pr-pack:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
+.pr-pack__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.pr-pill { padding: 8px 14px; border-radius: 999px; background: var(--rl-mist); color: var(--rl-green); white-space: nowrap; }
+
+/* Guarantee (30:440), 478 high */
+.pr-guarantee { padding: 120px 32px 0; }
+.pr-guarantee__card { display: flex; gap: 72px; align-items: center; padding: 80px 72px; border-radius: 20px; background: var(--rl-ink); }
+.pr-guarantee__title { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.pr-guarantee__title h2 { width: 620px; }
+.pr-guarantee__side { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; flex-shrink: 0; }
+.pr-guarantee__side .t-body { width: 440px; opacity: .8; }
+
+/* FAQ (30:451): reuses the shared .faq / .accordion styles */
+.pr-link { color: var(--rl-green); text-decoration: underline; }

@@ -1,0 +1,131 @@
+<!-- wp:html -->
+<div class="auth">
+
+<div class="auth__form-side">
+<a aria-label="Relaunch home" class="logo-28 auth__logo" href="/">
+<img alt="" class="s" height="28" src="/wp-content/themes/relaunch/assets/img/logo-symbol-28.svg" width="30.0364"/>
+<img alt="" class="w" height="14.2256" src="/wp-content/themes/relaunch/assets/img/logo-wordmark-28.svg" width="73.1694"/>
+</a>
+<div class="auth__main">
+<div aria-label="Steps" class="steps">
+<span class="chip is-active" data-step="1"><span class="t-data">1</span><span class="t-label">Account</span></span>
+<span class="chip" data-step="2"><span class="t-data">2</span><span class="t-label">Connect</span></span>
+<span class="chip" data-step="3"><span class="t-data">3</span><span class="t-label">Scan</span></span>
+</div>
+
+<form class="auth__panel" data-panel="1" id="accountForm" novalidate="">
+<h1 class="t-h1">Start a free scan</h1>
+<p class="t-body">No card needed. You see the size and the price of the store before you pay anything.</p>
+<div class="field-row">
+<label class="field">
+<span class="field__label t-label">Name</span>
+<input autocomplete="name" class="input" name="name" placeholder="Jan de Vries" type="text"/>
+<span class="field__error"></span>
+</label>
+<label class="field">
+<span class="field__label t-label">Agency</span>
+<input autocomplete="organization" class="input" name="agency" placeholder="Studio Voorbeeld" type="text"/>
+<span class="field__error"></span>
+</label>
+</div>
+<label class="field">
+<span class="field__label t-label">Work email</span>
+<input autocomplete="email" class="input" name="email" placeholder="jan@studio.nl" type="email"/>
+<span class="field__error"></span>
+</label>
+<label class="field">
+<span class="field__label t-label">Password</span>
+<input autocomplete="new-password" class="input" name="password" placeholder="At least 12 characters" type="password"/>
+<span class="field__error"></span>
+</label>
+<button class="btn btn--primary btn--block" type="submit">Create account <img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/arrow-white.svg" width="16"/></button>
+<p class="t-body auth__alt">Already have an account? <a href="/signin/">Sign in</a></p>
+</form>
+
+<div class="auth__panel" data-panel="2" hidden="">
+<h1 class="t-h1">Connect the<br/>old store</h1>
+<p class="t-body">Install the Relaunch plugin on the old store. It only reads, so nothing changes for the shop or its customers.</p>
+<div class="connect-list">
+<div class="connect-row">
+<span class="t-data green">1</span>
+<span class="t-body ink">Download the plugin</span>
+<button class="btn btn--secondary" id="downloadBtn" type="button">relaunch.zip</button>
+</div>
+<div class="connect-row"><span class="t-data green">2</span><span class="t-body ink">Upload and activate it in the old store</span></div>
+<div class="connect-row"><span class="t-data green">3</span><span class="t-body ink">Paste this connection key</span></div>
+</div>
+<div class="key-box">
+<span class="t-data white" id="keyText">rl_live_7Hq2·····························</span>
+<button aria-label="Copy connection key" class="key-box__copy" id="copyKey" title="Copy connection key" type="button"><img alt="" height="18" src="/wp-content/themes/relaunch/assets/img/scan-copy.svg" width="18"/></button>
+</div>
+<div class="notice" id="connectStatus">
+<img alt="" class="spin-slow" height="18" src="/wp-content/themes/relaunch/assets/img/scan-clock.svg" width="18"/>
+<span class="t-body ink nowrap">Waiting for the old store to connect…</span>
+</div>
+<button class="btn btn--primary btn--block" hidden="" id="startScan" type="button">Start the scan <img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/arrow-white.svg" width="16"/></button>
+</div>
+
+<div class="auth__panel" data-panel="3" hidden="">
+<h1 class="t-h1" id="scanTitle">Scanning the old store</h1>
+<p class="t-body" id="scanLead">Relaunch is counting every product, customer and order on demolen.nl. This takes a moment.</p>
+<div class="scan-progress">
+<div class="scan-progress__bar"><i id="scanBar"></i></div>
+<p class="t-data slate" id="scanStep">reading products…</p>
+</div>
+<div class="scan-actions" hidden="" id="scanActions">
+<a class="btn btn--primary" href="/verified/#sample">See a sample report <img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/arrow-white.svg" width="16"/></a>
+<a class="btn btn--secondary" href="/">Back to the homepage</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="auth__visual">
+
+<div class="auth__scene" data-scene="1">
+<div class="widget-card">
+<p class="t-h3">Scan · demolen.nl</p>
+<div class="wrow t-data"><span class="slate">products</span><span>1,248</span></div>
+<div class="wrow t-data"><span class="slate">variations</span><span>6,310</span></div>
+<div class="wrow t-data"><span class="slate">customers</span><span>4,902</span></div>
+<div class="wrow t-data"><span class="slate">orders</span><span>8,912</span></div>
+<div class="wrow wrow--total"><span>Records</span><span>21,370</span></div>
+<div class="wprice"><span class="t-data green">Medium · up to 50,000</span><span class="t-h3">€349</span></div>
+<div class="wfoot"><div class="wrow"><span class="t-data slate">out-of-scope data: none</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div></div>
+</div>
+<ul class="ticks t-body">
+<li><img alt="" height="18" src="/wp-content/themes/relaunch/assets/img/scan-check.svg" width="18"/>Counts every product, customer and order</li>
+<li><img alt="" height="18" src="/wp-content/themes/relaunch/assets/img/scan-check.svg" width="18"/>Flags anything out of scope</li>
+<li><img alt="" height="18" src="/wp-content/themes/relaunch/assets/img/scan-check.svg" width="18"/>Shows one fixed price for the relaunch</li>
+</ul>
+</div>
+
+<div class="auth__scene" data-scene="2" hidden="">
+<div class="widget-card">
+<p class="t-h3">Two stores, one connection</p>
+<div class="wrow wrow--store">
+<div class="wrow__stack t-data"><span class="slate">Old store</span><span>demolen.nl</span></div>
+<span class="wtag t-label">READ-ONLY</span>
+</div>
+<div class="wrow wrow--store">
+<div class="wrow__stack t-data"><span class="slate">New store</span><span>staging.demolen.nl</span></div>
+<span class="wtag t-label">WRITES HERE</span>
+</div>
+</div>
+</div>
+
+<div class="auth__scene" data-scene="3" hidden="">
+<div class="widget-card">
+<p class="t-h3">Scan · demolen.nl</p>
+<div class="wrow t-data"><span class="slate">products</span><span data-count="1248">0</span></div>
+<div class="wrow t-data"><span class="slate">variations</span><span data-count="6310">0</span></div>
+<div class="wrow t-data"><span class="slate">customers</span><span data-count="4902">0</span></div>
+<div class="wrow t-data"><span class="slate">orders</span><span data-count="8912">0</span></div>
+<div class="wrow wrow--total"><span>Records</span><span data-count="21370">0</span></div>
+<div class="wprice"><span class="t-data green" id="tierText">sizing the store…</span><span class="t-h3" id="priceText">—</span></div>
+<div class="wfoot"><div class="wrow"><span class="t-data slate" id="scopeText">out-of-scope data: checking…</span><span class="status" hidden="" id="scopeStatus"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- /wp:html -->

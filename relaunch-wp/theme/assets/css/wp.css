@@ -1,0 +1,14 @@
+/* Relaunch theme: adjustments so WordPress block markup keeps the prototype's look. */
+
+/* Main navigation (core/navigation inside .nav__links) */
+.nav__links .wp-block-navigation__container { gap: 32px; }
+.nav__links .wp-block-navigation-item__content { padding: 0; }
+.nav__links a[aria-current="page"]::after { transform: scaleX(1); }
+.wp-block-navigation .wp-block-navigation-item__label { word-break: normal; overflow-wrap: normal; }
+
+/* Footer columns (core/navigation, vertical) */
+.footer__col .wp-block-navigation__container { flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer__col .wp-block-navigation-item__content { padding: 0; }
+
+/* Block wrappers that must not add spacing */
+.wp-block-post-content, .wp-block-template-part { margin: 0; }

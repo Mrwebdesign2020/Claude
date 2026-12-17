@@ -1,0 +1,141 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" data-todo="" href="#">Getting started</a>
+<a class="docs-nav__link t-button" data-todo="" href="#">The scan and the price</a>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" data-todo="" href="#">Trial runs and undo</a>
+<a class="docs-nav__link t-button" data-todo="" href="#">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" data-todo="" href="#">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" data-todo="" href="#">WP-CLI reference</a>
+<a class="docs-nav__link t-button" data-todo="" href="#">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#before">Before the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">Mapping fields</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">The mapping tells Relaunch where every field of the old store goes in the new one. You set it up once, test it in a trial run, and change it as often as you need before go-live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated [date]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"how-mapping-works","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="how-mapping-works">How mapping works</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">After the scan, Relaunch lists every field it found in the old store: product data, attributes, custom fields and order meta. For each one you pick a destination in the new store. Fields with the same name and type are matched for you; the rest wait for your choice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<figure class="article__figure">
+<div class="map-stage">
+<div class="card panel">
+<p class="t-h3">Mapping · products</p>
+<div class="row t-label slate"><span class="w-150">Old field</span><span class="w-30">​</span><span class="w-150">New field</span><span class="w-124"><span class="w-90">Transform</span></span></div>
+<div class="row map-row t-data"><span class="w-150">size</span><span class="w-30 slate">→</span><span class="w-150">acf:width / height</span><span class="w-124"><span class="tag">split</span></span></div>
+<div class="row map-row t-data"><span class="w-150">pa_kleur</span><span class="w-30 slate">→</span><span class="w-150">attr:colour</span><span class="w-124"><span class="tag">map + trim</span></span></div>
+<div class="row map-row t-data"><span class="w-150">product_cat</span><span class="w-30 slate">→</span><span class="w-150">tax:product_cat</span><span class="w-124"><span class="tag">rebuild tree</span></span></div>
+<div class="row map-row t-data"><span class="w-150">_ean</span><span class="w-30 slate">→</span><span class="w-150">meta:_global_id</span><span class="w-124"><span class="tag">copy</span></span></div>
+<div class="row map-row t-data"><span class="w-150">merk</span><span class="w-30 slate">→</span><span class="w-150">tax:brand</span><span class="w-124"><span class="tag">map</span></span></div>
+</div>
+</div>
+<figcaption class="t-body">A mapping for products: one field split in two, one cleaned up, one rebuilt.</figcaption>
+</figure>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"split","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="split">Split one field into two</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Old stores often keep two values in one field, such as a size field holding "40 x 60". Choose split, give the separator, and point each part at its own field in the new store.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Tip: values that do not fit the split are listed in the trial run's problem report, so nothing is dropped without you knowing.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"trial-run","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="trial-run">Test it in a trial run</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Run a trial run on staging and look at the problem report. When it is clean, run the check against the staging store:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch check --sample=all" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch check --sample=all</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Comparing old store → new store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">fields   12,480 / 12,480   MATCH</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" data-todo="" href="#"><span class="t-label slate">Previous</span>
+<span class="t-h3">The scan and the price</span></a>
+<a class="pager__card pager__card--next" data-todo="" href="#"><span class="t-label slate">Next</span>
+<span class="t-h3">Trial runs and undo</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#how-mapping-works">How mapping works</a>
+<a class="toc__link t-body" href="#split">Split one field into two</a>
+<a class="toc__link t-body" href="#trial-run">Test it in a trial run</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

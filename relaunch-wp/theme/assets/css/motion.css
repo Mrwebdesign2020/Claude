@@ -1,0 +1,79 @@
+/* Relaunch prototype: micro animations, shared by every page (driven by motion.js).
+   Everything here is switched off for prefers-reduced-motion at the bottom. */
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+}
+
+/* Page enter / leave */
+.page { animation: rl-page-in .45s var(--ease-out) both; }
+@keyframes rl-page-in { from { opacity: 0; } to { opacity: 1; } }
+html.is-leaving body { opacity: 0; transition: opacity .16s ease; }
+
+/* Scroll reveal: motion.js adds .rv to blocks below the fold, .rv-in when they enter.
+   `translate` (not transform) so it never fights a component's own hover transform. */
+.rv { opacity: 0; translate: 0 18px; }
+.rv.rv-in {
+  opacity: 1; translate: 0 0;
+  transition: opacity .6s ease, translate .75s var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 70ms);
+}
+
+/* Hero headline: words rise one after another */
+.w-rise { display: inline-block; opacity: 0; translate: 0 .35em; animation: rl-word .7s var(--ease-out) forwards; animation-delay: calc(var(--w) * 45ms + 80ms); }
+@keyframes rl-word { to { opacity: 1; translate: 0 0; } }
+
+/* Counters keep their width while counting */
+.is-counting { font-variant-numeric: tabular-nums; display: inline-block; }
+
+/* Nav: lifts a little once the page scrolls */
+.nav__inner { transition: box-shadow .3s ease, translate .3s var(--ease-out); }
+html.is-scrolled .nav__inner { box-shadow: 0 10px 30px -12px #14171f33, 0 1px 0 #14171f0d; }
+.logo__symbol { transition: rotate .5s var(--ease-spring); }
+.logo:hover .logo__symbol, .logo-28:hover .s { rotate: -12deg; }
+.logo-28 .s { transition: rotate .5s var(--ease-spring); }
+.nav__links a::after { transform-origin: left; transition: transform .3s var(--ease-out); }
+
+/* Buttons: press, arrow nudge, focus ring */
+.btn { transition: transform .18s var(--ease-out), background-color .18s ease, box-shadow .18s ease, opacity .15s ease; }
+.btn:hover { box-shadow: 0 6px 16px -8px #14171f59; }
+.btn:active { transform: translateY(0) scale(.97); box-shadow: none; transition-duration: .06s; }
+.btn img { transition: translate .25s var(--ease-out); }
+.btn:hover img[src*="arrow"] { translate: 3px 0; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--rl-green); outline-offset: 2px; }
+
+/* Text links: underline draws in from the left */
+.footer__col a, .announcement__bar a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease-out), color .2s ease; }
+.footer__col a:hover, .announcement__bar a:hover { background-size: 100% 1px; }
+.footer__col a:hover { color: var(--rl-green); }
+
+/* Status pills pop in, live dots breathe */
+.status.rv-pop { animation: rl-pop .5s var(--ease-spring) both; }
+@keyframes rl-pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+img.rl-live { animation: rl-breathe 2.2s ease-in-out infinite; transform-origin: center; }
+@keyframes rl-breathe { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .45; scale: .8; } }
+
+/* Accordion icon turns as it opens */
+.acc-q img { transition: rotate .35s var(--ease-out); }
+.acc-item.is-open .acc-q img { rotate: 180deg; }
+.acc-a > p { transition: opacity .3s ease .05s; }
+.acc-item:not(.is-open) .acc-a > p { opacity: 0; }
+
+/* Form fields: soft focus, shake on error */
+input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.rl-shake { animation: rl-shake .4s ease; }
+@keyframes rl-shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
+
+/* Toast: springs up */
+.toast { transition: opacity .25s ease, transform .45s var(--ease-spring); }
+
+/* Reading progress on long article pages */
+.rl-progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 120; background: var(--rl-green); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page, .w-rise, .status.rv-pop, img.rl-live, .rl-shake { animation: none !important; opacity: 1 !important; translate: none !important; scale: none !important; }
+  .rv { opacity: 1; translate: none; }
+  .rv.rv-in { transition: none; }
+  .btn:hover img[src*="arrow"], .logo:hover .logo__symbol, .logo-28:hover .s { translate: none; rotate: none; }
+  .rl-progress { display: none; }
+}

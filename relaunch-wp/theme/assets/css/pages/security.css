@@ -1,0 +1,30 @@
+/* Security and data page (Figma 35:101, "Pages · Company & legal"). */
+.ink { color: var(--rl-ink); }
+.todo { opacity: .7; }
+.nowrap { white-space: nowrap; }
+
+/* Hero (35:118): 384 px */
+.s-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.s-hero h1 { width: 960px; }
+.s-hero .t-body { width: 620px; }
+
+/* Summary (35:124): 310 px */
+.s-summary { padding: 72px 96px 0; }
+.s-summary__grid { display: flex; gap: 20px; align-items: stretch; }
+.s-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: 24px 24px 28px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white); overflow: hidden;
+  transition: border-color .2s ease, transform .2s ease;
+}
+a.s-card:hover { border-color: var(--rl-green); transform: translateY(-3px); }
+.icon-box { display: flex; padding: 10px; border: 1px solid var(--rl-rule); border-radius: 10px; background: var(--rl-white); flex-shrink: 0; }
+.icon-box img { width: 22px; height: 22px; }
+
+/* Body (35:155): 1170 px */
+.s-body { display: flex; flex-direction: column; align-items: center; padding: 96px 96px 0; }
+.s-body__col { width: 720px; display: flex; flex-direction: column; gap: 40px; }
+.s-block { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 120px; }
+.s-dpa { display: flex; gap: 20px; align-items: center; padding: 24px; border-radius: 16px; background: var(--rl-mist); scroll-margin-top: 120px; }
+.s-dpa__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.s-block:target h2, .s-dpa:target { animation: s-flash 1.4s ease; }
+@keyframes s-flash { 0%, 40% { color: var(--rl-green); } 100% { color: inherit; } }

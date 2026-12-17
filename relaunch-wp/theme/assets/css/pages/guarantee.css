@@ -1,0 +1,25 @@
+/* Guarantee terms page (Figma 30:527 "Relaunch — Guarantee terms (desktop)") */
+
+/* Hero (30:553), 276 high */
+.gt-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.gt-hero h1 { width: 900px; }
+.gt-hero .t-body { width: 600px; }
+
+/* Body (30:559), 1114 high */
+.gt-body { display: flex; justify-content: center; padding: 64px 96px 0; }
+.gt-column { width: 720px; display: flex; flex-direction: column; gap: 40px; }
+.gt-short { display: flex; flex-direction: column; gap: 10px; padding: 24px 28px; border-radius: 16px; background: var(--rl-mist); }
+.gt-block { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 110px; }
+.gt-block h2 { white-space: nowrap; }
+.gt-list { display: flex; flex-direction: column; gap: 10px; width: 702px; padding-left: 4px; }
+.gt-list li { list-style: none; display: flex; gap: 12px; align-items: flex-start; color: var(--rl-ink); }
+.gt-list img { width: 6px; height: 17px; flex-shrink: 0; }
+
+/* Prototype-only: section headings copy a link to themselves; a "#" shows in the margin on hover */
+.gt-anchor { position: relative; }
+.gt-anchor::before {
+  content: "#"; position: absolute; left: -28px; top: 0; color: var(--rl-green);
+  opacity: 0; transition: opacity .15s ease;
+}
+.gt-anchor:hover::before, .gt-anchor:focus-visible::before { opacity: 1; }
+.gt-block:target .gt-anchor { color: var(--rl-green); }

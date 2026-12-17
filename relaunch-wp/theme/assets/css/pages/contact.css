@@ -1,0 +1,41 @@
+/* Contact page (Figma 34:205, "Pages · Company & legal"). */
+
+/* Hero (34:222): 276 px */
+.c-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.c-hero h1 { width: 900px; }
+.c-hero .t-body { width: 600px; }
+
+/* Channels (34:228): 276 px */
+.c-channels { padding: 72px 96px 0; }
+.c-channels__grid { display: flex; gap: 20px; align-items: stretch; }
+.c-channel {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 12px;
+  padding: 24px 24px 28px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.c-channel:hover { border-color: var(--rl-green); transform: translateY(-3px); }
+.c-channel__head { display: flex; align-items: center; }
+.c-channel__title { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.icon-box { display: flex; padding: 10px; border: 1px solid var(--rl-rule); border-radius: 10px; background: var(--rl-white); flex-shrink: 0; }
+.icon-box img { width: 22px; height: 22px; }
+.c-channel--link:hover .t-data { text-decoration: underline; }
+
+/* Form (34:274): 738 px */
+.c-form { display: flex; flex-direction: column; align-items: center; padding: 72px 96px 0; scroll-margin-top: 110px; }
+.c-form__card {
+  width: 720px; min-height: 666px; padding: 48px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  display: flex; flex-direction: column;
+}
+.c-form__form { display: flex; flex-direction: column; gap: 20px; }
+.c-form__form .btn { margin-top: 0; }
+
+/* Prototype addition: sent state */
+.c-sent { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; animation: rise .35s ease; }
+.c-sent[hidden] { display: none; }
+.c-sent__icon { display: flex; padding: 14px; border-radius: 999px; background: var(--rl-mist); }
+.c-sent__icon img { width: 28px; height: 28px; }
+.c-sent .t-body { width: 460px; }
+.c-sent__summary { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 12px; background: var(--rl-paper); color: var(--rl-slate); text-align: left; min-width: 360px; }
+.c-sent__summary span b { color: var(--rl-ink); font-weight: 400; }
+.c-form__form[hidden] { display: none; }
+.c-sent__summary span { white-space: pre; }

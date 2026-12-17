@@ -1,0 +1,78 @@
+<!-- wp:html -->
+<div class="page">
+
+<header class="k-header">
+<a aria-label="Relaunch home" class="logo-28" href="/">
+<img alt="" class="s" height="28" src="/wp-content/themes/relaunch/assets/img/logo-symbol-28.svg" width="30.0364"/>
+<img alt="" class="w" height="14.2256" src="/wp-content/themes/relaunch/assets/img/logo-wordmark-28.svg" width="73.1694"/>
+</a>
+<a class="k-header__link t-button" href="/verified/">What is Relaunch Verified?</a>
+</header>
+<main>
+
+<section class="k-check">
+<span class="eyebrow eyebrow--center t-label">Report check</span>
+<h1 class="t-display">Check a Relaunch report</h1>
+<p class="t-body">Enter the report ID from the first page of the PDF.</p>
+<form class="k-form" id="checkForm" novalidate="">
+<label class="field k-field">
+<span class="k-input">
+<img alt="" height="18" src="/wp-content/themes/relaunch/assets/img/check-search.svg" width="18"/>
+<input aria-label="Report ID" autocomplete="off" name="id" placeholder="RLV-2026-0417" spellcheck="false" type="text" value="RLV-2026-0417"/>
+</span>
+<span class="field__error"></span>
+</label>
+<button class="btn btn--primary" type="submit">Check</button>
+</form>
+</section>
+
+<section aria-live="polite" class="k-result">
+
+<div class="k-card" id="resultGenuine">
+<div class="k-card__head">
+<div class="k-card__title">
+<h2 class="t-h2 green">Genuine and unchanged</h2>
+<p class="t-body">This report matches the original signed by Relaunch.</p>
+</div>
+<span class="status status--lg"><img alt="" height="6.4" src="/wp-content/themes/relaunch/assets/img/check-dot-6.svg" width="6.4"/>MATCH</span>
+</div>
+<div class="k-meta">
+<div><p class="t-label slate">STORE</p><p class="t-data">demolen.nl</p></div>
+<div><p class="t-label slate">AGENCY</p><p class="t-data">Studio Voorbeeld</p></div>
+<div><p class="t-label slate">REPORT</p><p class="t-data">RLV-2026-0417</p></div>
+<div><p class="t-label slate">SIGNED</p><p class="t-data">after final sync</p></div>
+</div>
+<div class="k-checks">
+<div class="k-row"><span class="t-body ink">Counts</span><span class="t-data slate">1,248 / 1,248 products …</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div>
+<div class="k-row"><span class="t-body ink">Order totals per year</span><span class="t-data slate">7 / 7</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div>
+<div class="k-row"><span class="t-body ink">Links between records</span><span class="t-data slate">39,712</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div>
+<div class="k-row"><span class="t-body ink">Redirects</span><span class="t-data slate">1,412 / 1,412</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div>
+<div class="k-row"><span class="t-body ink">Field-level check</span><span class="t-data slate">12,480 / 12,480</span><span class="status"><img alt="" height="5" src="/wp-content/themes/relaunch/assets/img/dot-white-5.svg" width="5"/>MATCH</span></div>
+</div>
+</div>
+
+<div class="k-card k-card--missing" hidden="" id="resultMissing">
+<div class="k-state-title">
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/check-x.svg" width="20"/>
+<h2 class="t-h2 slate">Report not found</h2>
+</div>
+<p class="t-body">There is no Relaunch report with the ID <span class="t-data ink" id="missingId">RLV-0000-0000</span>. Check the ID on the first page of the PDF. IDs look like RLV-2026-0417.</p>
+<div><button class="btn btn--secondary" id="trySample" type="button">Try the sample ID</button></div>
+</div>
+
+<div class="k-states">
+<div class="k-state">
+<p class="t-label slate faint">STATE</p>
+<div class="k-state__title"><img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/check-x.svg" width="20"/><h3 class="t-h3 slate">Report not found</h3></div>
+<p class="t-body">Check the ID on the first page of the PDF. IDs look like RLV-2026-0417.</p>
+</div>
+<div class="k-state">
+<p class="t-label slate faint">STATE</p>
+<div class="k-state__title"><img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/check-alert.svg" width="20"/><h3 class="t-h3">Changed since signing</h3></div>
+<p class="t-body">This copy differs from the signed original. Ask the agency for the original PDF.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- /wp:html -->
