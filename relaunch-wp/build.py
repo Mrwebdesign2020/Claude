@@ -170,6 +170,14 @@ def legal_variant(soup, doc):
         t['class'] = ['l-tab'] + (['is-active'] if d == doc else [])
         if d == doc:
             t['aria-current'] = 'page'
+        if d == 'dpa':
+            # Mobile (49:613) labels this tab "DPA"; done in markup since legal.js does not run here
+            full = t.get_text()
+            t.clear()
+            t['aria-label'] = full
+            d_span = soup.new_tag('span', attrs={'class': 'd-only'}); d_span.string = full
+            m_span = soup.new_tag('span', attrs={'class': 'm-only', 'aria-hidden': 'true'}); m_span.string = 'DPA'
+            t.append(d_span); t.append(m_span)
     tabs = soup.select_one('.l-tabs')
     tabs.attrs.pop('role', None)
     for art in soup.select('.l-doc'):
