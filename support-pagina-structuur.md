@@ -64,15 +64,16 @@ Het portaal toont al een pakket "Onderhoud Plus" (up-to-date en veilig, laatste 
 ## 6. Bereikbaarheid
 
 - Werktijden: `[ma–vr 09:00–17:30]`
-- Spoed buiten werktijden: `[wel of niet, en hoe]`
-- Telefoon: 085 004 3397 · E-mail: `[support@…]`
-- **Kader "Waarom via het portaal?"** Meldingen via WhatsApp of losse mails raken sneller kwijt en missen vaak context. In het portaal staat alles bij elkaar, en wie er ook oppakt, ziet de hele geschiedenis.
+- Spoed buiten werktijden: afhankelijk van je onderhoudscontract
+- Telefoon: 085 004 3397 (zakelijk nummer)
+- **Geen e-mailadres tonen:** alles loopt via het portaal of telefonisch.
+- **Kader "Waarom via het portaal?"** We werken bewust niet via e-mail of WhatsApp: meldingen raken daar sneller kwijt en missen vaak context. In het portaal staat alles bij elkaar, en wie er ook oppakt, ziet de hele geschiedenis.
 
 ## 7. Veelgestelde vragen (accordeon, met FAQ-schema)
 
 1. Ik heb nog geen inlog. Hoe kom ik in het portaal?
-2. Kan ik ook gewoon bellen?
-3. Mijn website is 's avonds plat. Wat nu?
+2. Kan ik ook bellen of mailen? (Bellen ja, mailen nee)
+3. Mijn website ligt buiten werktijd plat. Wat nu? (Hangt af van je onderhoudscontract)
 4. Wat kost een aanpassing?
 5. Kan een collega ook meldingen doen?
 6. Hoe snel wordt mijn melding opgepakt?
@@ -108,5 +109,4 @@ Ze zijn geëxporteerd uit Figma (*Mr. Webdesign Portaal — Ontwerp v1*, pagina 
 1. Reactietijden per soort melding
 2. Wat zit er precies in Onderhoud Plus, en zijn er meer pakketten?
 3. Komt het live portaal overeen met Figma v1?
-4. Spoedregeling buiten werktijden
-5. Support-e-mailadres
+4. Spoedregeling per onderhoudscontract uitwerken
