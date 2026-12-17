@@ -227,6 +227,8 @@ def build_cta():
 def js_fix(text):
     text = re.sub(r'(["\'])assets/', r'window.RL_ASSETS+\1', text)
     text = text.replace('src="${window.RL_ASSETS+"', 'src="${window.RL_ASSETS}')
+    # Inside template literals, a quoted src="assets/..." becomes src=window.RL_ASSETS+"...": interpolate instead.
+    text = re.sub(r'src=window\.RL_ASSETS\+"', 'src="${window.RL_ASSETS}', text)
     return text
 
 

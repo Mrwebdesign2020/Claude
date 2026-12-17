@@ -95,7 +95,7 @@
   const form = $('#checkForm'), input = $('#checkId'), result = $('#checkResult');
   const original = result.innerHTML;
   const notFound = (id) => `
-    <div class="vr-result__row"><span class="t-data vr-result__name">${id || 'No ID entered'}</span><span class="status status--mismatch"><img src=window.RL_ASSETS+"dot-white-5.svg" width="5" height="5" alt="">Not found</span></div>
+    <div class="vr-result__row"><span class="t-data vr-result__name">${id || 'No ID entered'}</span><span class="status status--mismatch"><img src="${window.RL_ASSETS}dot-white-5.svg" width="5" height="5" alt="">Not found</span></div>
     <div class="vr-result__row t-data"><span class="slate">report</span><span>no signed report with this ID</span></div>
     <div class="vr-result__row t-data"><span class="slate">format</span><span>RLV-YYYY-NNNN</span></div>
     <div class="vr-result__row t-data"><span class="slate">try</span><span>RLV-2026-0417</span></div>`;
