@@ -244,6 +244,8 @@ def build_theme():
         shutil.copy(svg, THEME / 'assets/img' / svg.name)
     shutil.copy(SRC / 'styles.css', THEME / 'assets/css/site.css')
     shutil.copy(SRC / 'motion.css', THEME / 'assets/css/motion.css')
+    shutil.copy(SRC / 'mobile.css', THEME / 'assets/css/mobile.css')
+    shutil.copy(SRC / 'menu.js', THEME / 'assets/js/menu.js')
     for c in (SRC / 'css').glob('*.css'):
         (THEME / 'assets/css/pages' / c.name).write_text(c.read_text().replace('url(../assets/', 'url(../../img/'))
     for j in ['app.js', 'home.js']:

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "relaunch/menu-popup",
+  "title": "Mobile pop-up menu",
+  "category": "theme",
+  "description": "Menu button and full-screen pop-up menu for mobile and tablet. Uses the links of a navigation menu.",
+  "textdomain": "relaunch",
+  "attributes": {
+    "ref": { "type": "integer" },
+    "ctaText": { "type": "string", "default": "Start a free scan" },
+    "ctaUrl": { "type": "string", "default": "/scan/" },
+    "signinText": { "type": "string", "default": "Sign in" },
+    "signinUrl": { "type": "string", "default": "/signin/" }
+  },
+  "supports": { "html": false, "inserter": true },
+  "render": "file:./render.php"
+}

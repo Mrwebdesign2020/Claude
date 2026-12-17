@@ -40,7 +40,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rl-site', $u . 'css/site.css', array(), RL_VER );
 	wp_enqueue_style( 'rl-wp', $u . 'css/wp.css', array( 'rl-site' ), RL_VER );
 	wp_enqueue_style( 'rl-motion', $u . 'css/motion.css', array( 'rl-wp' ), RL_VER );
-	$prev = 'rl-motion';
+	wp_enqueue_style( 'rl-mobile', $u . 'css/mobile.css', array( 'rl-motion' ), RL_VER );
+	$prev = 'rl-mobile';
 	foreach ( $cfg['css'] as $file ) {
 		$h = 'rl-css-' . basename( $file, '.css' );
 		wp_enqueue_style( $h, $u . 'css/pages/' . $file, array( $prev ), RL_VER );
@@ -56,6 +57,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'before'
 	);
 	wp_enqueue_script( 'rl-motion', $u . 'js/motion.js', array( 'rl-app' ), RL_VER, true );
+	wp_enqueue_script( 'rl-menu', $u . 'js/menu.js', array(), RL_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	$prev = 'rl-motion';
 	foreach ( $cfg['js'] as $file ) {
 		$h = 'rl-js-' . basename( $file, '.js' );
@@ -63,6 +65,19 @@ add_action( 'wp_enqueue_scripts', function () {
 		$prev = $h;
 	}
 } );
+
+/** Blocks that ship with the theme (mobile pop-up menu). */
+add_action( 'init', function () {
+	register_block_type( __DIR__ . '/blocks/menu-popup' );
+} );
+
+/**
+ * Set the desktop scale factor before first paint (between 1024px and 1439px the 1440px layout is zoomed;
+ * app.js keeps it updated on resize).
+ */
+add_action( 'wp_head', function () {
+	echo "<script>(function(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty('--rl-zoom',w>=1024&&w<1440?(w/1440).toFixed(4):'1');})();</script>\n";
+}, 1 );
 
 add_filter( 'body_class', function ( $classes ) {
 	return array_merge( $classes, rl_page_config()['class'] );
@@ -84,3 +99,38 @@ add_filter( 'render_block', function ( $html ) {
 	}
 	return $html;
 } );
+
+/** SEO: page titles, meta description, Open Graph tags and the favicon. */
+function rl_seo() {
+	static $map = null;
+	if ( null === $map ) {
+		$map = require __DIR__ . '/inc/seo.php';
+	}
+	return $map[ rl_page_key() ] ?? null;
+}
+
+add_filter( 'pre_get_document_title', function ( $title ) {
+	$seo = rl_seo();
+	return $seo ? $seo[0] : $title;
+} );
+
+add_action( 'wp_head', function () {
+	$seo = rl_seo();
+	echo '<link rel="icon" href="' . esc_url( get_stylesheet_directory_uri() . '/assets/img/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+	if ( ! $seo || is_404() ) {
+		return;
+	}
+	$url = is_front_page() ? home_url( '/' ) : get_permalink();
+	if ( $seo[1] ) {
+		echo '<meta name="description" content="' . esc_attr( $seo[1] ) . '">' . "\n";
+		echo '<meta property="og:description" content="' . esc_attr( $seo[1] ) . '">' . "\n";
+	}
+	echo '<meta property="og:title" content="' . esc_attr( $seo[0] ) . '">' . "\n";
+	echo '<meta property="og:type" content="website">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+	echo '<meta property="og:site_name" content="Relaunch">' . "\n";
+	echo '<meta name="twitter:card" content="summary">' . "\n";
+	if ( in_array( rl_page_key(), array( 'scan', 'signin', 'check' ), true ) ) {
+		echo '<meta name="robots" content="noindex">' . "\n";
+	}
+}, 2 );
