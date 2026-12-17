@@ -99,10 +99,15 @@
     setBtn(prev, track.scrollLeft > 2, 'left');
     setBtn(next, track.scrollLeft < max - 2, 'right');
   };
-  const step = () => $('.hiw-flag', track).offsetWidth + 20;
+  const step = () => $('.hiw-flag', track).offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 20);
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
   track.addEventListener('scroll', syncArrows, { passive: true });
   addEventListener('resize', syncArrows);
   syncArrows();
+
+  // Mobile: the step stage, the principles and the scan flags become swipe rows with dots
+  RL.slider($('#stepStage'));
+  RL.slider($('.hiw-principles'));
+  RL.slider(track, { light: true });
 })();

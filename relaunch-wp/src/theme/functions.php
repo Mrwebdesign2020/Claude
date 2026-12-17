@@ -33,6 +33,18 @@ function rl_page_config() {
 	return $map[ rl_page_key() ] ?? array( 'css' => array(), 'js' => array(), 'data' => array(), 'class' => array() );
 }
 
+/** Fluent Forms form ids per form element id, only where the plugin is active. */
+function rl_form_ids() {
+	if ( ! defined( 'FLUENTFORM' ) ) {
+		return array();
+	}
+	$map = array(
+		'contact' => array( 'contactForm' => 3 ),
+		'pilot'   => array( 'pilotForm' => 4 ),
+	);
+	return $map[ rl_page_key() ] ?? array();
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	$u   = get_stylesheet_directory_uri() . '/assets/';
 	$cfg = rl_page_config();
@@ -56,6 +68,23 @@ add_action( 'wp_enqueue_scripts', function () {
 		'window.RL_ASSETS=' . wp_json_encode( $u . 'img/' ) . ';(function(d){for(var k in d)document.body.dataset[k]=d[k];})(' . wp_json_encode( $data ) . ');',
 		'before'
 	);
+	// Bridge: the designed contact and pilot forms post to Fluent Forms, which
+	// validates, stores the entry and sends the notifications.
+	$forms = rl_form_ids();
+	if ( $forms ) {
+		wp_add_inline_script(
+			'rl-app',
+			'(function(ajax,ids,post){window.RL=window.RL||{};RL.submit=function(form){var id=ids[form.id];if(!id)return Promise.resolve({ok:true});'
+			. 'var d=new URLSearchParams();Array.prototype.forEach.call(form.elements,function(el){if(!el.name||el.disabled)return;'
+			. 'if(el.type==="checkbox"){if(el.checked)d.append(el.name+"[]","yes");return;}d.append(el.name,el.value);});'
+			. 'd.append("__fluent_form_embded_post_id",String(post));var b=new URLSearchParams({action:"fluentform_submit",form_id:String(id),data:d.toString()});'
+			. 'return fetch(ajax,{method:"POST",body:b,credentials:"same-origin"}).then(function(r){return r.json().then(function(j){'
+			. 'if(r.ok&&j&&j.success)return{ok:true};var e={};var src=(j&&j.errors)||{};for(var k in src){var v=src[k];e[k]=typeof v==="string"?v:v[Object.keys(v)[0]];}'
+			. 'return{ok:false,errors:e,message:(j&&j.message)||""};});}).catch(function(){return{ok:false,errors:{},message:"Something went wrong. Please try again, or email us."};});};})('
+			. wp_json_encode( admin_url( 'admin-ajax.php' ) ) . ',' . wp_json_encode( $forms ) . ',' . (int) get_queried_object_id() . ');',
+			'after'
+		);
+	}
 	wp_enqueue_script( 'rl-motion', $u . 'js/motion.js', array( 'rl-app' ), RL_VER, true );
 	wp_enqueue_script( 'rl-menu', $u . 'js/menu.js', array(), RL_VER, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	$prev = 'rl-motion';

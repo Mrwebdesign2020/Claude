@@ -23,3 +23,23 @@
 }
 .gt-anchor:hover::before, .gt-anchor:focus-visible::before { opacity: 1; }
 .gt-block:target .gt-anchor { color: var(--rl-green); }
+
+/* ---------- Mobile (Figma 46:1713 "Relaunch — Guarantee terms (mobile)") ---------- */
+@media (max-width: 1023px) {
+  /* Hero (46:1730) */
+  .gt-hero { padding: 48px 20px 0; }
+  .gt-hero h1, .gt-hero .t-body { width: 100%; max-width: 640px; }
+
+  /* Body (46:1734) */
+  .gt-body { padding: 48px 20px 0; }
+  .gt-column { width: 100%; max-width: 720px; gap: 24px; }
+  .gt-short { padding: 24px 20px; }
+  .gt-block { scroll-margin-top: 96px; }
+  .gt-block h2 { white-space: normal; font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .gt-list { width: 100%; }
+  .gt-list li { gap: 0; }
+  .gt-list img { margin-right: 30px; }   /* 24px bullet frame + 12px gap, as in the frame */
+
+  /* The copy-link "#" sits after the heading text (no room in the left margin) */
+  .gt-anchor::before { left: auto; right: -22px; }
+}

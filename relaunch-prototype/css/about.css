@@ -67,3 +67,59 @@
 .team-card__photo { display: flex; align-items: center; justify-content: center; height: 300px; border-radius: 14px; background: var(--rl-mist); }
 .team-card__photo img { width: 48px; height: 48px; }
 .team-card__copy { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 0 16px; white-space: nowrap; }
+
+/* Mobile (Figma 49:38 "Relaunch — About (mobile)") */
+@media (max-width: 1023px) {
+  .about-head h2 { width: 100%; }
+
+  /* Hero (49:55) */
+  .about-hero { min-height: 0; padding: 48px 20px 0; }
+  .about-hero h1 { width: 100%; max-width: 640px; }
+
+  /* Visual (49:58) */
+  .about-visual { padding: 48px 20px 0; }
+  .brand-stage {
+    height: auto; padding: 40px 32px;
+    background:
+      radial-gradient(50% 50% at var(--mx) var(--my), rgba(52,199,154,.35) 0%, rgba(11,122,94,.08) 60%, rgba(20,23,31,0) 100%),
+      var(--rl-ink);
+  }
+  .logo-h-reversed { width: 286px; height: 71.04px; max-width: 100%; }
+  .logo-h-reversed__symbol { width: 76.206px; height: 71.04px; }
+  .logo-h-reversed__wordmark { left: 100.36px; top: 19.05px; width: 185.64px; height: 36.09px; }
+
+  /* Statement (49:61) */
+  .about-statement { min-height: 0; padding: 64px 20px 20px; }
+  .statement { width: 100%; max-width: 640px; font-size: 24px; line-height: 32px; letter-spacing: -0.36px; }
+
+  /* Story (49:63) */
+  .about-story { flex-direction: column; gap: 32px; min-height: 0; padding: 64px 20px 0; }
+  .about-story__aside { width: auto; }
+  .about-story__text { max-width: 640px; }
+
+  /* Commitments (49:73): slider of 250px items */
+  .about-commit { gap: 24px; padding: 64px 20px 0; }
+  .commit-list { flex-direction: row; gap: 16px; align-items: flex-start; }
+  .commit { width: 250px; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .commit__num { width: 100%; }
+  .commit p { flex: none; width: 100%; font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .about-commit .m-dots { margin-top: 0; }
+
+  /* Who it is for (49:91) */
+  .about-who { padding: 64px 20px 0; }
+  .who-band { gap: 24px; padding: 48px 20px; overflow: hidden; }
+  .who-band__head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .who-band__head .about-head { flex: none; width: 100%; }
+  .who-band__head > .t-body { width: 100%; max-width: 640px; }
+  .who-cards { gap: 12px; align-items: flex-start; }
+  .who-card { flex: 0 0 auto; width: 260px; min-height: 290px; padding: 28px 20px; }
+  .who-band .m-slider { margin-inline: -20px; padding-inline: 20px; }
+  .who-band .m-dots { margin-top: 0; }
+
+  /* Team (49:120) */
+  .about-team { gap: 24px; padding: 64px 20px 0; }
+  .team-cards { gap: 12px; }
+  .team-card { flex: 0 0 auto; width: 294px; }
+  .team-card__photo { height: 48px; }
+  .about-team .m-dots { margin-top: 0; }
+}

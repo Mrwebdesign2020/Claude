@@ -53,3 +53,37 @@ main { padding-bottom: 96px; }
 .k-state { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--rl-rule); border-radius: 16px; background: var(--rl-white); }
 .k-state__title { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
 .k-state__title img { width: 20px; height: 20px; }
+
+/* Mobile (Figma 50:251 "Report check (mobile)") */
+@media (max-width: 1023px) {
+  /* Header (50:252): smaller logo, link right */
+  .k-header { gap: 16px; padding: 28px 20px; }
+  .k-header .logo-28 { width: 96.622px; height: 24px; flex-shrink: 0; }
+  .k-header .logo-28 .s { width: 25.745px; height: 24px; }
+  .k-header .logo-28 .w { left: 33.91px; top: 6.44px; width: 62.716px; height: 12.194px; }
+  .k-header__link { min-width: 0; text-align: right; }
+
+  /* Check (50:256) */
+  .k-check { padding: 48px 20px 0; }
+  .k-check h1, .k-check .t-body { width: 100%; max-width: 600px; }
+  .k-form { flex-direction: column; gap: 20px; width: 100%; max-width: 480px; }
+  .k-field { width: 100%; }
+
+  /* Result (50:267) */
+  .k-result { padding: 32px 20px 0; }
+  .k-card { width: 100%; max-width: 760px; padding: 32px 20px 16px; box-shadow: 0 4px 40px 0 #231f2314; }
+  .k-card__head { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .k-card__title { flex: none; width: 100%; white-space: normal; }
+  .k-card__title .t-h2, .k-card--missing .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .k-meta { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .k-meta::-webkit-scrollbar { display: none; }
+  .k-meta > div { flex: none; }
+  .k-row > :first-child { flex: 1 1 auto; min-width: min-content; }
+  .k-row .t-data { flex: 0 1 auto; min-width: 0; white-space: normal; text-align: right; }
+  .k-card--missing .t-data { overflow-wrap: anywhere; }
+
+  /* Other states (50:308): slider of 294px cards, dots centred */
+  .k-states { width: auto; align-self: stretch; gap: 12px; }
+  .k-state { flex: 0 0 auto; width: 294px; padding: 24px 20px; }
+  .k-result .m-dots { margin-top: 0; }
+}

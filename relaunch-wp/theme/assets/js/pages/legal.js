@@ -34,6 +34,14 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
 
+  // Mobile (49:613): the DPA tab is labelled "DPA" to fit the row; the full name stays as its accessible name
+  const dpaTab = $('.l-tab[data-doc="dpa"]');
+  const dpaFull = dpaTab.textContent;
+  dpaTab.setAttribute('aria-label', dpaFull);
+  const label = () => { dpaTab.textContent = window.RL.mobile.matches ? 'DPA' : dpaFull; };
+  window.RL.mobile.addEventListener('change', label);
+  label();
+
   show(location.hash.slice(1), false);
   // Arriving with a hash: show the title and tabs, not the middle of the page
   if (DOCS.includes(location.hash.slice(1))) {

@@ -39,3 +39,26 @@
 .c-sent__summary span b { color: var(--rl-ink); font-weight: 400; }
 .c-form__form[hidden] { display: none; }
 .c-sent__summary span { white-space: pre; }
+
+/* Mobile (Figma 49:257 "Relaunch — Contact (mobile)") */
+@media (max-width: 1023px) {
+  /* Hero (49:274) */
+  .c-hero { padding: 48px 20px 0; }
+  .c-hero h1, .c-hero .t-body { width: 100%; max-width: 600px; }
+
+  /* Channels (49:278): slider of 294px cards */
+  .c-channels { padding: 48px 20px 0; }
+  .c-channels__grid { gap: 12px; }
+  .c-channel { flex: 0 0 auto; width: 294px; padding: 24px 20px 28px; }
+  .c-channel:hover { transform: none; }
+
+  /* Form (49:324) */
+  .c-form { padding: 48px 20px 0; scroll-margin-top: 96px; }
+  .c-form__card { width: 100%; max-width: 640px; min-height: 0; padding: 32px 20px; }
+  .c-form__form .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .c-sent { padding-block: 24px; }
+  .c-sent .t-body { width: 100%; }
+  .c-sent__summary { min-width: 0; width: 100%; }
+  .c-sent__summary span { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .c-sent .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+}

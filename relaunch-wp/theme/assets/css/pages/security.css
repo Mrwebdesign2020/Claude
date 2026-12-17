@@ -28,3 +28,26 @@ a.s-card:hover { border-color: var(--rl-green); transform: translateY(-3px); }
 .s-dpa__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .s-block:target h2, .s-dpa:target { animation: s-flash 1.4s ease; }
 @keyframes s-flash { 0%, 40% { color: var(--rl-green); } 100% { color: inherit; } }
+
+/* Mobile (Figma 49:436 "Relaunch — Security and data (mobile)") */
+@media (max-width: 1023px) {
+  /* Hero (49:453) */
+  .s-hero { padding: 48px 20px 0; }
+  .s-hero h1, .s-hero .t-body { width: 100%; max-width: 620px; }
+  .s-hero h1 br { display: none; }
+
+  /* Summary (49:457): slider of 294px cards */
+  .s-summary { padding: 48px 20px 0; }
+  .s-summary__grid { gap: 12px; align-items: stretch; }
+  .s-card { flex: 0 0 auto; width: 294px; padding: 24px 20px 28px; }
+  a.s-card:hover { transform: none; }
+  .s-card .nowrap { white-space: normal; }
+
+  /* Body (49:488) */
+  .s-body { padding: 48px 20px 0; }
+  .s-body__col { width: 100%; max-width: 720px; gap: 24px; }
+  .s-block { scroll-margin-top: 96px; }
+  .s-block .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .s-dpa { flex-direction: column; align-items: flex-start; padding: 24px 20px; scroll-margin-top: 96px; }
+  .s-dpa__text { flex: none; width: 100%; white-space: normal; }
+}

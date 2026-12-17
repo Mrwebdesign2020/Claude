@@ -67,7 +67,20 @@
     let current = visible[0];
     visible.forEach((g) => { if (g.getBoundingClientRect().top < 220) current = g; });
     links.forEach((a) => a.classList.toggle('is-active', !!current && a.getAttribute('href') === '#' + current.id));
+    // Mobile: keep the active pill in view in the sideways section row
+    const nav = $('.docs-sections');
+    const act = links.find((a) => a.classList.contains('is-active'));
+    if (window.RL.mobile.matches && nav && act && act !== nav._act) {
+      nav._act = act;
+      const left = act.offsetLeft - nav.offsetLeft - 20;
+      if (left < nav.scrollLeft || left + act.offsetWidth + 40 > nav.scrollLeft + nav.clientWidth) {
+        nav.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
   }
   window.addEventListener('scroll', updateActive, { passive: true });
   updateActive();
+
+  // Mobile: the start cards become a swipe row
+  window.RL.slider($('.docs-start__grid'));
 })();

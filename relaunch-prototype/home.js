@@ -1,6 +1,6 @@
 // Relaunch homepage: interactions for the homepage only. Loads after app.js.
 (() => {
-  const { $, $$, toast } = window.RL;
+  const { $, $$, toast, slider, mobile } = window.RL;
 
   // Product stage tabs
   const tabs = $$('.stage__tab');
@@ -73,13 +73,38 @@
         tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === step)));
       }
     };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
-    addEventListener('resize', render);
+    // Below 1024px the steps are stacked sections (css/home.css): no pinning or scrubbing. Each step
+    // plays its entrance once when it scrolls into view.
+    const stepEls = [...copies, ...visuals];
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-active');
+      e.target.classList.remove('is-past');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px' });
+    const setMode = () => {
+      if (mobile.matches) {
+        stepEls.forEach((el) => {
+          el.classList.remove('is-past');
+          if (!el.classList.contains('is-active') || el.getBoundingClientRect().top > innerHeight) { el.classList.remove('is-active'); io.observe(el); }
+        });
+        visuals.forEach((v) => v.style.removeProperty('--drift'));
+        tabs.forEach((t) => t.style.removeProperty('--fill'));
+      } else {
+        io.disconnect();
+        current = -1;
+        render();
+      }
+    };
+    const onScroll = () => { if (!ticking && !mobile.matches) { ticking = true; requestAnimationFrame(render); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { if (!mobile.matches) render(); });
+    mobile.addEventListener('change', setMode);
     tabs.forEach((t, i) => t.addEventListener('click', () => {
       const { top, total } = range();
       scrollTo({ top: top + ((i + 0.15) / steps) * total, behavior: reduce ? 'auto' : 'smooth' });
     }));
-    render();
+    if (mobile.matches) setMode(); else render();
   }
 
   // Report pages: click to bring the summary to the front
@@ -108,5 +133,18 @@
   };
   range.addEventListener('input', updateTier);
   updateTier();
+
+  // Mobile: card rows become swipe sliders with dots (RL.slider, styled in mobile.css / css/home.css)
+  slider($('.proof .cards3'));
+  slider($('.promise .cards4'));
+  slider($('.golive .dark-cards'), { light: true });
+  slider($('#tiers'));
+  // On mobile, bring the tier the estimator recommends into view in the slider
+  const tiersRow = $('#tiers');
+  range.addEventListener('change', () => {
+    if (!mobile.matches) return;
+    const hit = $('.tier.is-recommended', tiersRow);
+    if (hit) tiersRow.scrollTo({ left: hit.offsetLeft - tiersRow.firstElementChild.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
 })();

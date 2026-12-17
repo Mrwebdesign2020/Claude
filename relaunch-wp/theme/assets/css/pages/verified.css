@@ -161,3 +161,81 @@
 .vr-reader__dots button.is-active { width: 22px; background: var(--rl-green-bright); }
 .vr-reader__note { opacity: .64; min-height: 22px; }
 body.has-reader { overflow: hidden; }
+
+/* ---------- Mobile (Figma 46:38 "Relaunch — Verified report (mobile)") ---------- */
+@media (max-width: 1023px) {
+  /* Hero (46:55) */
+  .vr-hero { padding: 48px 20px 0; }
+  .vr-hero h1, .vr-hero .t-body { width: 100%; max-width: 620px; }
+  .vr-hero__actions { flex-wrap: wrap; align-self: stretch; justify-content: flex-start; }
+
+  /* Report stage (46:62): the pages become a slider over a 350px gradient card; pages run past its right edge */
+  .vr-stage-wrap { position: relative; padding: 48px 20px 0; }
+  .vr-stage-wrap::before {
+    content: ""; position: absolute; left: 20px; right: 20px; top: 48px; height: calc(440px * .945563 + 96px);
+    border-radius: 20px; pointer-events: none;
+    background-image: linear-gradient(118.67deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+  }
+  .vr-stage { justify-content: flex-start; gap: 12px; align-items: flex-start; padding: 48px 20px; border-radius: 0; background: none; overflow-y: hidden; }
+  .vr-stage .vr-pagebtn { --z: .945563 !important; }
+  .vr-stage__hint { display: none; }
+
+  /* Features (46:464): slider of 264px cards */
+  .vr-features.m-slider { margin-inline: 0; padding: 48px 20px 0; gap: 16px; scroll-padding-inline: 20px; }
+  .vr-features > .vr-feature { flex: 0 0 264px; width: 264px; }
+  .vr-feature h3 { white-space: nowrap; }
+  .vr-features + .m-dots { margin: 24px 20px 0; }
+
+  /* Checks (46:489) */
+  .vr-checks { gap: 24px; padding: 64px 20px 0; }
+  .vr-checks .section-head h2, .vr-checks .section-head .t-body { width: 100%; max-width: 600px; }
+  .vr-table { padding: 8px 20px; }
+  .vr-tr--head { display: none; }
+  .vr-tr { flex-wrap: wrap; gap: 8px 12px; padding: 20px 0; }
+  .vr-tr .c1, .vr-tr .c2 { width: 100%; flex: 0 0 100%; }
+  .vr-tr .c3 { width: auto; }
+  .vr-tr .c4 { flex: 0 0 auto; }
+
+  /* Match and mismatch (46:531) */
+  .vr-versions { padding: 64px 20px 0; }
+  .vr-mist { gap: 24px; padding: 48px 20px; }
+  .vr-versions .split-head { flex-direction: column; align-items: stretch; gap: 24px; }
+  .vr-versions .split-head .t-body { width: 100%; max-width: 560px; }
+  .vr-versions__pages { flex-direction: column; align-items: stretch; gap: 32px; }
+  .vr-version, .vr-version--match { width: 100%; }
+  .vr-versions .vr-pagebtn { --z: var(--zm, .99702) !important; }
+  .vr-version figcaption { align-self: stretch; white-space: normal; }
+
+  /* Report check (46:806) */
+  .vr-reportcheck { flex-direction: column; align-items: stretch; gap: 32px; padding: 64px 20px 0; }
+  .vr-reportcheck__copy { width: 100%; flex-shrink: 1; }
+  .vr-reportcheck__copy .t-body { width: 100%; max-width: 560px; }
+  .vr-bullets li { white-space: normal; }
+  .vr-visual { flex: none; height: auto; }
+  .vr-widget { width: 100%; }
+  .vr-input { min-height: 48px; }
+  .vr-result__row.t-data > :first-child { flex: none; }
+  .vr-result__row.t-data > :last-child { flex: 1 0 0; min-width: 0; white-space: normal; }
+
+  /* FAQ (46:842) */
+  .vr-faq.faq { padding: 64px 20px 0; }
+  .vr-faq .faq__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .vr-faq .faq__intro { flex-shrink: 1; }
+  .vr-faq .faq__intro h2 { width: 100%; }
+  .vr-faq .accordion { flex: none; width: 100%; }
+  .vr-faq .acc-item { padding: 18px 0; }
+  .vr-faq .acc-q { min-height: 40px; }
+  .vr-faq .acc-q img { width: 12px; height: 12px; }
+  .vr-faq .acc-a > p { width: 100%; }
+
+  /* Report reader on a phone: controls at the bottom, the page fills the width */
+  .vr-reader__bar { top: 12px; left: 16px; right: 16px; gap: 12px; }
+  .vr-reader__bar > p { flex: 1 1 0; min-width: 0; }
+  .vr-reader__tools { gap: 8px; flex-shrink: 0; }
+  #readerCount { display: none; }
+  .vr-reader__stage { inset: 72px 16px 128px; }
+  .vr-reader__nav { top: auto; bottom: 24px; margin-top: 0; }
+  .vr-reader__nav--prev { left: 16px; }
+  .vr-reader__nav--next { right: 16px; }
+  .vr-reader__foot { left: 76px; right: 76px; bottom: 24px; text-align: center; min-height: 48px; justify-content: center; }
+}

@@ -109,4 +109,38 @@
       result.classList.remove('is-loading');
     }, 450);
   });
+
+  // ---- Mobile layout (below 1024px) ----
+  // Sample pages and the features become sliders. The hint is not a slide: take it out while the
+  // slider counts its items, then put it back (it is hidden on mobile, positioned on desktop).
+  const sampleStage = $('.vr-stage'), hint = $('.vr-stage__hint', sampleStage);
+  if (hint) hint.remove();
+  window.RL.slider(sampleStage);
+  if (hint) sampleStage.appendChild(hint);
+  // The pages are zoomed, which skews offsetLeft; set the active dot from their on-screen position
+  // (this handler runs after RL.slider's own, so it has the last word).
+  const stageDots = sampleStage.nextElementSibling ? [...sampleStage.nextElementSibling.children] : [];
+  const stagePages = $$('.vr-pagebtn', sampleStage);
+  sampleStage.addEventListener('scroll', () => {
+    if (!stageDots.length) return;
+    const x0 = stagePages[0].getBoundingClientRect().left;
+    const max = sampleStage.scrollWidth - sampleStage.clientWidth;
+    let idx = 0;
+    if (max > 0 && sampleStage.scrollLeft >= max - 2) idx = stagePages.length - 1;
+    else stagePages.forEach((p, i) => { if (p.getBoundingClientRect().left - x0 <= sampleStage.scrollLeft + 8) idx = i; });
+    stageDots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  }, { passive: true });
+  window.RL.slider($('.vr-features'));
+
+  // Match and mismatch pages are zoomed to the column width on mobile (--zm, only read by mobile CSS)
+  const versionPages = $$('.vr-versions .vr-pagebtn');
+  const fitVersions = () => {
+    if (!window.RL.mobile.matches) return;
+    const w = $('.vr-versions__pages').clientWidth;
+    const z = Math.min(w / 310.926, 1.3).toFixed(4);
+    versionPages.forEach((el) => el.style.setProperty('--zm', z));
+  };
+  fitVersions();
+  window.addEventListener('resize', fitVersions);
+  window.RL.mobile.addEventListener('change', fitVersions);
 })();

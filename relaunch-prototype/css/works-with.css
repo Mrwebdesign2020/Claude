@@ -55,3 +55,49 @@
 .ww-scope__card li img { width: 16px; height: 16px; flex-shrink: 0; }
 .ww-scope__card li span { opacity: .8; }
 .ww-scope__note { color: var(--rl-white); opacity: .5; white-space: nowrap; }
+
+/* ---------- Mobile (Figma 46:1088 "Relaunch — Works with (mobile)") ---------- */
+@media (max-width: 1023px) {
+  /* Hero (46:1105) */
+  .ww-hero { padding: 48px 20px 0; }
+  .ww-hero h1, .ww-hero .t-body { width: 100%; max-width: 620px; }
+
+  /* Directory (46:1109): filter pills scroll sideways, cards become a slider */
+  .ww-directory { flex-direction: column; align-items: stretch; gap: 24px; padding: 48px 20px 0; }
+  .ww-filters {
+    position: static; flex-direction: row; gap: 8px; width: auto; flex-shrink: 1;
+    overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px;
+  }
+  .ww-filters::-webkit-scrollbar { display: none; }
+  .ww-filter {
+    flex: 0 0 auto; width: auto; min-height: 36px; padding: 8px 14px; border-radius: 999px;
+    background: var(--rl-mist); white-space: nowrap;
+  }
+  .ww-filter:hover { background: var(--rl-mist); }
+  .ww-filter.is-active { background: var(--rl-white); }
+  .ww-grid { flex: none; min-height: 0; gap: 12px; }
+  .ww-grid > .ww-card { flex: 0 0 294px; width: 294px; padding: 24px 20px 28px; }
+  .ww-grid > .ww-card.is-hidden { display: none; }
+  .ww-mono { width: 44.8px; height: 44px; }
+  .ww-directory .m-dots { margin-top: 0; }
+
+  /* What moves (46:1179) */
+  .ww-moves { gap: 24px; padding: 64px 20px 0; }
+  .ww-moves .split-head { flex-direction: column; align-items: stretch; gap: 24px; }
+  .ww-moves h2 { width: 100%; }
+  .ww-moves .split-head .t-body { width: 100%; max-width: 560px; }
+  .ww-moves__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .ww-move { white-space: normal; }
+
+  /* Not in scope (46:1218) */
+  .ww-scope { padding: 64px 20px 0; }
+  .ww-scope .dark-band { gap: 24px; padding: 48px 20px; overflow: hidden; }
+  .ww-scope .split-head { flex-direction: column; align-items: stretch; gap: 24px; }
+  .ww-scope .dark-band h2 { width: 100%; }
+  .ww-scope .split-head .t-body { width: 100%; max-width: 560px; }
+  .ww-scope__cards { gap: 12px; align-items: stretch; }
+  .ww-scope__cards > .ww-scope__card { flex: 0 0 260px; width: 260px; padding: 28px 20px; }
+  .ww-scope__card li { white-space: normal; }
+  .ww-scope .m-dots { margin-top: 0; }
+  .ww-scope__note { white-space: normal; }
+}

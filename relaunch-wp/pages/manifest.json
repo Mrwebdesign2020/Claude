@@ -3,7 +3,9 @@
   "title": "Home",
   "template": null,
   "parent": null,
-  "css": [],
+  "css": [
+   "home.css"
+  ],
   "js": [
    "home.js"
   ],
@@ -211,7 +213,9 @@
   "css": [
    "security.css"
   ],
-  "js": [],
+  "js": [
+   "security.js"
+  ],
   "data": {
    "page": "security"
   },

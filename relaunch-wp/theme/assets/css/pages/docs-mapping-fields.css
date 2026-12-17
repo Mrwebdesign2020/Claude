@@ -63,3 +63,46 @@
 .toc__link { color: var(--rl-slate); transition: color .15s ease; }
 .toc__link:hover { color: var(--rl-ink); }
 .toc__link.is-active { color: var(--rl-green); }
+
+/* Mobile (Figma 48:144 "Relaunch — Docs article · Mapping fields (mobile)") */
+@media (max-width: 1023px) {
+  .article-layout { flex-direction: column; align-items: stretch; gap: 32px; min-height: 0; padding: 48px 20px 0; }
+
+  /* Docs nav (48:162): search on top, the page links as one sideways row of pills.
+     The search keeps its place (sticky left) while the row under it scrolls. */
+  .docs-nav {
+    position: static; width: auto; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; gap: 8px;
+    margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .docs-nav::-webkit-scrollbar { display: none; }
+  .docs-nav__search {
+    position: sticky; left: 0; z-index: 1; flex: 0 0 100%; margin-right: calc(-100% - 8px);
+  }
+  .docs-nav__group { display: contents; }
+  .docs-nav__group > .t-label { display: none; }
+  .docs-nav__link, .docs-nav__none { flex-shrink: 0; margin-top: 60px; }
+  .docs-nav__link { padding: 7px 14px; border-radius: 999px; background: var(--rl-mist); }
+  .docs-nav__link:hover { background: var(--rl-mist); }
+  .docs-nav__none { padding: 4px 0; }
+  .docs-nav::after { content: ""; flex: 0 0 12px; }
+
+  /* Article (48:194) */
+  .article { width: auto; gap: 24px; }
+  .article .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; scroll-margin-top: 90px; }
+  .map-stage { display: block; height: auto; }
+  .map-stage .panel { overflow-x: auto; overscroll-behavior-x: contain; }
+  .map-stage .row { width: max-content; min-width: 100%; }
+  .map-stage .row > span { width: auto; }
+  .map-stage .w-90 { width: auto; }
+  .callout { gap: 14px; padding: 18px 20px; }
+  .code-block { padding: 20px; overflow-x: auto; }
+  /* No hover on touch: the copy button is always shown, in its own row at the top right */
+  .code-block__copy { position: static; align-self: flex-end; order: -1; margin: -8px -8px 0 0; padding: 6px 12px; opacity: 1; }
+  .pager { gap: 12px; padding-top: 24px; }
+  .pager__card { flex: 0 0 auto; width: 294px; max-width: calc(100vw - 76px); }
+  .pager__card .t-h3 { white-space: normal; }
+  .pager__card--next { text-align: right; }
+
+  /* On this page (48:286) is hidden in the mobile frame */
+  .toc { display: none; }
+}

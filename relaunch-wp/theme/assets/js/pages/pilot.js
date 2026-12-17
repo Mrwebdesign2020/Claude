@@ -1,4 +1,5 @@
-// Pilot page: validate the application form and show a simulated confirmation.
+// Pilot page: validate the application form, send it (Fluent Forms on WordPress
+// through RL.submit, simulated in the prototype) and show the confirmation.
 (() => {
   const { $, $$, toast } = window.RL;
   const form = $('#pilotForm');
@@ -46,7 +47,27 @@
     const btn = $('.pl-submit', form);
     btn.classList.add('is-busy');
     btn.firstChild.textContent = 'Sending… ';
-    setTimeout(() => {
+    const done = () => {
+      btn.classList.remove('is-busy');
+      btn.firstChild.textContent = 'Apply for the pilot ';
+    };
+    const send = window.RL.submit ? window.RL.submit(form) : new Promise((r) => setTimeout(() => r({ ok: true }), 900));
+    send.then((res) => {
+      done();
+      if (!res.ok) {
+        let first = null;
+        Object.entries(res.errors || {}).forEach(([name, msg]) => {
+          const el = form.elements[name];
+          const field = el && el.closest('.pl-field');
+          if (!field) return;
+          field.classList.add('is-invalid');
+          $('.pl-err', field).textContent = msg;
+          first = first || el;
+        });
+        if (first) first.focus();
+        else toast(res.message || (res.errors && res.errors.agree) || 'Something went wrong. Please try again.');
+        return;
+      }
       const f = form.elements;
       const rows = [
         ['Agency', f.agency.value.trim()],
@@ -65,9 +86,9 @@
       $('#pilotSuccessText').textContent = `Thanks, ${f.name.value.trim().split(' ')[0]}. We reply to ${f.email.value.trim()} within a few working days to plan a short call.`;
       form.hidden = true;
       success.hidden = false;
-      btn.classList.remove('is-busy');
-      btn.firstChild.textContent = 'Apply for the pilot ';
-    }, 900);
+      // Mobile: the confirmation is shorter than the form, so bring it into view
+      if (window.RL.mobile.matches) $('#apply').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   });
 
   $('#pilotReset').addEventListener('click', () => {
@@ -78,3 +99,6 @@
     form.elements.name.focus();
   });
 })();
+
+// Mobile: the "What happens next" cards become a swipe row
+window.RL.slider(document.querySelector('.pl-next__cards'));

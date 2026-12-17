@@ -76,3 +76,56 @@
 
 /* FAQ (30:451): reuses the shared .faq / .accordion styles */
 .pr-link { color: var(--rl-green); text-decoration: underline; }
+
+/* ---------- Mobile (Figma 46:1365 "Relaunch — Pricing (mobile)") ---------- */
+@media (max-width: 1023px) {
+  /* Hero (46:1382) */
+  .pr-hero { padding: 48px 20px 0; }
+  .pr-hero h1, .pr-hero .t-body { width: 100%; max-width: 640px; }
+
+  /* Prices (46:1386): tier cards become a slider (RL.slider in pricing.js) */
+  .pr-prices { gap: 24px; padding: 48px 20px 0; }
+  .pr-tiers { gap: 12px; }
+  .pr-tiers > .pr-tier { flex: 0 0 auto; width: 294px; }
+  .pr-tier:hover { transform: none; }
+  .pr-tier__head { height: auto; }
+  .pr-tier__example { height: auto; }
+  .pr-prices .m-dots { margin-top: 0; }
+
+  /* Prototype-only estimator: stacked under the dots */
+  .pr-estimator { flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 0; }
+  .pr-estimator input[type=range] { flex: none; width: 100%; height: 40px; }
+  .pr-estimator output { min-width: 0; text-align: left; }
+
+  .pr-free-note { flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px 20px; }
+  .pr-free-note .t-body { flex: none; width: 100%; }
+
+  /* Included (46:1491) and Prepaid balance (46:1538) */
+  .pr-section { gap: 24px; padding: 64px 20px 0; }
+  .pr-split { flex-direction: column; align-items: stretch; gap: 24px; }
+  .pr-split h2 { width: 100%; }
+  .pr-split > .t-body { width: 100%; max-width: 640px; }
+  .pr-included, .pr-prepaid { gap: 12px; }
+  .pr-included > .pr-inc { width: 294px; height: 196px; padding: 24px 20px; }
+  .pr-inc:hover, .pr-pack:hover { transform: none; }
+  .pr-section .m-dots { margin-top: 0; }
+  .pr-prepaid > .pr-pack { flex: 0 0 auto; width: 294px; padding: 28px 20px; gap: 16px; }
+  .pr-pack__text .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+
+  /* Guarantee (46:1559) */
+  .pr-guarantee { padding: 64px 20px 0; }
+  .pr-guarantee__card { flex-direction: column; align-items: stretch; gap: 32px; padding: 48px 20px; }
+  .pr-guarantee__title { flex: none; }
+  .pr-guarantee__title h2 { width: 100%; }
+  .pr-guarantee__side .t-body { width: 100%; }
+
+  /* FAQ (46:1567) */
+  #faq.faq { padding: 64px 20px 0; }
+  #faq .faq__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  #faq .faq__intro { flex-shrink: 1; }
+  #faq .faq__intro h2 { width: 100%; }
+  #faq .accordion { flex: none; width: 100%; }
+  #faq .acc-q { min-height: 40px; }
+  #faq .acc-q img { width: 12px; height: 12px; }
+  #faq .acc-a > p { width: 100%; }
+}

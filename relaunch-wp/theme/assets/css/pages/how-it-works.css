@@ -167,3 +167,110 @@
 .hiw-flags__note a:hover { opacity: .8; }
 
 /* FAQ (27:247): shared .faq styles; the intro column is the same */
+
+/* ---------- Mobile (Figma 45:175 "Relaunch — How it works (mobile)", 390px) ---------- */
+@media (max-width: 1023px) {
+  /* The sticky step bar is a desktop prototype addition; the mobile frame has none */
+  .hiw-stepbar { display: none; }
+
+  /* Hero (45:192) */
+  .hiw-hero { padding: 48px 20px 0; gap: 24px; }
+  .hiw-hero h1 { width: 100%; }
+  .hiw-hero .t-body { width: 100%; max-width: 600px; }
+  .hiw-actions { flex-wrap: wrap; align-self: stretch; }
+
+  /* Step stage (45:199): the gradient card holds a swipe row of step cards */
+  .hiw-stage-wrap { padding: 48px 20px 0; }
+  .hiw-stage {
+    gap: 12px; align-items: flex-start; padding: 48px 20px;
+    background-image: linear-gradient(135.52deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+  }
+  .hiw-stage.m-slider { margin-inline: 0; padding-inline: 20px; scroll-padding-inline: 20px; overflow-x: auto; overflow-y: hidden; }
+  .hiw-step { flex: 0 0 260px; }
+  .hiw-step:hover { transform: none; }
+  .hiw-step .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .hiw-step__hash { flex: 1 0 0; min-width: 0; }
+
+  /* Principles (45:241): swipe row */
+  .hiw-principles { gap: 16px; padding: 48px 20px 0; }
+  .hiw-principles.m-slider { margin-inline: 0; }
+  .hiw-principle { flex: 0 0 264px; }
+  .hiw-principles + .m-dots { margin-inline: 20px; }
+
+  /* Statement (45:265) */
+  .hiw-statement { padding: 64px 20px 20px; }
+  .hiw-statement p { width: 100%; max-width: 600px; font-size: 24px; line-height: 32px; letter-spacing: -0.36px; }
+
+  /* Step sections (45:267 … 45:482): copy first, then the visual */
+  .hiw-step-section { flex-direction: column; align-items: stretch; gap: 32px; padding: 48px 20px 0; scroll-margin-top: 84px; }
+  .hiw-step-section--first { padding-top: 64px; }
+  .hiw-copy { flex-shrink: 1; min-width: 0; }
+  .hiw-copy h2, .hiw-copy .t-body { width: 100%; max-width: 640px; }
+  .hiw-bullets li { white-space: normal; }
+  .hiw-visual { order: 1; flex: none; height: auto; }
+  .hiw-visual.grad-mist-white { background-image: linear-gradient(132.72deg, #e7f2ee 14.286%, #ffffff 85.714%); }
+  .hiw-visual.grad-mist-sand { background-image: linear-gradient(130.08deg, #e7f2ee 14.286%, #f4e7c7 85.714%); }
+  .hiw-visual.grad-sand-mist { background-image: linear-gradient(133.88deg, #f4e7c7 14.286%, #e7f2ee 85.714%); }
+  .hiw-widget, .hiw-visual > .panel { width: 100%; }
+
+  /* Map (45:315): rows keep their natural widths; the card scrolls sideways if a row is too long */
+  .hiw-map { overflow-x: auto; scrollbar-width: none; }
+  .hiw-map::-webkit-scrollbar { display: none; }
+  .hiw-map .row { width: max-content; min-width: 100%; }
+  .hiw-map .w-150, .hiw-map .w-30 { width: auto; }
+  .hiw-map .row:first-of-type .w-30 { display: none; }
+  .hiw-map .w-124 { width: 124px; }
+
+  /* Trial runs (45:416) */
+  .hiw-run { flex-wrap: wrap; }
+  .hiw-run__text { white-space: normal; }
+  .hiw-undo { padding: 6px 10px; }
+
+  /* Sync (45:441) */
+  .sync-head { flex-wrap: wrap; }
+  .hiw-sync .sync-row { white-space: normal; }
+  .hiw-sync .sync-row > :first-child { flex-shrink: 0; }
+  .hiw-sync .sync-row > :last-child { flex: 1 0 0; min-width: 0; }
+
+  /* Verify (45:507) */
+  .hiw-verify .w-190 { width: auto; flex: 1 1 0; min-width: 0; }
+  .hiw-verify .w-150 { width: auto; flex: 0 1 auto; min-width: 0; }
+  .hiw-verify .w-80 { width: auto; }
+
+  /* Go-live (45:547) */
+  .hiw-golive { gap: 24px; padding: 64px 20px 0; scroll-margin-top: 84px; }
+  .hiw-golive .split-head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .hiw-golive .split-head > div { align-self: stretch; }
+  .hiw-golive .split-head h2 { width: 100%; max-width: 640px; }
+  .hiw-golive__body { flex-direction: column; align-items: stretch; gap: 24px; }
+  .hiw-gl-list { width: 100%; flex-shrink: 1; }
+  .hiw-gl-item__a { padding-left: 20px; }
+  .hiw-gl-item__a > p { width: auto; }
+  .hiw-gl-visual {
+    flex: none; height: auto;
+    background-image: linear-gradient(130.75deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+  }
+  .hiw-gl-widget { width: 100%; }
+  .hiw-gl-row img { width: 14px; height: 14px; }
+
+  /* Scan flags (45:622): dark band, swipe row of cards */
+  .hiw-flags { padding: 64px 20px 0; }
+  .hiw-flags__band { gap: 24px; padding: 48px 0 48px 20px; }
+  .hiw-flags__head { flex-direction: column; align-items: flex-start; gap: 24px; padding-right: 20px; }
+  .hiw-flags__head > div:first-child { align-self: stretch; }
+  .hiw-flags__head h2, .hiw-flags__head .t-body { width: 100%; max-width: 640px; }
+  .hiw-flags__track { gap: 12px; }
+  .hiw-flags__track.m-slider { margin-inline: -20px 0; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .hiw-flag { flex: 0 0 277px; height: auto; padding: 24px 20px 28px; }
+  .hiw-flag .t-body { width: auto; }
+  .hiw-flags__band .m-dots { margin-top: 0; }
+  .hiw-flags__note { padding-right: 20px; white-space: normal; max-width: 640px; }
+
+  /* FAQ (45:689) */
+  .hiw-faq { padding: 64px 20px 0; }
+  .hiw-faq .faq__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .hiw-faq .faq__intro { flex-shrink: 1; }
+  .hiw-faq .faq__intro h2, .hiw-faq .faq__intro .t-body { width: auto; }
+  .hiw-faq .acc-item:first-child { border-top: 1px solid var(--rl-rule); }
+  .hiw-faq .acc-a > p { width: auto; }
+}

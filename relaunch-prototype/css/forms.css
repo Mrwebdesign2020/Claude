@@ -24,3 +24,10 @@ textarea.input { height: 140px; padding: 14px; resize: none; }
 .btn[disabled] { opacity: .7; cursor: progress; transform: none; }
 .text-link { color: var(--rl-ink); transition: color .15s ease; }
 .text-link:hover { color: var(--rl-green); text-decoration: underline; }
+
+/* Mobile (Figma mobile form frames, e.g. 49:324, 50:38): fields stack, 16/26 input text (also stops iOS zoom on focus) */
+@media (max-width: 1023px) {
+  .field-row { flex-direction: column; gap: 20px; }
+  .input { font-size: 16px; line-height: 26px; }
+  .field__label { white-space: normal; }
+}

@@ -1,3 +1,11 @@
+// About: mobile sliders (commitments, who it is for, team).
+(() => {
+  const { $, slider } = window.RL;
+  slider($('.commit-list'));
+  slider($('.who-cards'), { light: true });
+  slider($('.team-cards'));
+})();
+
 // About: the green glow on the brand stage follows the pointer, then eases back to the centre.
 (() => {
   const stage = window.RL.$('#brandStage');

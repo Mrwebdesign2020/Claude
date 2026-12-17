@@ -31,3 +31,20 @@
 .cl-list.is-filtered .cl-row:not(.is-match) { opacity: .3; }
 .cl-list.is-filtered .cl-entry:not(.has-match) { opacity: .45; }
 .cl-list.is-filtered .cl-row.is-match .cl-tag { box-shadow: 0 0 0 2px var(--rl-green); }
+
+/* Mobile (Figma 48:572 "Relaunch — Changelog (mobile)") */
+@media (max-width: 1023px) {
+  /* Hero (48:589) */
+  .cl-hero { gap: 20px; padding: 48px 20px 0; }
+  .cl-hero h1, .cl-hero .t-body { width: 100%; max-width: 600px; }
+
+  /* Entries (48:593): changes first, then the version and date */
+  .cl-entries { padding: 48px 20px 0; }
+  .cl-list { width: 100%; max-width: 760px; }
+  .cl-entry { flex-direction: column; gap: 24px; padding: 32px 0; scroll-margin-top: 90px; }
+  .cl-meta { order: 2; width: auto; }
+  .cl-changes { flex: none; width: 100%; }
+  .cl-changes h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; white-space: normal; }
+  .cl-row { white-space: normal; }
+  .cl-row .t-body { flex: 1 0 0; min-width: 0; }
+}

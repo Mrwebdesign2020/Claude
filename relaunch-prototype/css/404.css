@@ -9,3 +9,11 @@
 .nf__actions { display: flex; gap: 12px; align-items: flex-start; }
 .nf__ghost { padding: 10px 16px; background: #ffffff14; color: var(--rl-white); }
 .nf__ghost:hover { background: #ffffff24; }
+
+/* Mobile (Figma 50:351 "404 (mobile)"): the block fills the rest of the screen under the nav */
+@media (max-width: 1023px) {
+  .nf { height: auto; min-height: max(520px, calc(100svh - 164px)); padding: 48px 20px; }
+  .nf h1 { width: 100%; max-width: 640px; }
+  .nf .t-body { width: 100%; max-width: 560px; }
+  .nf__actions { flex-wrap: wrap; align-self: stretch; }
+}

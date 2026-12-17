@@ -4,6 +4,8 @@
   const F = window.RLForms;
   const KEY = 'rl_live_7Hq2xN4cTp9WmA2kV8sLqE6yRb3JdZ0u';
   let step = 1;
+  // Titles' <br> is hidden on mobile (scan.css); a space before it keeps the words apart
+  $$('.auth__panel h1 br').forEach((br) => br.before(' '));
 
   const go = (n) => {
     step = n;
@@ -24,6 +26,8 @@
     });
     document.title = ['Start a free scan', 'Connect the old store', 'Scanning'][n - 1] + ' · Relaunch';
     if (n === 3) runScan();
+    // Mobile: the form side is stacked above the visual, so bring the new step's heading into view
+    if (window.RL.mobile.matches) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Step 1 · Account

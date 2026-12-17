@@ -60,3 +60,6 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); }
   });
 })();
+
+// Mobile: previous / next become a swipe row
+window.RL.slider(document.querySelector('.pager'));

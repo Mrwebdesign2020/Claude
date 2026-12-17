@@ -1,0 +1,159 @@
+/* Relaunch: shared mobile layer, from the Figma "Mobile · …" pages (390px frames).
+   Below 1024px the site switches to the mobile layout; page files add their own rules in
+   @media (max-width: 1023px). From 1024px to 1439px the desktop layout is scaled (see app.js). */
+
+/* Desktop scaling between 1024px and 1439px */
+.page { zoom: var(--rl-zoom, 1); }
+.seq__sticky { height: calc(100vh / var(--rl-zoom, 1)); }
+
+/* Shown or hidden per layout */
+.m-only { display: none; }
+
+/* Mobile pop-up menu (house standard), hidden on desktop */
+.rl-menu-popup { display: none; }
+
+@media (max-width: 1023px) {
+  .d-only { display: none !important; }
+  .m-only { display: revert; }
+  .page { max-width: none; zoom: 1; }
+  html, body { overflow-x: clip; }
+
+  /* Mobile type styles (Relaunch/Mobile/…) */
+  .t-display { font-size: 44px; line-height: 48px; letter-spacing: -1.54px; }
+  .t-h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.68px; }
+  .t-body { font-size: 16px; line-height: 26px; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
+
+  /* Announcement (43:176) */
+  .announcement { padding: 16px 20px 0; }
+  .announcement__bar { justify-content: space-between; text-align: left; padding: 9px 12px; }
+  .announcement__bar span { flex: 1 1 0; min-width: 0; }
+  .announcement__bar a { flex-shrink: 0; white-space: nowrap; }
+
+  /* Nav (Nav/Mobile 42:43) */
+  .nav { padding: 12px 16px 0; }
+  .nav__inner { padding: 9px 9px 9px 16px; }
+  .nav .logo { width: 88.57px; height: 22px; }
+  .nav .logo__symbol { width: 23.6px; height: 22px; }
+  .nav .logo__wordmark { left: 31.08px; top: 5.9px; width: 57.49px; height: 11.18px; }
+  .nav .nav__links, .nav .nav__actions .btn--secondary { display: none; }
+  .nav__actions { align-items: center; margin-left: auto; }
+  .nav__inner { gap: 8px; }
+  .rl-menu-popup { display: block; }
+
+  /* Hero defaults */
+  .hero { padding: 48px 20px; gap: 24px; }
+  .hero__actions { flex-wrap: wrap; align-self: stretch; }
+
+  /* Sections commonly use 20px side padding on mobile */
+  .eyebrow { white-space: normal; }
+
+  /* CTA (43:828) */
+  .cta { padding: 64px 20px 0; }
+  .cta__card { padding: 64px 20px; text-align: center; }
+  .cta__card h2, .cta__card .t-body { width: 100%; }
+  .cta__actions { flex-wrap: wrap; align-self: stretch; }
+
+  /* Footer (43:835) */
+  .footer { padding: 32px 20px; }
+  .footer__card { gap: 24px; padding: 32px 20px; }
+  .footer__top { flex-wrap: wrap; gap: 32px 16px; }
+  .footer__brand { flex: 1 0 100%; }
+  .footer__brand .t-body { width: auto; }
+  .footer__col { width: calc(50% - 8px); }
+  .footer__col a { font-size: 16px; line-height: 26px; }
+  .footer__bottom { flex-direction: column; align-items: stretch; gap: 20px; }
+  .beta-pill { align-self: stretch; }
+
+  /* Slider (RL.slider) and its dots */
+  .m-slider {
+    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px;
+  }
+  .m-slider::-webkit-scrollbar { display: none; }
+  .m-slider > * { flex: 0 0 auto; scroll-snap-align: start; }
+  .m-dots { display: flex; gap: 6px; align-items: center; margin-top: 24px; }
+  .m-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--rl-rule); transition: width .25s ease, background-color .25s ease; }
+  .m-dots i.is-active { width: 18px; background: var(--rl-ink); }
+  .m-dots--light i { background: #ffffff4d; }
+  .m-dots--light i.is-active { background: var(--rl-white); }
+}
+@media (min-width: 1024px) { .m-dots { display: none; } }
+
+/* Menu button: Mist square with the menu icon (Nav/Mobile "Menu" 42:59) */
+.rl-menu-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 10px; background: var(--rl-mist);
+  transition: background-color .15s ease;
+}
+.rl-menu-btn:hover { background: #d9ebe4; }
+.rl-menu-btn img { width: 20px; height: 20px; }
+
+/* The menu panel: full screen, Ink, opens with a circular reveal from the button */
+dialog.rl-menu {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: var(--rl-ink); color: var(--rl-white);
+  overflow-y: auto; overscroll-behavior: contain;
+  clip-path: circle(0 at var(--rl-x, 100%) var(--rl-y, 0));
+  transition: clip-path .62s cubic-bezier(.65, 0, .35, 1);
+}
+dialog.rl-menu::backdrop { background: transparent; }
+dialog.rl-menu.is-open { clip-path: circle(150vmax at var(--rl-x, 100%) var(--rl-y, 0)); }
+html.rl-menu-open { overflow: hidden; }
+.rl-menu__inner {
+  position: relative; min-height: 100%; display: flex; flex-direction: column;
+  padding: 0 20px max(32px, env(safe-area-inset-bottom)); isolation: isolate;
+}
+.rl-menu__inner::before {
+  content: ""; position: absolute; right: -30%; bottom: -10%; width: 90vw; height: 90vw; z-index: -1;
+  background: radial-gradient(closest-side, rgba(52, 199, 154, .28), rgba(52, 199, 154, 0)); pointer-events: none;
+}
+.rl-menu__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 21px 9px 21px 16px; margin: 0 -4px; border-bottom: 1px solid #ffffff29;
+}
+.rl-menu__logo { position: relative; display: block; width: 88.57px; height: 22px; }
+.rl-menu__logo img:first-child { position: absolute; left: 0; top: 0; width: 23.6px; height: 22px; }
+.rl-menu__logo img:last-child { position: absolute; left: 31.08px; top: 5.9px; width: 57.49px; height: 11.18px; }
+.rl-menu__close {
+  position: relative; width: 42px; height: 42px; border-radius: 10px; background: #ffffff14;
+}
+.rl-menu__close span {
+  position: absolute; left: 12px; right: 12px; top: 20px; height: 1.6px; border-radius: 1px; background: currentColor;
+}
+.rl-menu__close span:first-child { transform: rotate(45deg); }
+.rl-menu__close span:last-child { transform: rotate(-45deg); }
+.rl-menu__nav { flex: 1; display: flex; align-items: center; padding-block: clamp(24px, 5vh, 56px); }
+.rl-menu__list { list-style: none; width: 100%; }
+.rl-menu__item a { display: flex; align-items: baseline; gap: 16px; padding-block: clamp(6px, 1.2vh, 12px); }
+.rl-menu__nr { font-family: var(--font-mono); font-size: 13px; line-height: 18px; color: var(--rl-green-bright); font-variant-numeric: tabular-nums; }
+.rl-menu__label {
+  font-size: clamp(30px, 8.6vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -0.68px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size .3s ease, transform .3s ease;
+}
+.rl-menu__item a:hover .rl-menu__label { background-size: 100% 1px; transform: translateX(6px); }
+.rl-menu__item a.is-active .rl-menu__label { background-image: linear-gradient(var(--rl-green-bright), var(--rl-green-bright)); background-size: 100% 2px; }
+.rl-menu__foot { display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid #ffffff29; }
+.rl-menu__cta { justify-content: center; width: 100%; padding-block: 14px; }
+.rl-menu__signin { align-self: center; font-size: 15px; line-height: 20px; font-weight: 500; color: #ffffffb3; }
+.rl-menu__signin:hover { color: var(--rl-white); }
+
+/* Staggered entrance */
+.rl-menu__head, .rl-menu__item, .rl-menu__foot {
+  opacity: 0; transform: translateY(28px); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+dialog.rl-menu.is-open .rl-menu__head,
+dialog.rl-menu.is-open .rl-menu__item,
+dialog.rl-menu.is-open .rl-menu__foot { opacity: 1; transform: none; transition-delay: calc(.18s + var(--i, 0) * .055s); }
+dialog.rl-menu.is-closing .rl-menu__head,
+dialog.rl-menu.is-closing .rl-menu__item,
+dialog.rl-menu.is-closing .rl-menu__foot { opacity: 0; transform: translateY(-12px); transition-duration: .25s; transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.rl-menu, dialog.rl-menu.is-open { clip-path: none; transition: opacity .2s ease; opacity: 0; }
+  dialog.rl-menu.is-open { opacity: 1; }
+  .rl-menu__head, .rl-menu__item, .rl-menu__foot { transform: none !important; transition: none !important; opacity: 1 !important; }
+  .m-dots i { transition: none; }
+}

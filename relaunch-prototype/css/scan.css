@@ -28,3 +28,13 @@
 .scan-actions { display: flex; gap: 10px; }
 .scan-actions[hidden] { display: none; }
 .wprice.is-ready { animation: rise .35s ease; }
+
+/* Mobile (Figma 50:38 Account, 50:125 Connect; step 3 has no mobile frame and follows the same layout) */
+@media (max-width: 1023px) {
+  .connect-row:first-child { flex-wrap: wrap; }
+  .connect-row .btn { flex-shrink: 0; }
+  .key-box .t-data { white-space: normal; overflow-wrap: anywhere; }
+  .key-box__copy { padding: 11px; margin: -11px; }
+  .scan-actions { flex-wrap: wrap; }
+  .auth__panel h1 br { display: none; }
+}

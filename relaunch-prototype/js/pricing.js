@@ -1,6 +1,11 @@
 // Pricing page interactions (prototype only, no backend).
 (() => {
-  const { $, $$ } = window.RL;
+  const { $, $$, slider, mobile } = window.RL;
+
+  // Mobile (<1024px): the tier cards, included items and prepaid packs become swipe rows.
+  slider($('#tiers'));
+  slider($('.pr-included'));
+  slider($('.pr-prepaid'));
 
   // Record estimator: highlights the tier a store of that size falls into (not in the Figma frame).
   const range = $('#records'), out = $('#recordsOut');
@@ -16,6 +21,13 @@
       : `${n.toLocaleString('en')} records → ${name} · ${price}`;
   };
   range.addEventListener('input', updateTier);
+  // On mobile the tiers are a slider: bring the highlighted tier into view when the thumb is released.
+  range.addEventListener('change', () => {
+    const hit = $('#tiers .pr-tier.is-recommended');
+    if (!mobile.matches || !hit) return;
+    const row = $('#tiers');
+    row.scrollTo({ left: hit.offsetLeft - row.firstElementChild.offsetLeft, behavior: 'smooth' });
+  });
   updateTier();
 
   // FAQ: app.js runs the accordion; this page uses its own plus/minus icons from the Figma frame,

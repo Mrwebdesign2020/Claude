@@ -36,7 +36,7 @@
   .nav .logo { width: 88.57px; height: 22px; }
   .nav .logo__symbol { width: 23.6px; height: 22px; }
   .nav .logo__wordmark { left: 31.08px; top: 5.9px; width: 57.49px; height: 11.18px; }
-  .nav__links, .nav__actions .btn--secondary { display: none; }
+  .nav .nav__links, .nav .nav__actions .btn--secondary { display: none; }
   .nav__actions { align-items: center; margin-left: auto; }
   .nav__inner { gap: 8px; }
   .rl-menu-popup { display: block; }

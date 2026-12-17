@@ -79,3 +79,69 @@
 
 /* FAQ (31:197): reuses the shared .faq / .accordion / .acc-item styles */
 .ag-faq { scroll-margin-top: 110px; }
+
+/* ---------- Mobile (Figma 47:38 "Relaunch — For agencies (mobile)") ---------- */
+@media (max-width: 1023px) {
+  /* Hero (47:55): copy, then the two buttons stacked */
+  .ag-hero { padding: 48px 20px 0; }
+  .ag-hero h1 { width: 100%; }
+  .ag-hero__row { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .ag-hero__row .t-body { flex: none; width: 100%; max-width: 640px; }
+  .ag-hero__actions { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+  /* Quote stage (47:63) */
+  .ag-stage-wrap { padding: 48px 20px 0; }
+  .ag-stage { padding: 48px 0; background-image: linear-gradient(118.91deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%); }
+  .ag-quote { width: 100%; max-width: 640px; padding: 24px 20px 16px; }
+  .ag-quote__head { gap: 0; }
+  .ag-quote__fixed { min-height: 44px; }
+
+  /* Statement (47:83) */
+  .ag-statement { padding: 64px 20px 20px; }
+  .ag-statement p { width: 100%; max-width: 640px; font-size: 24px; line-height: 32px; letter-spacing: -0.36px; }
+
+  /* Story (47:85) */
+  .ag-story { flex-direction: column; gap: 32px; padding: 64px 20px 0; }
+  .ag-story__side { width: auto; }
+  .ag-story__text { flex: none; width: 100%; max-width: 640px; }
+
+  /* Facts (47:93) */
+  .ag-facts { padding: 48px 20px 0; }
+  .ag-fact { gap: 24px; }
+  .ag-fact > .t-body { flex: 8 1 0; }
+  .ag-fact__num { flex: 7 1 0; width: auto; min-width: 0; }
+  .ag-fact__num .t-display { white-space: normal; }
+
+  /* Who does what (47:110): role cards become a slider (RL.slider in agencies.js) */
+  .ag-roles { gap: 24px; padding: 64px 20px 0; }
+  .ag-roles .split-head { flex-direction: column; align-items: stretch; gap: 16px; }
+  .ag-roles .split-head h2 { width: 100%; }
+  .ag-roles .split-head .t-body { width: 100%; }
+  .ag-roles__cards { gap: 12px; align-items: stretch; }
+  .ag-roles__cards > .ag-role { flex: 0 0 auto; width: 294px; padding: 32px 20px; }
+  .ag-roles .m-dots { margin-top: 0; }
+  .ag-role h3 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .ag-tick { white-space: normal; }
+  .ag-tick img { width: 14px; height: 14px; }
+
+  /* Deliverable (47:153): dark band, cards become a light-dot slider */
+  .ag-deliverable { padding: 64px 20px 0; }
+  .ag-deliverable .dark-band { gap: 24px; padding: 48px 20px; overflow: hidden; }
+  .ag-deliverable .split-head { flex-direction: column; align-items: stretch; gap: 24px; }
+  .ag-deliverable .dark-band h2 { width: 100%; }
+  .ag-deliverable .split-head .t-body { width: 100%; }
+  .ag-deliver-cards { gap: 12px; }
+  .ag-deliver-cards > .ag-deliver-card { flex: 0 0 auto; width: 260px; padding: 28px 20px; }
+  .ag-deliver-card h3 { white-space: normal; }
+  .ag-deliverable .m-dots { margin-top: 0; }
+
+  /* FAQ (47:183) */
+  .ag-faq.faq { padding: 64px 20px 0; }
+  .ag-faq .faq__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .ag-faq .faq__intro { flex-shrink: 1; }
+  .ag-faq .faq__intro h2 { width: 100%; }
+  .ag-faq .accordion { flex: none; width: 100%; }
+  .ag-faq .acc-q { min-height: 40px; }
+  .ag-faq .acc-q img { width: 12px; height: 12px; }
+  .ag-faq .acc-a > p { width: 100%; }
+}

@@ -86,3 +86,40 @@
   border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
 }
 .pl-step h3 { white-space: nowrap; }
+
+/* Mobile (Figma 47:319 "Relaunch — Pilot programme (mobile)") */
+@media (max-width: 1023px) {
+  /* Split (47:336): left panel, then the form card, stacked */
+  .pl-split { flex-direction: column; gap: 16px; padding: 32px 20px 0; }
+  .pl-left { flex: none; gap: 32px; padding: 48px 20px; background-image: linear-gradient(108.13deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%); }
+  .pl-intro { width: 100%; max-width: 600px; }
+  .pl-terms { padding: 24px 20px 12px; }
+  .pl-terms .t-h3 { white-space: normal; }
+  .pl-terms__row { gap: 12px; }
+  .pl-terms__row > :last-child { white-space: normal; text-align: right; }
+  .pl-return { white-space: normal; }
+
+  /* Form (47:356): every field full width */
+  .pl-form-card { flex: none; padding: 32px 20px; scroll-margin-top: 90px; }
+  .pl-form .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .pl-form > .t-body { white-space: normal; }
+  .pl-row { flex-direction: column; align-items: stretch; gap: 20px; }
+  .pl-field { flex: none; }
+  .pl-field input, .pl-field select, .pl-field textarea { font-size: 16px; line-height: 26px; }
+  .pl-field textarea { height: 96px; }
+  .pl-check { white-space: normal; align-items: flex-start; min-height: 40px; }
+  .pl-check .pl-box { margin-top: 4px; }
+  .pl-check .t-body { flex: 1 0 0; min-width: 0; }
+  .pl-success .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+  .pl-success__summary span:first-child { width: 110px; }
+  .pl-success__summary span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .pl-success__actions { flex-direction: column; align-self: stretch; }
+  .pl-success__actions .btn { justify-content: center; }
+
+  /* Next steps (47:398): cards become a slider */
+  .pl-next { gap: 24px; padding: 64px 20px 0; scroll-margin-top: 90px; }
+  .pl-next h2 { width: 100%; }
+  .pl-next__cards { gap: 12px; align-items: stretch; }
+  .pl-step { flex: 0 0 auto; width: 294px; max-width: calc(100vw - 76px); padding: 28px 20px 32px; }
+  .pl-step h3 { white-space: normal; }
+}

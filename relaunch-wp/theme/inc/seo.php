@@ -1,0 +1,26 @@
+<?php
+// Page titles and meta descriptions (search results and link previews), keyed by page slug.
+return array(
+	'home'           => array( 'Relaunch: verified WooCommerce relaunches', 'Relaunch moves your client’s products, customers and orders into the rebuilt WooCommerce store, then hands you a signed report that proves nothing was lost.' ),
+	'how-it-works'   => array( 'How it works · Relaunch', 'Five steps from the free scan to the signed report. The old store keeps selling the whole time, and nothing is charged before the trial run.' ),
+	'verified'       => array( 'Relaunch Verified report: proof nothing was lost', 'Every relaunch ends with a signed report: plain language for your client on the first page, every number behind it on the next.' ),
+	'works-with'     => array( 'Works with: WooCommerce, HPOS, ACF and SEO plugins · Relaunch', 'Relaunch reads standard WooCommerce data and the plugins agencies use most. If something is out of scope, the free scan tells you before you pay.' ),
+	'pricing'        => array( 'Pricing · Relaunch', 'The free scan tells you the price. One payment per relaunch, everything until go-live included. Verified, or you don’t pay.' ),
+	'guarantee'      => array( 'Guarantee terms · Relaunch', 'The full terms of “Verified, or you don’t pay”: what is covered, the conditions and how to claim.' ),
+	'agencies'       => array( 'For agencies · Relaunch', 'A fixed price from the free scan, a trial run before your client pays anything, and a signed report to hand over at the go-live meeting.' ),
+	'pilot'          => array( 'Pilot programme for agencies · Relaunch', 'We are looking for 25 agencies to run their next WooCommerce relaunch with Relaunch, together with us. The pilot starts in January.' ),
+	'docs'           => array( 'Docs · Relaunch', 'Everything you need from the first scan to the signed report: before, during and after a WooCommerce relaunch.' ),
+	'mapping-fields' => array( 'Mapping fields · Relaunch docs', 'How mapping works in Relaunch: point every old field at its new home, split and merge fields, and check it all in a trial run.' ),
+	'runbook'        => array( 'The go-live runbook · Relaunch', 'Everything to do in the week before, on the night and the morning after a WooCommerce relaunch. Use it with Relaunch, or without.' ),
+	'changelog'      => array( 'Changelog · Relaunch', 'Every Relaunch plugin version and what it changed.' ),
+	'about'          => array( 'About · Relaunch', 'Relaunch is built by a WooCommerce agency in the Netherlands, for agencies who carry go-live day.' ),
+	'contact'        => array( 'Contact · Relaunch', 'Send us the store you are rebuilding. We reply within a few working days.' ),
+	'security'       => array( 'Security and data · Relaunch', 'A relaunch moves customer and order data. Here is what Relaunch reads, what it does with it, and what it never touches.' ),
+	'terms'          => array( 'Terms of service · Relaunch', 'The terms of service for Relaunch.' ),
+	'privacy'        => array( 'Privacy policy · Relaunch', 'How Relaunch handles personal data.' ),
+	'dpa'            => array( 'Data processing agreement · Relaunch', 'The data processing agreement for store data Relaunch processes on behalf of your clients.' ),
+	'scan'           => array( 'Start a free scan · Relaunch', 'No card needed. See the size and the price of your client’s store before you pay anything.' ),
+	'signin'         => array( 'Sign in · Relaunch', 'Sign in to Relaunch. Your relaunches are where you left them.' ),
+	'check'          => array( 'Check a Relaunch report · Relaunch', 'Check that a Relaunch Verified report is genuine and unchanged: enter the report ID from the first page of the PDF.' ),
+	'404'            => array( 'Page not found · Relaunch', '' ),
+);

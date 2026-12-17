@@ -15,3 +15,18 @@
 .l-doc.is-entering { animation: rise .35s ease; }
 .l-block { display: flex; flex-direction: column; gap: 12px; }
 .l-block .t-body { opacity: .7; }
+
+/* Mobile (Figma 49:596 "Relaunch — Legal (Terms · Privacy · DPA) (mobile)") */
+@media (max-width: 1023px) {
+  /* Hero (49:613) */
+  .l-hero { padding: 48px 20px 0; }
+  .l-hero h1 { width: 100%; }
+  .l-tabs { width: 100%; max-width: 352px; }
+  .l-tab { display: flex; align-items: center; min-height: 36px; }
+  .l-tab:last-child { flex: 1 0 auto; }
+
+  /* Body (49:624). Bottom margin stands in for the designer note (49:649, 136 px), as on desktop. */
+  .l-body { min-height: 0; padding: 48px 20px 0; margin-bottom: 136px; }
+  .l-doc { width: 100%; max-width: 720px; gap: 24px; scroll-margin-top: 96px; }
+  .l-block .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+}

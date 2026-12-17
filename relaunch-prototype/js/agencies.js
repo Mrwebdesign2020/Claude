@@ -1,6 +1,11 @@
 // For agencies page: the fixed line on the sample quote cycles through the store sizes.
 (() => {
-  const { $, toast } = window.RL;
+  const { $, toast, slider } = window.RL;
+
+  // Mobile (<1024px): role cards and deliverable cards become swipe rows.
+  slider($('.ag-roles__cards'));
+  slider($('.ag-deliver-cards'), { light: true });
+
   const btn = $('#quoteFixed');
   const price = $('#quotePrice');
   if (!btn || !price) return;

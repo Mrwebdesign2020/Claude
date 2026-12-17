@@ -79,3 +79,28 @@
 .rb-callout > div { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .rb-callout h3 { white-space: nowrap; }
 .rb-callout .t-body { color: var(--rl-ink); }
+
+/* Mobile (Figma 48:354 "Relaunch — Go-live runbook (mobile)") */
+@media (max-width: 1023px) {
+  /* Hero (48:371): copy, then the download card */
+  .rb-hero { flex-direction: column; align-items: stretch; gap: 32px; padding: 48px 20px 0; }
+  .rb-hero__copy h1, .rb-hero__copy .t-body { width: 100%; max-width: 640px; }
+  .rb-download { width: 100%; max-width: 560px; padding: 28px 20px; }
+  .rb-download__title { white-space: normal; }
+  .rb-input { font-size: 16px; line-height: 26px; }
+
+  /* Hero visual (48:388) */
+  .rb-visual { padding: 48px 20px 0; }
+  .rb-visual__stage { padding: 48px 0; }
+  .rb-widget { width: 100%; max-width: 440px; }
+
+  /* Body (48:420) */
+  .rb-body { padding: 48px 20px 0; }
+  .rb-column { width: 100%; max-width: 760px; gap: 24px; }
+  .rb-group { scroll-margin-top: 90px; }
+  .rb-group__head h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; white-space: normal; }
+  .rb-count { white-space: nowrap; }
+  .rb-list { padding: 4px 20px; }
+  .rb-callout { padding: 24px 20px; }
+  .rb-callout h3 { white-space: normal; }
+}

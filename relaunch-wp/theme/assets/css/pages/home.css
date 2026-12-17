@@ -1,0 +1,129 @@
+/* Homepage: mobile rules (the desktop homepage styles live in styles.css). */
+
+/* Figma "Relaunch — Homepage (mobile)" 43:175 (390px). Announcement, nav, CTA and footer: mobile.css. */
+@media (max-width: 1023px) {
+  /* Relaunch/Mobile/H2 */
+  .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+
+  /* Sliders (RL.slider in home.js): the dots sit in the section's flex gap */
+  .cards3.m-slider, .cards4.m-slider, .tiers.m-slider, .dark-cards.m-slider { width: auto; align-self: stretch; gap: 12px; align-items: stretch; }
+  .proof .m-dots, .promise .m-dots, .pricing .m-dots, .golive .m-dots { margin-top: 0; }
+
+  /* Hero (43:192): left-aligned note under the buttons */
+  .hero > p.t-label { align-self: stretch; text-align: left; }
+
+  /* Product stage (43:200) */
+  .stage-wrap { flex-direction: column; gap: 20px; padding: 0 20px; }
+  .stage {
+    width: 100%; height: auto; gap: 32px; padding: 28px 0 32px;
+    background-image: linear-gradient(123.32deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+  }
+  .stage__tabs { align-self: stretch; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .stage__tabs::-webkit-scrollbar { display: none; }
+  .stage__tab { flex-shrink: 0; white-space: nowrap; }
+  .stage__panel.is-active { align-self: stretch; }
+  .stage-card__dark { width: auto; }
+  .stage-card__big { flex-wrap: wrap; white-space: normal; }
+  .stage-card__big .t-h2 { flex: 1 0 auto; white-space: nowrap; }
+  .stage-card__bars { flex-direction: column; gap: 20px; }
+  .stage-card__foot { white-space: normal; }
+  .stage-card__foot .t-h3 { white-space: nowrap; }
+  .check-log { flex: none; padding: 24px 20px; overflow-x: auto; }
+  .check-log pre { font-size: 11px; line-height: 20px; }
+
+  /* Works with (43:239): one swipeable row */
+  .works { padding: 32px 20px 24px; text-align: center; }
+  .works__list {
+    align-self: stretch; gap: 28px; overflow-x: auto; scrollbar-width: none;
+    margin-inline: -20px; padding-inline: 20px;
+  }
+  .works__list::-webkit-scrollbar { display: none; }
+  .works__list > * { flex-shrink: 0; }
+
+  /* Map / Sync / Verify (43:248, 43:316, 43:344): the pinned sequence becomes three stacked sections.
+     The wrappers dissolve (display: contents) so copy and visual of each step interleave via order. */
+  .seq { height: auto; }
+  .seq__sticky { position: static; height: auto; display: block; padding: 0; }
+  .seq__row { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0 20px; }
+  .seq__left, .seq__copies, .seq__visuals { display: contents; }
+  .seq__rail { display: none; }
+  .seq__copy { padding-top: 64px; pointer-events: auto; }
+  .seq__copy[data-step="0"] { order: 0; } .seq__visual[data-step="0"] { order: 1; }
+  .seq__copy[data-step="1"] { order: 2; } .seq__visual[data-step="1"] { order: 3; }
+  .seq__copy[data-step="2"] { order: 4; } .seq__visual[data-step="2"] { order: 5; }
+  .seq__copy.is-past > * { transform: translateY(28px); }
+  .feature__copy h2, .feature__copy .t-body { width: auto; }
+  .seq__visual {
+    position: relative; inset: auto; flex: none; height: auto; margin-top: 32px; opacity: 1;
+    flex-direction: column; align-items: stretch; border-radius: 20px;
+  }
+  .seq__visual > .card { translate: none; min-width: 0; }
+  .seq__visual.is-past > .card { transform: translateY(56px) scale(.94); }
+  .seq .panel { overflow: hidden; }
+  .seq .row > * { width: auto; }
+  .seq .map-row > *, .seq .row.t-label > * { white-space: nowrap; }
+  .seq .row .w-190 { flex: 1 1 0; min-width: 0; }
+  .seq .sync-head { flex-wrap: wrap; }
+  .seq .sync-row { white-space: normal; }
+  .seq + .report-section { padding-top: 64px; }
+
+  /* Report showcase (43:390) */
+  .report-section { padding: 64px 20px 0; }
+  .report-card { flex-direction: column; gap: 24px; padding: 48px 20px 0; }
+  .report-card__text { flex: none; width: 100%; padding-bottom: 48px; }
+  .report-card__text h2, .report-card__text .t-body { width: auto; }
+  .points li { white-space: normal; }
+  .points img { flex-shrink: 0; }
+  /* The desktop pages (540 × 520) scaled to the frame's 310px width */
+  .report-pages { zoom: .5741; }
+
+  /* Proof (43:549) */
+  .proof { gap: 24px; padding: 64px 20px 0; }
+  .section-head h2, .section-head .t-body,
+  .pricing .section-head h2, .pricing .section-head .t-body { width: auto; max-width: 600px; }
+  .cards3 > .proof-card { flex: 0 0 auto; width: 294px; }
+  .widget { height: auto; }
+  .widget__row { flex-wrap: wrap; }
+  .widget__row > :first-child { flex: 1 1 0; min-width: min-content; }
+
+  /* Our promise (43:594) */
+  .promise { gap: 24px; padding: 64px 20px 0; }
+  .split-head { flex-direction: column; align-items: stretch; gap: 24px; }
+  .split-head h2 { width: auto !important; } /* overrides the inline desktop width */
+  .split-head .t-body { width: auto; max-width: 600px; }
+  .cards4 > .promise-card { flex: 0 0 auto; width: 294px; padding: 28px 20px 32px; }
+
+  /* Go-live (43:618) */
+  .golive { padding: 64px 20px 0; }
+  .dark-band { gap: 24px; padding: 48px 20px; overflow: hidden; }
+  .dark-band h2 { width: auto; }
+  .dark-cards > .dark-card { flex: 0 0 auto; width: 260px; padding: 24px 20px 28px; }
+  .dark-widget { white-space: normal; overflow: hidden; }
+  .check-item img { flex-shrink: 0; }
+  .sync-bars span { flex-shrink: 0; }
+
+  /* Pricing (43:679) */
+  .pricing { gap: 24px; padding: 64px 20px 0; }
+  .tiers > .tier { flex: 0 0 auto; width: 294px; padding: 32px 20px; }
+  .estimator { flex-direction: column; align-items: stretch; gap: 8px; padding: 0; }
+  .estimator input[type=range] { min-height: 40px; }
+  .estimator output { min-width: 0; text-align: left; }
+  .free-note { flex-direction: column; align-items: stretch; gap: 12px; padding: 24px 20px; }
+  .free-note .t-h3 { white-space: normal !important; }
+
+  /* FAQ (43:788) */
+  .faq { padding: 64px 20px 0; }
+  .faq__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .faq__intro h2, .faq__intro .t-body { width: auto; }
+  .accordion { flex: none; }
+  .acc-a > p { width: auto; }
+
+  /* Tablets: keep text columns readable */
+  .feature__copy h2, .feature__copy .t-body, .report-card__text h2, .report-card__text .t-body,
+  .faq__intro h2, .faq__intro .t-body, .dark-band .split-head .t-body, .promise .split-head h2 { max-width: 600px; }
+}
+
+/* Narrow phones: the report pages shrink with the card */
+@media (max-width: 389px) { .report-pages { zoom: .5185; } }
+/* Tablets: room for the report pages at full size */
+@media (min-width: 640px) and (max-width: 1023px) { .report-pages { zoom: 1; } }

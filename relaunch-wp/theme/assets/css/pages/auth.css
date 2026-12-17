@@ -90,3 +90,25 @@
 .steps { margin-bottom: 20px; }
 .ink { color: var(--rl-ink); }
 .nowrap { white-space: nowrap; }
+
+/* Mobile (Figma 50:38, 50:125 scan; 50:185 sign in): form side on top, visual side below as a full-width rounded card */
+@media (max-width: 1023px) {
+  .auth { flex-direction: column; gap: 0; padding: 0; }
+  .auth__form-side { flex: 1 0 auto; gap: 32px; padding: 20px 20px 40px; }
+  .auth__main { flex: none; justify-content: flex-start; padding: 0; }
+  .auth__panel { width: 100%; max-width: 480px; }
+  .auth__alt { white-space: normal; }
+  .auth .field-row { gap: 20px; }
+
+  .auth__visual {
+    flex: none; gap: 32px; padding: 40px 20px;
+    background-image: linear-gradient(115.954deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%);
+  }
+  .auth__scene { width: 100%; max-width: 480px; }
+  .widget-card { width: 100%; }
+  .ticks { align-self: stretch; }
+  .ticks li { white-space: normal; }
+  .ticks img { flex-shrink: 0; }
+  .steps { flex-wrap: wrap; }
+  .notice .nowrap { white-space: normal; }
+}

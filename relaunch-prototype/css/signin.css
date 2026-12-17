@@ -3,3 +3,8 @@
 .forgot:hover { text-decoration: underline; }
 .cover { cursor: pointer; }
 #signinOk { animation: rise .35s ease; }
+
+/* Mobile (Figma 50:185 "Sign in (mobile)"): the visual side with the report cover is not shown */
+@media (max-width: 1023px) {
+  .auth .auth__visual { display: none; }
+}
