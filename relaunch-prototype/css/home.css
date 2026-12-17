@@ -20,7 +20,8 @@
   }
   .stage__tabs { align-self: stretch; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .stage__tabs::-webkit-scrollbar { display: none; }
-  .stage__tab { flex-shrink: 0; white-space: nowrap; }
+  .stage__tab { flex: 1 0 auto; padding: 6px 6px; text-align: center; white-space: nowrap; }
+  .stage__tabs { gap: 0; }
   .stage__panel.is-active { align-self: stretch; }
   .stage-card__dark { width: auto; }
   .stage-card__big { flex-wrap: wrap; white-space: normal; }
