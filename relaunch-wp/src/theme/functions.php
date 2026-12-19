@@ -8,6 +8,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'RL_VER', '1.2.0' );
 
+// The copy is typeset already: keep -- in commands and code as written.
+add_filter( 'run_wptexturize', '__return_false' );
+
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( array( 'assets/css/site.css', 'assets/css/wp.css' ) );
