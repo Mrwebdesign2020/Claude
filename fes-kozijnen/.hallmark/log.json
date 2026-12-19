@@ -1,0 +1,28 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Feature Stack",
+  "theme": "brand",
+  "hero": "Ledge",
+  "nav": "three-part bar",
+  "footer": "index columns",
+  "imagery": "photographs, the user own 9, natural",
+  "sections": [
+   "hero",
+   "stack",
+   "rows",
+   "showcase+index",
+   "statement band",
+   "grid",
+   "bento",
+   "form",
+   "footer"
+  ],
+  "signature": "fitters holding a Kömmerling frame as the upper field",
+  "waived": [],
+  "prompt": "window-frame installer in Hoeksche Waard, hire a fitter, ask for a quote",
+  "date": "2026-12-19"
+ }
+]
