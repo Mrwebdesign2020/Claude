@@ -2,3 +2,4 @@
 data/
 *.key.json
 service-account*.json
+__pycache__/
