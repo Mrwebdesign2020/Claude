@@ -1,0 +1,233 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#before">Before the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">Getting started</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">Relaunch is one WordPress plugin that you install on both stores: the old store your client sells from today, and the new store you are rebuilding. This page takes you from the download to the first scan, which is free.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"before-you-start","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="before-you-start">Before you start</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">You need admin access to both WordPress sites. Both must run WooCommerce. Orders can live in high-performance order storage (HPOS) or in the legacy tables, on either side. <a class="article__link" href="/works-with/">Works with</a> lists what Relaunch moves and what is out of scope in version 1.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">There is no Relaunch website account to create. Everything happens inside WP Admin, under Tools → Relaunch, or from the command line with <code class="article__code">wp relaunch</code>. When you buy a trial run or a subscription later, the checkout opens from the plugin and the licence key is emailed to you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>The <strong>old store</strong> is the live shop. Relaunch only reads from it and never changes it, so it keeps taking orders the whole time.</li>
+<li>The <strong>new store</strong> is the rebuilt shop. Until go-live it usually runs on a staging address, such as staging.demolen.nl. Trial runs and sync write here.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"install","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="install">Install the plugin on both stores</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Download the plugin from the <a class="article__link" href="/download/">download page</a>. The current version is v0.95 (beta). You get one zip file, and the same file goes on both stores.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>In WP Admin on the new store, go to Plugins → Add New → Upload Plugin.</li>
+<li>Choose the zip file, click Install Now, then Activate.</li>
+<li>Repeat the same steps on the old store.</li>
+<li>Open Tools → Relaunch on each site to check that the plugin screen loads.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If you prefer the command line, copy the zip to each server and install it with WP-CLI:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp plugin install relaunch.zip --activate" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp plugin install relaunch.zip --activate</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Installing Relaunch (v0.95)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Success: Installed 1 of 1 plugins.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Installing the plugin sends nothing to customers. No order or account emails go out from either store during the relaunch.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"connect","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="connect">Connect the two stores</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A connection key links the old store to the new one. You create it on the new store and paste it into the old store.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>On the new store, open Tools → Relaunch and click Copy connection key. The key starts with <code class="article__code">rl_live_</code>.</li>
+<li>On the old store, open Tools → Relaunch, paste the key and click Connect.</li>
+<li>Both screens now show “Two stores, one connection” with the address of the other store.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">On a server without WP Admin access, print the key on the new store and connect from the old one:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch key" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre"># on the new store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch key</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">rl_live_7Hq2····························</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre"># on the old store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch connect rl_live_7Hq2…</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Connected to staging.demolen.nl</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Treat the key like a password: anyone with it can read the old store's data through the plugin. If it leaks, create a new key on the new store and connect again. The old key stops working straight away. When the connection fails, see <a class="article__link" href="/docs/troubleshooting/#connection-key">Troubleshooting</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"first-scan","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="first-scan">Run the first scan</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">With both stores connected, open Tools → Relaunch on the new store and click Run scan. The scan reads the old store and counts every product, variation, customer and order per type and status. It also flags data that is out of scope for version 1, such as subscriptions, bookings and memberships. It changes nothing in either store.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch scan" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch scan</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Reading shop.demolen.nl (read-only)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">products   1,248   variations  6,310</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">customers  4,902   orders      8,912</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">out-of-scope data: none</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The scan and the mapping are free. <a class="article__link" href="/docs/scan-and-pricing/">The scan and pricing</a> explains what the scan reports and when you start paying. Next, point every old field at its new place in <a class="article__link" href="/docs/mapping-fields/">Mapping fields</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/"><span class="t-label slate">Back to</span>
+<span class="t-h3">All docs</span></a>
+<a class="pager__card pager__card--next" href="/docs/scan-and-pricing/"><span class="t-label slate">Next</span>
+<span class="t-h3">The scan and pricing</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#before-you-start">Before you start</a>
+<a class="toc__link t-body" href="#install">Install the plugin on both stores</a>
+<a class="toc__link t-body" href="#connect">Connect the two stores</a>
+<a class="toc__link t-body" href="#first-scan">Run the first scan</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

@@ -1,0 +1,235 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#during">During the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">Sync until go-live</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">Between the last trial run and go-live, the old store keeps selling. Sync brings its new orders, customers and stock across to the new store every 15 minutes, so nobody has to freeze the shop.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"how-sync-works","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="how-sync-works">How sync works</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Sync starts from your last clean trial run. Every 15 minutes Relaunch reads what changed in the old store since the previous sync and places it in the new store with the same mapping:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>New orders, and changes to existing orders such as a status change or a refund.</li>
+<li>New customers and changes to their accounts.</li>
+<li>Stock levels per product and variation.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The old store is only read, as in every other step. Your client keeps taking orders, and the new store stays no more than one sync behind. Sync is part of the subscription.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Change the mapping before you start sync, not during it. If you need a mapping change, stop sync, undo the trial run, run it again with the new mapping and start sync once more.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"start-sync","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="start-sync">Start sync</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>Run a trial run with 0 problems in the report, and leave it in place.</li>
+<li>On the new store, open Tools → Relaunch → Sync and click Start sync.</li>
+<li>The first sync catches up on everything that changed since the trial run. After that it runs every 15 minutes.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch sync start" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync start</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Sync started from trial run R-0888</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Next sync in 15 min</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync status</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">last synced 06:04 · 0 conflicts</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Sync runs on WordPress's scheduled tasks. On a staging site with little traffic those can run late; <a class="article__link" href="/docs/troubleshooting/#sync-lag">Troubleshooting</a> shows how to run them from the server's cron instead.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"sync-log","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="sync-log">Read the sync log</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The sync log on the plugin screen shows one line per sync: the time, what came across, and any conflicts. For example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch sync log --limit=3" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync log --limit=3</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">06:04  + 38 orders · + 11 customers</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">05:49  + 4 orders · stock 212 SKUs</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">05:34  + 2 orders · 1 refund</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A conflict is a record that changed in the old store after somebody also edited it in the new store. Relaunch does not overwrite your edit without asking. It lists the record with both versions, and you choose which one to keep. To avoid conflicts, keep products, customers and orders on the new store unchanged once sync is running, and make catalogue changes in the old store until go-live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">You can also run a sync straight away, for example just before you show the client the staging site:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch sync now" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync now</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">+ 3 orders · stock 18 SKUs · 0 conflicts</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"final-sync","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="final-sync">The final sync</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">On go-live night, the last sync runs before anything else. Relaunch confirms there are no conflicts, then you place a test order, switch DNS and run the final check. The <a class="article__link" href="/runbook/">go-live runbook</a> has every step, from the week before to the morning after.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>Stop theme and plugin changes on the new store.</li>
+<li>Run the final sync and confirm 0 conflicts.</li>
+<li>Stop sync. The new store is now the store of record.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch sync now --final" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync now --final</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Final sync · + 38 orders · 0 conflicts</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Sync stopped. Ready for the final check.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If something goes wrong before the DNS switch, stop. The old store is still live and unchanged, because Relaunch only reads from it. Fix the problem on the new store, start sync again and plan a new go-live moment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/trial-runs/"><span class="t-label slate">Previous</span>
+<span class="t-h3">Trial runs and undo</span></a>
+<a class="pager__card pager__card--next" href="/runbook/"><span class="t-label slate">Next</span>
+<span class="t-h3">Go-live</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#how-sync-works">How sync works</a>
+<a class="toc__link t-body" href="#start-sync">Start sync</a>
+<a class="toc__link t-body" href="#sync-log">Read the sync log</a>
+<a class="toc__link t-body" href="#final-sync">The final sync</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

@@ -1,0 +1,203 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#after">After the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">The check report</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">The check compares the old store with the new one after the final sync. When everything matches, Relaunch signs the result as the Relaunch Verified report, a PDF with a report ID that your client can check.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"the-checks","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="the-checks">The five checks</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Every check compares the old store against the new store and gives one result: Match, or a list of what differs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>Counts:</strong> products, variations, customers and orders per type and status, such as 1,248 / 1,248 products.</li>
+<li><strong>Order totals:</strong> revenue per year, old against new, to the cent.</li>
+<li><strong>Links:</strong> orders to customers, variations to products, reviews to orders. Every link must resolve.</li>
+<li><strong>Redirects:</strong> every changed URL has a working 301 to its new address.</li>
+<li><strong>Field-level check:</strong> a sample of records compared field by field, plus a spot check of 10 random orders.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">You can run the same check against staging at any time before go-live. Use it after a clean trial run, so the final check holds no surprises:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch check --sample=all" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch check --sample=all</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Comparing old store → new store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">counts        14 / 14        MATCH</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">order totals   7 / 7         MATCH</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">links     39,712 / 39,712    MATCH</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"mismatch","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="mismatch">When a check does not match</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A mismatch is not a failure page. The report names the record, the field and the next step. It never hides behind a total. What it usually means:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>Counts differ:</strong> records are missing or extra in one status. Often an order changed after the last sync. Run a sync and check again.</li>
+<li><strong>Order totals differ:</strong> one or more orders carry a different total, tax line or refund. The report lists them by order number.</li>
+<li><strong>A link does not resolve:</strong> a record points to something that did not come across, such as a deleted customer. Fix the record or the mapping.</li>
+<li><strong>A redirect is missing:</strong> a changed URL has no 301 yet. Load the redirect export again and check the URL.</li>
+<li><strong>A field differs:</strong> a value changed on the way. Look at the transform for that field in the mapping.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Fix the cause on the new store, run a sync if orders came in meanwhile, and run the check again. <a class="article__link" href="/docs/troubleshooting/#final-check">Troubleshooting</a> covers the common cases. If you cannot get a check to match, email support@relaunchwp.com with the run ID.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If the final check cannot verify the relaunch for data within the scanned scope, the guarantee applies: you get back the trial-run fee and the subscription payments for that relaunch. Claim within 30 days by email with the report ID.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"verified-report","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="verified-report">The Relaunch Verified report</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">After the final sync on go-live night, run the final check from Tools → Relaunch → Check, or from the command line. When all five checks match, Relaunch issues the signed Relaunch Verified report. The report is part of the subscription.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch check --final" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch check --final</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">5 of 5 checks passed · Everything matches</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Report RLV-2026-0417 signed</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Page one says in two sentences what moved and whether it all matches, with the totals for products, customers, orders and order value. The pages after it hold every number: counts per type and status, totals per year, the details of each check, and the run: both stores, the final sync, the mapping version and the plugin version. Download the PDF from the plugin screen, or with <code class="article__code">wp relaunch report download RLV-2026-0417</code>. See a <a class="article__link" href="/verified/#sample">sample report</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"public-check","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="public-check">The public report check</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Each report carries an ID on its first page, such as RLV-2026-0417. Your client can check it at relaunchwp.com/check/ without asking you. The <a class="article__link" href="/check/">report check</a> gives one of three answers:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>This report matches the original signed by Relaunch.</strong> The PDF is genuine and unchanged.</li>
+<li><strong>There is no Relaunch report with this ID.</strong> Usually a typing error; IDs look like RLV-2026-0417.</li>
+<li><strong>This copy differs from the signed original.</strong> Send your client the original PDF from the plugin screen.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The public report check is included in the subscription.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/runbook/"><span class="t-label slate">Previous</span>
+<span class="t-h3">Go-live</span></a>
+<a class="pager__card pager__card--next" href="/docs/wp-cli/"><span class="t-label slate">Next</span>
+<span class="t-h3">WP-CLI reference</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#the-checks">The five checks</a>
+<a class="toc__link t-body" href="#mismatch">When a check does not match</a>
+<a class="toc__link t-body" href="#verified-report">The Relaunch Verified report</a>
+<a class="toc__link t-body" href="#public-check">The public report check</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

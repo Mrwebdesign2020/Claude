@@ -1,0 +1,217 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#during">During the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">Trial runs and undo</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">A trial run moves the whole store, not a sample, into the new store's staging site. It lists every record that did not fit, and you can undo it record by record or in full. Rehearse until the problem report is empty.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"what-a-trial-run-does","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="what-a-trial-run-does">What a trial run does</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A trial run takes the current mapping and moves every in-scope product, variation, customer and order from the old store into the new store's staging site. The old store is only read. It keeps selling during the run, and nothing in it changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Each run gets an ID, such as R-0887, and keeps its own problem report and undo history. The mapping version it used is saved with it, so you can compare one run with the next after you change the mapping.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Customer emails stay off: no order or account emails go out from the staging site.</li>
+<li>Saved payment cards are never moved.</li>
+<li>The first trial run can be bought on its own for $19. Unlimited trial runs are part of the subscription. See <a class="article__link" href="/docs/scan-and-pricing/#trial-run">The scan and pricing</a>.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"start","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="start">Start a trial run</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Check that the scan is recent and the mapping has no fields left without a destination. Then open Tools → Relaunch on the new store and click Start trial run. A large store can take a while; the screen shows progress per record type, and you can close the tab.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">For large stores, run it from the command line on the new store. It runs outside the web server's time limit:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch trial run" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial run</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Trial run R-0887 · mapping version 7</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Target: staging.demolen.nl</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">21,370 records placed · 1 problem</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Take a backup of the staging site before the first trial run. Undo removes what Relaunch placed, but a backup also covers anything else you change while testing.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"problem-report","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="problem-report">Read the problem report</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">When a run finishes, the problem report lists every record that did not fit, one line per record: the record, the field, what went wrong and the next step. It never hides problems behind a total. Typical lines are:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>Attributes left empty:</strong> an attribute value had no match in the new store. Map the value to a term in the new store.</li>
+<li><strong>Order without customer:</strong> the order points to a customer account that no longer exists. Decide whether to keep it as a guest order.</li>
+<li><strong>Value does not fit the split:</strong> a value such as “40x60cm” did not match the separator you set. Adjust the split in the mapping.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch trial report R-0887" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial report R-0887</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre">record   field       problem</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">#41872   customer    order without customer</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Fix the mapping, undo the run and run it again. Before go-live you want a trial run with 0 problems, and a clean <code class="article__code">wp relaunch check</code> against staging, as <a class="article__link" href="/docs/mapping-fields/#trial-run">Mapping fields</a> shows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"undo","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="undo">Undo a run</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Every trial run can be undone, in full or record by record. Undo removes exactly what that run placed in the staging site and leaves the rest of the site alone: your theme, pages, settings and test content stay where they are.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>Open Tools → Relaunch → Trial runs and pick the run.</li>
+<li>Click Undo run to remove everything it placed, or open a record in the problem report and click Undo record.</li>
+<li>Wait for the undo to finish before you start a new run.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch trial undo R-0887" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial undo R-0887</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Trial run R-0887 undone · 21,370 records removed</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial undo R-0887 --record=41872</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Record #41872 undone</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Undo works on staging during the relaunch. Once the last trial run is clean, leave it in place: <a class="article__link" href="/docs/sync/">sync</a> keeps it up to date until go-live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/mapping-fields/"><span class="t-label slate">Previous</span>
+<span class="t-h3">Mapping fields</span></a>
+<a class="pager__card pager__card--next" href="/docs/sync/"><span class="t-label slate">Next</span>
+<span class="t-h3">Sync until go-live</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#what-a-trial-run-does">What a trial run does</a>
+<a class="toc__link t-body" href="#start">Start a trial run</a>
+<a class="toc__link t-body" href="#problem-report">Read the problem report</a>
+<a class="toc__link t-body" href="#undo">Undo a run</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

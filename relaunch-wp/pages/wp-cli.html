@@ -1,0 +1,336 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#reference">Reference</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">WP-CLI reference</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">Everything you can do under Tools → Relaunch, you can also do with <code class="article__code">wp relaunch</code>. The command line is the better choice for large stores, because long jobs run outside the web server's time limit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"basics","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="basics">Basics</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Run the commands on the new store, where the plugin does its work, unless a command says otherwise. On the old store you only need <code class="article__code">wp relaunch connect</code> and <code class="article__code">wp relaunch status</code>. Commands that need a licence, such as a trial run, tell you when no valid licence key is entered.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><code class="article__code">--format=table|json|csv</code> changes the output of commands that list things.</li>
+<li><code class="article__code">--yes</code> skips the confirmation prompt, for scripts.</li>
+<li><code class="article__code">wp help relaunch &lt;command&gt;</code> shows the options for any command.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch status" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch status</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre">plugin      v0.95 (beta)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre">role        new store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre">connected   shop.demolen.nl</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">licence     active</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"connect-and-scan","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="connect-and-scan">Connect and scan</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Print the connection key on the new store, then connect from the old store. <code class="article__code">--regenerate</code> makes a new key and stops the old one working.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch key" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre"># new store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch key [--regenerate]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre"># old store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch connect <key></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch disconnect</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The scan reads the old store and changes nothing. <code class="article__code">--resume</code> picks up a scan that stopped. <code class="article__code">--flags</code> lists only out-of-scope data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch scan --format=table" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch scan [--resume] [--flags]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch scan --format=table</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">products    1,248   in scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">orders      8,912   in scope</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"trial-runs","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="trial-runs">Mapping and trial runs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Set up the mapping on the plugin screen. From the command line you can see where it stands: <code class="article__code">--unmapped</code> lists the fields that still need a destination.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch mapping list --unmapped" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch mapping list [--unmapped]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">mapping version 7 · 212 mapped · 0 unmapped</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Trial runs go into the new store's staging site. Each run has an ID. Undo removes a run in full, or one record with <code class="article__code">--record</code>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch trial run" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial run</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial list</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial report <run-id></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial undo <run-id> [--record=<id>]</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">For example, run a trial run and undo one order from it:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch trial undo R-0887 --record=41872" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial run</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Trial run R-0887 · 21,370 records placed · 1 problem</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch trial undo R-0887 --record=41872</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Record #41872 undone</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"sync","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="sync">Sync</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Sync brings new orders, customers and stock from the old store every 15 minutes, starting from the last trial run. <code class="article__code">sync now</code> runs one straight away; <code class="article__code">--final</code> runs the last sync on go-live night and then stops sync.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch sync status" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync start</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync status</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync log [--limit=<n>]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync now [--final]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch sync stop</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"check-and-report","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="check-and-report">Check and report</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink"><code class="article__code">check</code> compares the old store with the new one. <code class="article__code">--sample</code> sets how many records the field-level check compares: a number, or <code class="article__code">all</code>. Use it against staging as often as you like. <code class="article__code">--final</code> runs the final check after the final sync and issues the signed report when all five checks match.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch check --sample=all" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch check [--sample=<n|all>]</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch check --final</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">5 of 5 checks passed · Report RLV-2026-0417</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Download a signed report as a PDF, and export the redirects for changed URLs, as a CSV or in Rank Math's format:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch report download RLV-2026-0417" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch report download RLV-2026-0417</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch redirects export --format=csv</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch redirects export --format=rank-math</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">What each step does is explained in <a class="article__link" href="/docs/trial-runs/">Trial runs and undo</a>, <a class="article__link" href="/docs/sync/">Sync until go-live</a> and <a class="article__link" href="/docs/check-report/">The check report</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/check-report/"><span class="t-label slate">Previous</span>
+<span class="t-h3">The check report</span></a>
+<a class="pager__card pager__card--next" href="/docs/troubleshooting/"><span class="t-label slate">Next</span>
+<span class="t-h3">Troubleshooting</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#basics">Basics</a>
+<a class="toc__link t-body" href="#connect-and-scan">Connect and scan</a>
+<a class="toc__link t-body" href="#trial-runs">Mapping and trial runs</a>
+<a class="toc__link t-body" href="#sync">Sync</a>
+<a class="toc__link t-body" href="#check-and-report">Check and report</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

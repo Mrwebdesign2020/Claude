@@ -148,6 +148,118 @@
   },
   "class": []
  },
+ "getting-started": {
+  "title": "Getting started",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-getting-started"
+  },
+  "class": []
+ },
+ "scan-and-pricing": {
+  "title": "The scan and pricing",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-scan-and-pricing"
+  },
+  "class": []
+ },
+ "trial-runs": {
+  "title": "Trial runs and undo",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-trial-runs"
+  },
+  "class": []
+ },
+ "sync": {
+  "title": "Sync until go-live",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-sync"
+  },
+  "class": []
+ },
+ "check-report": {
+  "title": "The check report",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-check-report"
+  },
+  "class": []
+ },
+ "wp-cli": {
+  "title": "WP-CLI reference",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-wp-cli"
+  },
+  "class": []
+ },
+ "troubleshooting": {
+  "title": "Troubleshooting",
+  "template": null,
+  "parent": "docs",
+  "css": [
+   "docs-mapping-fields.css"
+  ],
+  "js": [
+   "docs-mapping-fields.js"
+  ],
+  "data": {
+   "nav": "docs",
+   "page": "docs-troubleshooting"
+  },
+  "class": []
+ },
  "runbook": {
   "title": "Go-live runbook",
   "template": null,
@@ -260,39 +372,16 @@
   },
   "class": []
  },
- "scan": {
-  "title": "Start a free scan",
-  "template": "page-blank",
+ "download": {
+  "title": "Download the plugin",
+  "template": null,
   "parent": null,
   "css": [
-   "scan.css",
-   "forms.css",
-   "auth.css"
+   "download.css"
   ],
-  "js": [
-   "forms.js",
-   "scan.js"
-  ],
+  "js": [],
   "data": {
-   "page": "scan"
-  },
-  "class": []
- },
- "signin": {
-  "title": "Sign in",
-  "template": "page-blank",
-  "parent": null,
-  "css": [
-   "signin.css",
-   "forms.css",
-   "auth.css"
-  ],
-  "js": [
-   "forms.js",
-   "signin.js"
-  ],
-  "data": {
-   "page": "signin"
+   "page": "download"
   },
   "class": []
  },

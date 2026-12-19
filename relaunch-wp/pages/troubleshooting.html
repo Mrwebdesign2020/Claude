@@ -1,0 +1,222 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a class="docs-nav__link t-button" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#reference">Reference</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">Troubleshooting</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">The common problems, what causes them and how to fix them. If a fix here does not work, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a>. Include the output of <code class="article__code">wp relaunch status</code> from both stores, and the run or report ID if you have one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"connection-key","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="connection-key">Connection and scan</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3,"className":"t-h3"} -->
+<h3 class="wp-block-heading t-h3">The connection key is rejected</h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Copy the key again with the Copy button. A key pasted with a space or a line break at the end is rejected.</li>
+<li>Paste the key into the old store. It is created on the new store.</li>
+<li>If someone made a new key on the new store, the old one stopped working. Copy the current key.</li>
+<li>The two sites must reach each other over HTTPS. Password protection on the staging site, a firewall, or a security plugin that blocks the WordPress REST API can stop the connection. Allow the other store's address and try again.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:heading {"level":3,"className":"t-h3"} -->
+<h3 class="wp-block-heading t-h3">The scan stops on a large store, or times out</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">In the browser, a long scan can hit the web server's time limit. Run it from the command line on the new store instead, and resume it where it stopped:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch scan --resume" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch scan --resume</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim"} -->
+<p class="white dim">Resuming from orders, 6,140 of 8,912</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">Scan complete · out-of-scope data: none</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If it still stops at the same point, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the last lines of the output.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"out-of-scope","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="out-of-scope">Out-of-scope data is flagged</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Subscriptions, bookings and memberships are out of scope in version 1. A flag means the old store holds that kind of data, and Relaunch will not move it or include it in the report. Run <code class="article__code">wp relaunch scan --flags</code> to see what was found and how many records it touches.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>If the data is no longer used, for example an old bookings plugin with no future bookings, you can continue. The report and the guarantee cover the data within the scanned scope.</li>
+<li>If the client depends on it, plan how that data moves outside Relaunch before you quote, or wait for a later version. <a class="article__link" href="/works-with/">Works with</a> lists what is supported.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If you think the scan flagged something by mistake, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the plugin name the flag shows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"trial-run-problems","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="trial-run-problems">Trial run problems</h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>The problem report has lines:</strong> every line names the record, the field and the next step. Most are fixed in the mapping. Fix it, undo the run and run it again. See <a class="article__link" href="/docs/trial-runs/#problem-report">Trial runs and undo</a>.</li>
+<li><strong>The run stops halfway:</strong> run it from the command line with <code class="article__code">wp relaunch trial run</code>, so it is not limited by the web server. Undo the incomplete run first.</li>
+<li><strong>Undo does not finish:</strong> run <code class="article__code">wp relaunch trial undo &lt;run-id&gt;</code> again. It continues where it stopped.</li>
+<li><strong>Records look wrong on staging:</strong> check that the trial run went to the staging site you expect. <code class="article__code">wp relaunch status</code> shows which store each side is connected to.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the run ID, such as R-0887, if the same problem comes back after you changed the mapping.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"sync-lag","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="sync-lag">Sync runs late</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Sync should run every 15 minutes. It uses WordPress's scheduled tasks, which only run when someone visits the site. A staging site has few visitors, so syncs can be late. Run the scheduled tasks from the server's cron every 5 minutes instead:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="*/5 * * * * wp cron event run --due-now --path=/var/www/staging" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre"># crontab on the new store's server</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">*/5 * * * * wp cron event run --due-now --path=/var/www/staging</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Check with <code class="article__code">wp relaunch sync status</code>. It shows when the last sync ran.</li>
+<li>If the sync log shows conflicts, resolve each one on the plugin screen. Sync carries on with the other records meanwhile.</li>
+<li>If the old store cannot be reached, the log says so. Check the connection as described above.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If syncs keep falling behind with a working cron, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with a copy of the sync log.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"final-check","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="final-check">Mismatch on the final check</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The report names the record, the field and the next step for every difference. Work through them in this order:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ol class="article__list article__list--steps t-body ink">
+<li>Check that the final sync ran with 0 conflicts. Orders placed after it make the counts differ; run <code class="article__code">wp relaunch sync now --final</code> again.</li>
+<li>Fix the records the report names on the new store, or correct the transform in the mapping for that field.</li>
+<li>For a missing redirect, load the redirect export again and test the old URL.</li>
+<li>Run <code class="article__code">wp relaunch check --final</code> again.</li>
+</ol>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Until DNS points to the new store, the old store is still live and unchanged. If you cannot fix it tonight, stop and plan a new go-live moment. See <a class="article__link" href="/docs/check-report/#mismatch">The check report</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If the final check cannot verify the relaunch for data within the scanned scope, the guarantee applies. Email support@relaunchwp.com with the report ID within 30 days of the failed check.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/wp-cli/"><span class="t-label slate">Previous</span>
+<span class="t-h3">WP-CLI reference</span></a>
+<a class="pager__card pager__card--next" href="/docs/"><span class="t-label slate">Back to</span>
+<span class="t-h3">All docs</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#connection-key">Connection and scan</a>
+<a class="toc__link t-body" href="#out-of-scope">Out-of-scope data</a>
+<a class="toc__link t-body" href="#trial-run-problems">Trial run problems</a>
+<a class="toc__link t-body" href="#sync-lag">Sync runs late</a>
+<a class="toc__link t-body" href="#final-check">Mismatch on the final check</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->

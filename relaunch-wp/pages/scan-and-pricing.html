@@ -1,0 +1,207 @@
+<!-- wp:group {"tagName":"section","className":"article-layout","layout":{"type":"default"}} -->
+<section class="wp-block-group article-layout"><!-- wp:html -->
+<aside aria-label="Docs" class="docs-nav">
+<label class="docs-nav__search">
+<img alt="" height="16" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-search.svg" width="16"/>
+<input aria-label="Search the docs" autocomplete="off" class="t-body" id="navSearch" placeholder="Search" type="search"/>
+</label>
+<div class="docs-nav__group">
+<p class="t-label slate">Before the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/getting-started/">Getting started</a>
+<a aria-current="page" class="docs-nav__link t-button is-current" href="/docs/scan-and-pricing/">The scan and pricing</a>
+<a class="docs-nav__link t-button" href="/docs/mapping-fields/">Mapping fields</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">During the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/trial-runs/">Trial runs and undo</a>
+<a class="docs-nav__link t-button" href="/docs/sync/">Sync until go-live</a>
+<a class="docs-nav__link t-button" href="/runbook/">Go-live</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">After the relaunch</p>
+<a class="docs-nav__link t-button" href="/docs/check-report/">The check report</a>
+</div>
+<div class="docs-nav__group">
+<p class="t-label slate">Reference</p>
+<a class="docs-nav__link t-button" href="/docs/wp-cli/">WP-CLI reference</a>
+<a class="docs-nav__link t-button" href="/docs/troubleshooting/">Troubleshooting</a>
+</div>
+<p class="docs-nav__none t-body" hidden="" id="navNone">No pages match.</p>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:group {"tagName":"article","className":"article","layout":{"type":"default"}} -->
+<article class="wp-block-group article"><!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate"><a class="crumb" href="/docs/">Docs</a> / <a class="crumb" href="/docs/#before">Before the relaunch</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"t-display"} -->
+<h1 class="wp-block-heading t-display">The scan and pricing</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body"} -->
+<p class="t-body">The scan tells you what is in the old store and whether Relaunch can move all of it. It is free, like the mapping. You pay for a one-time trial run when you want to see the real result, or subscribe for everything up to go-live and the signed report.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-data slate"} -->
+<p class="t-data slate">Updated 19 December 2026</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<hr class="article__rule"/>
+<!-- /wp:html -->
+
+<!-- wp:heading {"anchor":"what-the-scan-counts","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="what-the-scan-counts">What the scan counts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The scan reads the old store through the connection and counts every record Relaunch can move, per type and per status:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Products and variations, with their attributes, terms and categories.</li>
+<li>Customers, counted as accounts.</li>
+<li>Orders per status: completed, processing, refunded, cancelled and the rest, and the order totals per year.</li>
+<li>Reviews, and the custom fields and order meta it finds, ready for the mapping.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">These counts are the baseline. The <a class="article__link" href="/docs/check-report/">final check</a> compares the new store against the same types and statuses, so the scan already shows what the report will count.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"code-block t-data","layout":{"type":"default"}} -->
+<div class="wp-block-group code-block t-data"><!-- wp:html -->
+<button aria-label="Copy command" class="code-block__copy t-data" data-copy="wp relaunch scan --format=table" type="button">Copy</button>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"white"} -->
+<p class="white">$ wp relaunch scan --format=table</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"white dim pre"} -->
+<p class="white dim pre">type        count   status</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">products    1,248   in scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">orders      8,912   in scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"green-bright pre"} -->
+<p class="green-bright pre">customers   4,902   in scope</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"what-it-flags","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="what-it-flags">What the scan flags</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Some data is out of scope in version 1. The scan finds it before you pay, so you never buy a relaunch that Relaunch cannot verify. It flags:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Subscriptions: recurring payments and renewal schedules.</li>
+<li>Bookings: booking calendars and reserved slots.</li>
+<li>Memberships: member levels and restricted content.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A flag names the plugin or data type and how many records it touches. Everything else in the store can still move. The guarantee covers the data within the scanned scope, so read the flags before you quote the job. <a class="article__link" href="/works-with/">Works with</a> has the full list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"callout","layout":{"type":"default"}} -->
+<div class="wp-block-group callout"><!-- wp:html -->
+<img alt="" height="20" src="/wp-content/themes/relaunch/assets/img/docs-mapping-fields-info.svg" width="20"/>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Run the scan again whenever the old store changes a lot, for example after a big import. It only reads, so you can run it as often as you like.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading {"anchor":"what-is-free","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="what-is-free">What is free</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">These steps cost nothing and need no licence key:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li>Downloading the plugin and installing it on both stores.</li>
+<li>Connecting the two stores.</li>
+<li>The scan, as often as you like.</li>
+<li>The mapping, including splits, clean-ups and category rebuilds.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">You can finish all of the preparation, and show your client what the store contains, before you pay anything.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"trial-run","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="trial-run">The trial run, $19</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">A trial run is a one-time payment of $19. It buys one full trial run of the migration into the new store's staging site, with its problem report and undo. You see the real result on your own rebuild before you subscribe. <a class="article__link" href="/docs/trial-runs/">Trial runs and undo</a> explains how a run works.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">To buy one, click Buy a trial run on the plugin screen. The checkout opens from WP Admin. After payment the licence key is emailed to you; enter it under Tools → Relaunch → Licence.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"subscription","className":"t-h2"} -->
+<h2 class="wp-block-heading t-h2" id="subscription">The subscription</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">The subscription is one plan with two ways to pay:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<ul class="article__list t-body ink">
+<li><strong>Monthly:</strong> $19 per month. Cancel any time; it stays active until the end of the paid month.</li>
+<li><strong>Yearly:</strong> $15 per month, billed $180 per year. It runs for the year you paid.</li>
+</ul>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">Both include unlimited trial runs, sync until go-live, the go-live runbook and checklist, the signed Relaunch Verified report, the public report check and email support. Prices are in US dollars and exclude VAT or sales tax where it applies. Payment happens inside the plugin, and there are no hourly rates or per-record prices.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"t-body ink"} -->
+<p class="t-body ink">If the final check cannot verify a relaunch for data within the scanned scope, you get your money back: the trial-run fee and the subscription payments made for that relaunch. Email support@relaunchwp.com with the report ID within 30 days of the failed check. See <a class="article__link" href="/guarantee/">the guarantee</a> and <a class="article__link" href="/pricing/">Pricing</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<nav aria-label="Previous and next" class="pager">
+<a class="pager__card" href="/docs/getting-started/"><span class="t-label slate">Previous</span>
+<span class="t-h3">Getting started</span></a>
+<a class="pager__card pager__card--next" href="/docs/mapping-fields/"><span class="t-label slate">Next</span>
+<span class="t-h3">Mapping fields</span></a>
+</nav>
+<!-- /wp:html --></article>
+<!-- /wp:group -->
+
+<!-- wp:html -->
+<nav aria-label="On this page" class="toc">
+<p class="t-label slate">On this page</p>
+<a class="toc__link t-body is-active" href="#what-the-scan-counts">What the scan counts</a>
+<a class="toc__link t-body" href="#what-it-flags">What the scan flags</a>
+<a class="toc__link t-body" href="#what-is-free">What is free</a>
+<a class="toc__link t-body" href="#trial-run">The trial run, $19</a>
+<a class="toc__link t-body" href="#subscription">The subscription</a>
+</nav>
+<!-- /wp:html --></section>
+<!-- /wp:group -->
