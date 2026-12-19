@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RL_VER', '1.2.0' );
+define( 'RL_VER', '1.2.1' );
 
 // The copy is typeset already: keep -- in commands and code as written.
 add_filter( 'run_wptexturize', '__return_false' );

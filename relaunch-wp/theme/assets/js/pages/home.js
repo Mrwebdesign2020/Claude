@@ -126,4 +126,36 @@
   slider($('.golive .dark-cards'), { light: true });
   slider($('#tiers'));
 
+  // Hero loop video: pause button, reduced motion, and no playback while off screen
+  const heroVideo = $('.hero__video');
+  if (heroVideo) {
+    const v = heroVideo.querySelector('video'), btn = heroVideo.querySelector('[data-video-toggle]');
+    let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => {
+      heroVideo.classList.toggle('is-paused', v.paused);
+      btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+    };
+    if (userPaused) { v.removeAttribute('autoplay'); v.pause(); }
+    // Phones get the square cut: the <source media> picks it on load; on a breakpoint change, reload.
+    const narrow = matchMedia('(max-width: 1023px)'), wide = v.getAttribute('poster');
+    const pickPoster = () => v.setAttribute('poster', narrow.matches ? v.dataset.posterSquare : wide);
+    pickPoster();
+    narrow.addEventListener('change', () => {
+      const t = v.currentTime, playing = !v.paused;
+      pickPoster(); v.load(); v.currentTime = t;
+      if (playing) v.play().catch(() => {});
+    });
+    btn.addEventListener('click', () => {
+      userPaused = !v.paused;
+      if (v.paused) v.play().catch(() => {}); else v.pause();
+    });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (userPaused) return;
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }, { threshold: 0.2 }).observe(v);
+    }
+  }
+
 })();

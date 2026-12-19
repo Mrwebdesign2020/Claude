@@ -63,7 +63,20 @@ for slug in ['how-it-works', 'verified', 'works-with', 'pricing', 'guarantee', '
     LINKS[f'{slug}.html'] = f'/{slug}/'
 
 
+MEDIA = 'https://abc17842.sg-host.com/wp-content/uploads/2026/12/'
+MEDIA_MAP = {  # binary assets live in the media library, not the theme
+    'assets/relaunch-loop-720p.mp4': MEDIA + 'relaunch-loop-720p.mp4',
+    'assets/relaunch-loop-720p.webm': MEDIA + 'relaunch-loop-720p-webm.webm',
+    'assets/relaunch-loop-square.mp4': MEDIA + 'relaunch-loop-square.mp4',
+    'assets/relaunch-loop-square.webm': MEDIA + 'relaunch-loop-square-webm.webm',
+    'assets/relaunch-loop-poster.jpg': MEDIA + 'relaunch-loop-poster.jpg',
+    'assets/relaunch-loop-square-poster.jpg': MEDIA + 'relaunch-loop-square-poster.jpg',
+}
+
+
 def rewrite_urls(html):
+    for a, b in MEDIA_MAP.items():
+        html = html.replace(f'"{a}"', f'"{b}"')
     def href(m):
         q, url = m.group(1), m.group(2)
         file, _, frag = url.partition('#')
