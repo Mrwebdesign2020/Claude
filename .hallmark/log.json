@@ -1,0 +1,38 @@
+[
+ {
+  "shape": "index-first",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/chromatic-blue",
+  "hero": "stage",
+  "nav": "three-part",
+  "footer": "statement-mast",
+  "imagery": "photo",
+  "photos": [
+   "valet-rtm.jpg",
+   "arrivals.jpg",
+   "garage.jpg"
+  ],
+  "entry": "departure-board",
+  "fingerprint": "31abda",
+  "sections": [
+   "hero",
+   "board",
+   "why",
+   "how",
+   "services",
+   "about",
+   "reviews",
+   "faq",
+   "footer"
+  ],
+  "signature": "valet at Rotterdam The Hague beside the booking form",
+  "waived": [
+   "42",
+   "64",
+   "85"
+  ],
+  "prompt": "redesign Parq Point Figma homepage",
+  "date": "2026-12-19",
+  "mode": "build"
+ }
+]

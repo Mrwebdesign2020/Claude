@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parq Point, parkeren bij elke luchthaven</title>
+<meta name="description" content="Parkeren bij Rotterdam The Hague, Eindhoven, Schiphol, Brussel en Düsseldorf, met gratis shuttle of valet tot aan de terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="nav">
+  <div class="container nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Parq Point, naar de start">
+      <img src="images/logo.png" width="114" height="56" alt="">
+    </a>
+    <nav class="nav__links" aria-label="Hoofdmenu">
+      <a href="#locaties">Locaties</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#zo-werkt-het">Zo werkt het</a>
+      <a href="#over-ons">Over ons</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__phone" href="tel:+31850043457">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>085 004 3457</span>
+      </a>
+      <span class="nav__lang" title="Nederlands">NL</span>
+      <a class="btn btn--quiet btn--s" href="#boeken">Boek nu</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>Parkeren bij elke luchthaven. Zonder gedoe.</h1>
+      <p class="lead">Eén vertrouwde plek voor je auto, met shuttle of valet.</p>
+
+      <form class="book" id="boeken" data-endpoint="" novalidate aria-label="Bekijk prijzen">
+        <fieldset class="seg book__tabs">
+          <legend class="visually-hidden">Waar parkeer je?</legend>
+          <input type="radio" name="soort" id="soort-lucht" value="luchthaven" checked>
+          <label for="soort-lucht">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            Luchthaven
+          </label>
+          <input type="radio" name="soort" id="soort-cruise" value="cruise">
+          <label for="soort-cruise">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
+            Cruise
+          </label>
+        </fieldset>
+
+        <div class="book__fields">
+          <div class="field field--wide">
+            <label for="locatie">Luchthaven</label>
+            <select id="locatie" name="locatie" required>
+              <option value="">Kies je luchthaven</option>
+              <option value="RTM">Rotterdam The Hague Airport</option>
+              <option value="EIN">Eindhoven Airport</option>
+              <option value="AMS">Amsterdam Schiphol</option>
+              <option value="BRU">Brussels Airport Zaventem</option>
+              <option value="DUS" disabled>Düsseldorf Airport, binnenkort</option>
+              <option value="cruise" hidden>Cruiseterminal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inleveren">Auto inleveren</label>
+            <input id="inleveren" name="inleveren" type="datetime-local" required>
+          </div>
+          <div class="field">
+            <label for="ophalen">Auto ophalen</label>
+            <input id="ophalen" name="ophalen" type="datetime-local" required>
+          </div>
+        </div>
+        <button class="btn book__submit" type="submit">Bekijk prijzen</button>
+        <p class="book__help" id="book-help" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <figure class="hero__visual">
+      <div class="photo photo--hero" data-slot="hero" data-alt="Een Parq Point-valet neemt een auto over bij de terminal van Rotterdam The Hague Airport">
+        <img src="images/valet-rtm.jpg" width="1408" height="760" alt="Een Parq Point-valet neemt de auto van een reiziger over voor de terminal van Rotterdam The Hague Airport" style="object-position: 52% 50%" fetchpriority="high">
+      </div>
+      <figcaption class="caption">Valet bij Rotterdam The Hague Airport.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="board" id="locaties" aria-labelledby="locaties-h">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="locaties-h">Kies je luchthaven.</h2>
+      <p class="lead">Vijf luchthavens, één vertrouwde plek voor je auto. Kies per locatie voor onze gratis shuttle of laat je auto door ons parkeren.</p>
+    </div>
+
+    <table class="board__table">
+      <thead>
+        <tr><th scope="col">Code</th><th scope="col">Luchthaven</th><th scope="col">Shuttle</th><th scope="col">Valet</th><th scope="col"><span class="visually-hidden">Tarieven</span></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="board__code">RTM</td>
+          <th scope="row"><span class="board__name">Rotterdam The Hague Airport</span><span class="board__place">Rotterdam, Nederland</span></th>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shuttle</span></td>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Valet</span></td>
+          <td class="board__act"><a class="board__link" href="#boeken" data-airport="RTM">Tarieven<span class="visually-hidden"> Rotterdam</span></a></td>
+        </tr>
+        <tr>
+          <td class="board__code">EIN</td>
+          <th scope="row"><span class="board__name">Eindhoven Airport</span><span class="board__place">Eindhoven, Nederland</span></th>
+          <td><span class="no">Geen shuttle</span></td>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Valet</span></td>
+          <td class="board__act"><a class="board__link" href="#boeken" data-airport="EIN">Tarieven<span class="visually-hidden"> Eindhoven</span></a></td>
+        </tr>
+        <tr>
+          <td class="board__code">AMS</td>
+          <th scope="row"><span class="board__name">Amsterdam Schiphol</span><span class="board__place">Amsterdam, Nederland</span></th>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shuttle</span></td>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Valet</span></td>
+          <td class="board__act"><a class="board__link" href="#boeken" data-airport="AMS">Tarieven<span class="visually-hidden"> Schiphol</span></a></td>
+        </tr>
+        <tr>
+          <td class="board__code">BRU</td>
+          <th scope="row"><span class="board__name">Brussels Airport Zaventem</span><span class="board__place">Zaventem, België</span></th>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Shuttle</span></td>
+          <td><span class="yes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Valet</span></td>
+          <td class="board__act"><a class="board__link" href="#boeken" data-airport="BRU">Tarieven<span class="visually-hidden"> Zaventem</span></a></td>
+        </tr>
+        <tr class="is-soon">
+          <td class="board__code">DUS</td>
+          <th scope="row"><span class="board__name">Düsseldorf Airport</span><span class="board__place">Binnenkort beschikbaar</span></th>
+          <td></td>
+          <td></td>
+          <td class="board__act"><span class="board__soon">Nog geen tarieven</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="board__cruise">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
+      <span>Op cruise? Wij parkeren ook bij de cruiseterminal.</span>
+      <a href="#boeken" data-airport="cruise">Bekijk cruiseparkeren</a>
+    </p>
+  </div>
+</section>
+
+<section class="why" id="waarom" aria-labelledby="waarom-h">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="waarom-h">Zorgeloos op reis. Voor een fractie van de prijs.</h2>
+      <div>
+        <p class="lead">Bij Parq Point maken we parkeren nabij de luchthaven eenvoudig, veilig en verrassend voordelig. Of je nu voor zaken of op vakantie reist: jouw auto is in goede handen.</p>
+        <a class="textlink" href="#over-ons">Meer over ons</a>
+      </div>
+    </div>
+    <dl class="why__grid">
+      <div>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Veilig parkeren</dt>
+        <dd>Je auto staat op een afgesloten terrein met camerabewaking. Wij houden alles in de gaten.</dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>Bespaar flink</dt>
+        <dd>Parkeren op de luchthaven kost al snel €15 tot €25 per dag. Bij ons betaal je een fractie daarvan.</dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Altijd bereikbaar</dt>
+        <dd>Dringende vraag of probleem? Bel, app of mail ons. We reageren snel, ook buiten kantooruren.</dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Elektrisch laden</dt>
+        <dd>Rijd je elektrisch? Voor €20 staat je auto volgeladen klaar wanneer je terugkomt.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="how" id="zo-werkt-het" aria-labelledby="how-h">
+  <div class="container how__grid">
+    <figure class="how__visual">
+      <div class="photo photo--portrait" data-slot="arrivals" data-alt="Het aankomstbord in een terminal, Arrivals en Aankomst">
+        <img src="images/arrivals.jpg" width="532" height="592" alt="" loading="lazy" style="object-position: 50% 45%">
+      </div>
+      <figcaption class="caption">Als je landt, staat je auto voor je klaar.</figcaption>
+    </figure>
+    <div class="how__text">
+      <h2 id="how-h">In drie stappen zorgeloos op reis.</h2>
+      <ol class="how__steps">
+        <li><h3>Boek online</h3><p>Kies je luchthaven en reisdata en zie direct je prijs. Boeken doe je in 2&nbsp;minuten.</p></li>
+        <li><h3>Lever je auto in</h3><p>Parkeer bij ons en stap in de gratis shuttle. Of geef bij de terminal je sleutel aan onze valet.</p></li>
+        <li><h3>Vlieg zorgeloos</h3><p>Wij passen op je auto. Als je landt, staat hij voor je klaar.</p></li>
+      </ol>
+      <a class="btn btn--quiet" href="#boeken">Boek je parkeerplek</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="diensten" aria-labelledby="diensten-h">
+  <div class="container">
+    <div class="services__head">
+      <h2 id="diensten-h">Kies wat bij jouw reis past.</h2>
+      <a class="textlink" href="#diensten">Alle diensten</a>
+    </div>
+    <div class="switch" data-switch>
+      <div class="switch__tabs" role="tablist" aria-label="Diensten">
+        <button type="button" role="tab" id="tab-shuttle" aria-controls="p-shuttle" aria-selected="true">Shuttleservice</button>
+        <button type="button" role="tab" id="tab-valet" aria-controls="p-valet" aria-selected="false" tabindex="-1">Valetservice</button>
+        <button type="button" role="tab" id="tab-extra" aria-controls="p-extra" aria-selected="false" tabindex="-1">Extra service</button>
+      </div>
+      <div class="switch__panel" role="tabpanel" id="p-shuttle" aria-labelledby="tab-shuttle">
+        <p class="switch__fact">Gratis shuttle</p>
+        <p class="switch__body">Parkeer je auto bij ons en stap in onze gratis shuttle. Binnen 10&nbsp;minuten sta je op de luchthaven.</p>
+      </div>
+      <div class="switch__panel" role="tabpanel" id="p-valet" aria-labelledby="tab-valet">
+        <p class="switch__fact">Tot aan de terminal</p>
+        <p class="switch__body">Rijd naar de terminal en geef ons je sleutel. Wij parkeren je auto en brengen hem terug wanneer je landt.</p>
+      </div>
+      <div class="switch__panel" role="tabpanel" id="p-extra" aria-labelledby="tab-extra">
+        <p class="switch__fact">Tijdens je reis</p>
+        <p class="switch__body">Laat je auto wassen, keuren of opladen terwijl je weg bent. Regel je eenvoudig vooraf.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="over-ons" aria-labelledby="over-h">
+  <div class="container about__grid">
+    <div class="about__text">
+      <h2 id="over-h">Parkeren dat rust geeft.</h2>
+      <p class="lead">Veilig, eerlijk en betrouwbaar, met een service die verwachtingen overtreft.</p>
+      <dl class="stats">
+        <div><dt>Tevreden reizigers per jaar</dt><dd class="num">8.500+</dd></div>
+        <div><dt>Beveelt Parq Point aan</dt><dd class="num">98%</dd></div>
+        <div><dt>Luchthavens in Nederland, België en Duitsland</dt><dd class="num">5</dd></div>
+      </dl>
+      <ul class="about__safety">
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.75 12h3.63a1 1 0 0 1 .88 1.47l-2.26 4.18"/><path d="M7 9h.01"/><path d="M3.13 8.05a2 2 0 0 1 .7-2.73l7.25-4.18a2 2 0 0 1 2.73.73l3.41 5.9a2 2 0 0 1-.73 2.73l-7.25 4.18a2 2 0 0 1-2.73-.73z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/></svg>24/7 camerabewaking</li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Bewaking ter plaatse</li>
+        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Betrouwbaar personeel</li>
+      </ul>
+      <a class="textlink" href="#over-ons">Meer over Parq Point</a>
+    </div>
+    <figure class="about__visual">
+      <div class="photo photo--portrait" data-slot="garage" data-alt="Geparkeerde auto’s op het overdekte terrein van Parq Point">
+        <img src="images/garage.jpg" width="572" height="652" alt="Auto’s in een rij op een overdekt parkeerterrein" loading="lazy" style="object-position: 40% 60%">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="reviews" id="ervaringen" aria-labelledby="reviews-h">
+  <div class="container reviews__grid">
+    <div>
+      <h2 id="reviews-h">Wat reizigers zeggen.</h2>
+      <p class="lead">Geen verkooppraatjes, maar echte ervaringen van onze parkeerders.</p>
+      <p class="reviews__source">Google-reviews, live via Trustindex.</p>
+    </div>
+    <div class="reviews__widget" id="trustindex" data-widget="trustindex">
+      <p><span class="fill" data-fill="reviews">Hier laadt de bestaande Google-reviewwidget van Trustindex.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="vragen" aria-labelledby="faq-h">
+  <div class="container faq__grid">
+    <div class="faq__intro">
+      <h2 id="faq-h">Vragen? We helpen je graag.</h2>
+      <div class="faq__contact">
+        <p class="faq__contact-title">Bel, app of mail ons</p>
+        <a href="tel:+31850043457"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>085 004 3457</a>
+        <a href="mailto:info@parqpoint.nl"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>info@parqpoint.nl</a>
+        <a class="btn btn--quiet btn--s" href="#contact">Neem contact op</a>
+      </div>
+    </div>
+    <div class="faq__list">
+      <details open>
+        <summary>Hoe ver van de luchthaven staan jullie?</summary>
+        <p>De shuttle doet er zo’n 10&nbsp;minuten over, afhankelijk van het verkeer.</p>
+      </details>
+      <details>
+        <summary>Wat als mijn vlucht vertraging heeft?</summary>
+        <p><span class="fill" data-fill="faq-vertraging">Antwoord aanvullen</span></p>
+      </details>
+      <details>
+        <summary>Kan ik ook last-minute boeken?</summary>
+        <p><span class="fill" data-fill="faq-lastminute">Antwoord aanvullen</span></p>
+      </details>
+      <details>
+        <summary>Hoe ver van tevoren moet ik er zijn?</summary>
+        <p><span class="fill" data-fill="faq-tevoren">Antwoord aanvullen</span></p>
+      </details>
+      <details>
+        <summary>Kan ik mijn auto laten opladen of wassen?</summary>
+        <p><span class="fill" data-fill="faq-opladen">Antwoord aanvullen</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="container">
+    <div class="foot__close">
+      <h2>Klaar om te parkeren?</h2>
+      <p class="lead">Vul je reisdata in en zie direct de prijs. Boeken doe je in 2&nbsp;minuten.</p>
+      <div class="foot__actions">
+        <a class="btn" href="#boeken">Bekijk prijzen</a>
+        <a class="btn btn--quiet" href="tel:+31850043457">Bel 085 004 3457</a>
+      </div>
+    </div>
+
+    <div class="foot__mast">
+      <div class="foot__brand">
+        <img src="images/logo.png" width="228" height="112" alt="Parq Point">
+        <p>Bij Parq Point maken we parkeren nabij de luchthaven eenvoudig, veilig en verrassend voordelig.</p>
+        <p><a href="tel:+31850043457">085 004 3457</a><br><a href="mailto:info@parqpoint.nl">info@parqpoint.nl</a></p>
+      </div>
+      <nav class="foot__col" aria-labelledby="f-vlieg">
+        <p id="f-vlieg" class="foot__title">Vliegvelden</p>
+        <ul>
+          <li><a href="#locaties">Rotterdam Airport</a></li>
+          <li><a href="#locaties">Eindhoven Airport</a></li>
+          <li><a href="#locaties">Amsterdam Schiphol</a></li>
+          <li><a href="#locaties">Brussels Airport Zaventem</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-per">
+        <p id="f-per" class="foot__title">Per vliegveld</p>
+        <ul>
+          <li><a href="#locaties">Shuttle Rotterdam The Hague</a></li>
+          <li><a href="#locaties">Valet Rotterdam The Hague</a></li>
+          <li><a href="#locaties">Shuttle Schiphol</a></li>
+          <li><a href="#locaties">Valet Schiphol</a></li>
+          <li><a href="#locaties">Shuttle Zaventem</a></li>
+          <li><a href="#locaties">Valet Zaventem</a></li>
+          <li><a href="#locaties">Valet Eindhoven Airport</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-labelledby="f-dienst">
+        <p id="f-dienst" class="foot__title">Diensten</p>
+        <ul>
+          <li><a href="#diensten">Shuttleparkeren</a></li>
+          <li><a href="#diensten">Valetparkeren</a></li>
+          <li><a href="#locaties">Cruiseterminal</a></li>
+          <li><a href="#diensten">Autoservice</a></li>
+        </ul>
+      </nav>
+      <form class="foot__news signup" data-endpoint="" novalidate>
+        <p class="foot__title">Nieuwsbrief</p>
+        <p>Blijf op de hoogte van nieuws, acties en nieuwe locaties.</p>
+        <label for="news-email" class="visually-hidden">E-mailadres</label>
+        <div class="signup__row">
+          <input id="news-email" name="email" type="email" autocomplete="email" placeholder="E-mailadres" required>
+          <button class="btn btn--quiet btn--s" type="submit">Aanmelden</button>
+        </div>
+        <p class="signup__help" id="news-help" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="foot__legal">
+      <p>© 2026 Parq Point</p>
+      <ul>
+        <li><a href="#over-ons">Over ons</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">WhatsApp</a></li>
+        <li><a href="#contact">Privacybeleid</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Switcher: tabs move with arrow keys; without script every panel shows.
+document.querySelectorAll('[data-switch]').forEach((sw) => {
+  const tabs = [...sw.querySelectorAll('[role="tab"]')];
+  const select = (t, focus) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  select(tabs[0]);
+});
+
+// Booking: airport or cruise, and the board's links preselect the place.
+const book = document.getElementById('boeken');
+const loc = document.getElementById('locatie');
+const setMode = (cruise) => {
+  document.getElementById(cruise ? 'soort-cruise' : 'soort-lucht').checked = true;
+  loc.previousElementSibling.textContent = cruise ? 'Cruiseterminal' : 'Luchthaven';
+  [...loc.options].forEach((o) => { if (o.value) o.hidden = cruise ? o.value !== 'cruise' : o.value === 'cruise'; });
+  loc.value = cruise ? 'cruise' : (loc.value === 'cruise' ? '' : loc.value);
+};
+book.querySelectorAll('input[name="soort"]').forEach((r) => r.addEventListener('change', () => setMode(r.value === 'cruise')));
+document.querySelectorAll('[data-airport]').forEach((a) => a.addEventListener('click', () => {
+  const v = a.dataset.airport;
+  setMode(v === 'cruise');
+  if (v !== 'cruise') { const o = loc.querySelector(`option[value="${v}"]`); if (o && !o.disabled) loc.value = v; }
+  setTimeout(() => loc.focus({ preventScroll: true }), 400);
+}));
+
+// Forms post nowhere until an endpoint is set.
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('[required]')].filter((f) => !f.checkValidity());
+    form.querySelectorAll('[required]').forEach((f) => f.toggleAttribute('aria-invalid', bad.includes(f)));
+    if (bad.length) {
+      bad[0].setAttribute('aria-describedby', help.id);
+      help.textContent = bad[0].type === 'email' ? 'Dat adres lijkt niet compleet. Schrijf het als naam@voorbeeld.nl.' : 'Vul de luchthaven en beide data in om prijzen te zien.';
+      bad[0].focus();
+      return;
+    }
+    if (!form.dataset.endpoint) { help.textContent = 'Er is niets verstuurd: dit formulier is nog niet gekoppeld.'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? '' : 'Dat lukte niet. Probeer het over een minuut opnieuw.'; })
+      .catch(() => { help.textContent = 'Dat lukte niet. Probeer het over een minuut opnieuw.'; });
+  });
+});
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
