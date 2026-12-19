@@ -1,16 +1,17 @@
 /* Pricing page (Figma 30:216 "Relaunch — Pricing (desktop)") */
-#prices, #included, #prepaid, #guarantee, #faq { scroll-margin-top: 110px; }
+#prices, #trial, #monthly, #yearly, #included, #payment, #guarantee, #faq { scroll-margin-top: 110px; }
 
 /* Hero (30:242), 312 high */
 .pr-hero { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 96px 96px 0; text-align: center; }
 .pr-hero h1 { width: 960px; }
 .pr-hero .t-body { width: 620px; }
 
-/* Prices (30:248), 736 high in Figma (+ the prototype estimator row) */
+/* Prices (30:248): trial run card + the monthly and yearly billing options of the one plan */
+.pr-tier .pr-tier__body { flex: 1 0 auto; }
 .pr-prices { display: flex; flex-direction: column; gap: 48px; padding: 64px 96px 0; }
 .pr-tiers { display: flex; gap: 20px; }
 .pr-tier {
-  flex: 1 0 0; min-width: 0; height: 520px; display: flex; flex-direction: column; gap: 20px;
+  flex: 1 0 0; min-width: 0; min-height: 520px; display: flex; flex-direction: column; gap: 20px;
   padding: 8px 8px 28px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white); overflow: hidden;
   transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
 }
@@ -25,6 +26,8 @@
 .pr-tier__head--grad { background-image: linear-gradient(145.4deg, #34c79a 11.111%, #e7f2ee 51.852%, #f4e7c7 85.185%); }
 .pr-tier__head--ink { background: var(--rl-ink); }
 .pr-dim { opacity: .7; }
+.pr-tier__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pr-tier__label .pr-pill { padding: 0 10px; font-size: 12px; line-height: 18px; background: var(--rl-green-bright); color: var(--rl-ink); }
 .pr-tier__body { flex: 1 0 0; min-height: 0; display: flex; flex-direction: column; gap: 20px; padding: 0 20px; }
 .pr-tier__example { height: 84px; flex-shrink: 0; }
 .pr-tier__body .btn { width: 100%; }
@@ -32,14 +35,12 @@
 .pr-list li { list-style: none; display: flex; gap: 8px; align-items: center; color: var(--rl-ink); white-space: nowrap; }
 .pr-list img { width: 16px; height: 16px; flex-shrink: 0; }
 
-.pr-estimator { display: flex; gap: 16px; align-items: center; padding: 0 4px; margin: -24px 0 -8px; }
-.pr-estimator input[type=range] { flex: 1; accent-color: var(--rl-green); cursor: pointer; }
-.pr-estimator output { min-width: 300px; text-align: right; color: var(--rl-ink); }
+.pr-free-note { display: flex; gap: 32px; align-items: center; padding: 24px 28px; border-radius: 16px; background: var(--rl-mist); }
+.pr-free-note > .t-label { flex-shrink: 0; white-space: nowrap; }
+.pr-list--row { flex: 1 0 0; min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 10px 32px; }
+.pr-fine { margin-top: -32px; padding: 0 4px; }
 
-.pr-free-note { display: flex; gap: 24px; align-items: center; padding: 24px 28px; border-radius: 16px; background: var(--rl-mist); }
-.pr-free-note .t-body { flex: 1 0 0; min-width: 0; color: var(--rl-ink); }
-
-/* Included (30:368) 816 high, Prepaid balance (30:417) 480 high */
+/* Included (30:368) 816 high, How payment works (in the old Prepaid balance slot, 30:417) */
 .pr-section { display: flex; flex-direction: column; gap: 48px; padding: 120px 96px 0; }
 .pr-split { display: flex; gap: 48px; align-items: flex-end; }
 .pr-split > div { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
@@ -89,18 +90,15 @@
   .pr-tiers > .pr-tier { flex: 0 0 auto; width: 294px; }
   .pr-tier:hover { transform: none; }
   .pr-tier__head { height: auto; }
+  .pr-tier__head .t-data { white-space: normal; }
   .pr-tier__example { height: auto; }
   .pr-prices .m-dots { margin-top: 0; }
 
-  /* Prototype-only estimator: stacked under the dots */
-  .pr-estimator { flex-direction: column; align-items: stretch; gap: 8px; margin: 0; padding: 0; }
-  .pr-estimator input[type=range] { flex: none; width: 100%; height: 40px; }
-  .pr-estimator output { min-width: 0; text-align: left; }
-
   .pr-free-note { flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px 20px; }
-  .pr-free-note .t-body { flex: none; width: 100%; }
+  .pr-list--row { flex: none; flex-direction: column; gap: 10px; }
+  .pr-fine { margin-top: -8px; padding: 0; }
 
-  /* Included (46:1491) and Prepaid balance (46:1538) */
+  /* Included (46:1491) and How payment works (46:1538 slot) */
   .pr-section { gap: 24px; padding: 64px 20px 0; }
   .pr-split { flex-direction: column; align-items: stretch; gap: 24px; }
   .pr-split h2 { width: 100%; }

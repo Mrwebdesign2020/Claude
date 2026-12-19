@@ -24,6 +24,7 @@ a.s-card:hover { border-color: var(--rl-green); transform: translateY(-3px); }
 .s-body { display: flex; flex-direction: column; align-items: center; padding: 96px 96px 0; }
 .s-body__col { width: 720px; display: flex; flex-direction: column; gap: 40px; }
 .s-block { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 120px; }
+.s-dpa__text a, .s-block a { color: var(--rl-green); text-decoration: underline; }
 .s-dpa { display: flex; gap: 20px; align-items: center; padding: 24px; border-radius: 16px; background: var(--rl-mist); scroll-margin-top: 120px; }
 .s-dpa__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .s-block:target h2, .s-dpa:target { animation: s-flash 1.4s ease; }

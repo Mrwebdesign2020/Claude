@@ -1,4 +1,4 @@
-// Relaunch prototype: tiny form validation helper shared by contact, scan and signin. Nothing is sent anywhere.
+// Relaunch prototype: tiny form validation helper shared by contact and pilot. Nothing is sent anywhere.
 (() => {
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const URL_RE = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i;

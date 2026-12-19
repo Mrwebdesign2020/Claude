@@ -54,7 +54,6 @@ $rl_id  = wp_unique_id( 'rl-menu-' );
 			</nav>
 			<div class="rl-menu__foot" style="--i:<?php echo count( $rl_items ) + 1; ?>">
 				<a class="btn btn--on-dark rl-menu__cta" href="<?php echo esc_url( $attributes['ctaUrl'] ); ?>"><?php echo esc_html( $attributes['ctaText'] ); ?> <img src="<?php echo esc_url( $rl_img . 'arrow-ink.svg' ); ?>" width="16" height="16" alt=""></a>
-				<a class="rl-menu__signin" href="<?php echo esc_url( $attributes['signinUrl'] ); ?>"><?php echo esc_html( $attributes['signinText'] ); ?></a>
 			</div>
 		</div>
 	</dialog>

@@ -15,6 +15,8 @@
 .gt-list li { list-style: none; display: flex; gap: 12px; align-items: flex-start; color: var(--rl-ink); }
 .gt-list img { width: 6px; height: 17px; flex-shrink: 0; }
 
+.gt-link { color: var(--rl-green); text-decoration: underline; }
+
 /* Prototype-only: section headings copy a link to themselves; a "#" shows in the margin on hover */
 .gt-anchor { position: relative; }
 .gt-anchor::before {

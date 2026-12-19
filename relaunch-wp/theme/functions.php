@@ -6,7 +6,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RL_VER', '1.1.2' );
+define( 'RL_VER', '1.2.0' );
+
+// The copy is typeset already: keep -- in commands and code as written.
+add_filter( 'run_wptexturize', '__return_false' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
@@ -159,7 +162,7 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	echo '<meta property="og:site_name" content="Relaunch">' . "\n";
 	echo '<meta name="twitter:card" content="summary">' . "\n";
-	if ( in_array( rl_page_key(), array( 'scan', 'signin', 'check' ), true ) ) {
+	if ( in_array( rl_page_key(), array( 'check' ), true ) ) {
 		echo '<meta name="robots" content="noindex">' . "\n";
 	}
 }, 2 );
