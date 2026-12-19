@@ -161,3 +161,29 @@
 .dashlist { display: grid; gap: var(--space-sm); margin: var(--space-md) 0; padding: 0; list-style: none; }
 .dashlist li { position: relative; padding-left: var(--space-lg); }
 .dashlist li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: var(--space-sm); height: 2px; background: var(--color-accent); }
+
+/* ---------- image-led sections: alternating media rows, split hero with photo ---------- */
+.media-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; }
+.media-row--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.media-row--flip .media-row__img { order: 2; }
+.media-row__img { overflow: hidden; }
+.media-row__img > img, .photo--subhero > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo--port { aspect-ratio: 4 / 5; }
+.photo--land { aspect-ratio: 4 / 3; }
+.media-row__text { display: grid; gap: var(--space-md); align-content: center; min-width: 0; }
+.media-row__text h2 { overflow-wrap: break-word; }
+.media-row__text .kort, .media-row__text .stats--aside { margin-top: var(--space-md); }
+.photo--subhero { overflow: hidden; max-height: 560px; width: 100%; }
+.sub-hero .photo--subhero.photo--port { justify-self: end; max-width: 440px; }
+@media (max-width: 60rem) {
+  .media-row, .media-row--flip { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .media-row--flip .media-row__img { order: 0; }
+  .media-row__img.photo--port, .photo--subhero.photo--port { aspect-ratio: 4 / 3; }
+  .sub-hero .photo--subhero.photo--port { max-width: none; justify-self: stretch; }
+}
+.cards--photo .card { overflow: hidden; }
+.card__photo { align-self: stretch; width: calc(100% + var(--space-lg) * 2); max-width: none; margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) var(--space-xs); aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.card__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; outline: none; }
+.media-row__text .stats--aside { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats--aside dd { font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) { .media-row__text .stats--aside { grid-template-columns: minmax(0, 1fr); } }

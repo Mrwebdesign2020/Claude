@@ -227,7 +227,7 @@ function renderFlow(s) {
   return html ? `<div class="prose">${html}</div>` : '';
 }
 
-function renderSection(s, n) {
+function renderSection(s, n, photo, flip, cardPhotos) {
   const hId = id(s.title) + '-h';
   const head = s.title ? `<h2 id="${hId}">${txt(s.title)}</h2>` : '';
   const lead = s.lead.map((l) => `<p class="lead">${txt(l)}</p>`).join('');
@@ -261,7 +261,10 @@ function renderSection(s, n) {
   const aside = toc.map(renderLinks).join('') + forms.map((f) => `<div class="bookcard bookcard--light">${renderForm(f)}</div>`).join('') + korts.map(renderKort).join('') + (stats.length ? renderStats(stats) : '');
   const tone = n % 2 ? ' sub--tint' : '';
   let body;
-  if (flow && aside) {
+  if (photo) {
+    const p = PH[photo[0]];
+    body = `<div class="media-row${flip ? ' media-row--flip' : ''}">${photoFig(p, photo[1], 'media-row__img photo--' + p.shape)}<div class="media-row__text">${head}${lead}${flow}${actions}${aside}</div></div>`;
+  } else if (flow && aside) {
     body = `<div class="sub-split${forms.length ? ' sub-split--form' : ''}"><div class="sub-main">${head}${lead}${flow}${actions}</div><div class="sub-aside">${aside}</div></div>`;
   } else if (flow) {
     body = `<div class="sub-split sub-split--solo"><div class="sub-head">${head}</div><div class="sub-main">${lead}${flow}${actions}</div></div>`;
@@ -271,7 +274,7 @@ function renderSection(s, n) {
   if (cols.length) body += `<div class="linkcols">${cols.map(renderLinks).join('')}</div>`;
   if (cards.length) {
     const cols = cards.length === 4 ? 4 : cards.length % 3 === 0 ? 3 : cards.length === 1 ? 1 : 2;
-    body += `<div class="cards cards--${cols}">${cards.map(renderCard).join('')}</div>`;
+    body += `<div class="cards cards--${cols}${cardPhotos ? ' cards--photo' : ''}">${cards.map((c) => cardPhotos && SVC(c.title) ? renderCard(c).replace(/<span class="card__icon">[\s\S]*?<\/span>/, '').replace('<article class="card">', `<article class="card">${SVC(c.title) ? photoFig(PH[SVC(c.title)[0]], SVC(c.title)[1], 'card__photo') : ''}`) : renderCard(c)).join('')}</div>`;
     if (flow && !aside && cards.length) body = body; // keep
   }
   return `<section class="sub${tone}" aria-labelledby="${hId}">\n  <div class="container">${body}</div>\n</section>`;
@@ -294,6 +297,28 @@ function parseHero(sec) {
   const other = texts.filter((t) => t.g !== g1 && !hasBook);
   return { h1: h1.x, code: code && code.x, crumbs: crumbList, lead, chips, btns, hasBook, other };
 }
+
+
+// ---------- photos (BYQ patterns: alternating image/text rows, split hero with image) ----------
+const PH = {
+  valet: { src: 'images/valet-rtm.jpg', w: 1408, h: 760, pos: '52% 50%', shape: 'land', alt: 'Een Parq Point-valet neemt de auto van een reiziger over voor de terminal' },
+  garage: { src: 'images/garage.jpg', w: 572, h: 652, pos: '40% 60%', shape: 'port', alt: 'Auto’s in een rij op het overdekte terrein van Parq Point' },
+  arrivals: { src: 'images/arrivals.jpg', w: 532, h: 592, pos: '50% 45%', shape: 'port', alt: 'Het aankomstbord in een terminal, Arrivals en Aankomst' },
+};
+// per page: [photo, slot name the client's own picture replaces]
+const PLAN = (slug) => {
+  if (/^(algemene|privacy|sitemap)/.test(slug)) return [];
+  if (/^valet/.test(slug)) return [['valet', 'valet-overdracht'], ['arrivals', 'terminal-aankomst']];
+  if (/^shuttle/.test(slug)) return [['garage', 'shuttle-terrein'], ['arrivals', 'shuttle-bus']];
+  if (/cruise/.test(slug)) return [['garage', 'cruise-terrein'], ['valet', 'cruise-terminal']];
+  if (/rotterdam/.test(slug)) return [['valet', 'rtm-terminal'], ['garage', 'rtm-terrein']];
+  if (/^parkeren-/.test(slug)) return [['garage', 'terrein'], ['arrivals', 'terminal']];
+  if (slug === 'contact') return [['arrivals', 'contact']];
+  if (slug === 'tarieven') return [['garage', 'terrein'], ['arrivals', 'terminal']];
+  return [['valet', 'valet-overdracht'], ['garage', 'terrein']];
+};
+const SVC = (t) => !t ? null : /valet/i.test(t) ? ['valet', 'card-valet'] : /shuttle/i.test(t) ? ['garage', 'card-shuttle'] : /cruise/i.test(t) ? ['arrivals', 'card-cruise'] : /extra/i.test(t) ? ['arrivals', 'card-extra'] : null;
+const photoFig = (p, slot, cls) => `<figure class="photo ${cls}" data-slot="${slot}" data-alt="${esc(p.alt)}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" loading="lazy" style="object-position: ${p.pos}"></figure>`;
 
 const CRUMB = { locaties: 'index.html#locaties', diensten: 'diensten.html', info: 'over-ons.html', juridisch: 'algemene-voorwaarden.html' };
 function renderHero(h, opts) {
@@ -318,6 +343,7 @@ function renderHero(h, opts) {
     if (opts.airport) f = f.replace(`<option value="${opts.airport}">`, `<option value="${opts.airport}" selected>`);
     right = `<div class="bookcard"><p class="bookcard__title">Bekijk je prijs</p>${f}</div>`;
   }
+  if (!right && opts.heroPhoto) right = photoFig(PH[opts.heroPhoto[0]], opts.heroPhoto[1], 'photo--subhero photo--' + PH[opts.heroPhoto[0]].shape);
   const cls = right ? 'hero sub-hero' : 'hero sub-hero sub-hero--text';
   return `<section class="${cls}" id="top">
   <div class="container sub-hero__grid">
@@ -339,11 +365,11 @@ function renderTrust(sec) {
 
 function renderPage(data, slug, opts = {}) {
   const secs = data.secs;
-  let heroHtml = '', body = [], cta = null, n = 0, title = '';
+  let heroHtml = '', heroData = null, body = [], cta = null, n = 0, title = '';
   for (const sec of secs) {
     const nm = sec.n;
     const texts = sec.i.filter(T);
-    if (/^hero/i.test(nm) || (!heroHtml && texts.some((t) => t.s >= 56))) { const h = parseHero(sec); title = h.h1; heroHtml = renderHero(h, opts); continue; }
+    if (/^hero/i.test(nm) || (!heroHtml && texts.some((t) => t.s >= 56))) { const h = parseHero(sec); heroData = h; title = h.h1; heroHtml = renderHero(h, opts); continue; }
     if (/cta/i.test(nm) || texts.some((t) => t.s >= 100)) {
       const tt = texts.filter((t) => t.s < 100);
       cta = { h: tt.find((t) => t.s >= 28), lead: tt.filter((t) => t.s >= 17 && t.s < 28 && !t.b), btns: tt.filter((t) => t.b) };
@@ -363,8 +389,22 @@ function renderPage(data, slug, opts = {}) {
     const s = parseSection(sec);
     if (!s.lead.length && !s.flow.length && !s.groups.length && !s.faq.length && !(s.contacts && s.contacts.length)) { console.error('skip empty section', slug, s.title); continue; }
     if (opts.transform) opts.transform(s, sec);
-    body.push(renderSection(s, n++));
+    body.push({ s, n: n++ });
   }
+  // place photos: text hero gets one; media rows on text sections, never two photo blocks in a row
+  const plan = PLAN(slug).slice();
+  const heroHasRight = !!(opts.notify || opts.book || /class="bookcard"/.test(heroHtml));
+  if (!heroHasRight && plan.length && slug !== 'diensten') { opts.heroPhoto = plan.shift(); heroHtml = renderHero(heroData, opts); }
+  let lastPhoto = opts.heroPhoto ? -1 : -3, flip = false;
+  const fits = (s) => !s.faq.length && !s.groups.some((g) => g.type === 'form' || g.type === 'card' || (g.type === 'links' && !/inhoud/i.test(g.label))) && (s.lead.length || s.flow.length) && s.title;
+  body = body.map((b, i) => {
+    if (typeof b === 'string') return b;
+    let ph = null;
+    const svc = b.s.groups.filter((g) => g.type === 'card' && SVC(g.title)).length >= 2;
+    if (plan.length && i - lastPhoto >= 2 && svc) { plan.shift(); lastPhoto = i; return renderSection(b.s, b.n, null, false, true); }
+    if (plan.length && i - lastPhoto >= 2 && fits(b.s)) { ph = plan.shift(); lastPhoto = i; }
+    const out = renderSection(b.s, b.n, ph, flip); if (ph) flip = !flip; return out;
+  });
   const close = cta ? `<div class="foot__close">
       <h2>${txt(cta.h ? cta.h.x : 'Klaar om te parkeren?')}</h2>
       ${cta.lead.map((l) => `<p class="lead">${txt(l.x)}</p>`).join('')}
