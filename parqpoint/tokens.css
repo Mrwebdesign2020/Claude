@@ -15,6 +15,6 @@
   --color-field: oklch(23.2% 0.091 259); --color-field-2: oklch(29% 0.1 259); --color-field-rule: oklch(38% 0.08 259); --color-field-ink: oklch(97% 0.008 261); --color-field-muted: oklch(80% 0.03 261);
   --color-signal: oklch(85.5% 0.166 86); --color-signal-ink: oklch(20% 0.03 261);
   --font-display: "Geist", ui-sans-serif, system-ui, sans-serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Geist Mono", ui-monospace, monospace;
-  --radius-card: 20px; --radius-input: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none; --shadow-raised: 0 1px 2px oklch(20% 0.01 261 / 0.08);
+  --radius-card: 20px; --radius-input: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none; --shadow-raised: 0 1px 2px oklch(20% 0.01 261 / 0.08); --shadow-panel: 0 1px 2px oklch(20% 0.03 261 / 0.06), 0 12px 32px -16px oklch(20% 0.03 261 / 0.22);
   --tracking-display: -0.035em; --display-weight: 500;
 }
