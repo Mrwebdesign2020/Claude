@@ -58,6 +58,19 @@
 .pager__card:hover { border-color: var(--rl-green); }
 .pager__card--next { align-items: flex-end; }
 
+/* Article text components used by the other docs articles (not in the Mapping fields frame) */
+.article > h3.t-h3 { margin-bottom: -12px; }
+.article__list { display: flex; flex-direction: column; gap: 8px; padding-left: 24px; }
+.article__list li { padding-left: 4px; }
+.article__list li::marker { color: var(--rl-green); }
+.article__list--steps li::marker { font-weight: 600; }
+.article__link { color: var(--rl-green); text-decoration: underline; text-decoration-color: #0b7a5e59; text-underline-offset: 3px; transition: text-decoration-color .15s ease; }
+.article__link:hover { text-decoration-color: currentColor; }
+.article__code {
+  padding: 1px 6px; border-radius: 6px; background: var(--rl-mist); color: var(--rl-ink);
+  font-family: var(--font-mono); font-size: 14px; line-height: 22px; white-space: nowrap;
+}
+
 /* On this page (32:456) */
 .toc { position: sticky; top: 112px; width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; white-space: nowrap; }
 .toc__link { color: var(--rl-slate); transition: color .15s ease; }
@@ -95,6 +108,9 @@
   .map-stage .row > span { width: auto; }
   .map-stage .w-90 { width: auto; }
   .callout { gap: 14px; padding: 18px 20px; }
+  .article > h3.t-h3 { font-size: 18px; line-height: 26px; }
+  .article__list { padding-left: 20px; }
+  .article__code { white-space: normal; overflow-wrap: anywhere; }
   .code-block { padding: 20px; overflow-x: auto; }
   /* No hover on touch: the copy button is always shown, in its own row at the top right */
   .code-block__copy { position: static; align-self: flex-end; order: -1; margin: -8px -8px 0 0; padding: 6px 12px; opacity: 1; }

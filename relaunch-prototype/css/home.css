@@ -1,5 +1,13 @@
 /* Homepage: mobile rules (the desktop homepage styles live in styles.css). */
 
+/* Pricing (22:195): trial run + monthly/yearly plan cards (desktop additions to the shared .tier styles) */
+.tier__label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tiers .tier { height: auto; min-height: 484px; }
+.tier__pill { padding: 0 10px; border-radius: 999px; background: var(--rl-mist); color: var(--rl-green); font-size: 12px; line-height: 18px; white-space: nowrap; }
+.tier .tier__price .t-data { white-space: normal; }
+.free-note .btn { flex-shrink: 0; }
+.faq .acc-a a { color: var(--rl-green); text-decoration: underline; }
+
 /* Figma "Relaunch — Homepage (mobile)" 43:175 (390px). Announcement, nav, CTA and footer: mobile.css. */
 @media (max-width: 1023px) {
   /* Relaunch/Mobile/H2 */
@@ -106,11 +114,8 @@
   /* Pricing (43:679) */
   .pricing { gap: 24px; padding: 64px 20px 0; }
   .tiers > .tier { flex: 0 0 auto; width: 294px; padding: 32px 20px; }
-  .estimator { flex-direction: column; align-items: stretch; gap: 8px; padding: 0; }
-  .estimator input[type=range] { min-height: 40px; }
-  .estimator output { min-width: 0; text-align: left; }
-  .free-note { flex-direction: column; align-items: stretch; gap: 12px; padding: 24px 20px; }
-  .free-note .t-h3 { white-space: normal !important; }
+  .free-note { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
+  .free-note .t-body { flex: none; width: 100%; }
 
   /* FAQ (43:788) */
   .faq { padding: 64px 20px 0; }

@@ -8,10 +8,8 @@
   "textdomain": "relaunch",
   "attributes": {
     "ref": { "type": "integer" },
-    "ctaText": { "type": "string", "default": "Start a free scan" },
-    "ctaUrl": { "type": "string", "default": "/scan/" },
-    "signinText": { "type": "string", "default": "Sign in" },
-    "signinUrl": { "type": "string", "default": "/signin/" }
+    "ctaText": { "type": "string", "default": "Download the plugin" },
+    "ctaUrl": { "type": "string", "default": "/download/" }
   },
   "supports": { "html": false, "inserter": true },
   "render": "file:./render.php"

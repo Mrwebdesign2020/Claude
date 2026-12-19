@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>For agencies · Relaunch</title>
-  <meta name="claude:search" content="The For agencies page of the Relaunch prototype: how a web agency puts a WooCommerce data migration on its quote as one fixed-price line, who does what, and what the client gets. Visitors can switch the store size on a sample quote, open agency FAQ answers and go on to a free scan or the pilot programme.">
+  <meta name="claude:search" content="The For agencies page of the Relaunch prototype: how a web agency puts a WooCommerce data migration on its quote as one fixed line at its own price, while Relaunch costs a flat subscription ($19 per month or $15 per month billed yearly) after a $19 trial run. Covers who does what and what the client gets. Visitors can switch the billing on a sample quote, open agency FAQ answers and go on to download the plugin or join the pilot programme.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -38,8 +38,7 @@
         <a href="docs.html" data-nav="docs">Docs</a>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--secondary" href="signin.html">Sign in</a>
-        <a class="btn btn--primary" href="scan.html"><span class="d-only">Start a free scan</span><span class="m-only">Free scan</span></a>
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
       </div>
       <div class="rl-menu-popup">
         <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
@@ -59,8 +58,7 @@
               </ol>
             </nav>
             <div class="rl-menu__foot" style="--i:6">
-              <a class="btn btn--on-dark rl-menu__cta" href="scan.html">Start a free scan <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-              <a class="rl-menu__signin" href="signin.html">Sign in</a>
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
           </div>
         </dialog>
@@ -74,9 +72,9 @@
       <span class="eyebrow t-label">For agencies</span>
       <h1 class="t-display">Put the relaunch on <br>your quote as one line</h1>
       <div class="ag-hero__row">
-        <p class="t-body">A fixed price from the free scan, a trial run before your client pays anything, and a signed report at the end that you hand over at the go-live meeting.</p>
+        <p class="t-body">You set one fixed price for the data migration. A $19 trial run shows the real result first, one flat subscription covers the rest, and the signed report is what you hand over at the go-live meeting.</p>
         <div class="ag-hero__actions">
-          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
           <a class="btn btn--secondary" href="pilot.html">Join the pilot</a>
         </div>
       </div>
@@ -92,20 +90,25 @@
           </div>
           <div class="ag-quote__row"><p class="t-body">Design and theme</p><p class="t-data">your rate</p></div>
           <div class="ag-quote__row"><p class="t-body">Development</p><p class="t-data">your rate</p></div>
-          <!-- Prototype: clicking the fixed line cycles the store size (Small / Medium / Large). -->
-          <button class="ag-quote__fixed" id="quoteFixed" type="button" title="Click to change the store size">
+          <!-- Prototype: the fixed line is the agency's own price; clicking it explains where Relaunch's cost sits. -->
+          <button class="ag-quote__fixed" id="quoteFixed" type="button" title="What goes on this line?">
             <span class="t-body">Data migration, with Relaunch Verified report</span>
             <span class="ag-fixed t-label">Fixed</span>
-            <span class="t-data" id="quotePrice">€349</span>
+            <span class="t-data">your price</span>
           </button>
           <div class="ag-quote__row"><p class="t-body">Go-live and aftercare</p><p class="t-data">your rate</p></div>
+          <!-- Prototype: clicking the cost line switches between monthly and yearly billing. -->
+          <button class="ag-quote__cost" id="quoteCost" type="button" title="Switch monthly or yearly billing">
+            <span class="t-data slate">Your cost for Relaunch</span>
+            <span class="t-data" id="quoteCostValue">$19 / month</span>
+          </button>
         </div>
       </div>
     </section>
 
     <!-- Statement (31:91) -->
     <section class="ag-statement">
-      <p><span class="slate">The migration used to be the line on the quote nobody could price. </span>Now it has a fixed price, a trial run and a signed report at the end.</p>
+      <p><span class="slate">The migration used to be the line on the quote nobody could price. </span>Now it has a trial run, one flat cost and a signed report at the end.</p>
     </section>
 
     <!-- Story (31:93) -->
@@ -120,10 +123,10 @@
 
     <!-- Facts (31:103) -->
     <section class="ag-facts">
-      <div class="ag-fact"><p class="t-body">One price per store, shown by the free scan</p><div class="ag-fact__num"><p class="t-display">€149 – €749</p></div></div>
-      <div class="ag-fact"><p class="t-body">Charged before the trial run</p><div class="ag-fact__num"><p class="t-display">€0</p></div></div>
+      <div class="ag-fact"><p class="t-body">To install, connect, scan and map</p><div class="ag-fact__num"><p class="t-display">$0</p></div></div>
+      <div class="ag-fact"><p class="t-body">Per month for everything until go-live, or $15 a month billed yearly</p><div class="ag-fact__num"><p class="t-display">$19</p></div></div>
       <div class="ag-fact"><p class="t-body">Between syncs until go-live</p><div class="ag-fact__num"><p class="t-display">15 min</p></div></div>
-      <div class="ag-fact"><p class="t-body">To resolve a mismatch, or a full refund</p><div class="ag-fact__num"><p class="t-display">5 days</p></div></div>
+      <div class="ag-fact"><p class="t-body">To resolve a mismatch, or your money back</p><div class="ag-fact__num"><p class="t-display">5 days</p></div></div>
     </section>
 
     <!-- Who does what (31:120) -->
@@ -138,7 +141,7 @@
       <div class="ag-roles__cards">
         <div class="ag-role ag-role--mist">
           <h3 class="t-h2">Relaunch does</h3>
-          <p class="ag-tick t-body"><img src="assets/agencies-check.svg" width="18" height="18" alt="">Scans the store and sets the price</p>
+          <p class="ag-tick t-body"><img src="assets/agencies-check.svg" width="18" height="18" alt="">Scans the store and flags what is out of scope</p>
           <p class="ag-tick t-body"><img src="assets/agencies-check.svg" width="18" height="18" alt="">Runs trial runs and keeps the stores in sync</p>
           <p class="ag-tick t-body"><img src="assets/agencies-check.svg" width="18" height="18" alt="">Checks every record after the final sync</p>
           <p class="ag-tick t-body"><img src="assets/agencies-check.svg" width="18" height="18" alt="">Signs the report and exports the redirects</p>
@@ -193,13 +196,13 @@
         </div>
         <div class="accordion">
           <div class="acc-item is-open">
-            <button class="acc-q t-h3" aria-expanded="true"><span>Can my developers share one account?</span><img src="assets/faq-minus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Yes. Any developer on the agency account can run relaunches and use the prepaid balance.</p></div>
+            <button class="acc-q t-h3" aria-expanded="true"><span>Do my developers need an account?</span><img src="assets/faq-minus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">No. There is no account on this website. Relaunch runs in WP Admin and through WP-CLI, and the licence key you buy inside the plugin is entered there.</p></div>
           </div>
           <!-- Answers 2–4 are placeholders: the Figma frame only shows the first answer. -->
           <div class="acc-item">
-            <button class="acc-q t-h3" aria-expanded="false"><span>Do I resell Relaunch or does my client pay you?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Either works. Most agencies pay from their prepaid balance and put the fixed price on their own quote as one line.</p></div>
+            <button class="acc-q t-h3" aria-expanded="false"><span>How do I put Relaunch on my quote?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">You pay the subscription and put the data migration on your quote as one fixed line, at a price you set. Your client sees your quote and, at the end, the signed report.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q t-h3" aria-expanded="false"><span>Can I run Relaunch for a client who does not know it?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
@@ -207,7 +210,7 @@
           </div>
           <div class="acc-item">
             <button class="acc-q t-h3" aria-expanded="false"><span>Is there a discount for several relaunches?</span><img src="assets/faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Founding agencies in the pilot get 30% off for 12 months. Talk to us if you plan more than ten relaunches a year.</p></div>
+            <div class="acc-a"><p class="t-body">Yearly billing brings the plan to $15 a month. Founding agencies in the <a href="pilot.html">pilot</a> also get 30% off for 12 months. Talk to us if you plan more than ten relaunches a year.</p></div>
           </div>
         </div>
       </div>
@@ -216,10 +219,10 @@
     <!-- CTA (31:231, shared) -->
     <section class="cta">
       <div class="cta__card">
-        <h2 class="t-display">Start with a free scan</h2>
-        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <h2 class="t-display">Download Relaunch</h2>
+        <p class="t-body">Install it on both stores. The scan and the mapping are free, and a trial run shows the result before you subscribe.</p>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
           <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
         </div>
       </div>

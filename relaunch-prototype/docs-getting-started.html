@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs article on getting started: downloading the WordPress plugin, installing it on the old and the new WooCommerce store, connecting the two stores with the connection key and running the first scan. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI commands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-getting-started">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button is-current" href="docs-getting-started.html" aria-current="page">Getting started</a>
+          <a class="docs-nav__link t-button" href="docs-scan-and-pricing.html">The scan and pricing</a>
+          <a class="docs-nav__link t-button" href="docs-mapping-fields.html">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-trial-runs.html">Trial runs and undo</a>
+          <a class="docs-nav__link t-button" href="docs-sync.html">Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-check-report.html">The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="docs-wp-cli.html">WP-CLI reference</a>
+          <a class="docs-nav__link t-button" href="docs-troubleshooting.html">Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (cloned from Mapping fields, 32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#before">Before the relaunch</a></p>
+        <h1 class="t-display">Getting started</h1>
+        <p class="t-body">Relaunch is one WordPress plugin that you install on both stores: the old store your client sells from today, and the new store you are rebuilding. This page takes you from the download to the first scan, which is free.</p>
+        <p class="t-data slate">Updated 19 December 2026</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="before-you-start">Before you start</h2>
+        <p class="t-body ink">You need admin access to both WordPress sites. Both must run WooCommerce. Orders can live in high-performance order storage (HPOS) or in the legacy tables, on either side. <a class="article__link" href="works-with.html">Works with</a> lists what Relaunch moves and what is out of scope in version 1.</p>
+        <p class="t-body ink">There is no Relaunch website account to create. Everything happens inside WP Admin, under Tools → Relaunch, or from the command line with <code class="article__code">wp relaunch</code>. When you buy a trial run or a subscription later, the checkout opens from the plugin and the licence key is emailed to you.</p>
+        <ul class="article__list t-body ink">
+          <li>The <strong>old store</strong> is the live shop. Relaunch only reads from it and never changes it, so it keeps taking orders the whole time.</li>
+          <li>The <strong>new store</strong> is the rebuilt shop. Until go-live it usually runs on a staging address, such as staging.demolen.nl. Trial runs and sync write here.</li>
+        </ul>
+
+        <h2 class="t-h2" id="install">Install the plugin on both stores</h2>
+        <p class="t-body ink">Download the plugin from the <a class="article__link" href="download.html">download page</a>. The current version is v0.95 (beta). You get one zip file, and the same file goes on both stores.</p>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>In WP Admin on the new store, go to Plugins → Add New → Upload Plugin.</li>
+          <li>Choose the zip file, click Install Now, then Activate.</li>
+          <li>Repeat the same steps on the old store.</li>
+          <li>Open Tools → Relaunch on each site to check that the plugin screen loads.</li>
+        </ol>
+        <p class="t-body ink">If you prefer the command line, copy the zip to each server and install it with WP-CLI:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp plugin install relaunch.zip --activate" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp plugin install relaunch.zip --activate</p>
+          <p class="white dim">Installing Relaunch (v0.95)</p>
+          <p class="green-bright pre">Success: Installed 1 of 1 plugins.</p>
+        </div>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">Installing the plugin sends nothing to customers. No order or account emails go out from either store during the relaunch.</p>
+        </div>
+
+        <h2 class="t-h2" id="connect">Connect the two stores</h2>
+        <p class="t-body ink">A connection key links the old store to the new one. You create it on the new store and paste it into the old store.</p>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>On the new store, open Tools → Relaunch and click Copy connection key. The key starts with <code class="article__code">rl_live_</code>.</li>
+          <li>On the old store, open Tools → Relaunch, paste the key and click Connect.</li>
+          <li>Both screens now show “Two stores, one connection” with the address of the other store.</li>
+        </ol>
+        <p class="t-body ink">On a server without WP Admin access, print the key on the new store and connect from the old one:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch key" aria-label="Copy command">Copy</button>
+          <p class="white dim pre"># on the new store</p>
+          <p class="white">$ wp relaunch key</p>
+          <p class="white dim">rl_live_7Hq2····························</p>
+          <p class="white dim pre"># on the old store</p>
+          <p class="white">$ wp relaunch connect rl_live_7Hq2…</p>
+          <p class="green-bright pre">Connected to staging.demolen.nl</p>
+        </div>
+        <p class="t-body ink">Treat the key like a password: anyone with it can read the old store's data through the plugin. If it leaks, create a new key on the new store and connect again. The old key stops working straight away. When the connection fails, see <a class="article__link" href="docs-troubleshooting.html#connection-key">Troubleshooting</a>.</p>
+
+        <h2 class="t-h2" id="first-scan">Run the first scan</h2>
+        <p class="t-body ink">With both stores connected, open Tools → Relaunch on the new store and click Run scan. The scan reads the old store and counts every product, variation, customer and order per type and status. It also flags data that is out of scope for version 1, such as subscriptions, bookings and memberships. It changes nothing in either store.</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch scan" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch scan</p>
+          <p class="white dim">Reading shop.demolen.nl (read-only)</p>
+          <p class="green-bright pre">products   1,248   variations  6,310</p>
+          <p class="green-bright pre">customers  4,902   orders      8,912</p>
+          <p class="green-bright pre">out-of-scope data: none</p>
+        </div>
+        <p class="t-body ink">The scan and the mapping are free. <a class="article__link" href="docs-scan-and-pricing.html">The scan and pricing</a> explains what the scan reports and when you start paying. Next, point every old field at its new place in <a class="article__link" href="docs-mapping-fields.html">Mapping fields</a>.</p>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="docs.html"><span class="t-label slate">Back to</span>
+            <span class="t-h3">All docs</span></a>
+          <a class="pager__card pager__card--next" href="docs-scan-and-pricing.html"><span class="t-label slate">Next</span>
+            <span class="t-h3">The scan and pricing</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#before-you-start">Before you start</a>
+        <a class="toc__link t-body" href="#install">Install the plugin on both stores</a>
+        <a class="toc__link t-body" href="#connect">Connect the two stores</a>
+        <a class="toc__link t-body" href="#first-scan">Run the first scan</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="menu.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

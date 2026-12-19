@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Docs · Relaunch</title>
-  <meta name="claude:search" content="Documentation index for Relaunch, the WooCommerce relaunch and migration tool. Visitors search and filter the docs list, jump between sections and open guides such as Mapping fields.">
+  <meta name="claude:search" content="Documentation index for Relaunch, the WooCommerce relaunch and migration tool. Visitors search and filter the docs list, jump between sections and open guides such as Getting started, Mapping fields and the WP-CLI reference.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -38,8 +38,7 @@
         <a href="docs.html" data-nav="docs">Docs</a>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--secondary" href="signin.html">Sign in</a>
-        <a class="btn btn--primary" href="scan.html"><span class="d-only">Start a free scan</span><span class="m-only">Free scan</span></a>
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
       </div>
       <div class="rl-menu-popup">
         <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
@@ -59,8 +58,7 @@
               </ol>
             </nav>
             <div class="rl-menu__foot" style="--i:6">
-              <a class="btn btn--on-dark rl-menu__cta" href="scan.html">Start a free scan <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-              <a class="rl-menu__signin" href="signin.html">Sign in</a>
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
           </div>
         </dialog>
@@ -73,7 +71,7 @@
     <section class="docs-hero">
       <span class="eyebrow eyebrow--center t-label">Docs</span>
       <h1 class="t-display">Relaunch docs</h1>
-      <p class="t-body">Everything you need from the first scan to the signed report.</p>
+      <p class="t-body">Everything you need, from installing the plugin to the signed report.</p>
       <label class="docs-search">
         <img src="assets/docs-search.svg" width="20" height="20" alt="">
         <input id="docsSearch" type="search" class="t-body" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
@@ -84,13 +82,13 @@
     <!-- Start here (32:137) -->
     <section class="docs-start">
       <div class="docs-start__grid">
-        <a class="start-card" href="#" data-todo>
+        <a class="start-card" href="docs-getting-started.html">
           <div class="start-card__visual start-card__visual--grad"><span class="icon-tile"><img src="assets/docs-icon-play.svg" width="22" height="22" alt=""></span></div>
           <div class="start-card__copy"><h3 class="t-h3">Getting started</h3><p class="t-body">Install, connect both stores and run your first scan.</p></div>
         </a>
-        <a class="start-card" href="#" data-todo>
+        <a class="start-card" href="docs-scan-and-pricing.html">
           <div class="start-card__visual"><span class="icon-tile"><img src="assets/docs-icon-tag.svg" width="22" height="22" alt=""></span></div>
-          <div class="start-card__copy"><h3 class="t-h3">The scan and the price</h3><p class="t-body">How records are counted and how the price is set.</p></div>
+          <div class="start-card__copy"><h3 class="t-h3">The scan and pricing</h3><p class="t-body">What the scan counts, what is free and what you pay.</p></div>
         </a>
         <a class="start-card" href="runbook.html">
           <div class="start-card__visual"><span class="icon-tile"><img src="assets/docs-icon-globe.svg" width="22" height="22" alt=""></span></div>
@@ -112,24 +110,24 @@
         <div class="docs-groups">
           <div class="docs-group" id="before">
             <h2 class="t-h2">Before the relaunch</h2>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Getting started</h3><p class="t-body">Install the plugin on both stores and connect them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">The scan and the price</h3><p class="t-body">What the scan counts, and how it sets the price.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-getting-started.html"><div class="doc-row__text"><h3 class="t-h3">Getting started</h3><p class="t-body">Install the plugin on both stores and connect them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-scan-and-pricing.html"><div class="doc-row__text"><h3 class="t-h3">The scan and pricing</h3><p class="t-body">What the scan counts and flags, and what the trial run and subscription cost.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
             <a class="doc-row" href="docs-mapping-fields.html"><div class="doc-row__text"><h3 class="t-h3">Mapping fields</h3><p class="t-body">Point every old field at its place in the new store.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
           </div>
           <div class="docs-group" id="during">
             <h2 class="t-h2">During the relaunch</h2>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Trial runs and undo</h3><p class="t-body">Run the full migration on staging and roll it back.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Sync until go-live</h3><p class="t-body">Keep new orders, customers and stock in step.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-trial-runs.html"><div class="doc-row__text"><h3 class="t-h3">Trial runs and undo</h3><p class="t-body">Run the full migration on staging and roll it back.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-sync.html"><div class="doc-row__text"><h3 class="t-h3">Sync until go-live</h3><p class="t-body">Keep new orders, customers and stock in step.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
             <a class="doc-row" href="runbook.html"><div class="doc-row__text"><h3 class="t-h3">Go-live</h3><p class="t-body">The runbook for the night you switch.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
           </div>
           <div class="docs-group" id="after">
             <h2 class="t-h2">After the relaunch</h2>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">The check report</h3><p class="t-body">What each check means, and what to do on a mismatch.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-check-report.html"><div class="doc-row__text"><h3 class="t-h3">The check report</h3><p class="t-body">What each check means, what to do on a mismatch, and the signed report.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
           </div>
           <div class="docs-group" id="reference">
             <h2 class="t-h2">Reference</h2>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">WP-CLI reference</h3><p class="t-body">Every command, with examples.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
-            <a class="doc-row" href="#" data-todo><div class="doc-row__text"><h3 class="t-h3">Troubleshooting</h3><p class="t-body">Common problems and how to solve them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-wp-cli.html"><div class="doc-row__text"><h3 class="t-h3">WP-CLI reference</h3><p class="t-body">Every command, with examples.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
+            <a class="doc-row" href="docs-troubleshooting.html"><div class="doc-row__text"><h3 class="t-h3">Troubleshooting</h3><p class="t-body">Common problems and how to solve them.</p></div><img src="assets/docs-row-arrow.svg" width="20" height="20" alt=""></a>
           </div>
           <div class="docs-empty" id="docsEmpty" hidden>
             <h3 class="t-h3">No docs match “<span id="docsQuery"></span>”</h3>
@@ -145,7 +143,7 @@
         <span class="icon-tile"><img src="assets/docs-icon-chat.svg" width="22" height="22" alt=""></span>
         <div class="docs-help__text">
           <h3 class="t-h3">Can't find what you need?</h3>
-          <p class="t-body">Send us the store you are rebuilding and we will look at it with you.</p>
+          <p class="t-body">Email support@relaunchwp.com with the store you are rebuilding and we will look at it with you.</p>
         </div>
         <a class="btn btn--secondary" href="contact.html">Talk to us <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
       </div>
@@ -154,10 +152,10 @@
     <!-- CTA (32:263, shared) -->
     <section class="cta">
       <div class="cta__card">
-        <h2 class="t-display">Start with a free scan</h2>
-        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <h2 class="t-display">Download Relaunch</h2>
+        <p class="t-body">Install it on both stores. The scan and the mapping are free, and a trial run shows the result before you subscribe.</p>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
           <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
         </div>
       </div>

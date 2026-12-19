@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs troubleshooting: connection key rejected, a scan that stops on a large store or times out, out-of-scope data flagged, trial run problems, sync running late and a mismatch on the final check, each with the fix and when to email support. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI commands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-troubleshooting">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-getting-started.html">Getting started</a>
+          <a class="docs-nav__link t-button" href="docs-scan-and-pricing.html">The scan and pricing</a>
+          <a class="docs-nav__link t-button" href="docs-mapping-fields.html">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-trial-runs.html">Trial runs and undo</a>
+          <a class="docs-nav__link t-button" href="docs-sync.html">Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-check-report.html">The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="docs-wp-cli.html">WP-CLI reference</a>
+          <a class="docs-nav__link t-button is-current" href="docs-troubleshooting.html" aria-current="page">Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (cloned from Mapping fields, 32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#reference">Reference</a></p>
+        <h1 class="t-display">Troubleshooting</h1>
+        <p class="t-body">The common problems, what causes them and how to fix them. If a fix here does not work, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a>. Include the output of <code class="article__code">wp relaunch status</code> from both stores, and the run or report ID if you have one.</p>
+        <p class="t-data slate">Updated 19 December 2026</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="connection-key">Connection and scan</h2>
+        <h3 class="t-h3">The connection key is rejected</h3>
+        <ul class="article__list t-body ink">
+          <li>Copy the key again with the Copy button. A key pasted with a space or a line break at the end is rejected.</li>
+          <li>Paste the key into the old store. It is created on the new store.</li>
+          <li>If someone made a new key on the new store, the old one stopped working. Copy the current key.</li>
+          <li>The two sites must reach each other over HTTPS. Password protection on the staging site, a firewall, or a security plugin that blocks the WordPress REST API can stop the connection. Allow the other store's address and try again.</li>
+        </ul>
+        <h3 class="t-h3">The scan stops on a large store, or times out</h3>
+        <p class="t-body ink">In the browser, a long scan can hit the web server's time limit. Run it from the command line on the new store instead, and resume it where it stopped:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch scan --resume" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch scan --resume</p>
+          <p class="white dim">Resuming from orders, 6,140 of 8,912</p>
+          <p class="green-bright pre">Scan complete · out-of-scope data: none</p>
+        </div>
+        <p class="t-body ink">If it still stops at the same point, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the last lines of the output.</p>
+
+        <h2 class="t-h2" id="out-of-scope">Out-of-scope data is flagged</h2>
+        <p class="t-body ink">Subscriptions, bookings and memberships are out of scope in version 1. A flag means the old store holds that kind of data, and Relaunch will not move it or include it in the report. Run <code class="article__code">wp relaunch scan --flags</code> to see what was found and how many records it touches.</p>
+        <ul class="article__list t-body ink">
+          <li>If the data is no longer used, for example an old bookings plugin with no future bookings, you can continue. The report and the guarantee cover the data within the scanned scope.</li>
+          <li>If the client depends on it, plan how that data moves outside Relaunch before you quote, or wait for a later version. <a class="article__link" href="works-with.html">Works with</a> lists what is supported.</li>
+        </ul>
+        <p class="t-body ink">If you think the scan flagged something by mistake, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the plugin name the flag shows.</p>
+
+        <h2 class="t-h2" id="trial-run-problems">Trial run problems</h2>
+        <ul class="article__list t-body ink">
+          <li><strong>The problem report has lines:</strong> every line names the record, the field and the next step. Most are fixed in the mapping. Fix it, undo the run and run it again. See <a class="article__link" href="docs-trial-runs.html#problem-report">Trial runs and undo</a>.</li>
+          <li><strong>The run stops halfway:</strong> run it from the command line with <code class="article__code">wp relaunch trial run</code>, so it is not limited by the web server. Undo the incomplete run first.</li>
+          <li><strong>Undo does not finish:</strong> run <code class="article__code">wp relaunch trial undo &lt;run-id&gt;</code> again. It continues where it stopped.</li>
+          <li><strong>Records look wrong on staging:</strong> check that the trial run went to the staging site you expect. <code class="article__code">wp relaunch status</code> shows which store each side is connected to.</li>
+        </ul>
+        <p class="t-body ink">Email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with the run ID, such as R-0887, if the same problem comes back after you changed the mapping.</p>
+
+        <h2 class="t-h2" id="sync-lag">Sync runs late</h2>
+        <p class="t-body ink">Sync should run every 15 minutes. It uses WordPress's scheduled tasks, which only run when someone visits the site. A staging site has few visitors, so syncs can be late. Run the scheduled tasks from the server's cron every 5 minutes instead:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="*/5 * * * * wp cron event run --due-now --path=/var/www/staging" aria-label="Copy command">Copy</button>
+          <p class="white dim pre"># crontab on the new store&#x27;s server</p>
+          <p class="white">*/5 * * * * wp cron event run --due-now --path=/var/www/staging</p>
+        </div>
+        <ul class="article__list t-body ink">
+          <li>Check with <code class="article__code">wp relaunch sync status</code>. It shows when the last sync ran.</li>
+          <li>If the sync log shows conflicts, resolve each one on the plugin screen. Sync carries on with the other records meanwhile.</li>
+          <li>If the old store cannot be reached, the log says so. Check the connection as described above.</li>
+        </ul>
+        <p class="t-body ink">If syncs keep falling behind with a working cron, email <a class="article__link" href="mailto:support@relaunchwp.com">support@relaunchwp.com</a> with a copy of the sync log.</p>
+
+        <h2 class="t-h2" id="final-check">Mismatch on the final check</h2>
+        <p class="t-body ink">The report names the record, the field and the next step for every difference. Work through them in this order:</p>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>Check that the final sync ran with 0 conflicts. Orders placed after it make the counts differ; run <code class="article__code">wp relaunch sync now --final</code> again.</li>
+          <li>Fix the records the report names on the new store, or correct the transform in the mapping for that field.</li>
+          <li>For a missing redirect, load the redirect export again and test the old URL.</li>
+          <li>Run <code class="article__code">wp relaunch check --final</code> again.</li>
+        </ol>
+        <p class="t-body ink">Until DNS points to the new store, the old store is still live and unchanged. If you cannot fix it tonight, stop and plan a new go-live moment. See <a class="article__link" href="docs-check-report.html#mismatch">The check report</a>.</p>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">If the final check cannot verify the relaunch for data within the scanned scope, the guarantee applies. Email support@relaunchwp.com with the report ID within 30 days of the failed check.</p>
+        </div>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="docs-wp-cli.html"><span class="t-label slate">Previous</span>
+            <span class="t-h3">WP-CLI reference</span></a>
+          <a class="pager__card pager__card--next" href="docs.html"><span class="t-label slate">Back to</span>
+            <span class="t-h3">All docs</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#connection-key">Connection and scan</a>
+        <a class="toc__link t-body" href="#out-of-scope">Out-of-scope data</a>
+        <a class="toc__link t-body" href="#trial-run-problems">Trial run problems</a>
+        <a class="toc__link t-body" href="#sync-lag">Sync runs late</a>
+        <a class="toc__link t-body" href="#final-check">Mismatch on the final check</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="menu.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

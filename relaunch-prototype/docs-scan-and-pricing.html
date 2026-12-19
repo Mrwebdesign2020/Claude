@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The scan and pricing · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs article on the scan and pricing: what the scan counts and flags, what is free, the $19 one-time trial run, and the subscription at $19 per month or $15 per month billed yearly. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI scan command.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-scan-and-pricing">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-getting-started.html">Getting started</a>
+          <a class="docs-nav__link t-button is-current" href="docs-scan-and-pricing.html" aria-current="page">The scan and pricing</a>
+          <a class="docs-nav__link t-button" href="docs-mapping-fields.html">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-trial-runs.html">Trial runs and undo</a>
+          <a class="docs-nav__link t-button" href="docs-sync.html">Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-check-report.html">The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="docs-wp-cli.html">WP-CLI reference</a>
+          <a class="docs-nav__link t-button" href="docs-troubleshooting.html">Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (cloned from Mapping fields, 32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#before">Before the relaunch</a></p>
+        <h1 class="t-display">The scan and pricing</h1>
+        <p class="t-body">The scan tells you what is in the old store and whether Relaunch can move all of it. It is free, like the mapping. You pay for a one-time trial run when you want to see the real result, or subscribe for everything up to go-live and the signed report.</p>
+        <p class="t-data slate">Updated 19 December 2026</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="what-the-scan-counts">What the scan counts</h2>
+        <p class="t-body ink">The scan reads the old store through the connection and counts every record Relaunch can move, per type and per status:</p>
+        <ul class="article__list t-body ink">
+          <li>Products and variations, with their attributes, terms and categories.</li>
+          <li>Customers, counted as accounts.</li>
+          <li>Orders per status: completed, processing, refunded, cancelled and the rest, and the order totals per year.</li>
+          <li>Reviews, and the custom fields and order meta it finds, ready for the mapping.</li>
+        </ul>
+        <p class="t-body ink">These counts are the baseline. The <a class="article__link" href="docs-check-report.html">final check</a> compares the new store against the same types and statuses, so the scan already shows what the report will count.</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch scan --format=table" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch scan --format=table</p>
+          <p class="white dim pre">type        count   status</p>
+          <p class="green-bright pre">products    1,248   in scope</p>
+          <p class="green-bright pre">orders      8,912   in scope</p>
+          <p class="green-bright pre">customers   4,902   in scope</p>
+        </div>
+
+        <h2 class="t-h2" id="what-it-flags">What the scan flags</h2>
+        <p class="t-body ink">Some data is out of scope in version 1. The scan finds it before you pay, so you never buy a relaunch that Relaunch cannot verify. It flags:</p>
+        <ul class="article__list t-body ink">
+          <li>Subscriptions: recurring payments and renewal schedules.</li>
+          <li>Bookings: booking calendars and reserved slots.</li>
+          <li>Memberships: member levels and restricted content.</li>
+        </ul>
+        <p class="t-body ink">A flag names the plugin or data type and how many records it touches. Everything else in the store can still move. The guarantee covers the data within the scanned scope, so read the flags before you quote the job. <a class="article__link" href="works-with.html">Works with</a> has the full list.</p>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">Run the scan again whenever the old store changes a lot, for example after a big import. It only reads, so you can run it as often as you like.</p>
+        </div>
+
+        <h2 class="t-h2" id="what-is-free">What is free</h2>
+        <p class="t-body ink">These steps cost nothing and need no licence key:</p>
+        <ul class="article__list t-body ink">
+          <li>Downloading the plugin and installing it on both stores.</li>
+          <li>Connecting the two stores.</li>
+          <li>The scan, as often as you like.</li>
+          <li>The mapping, including splits, clean-ups and category rebuilds.</li>
+        </ul>
+        <p class="t-body ink">You can finish all of the preparation, and show your client what the store contains, before you pay anything.</p>
+
+        <h2 class="t-h2" id="trial-run">The trial run, $19</h2>
+        <p class="t-body ink">A trial run is a one-time payment of $19. It buys one full trial run of the migration into the new store's staging site, with its problem report and undo. You see the real result on your own rebuild before you subscribe. <a class="article__link" href="docs-trial-runs.html">Trial runs and undo</a> explains how a run works.</p>
+        <p class="t-body ink">To buy one, click Buy a trial run on the plugin screen. The checkout opens from WP Admin. After payment the licence key is emailed to you; enter it under Tools → Relaunch → Licence.</p>
+
+        <h2 class="t-h2" id="subscription">The subscription</h2>
+        <p class="t-body ink">The subscription is one plan with two ways to pay:</p>
+        <ul class="article__list t-body ink">
+          <li><strong>Monthly:</strong> $19 per month. Cancel any time; it stays active until the end of the paid month.</li>
+          <li><strong>Yearly:</strong> $15 per month, billed $180 per year. It runs for the year you paid.</li>
+        </ul>
+        <p class="t-body ink">Both include unlimited trial runs, sync until go-live, the go-live runbook and checklist, the signed Relaunch Verified report, the public report check and email support. Prices are in US dollars and exclude VAT or sales tax where it applies. Payment happens inside the plugin, and there are no hourly rates or per-record prices.</p>
+        <p class="t-body ink">If the final check cannot verify a relaunch for data within the scanned scope, you get your money back: the trial-run fee and the subscription payments made for that relaunch. Email support@relaunchwp.com with the report ID within 30 days of the failed check. See <a class="article__link" href="guarantee.html">the guarantee</a> and <a class="article__link" href="pricing.html">Pricing</a>.</p>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="docs-getting-started.html"><span class="t-label slate">Previous</span>
+            <span class="t-h3">Getting started</span></a>
+          <a class="pager__card pager__card--next" href="docs-mapping-fields.html"><span class="t-label slate">Next</span>
+            <span class="t-h3">Mapping fields</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#what-the-scan-counts">What the scan counts</a>
+        <a class="toc__link t-body" href="#what-it-flags">What the scan flags</a>
+        <a class="toc__link t-body" href="#what-is-free">What is free</a>
+        <a class="toc__link t-body" href="#trial-run">The trial run, $19</a>
+        <a class="toc__link t-body" href="#subscription">The subscription</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="menu.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

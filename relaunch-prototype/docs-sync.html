@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync until go-live · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs article on sync until go-live: keeping new orders, customers and stock in step between the old and the new WooCommerce store every 15 minutes, reading the sync log, conflicts and the final sync. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI commands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-sync">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-getting-started.html">Getting started</a>
+          <a class="docs-nav__link t-button" href="docs-scan-and-pricing.html">The scan and pricing</a>
+          <a class="docs-nav__link t-button" href="docs-mapping-fields.html">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-trial-runs.html">Trial runs and undo</a>
+          <a class="docs-nav__link t-button is-current" href="docs-sync.html" aria-current="page">Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-check-report.html">The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="docs-wp-cli.html">WP-CLI reference</a>
+          <a class="docs-nav__link t-button" href="docs-troubleshooting.html">Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (cloned from Mapping fields, 32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#during">During the relaunch</a></p>
+        <h1 class="t-display">Sync until go-live</h1>
+        <p class="t-body">Between the last trial run and go-live, the old store keeps selling. Sync brings its new orders, customers and stock across to the new store every 15 minutes, so nobody has to freeze the shop.</p>
+        <p class="t-data slate">Updated 19 December 2026</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="how-sync-works">How sync works</h2>
+        <p class="t-body ink">Sync starts from your last clean trial run. Every 15 minutes Relaunch reads what changed in the old store since the previous sync and places it in the new store with the same mapping:</p>
+        <ul class="article__list t-body ink">
+          <li>New orders, and changes to existing orders such as a status change or a refund.</li>
+          <li>New customers and changes to their accounts.</li>
+          <li>Stock levels per product and variation.</li>
+        </ul>
+        <p class="t-body ink">The old store is only read, as in every other step. Your client keeps taking orders, and the new store stays no more than one sync behind. Sync is part of the subscription.</p>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">Change the mapping before you start sync, not during it. If you need a mapping change, stop sync, undo the trial run, run it again with the new mapping and start sync once more.</p>
+        </div>
+
+        <h2 class="t-h2" id="start-sync">Start sync</h2>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>Run a trial run with 0 problems in the report, and leave it in place.</li>
+          <li>On the new store, open Tools → Relaunch → Sync and click Start sync.</li>
+          <li>The first sync catches up on everything that changed since the trial run. After that it runs every 15 minutes.</li>
+        </ol>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch sync start" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch sync start</p>
+          <p class="white dim">Sync started from trial run R-0888</p>
+          <p class="green-bright pre">Next sync in 15 min</p>
+          <p class="white">$ wp relaunch sync status</p>
+          <p class="green-bright pre">last synced 06:04 · 0 conflicts</p>
+        </div>
+        <p class="t-body ink">Sync runs on WordPress's scheduled tasks. On a staging site with little traffic those can run late; <a class="article__link" href="docs-troubleshooting.html#sync-lag">Troubleshooting</a> shows how to run them from the server's cron instead.</p>
+
+        <h2 class="t-h2" id="sync-log">Read the sync log</h2>
+        <p class="t-body ink">The sync log on the plugin screen shows one line per sync: the time, what came across, and any conflicts. For example:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch sync log --limit=3" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch sync log --limit=3</p>
+          <p class="green-bright pre">06:04  + 38 orders · + 11 customers</p>
+          <p class="green-bright pre">05:49  + 4 orders · stock 212 SKUs</p>
+          <p class="green-bright pre">05:34  + 2 orders · 1 refund</p>
+        </div>
+        <p class="t-body ink">A conflict is a record that changed in the old store after somebody also edited it in the new store. Relaunch does not overwrite your edit without asking. It lists the record with both versions, and you choose which one to keep. To avoid conflicts, keep products, customers and orders on the new store unchanged once sync is running, and make catalogue changes in the old store until go-live.</p>
+        <p class="t-body ink">You can also run a sync straight away, for example just before you show the client the staging site:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch sync now" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch sync now</p>
+          <p class="green-bright pre">+ 3 orders · stock 18 SKUs · 0 conflicts</p>
+        </div>
+
+        <h2 class="t-h2" id="final-sync">The final sync</h2>
+        <p class="t-body ink">On go-live night, the last sync runs before anything else. Relaunch confirms there are no conflicts, then you place a test order, switch DNS and run the final check. The <a class="article__link" href="runbook.html">go-live runbook</a> has every step, from the week before to the morning after.</p>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>Stop theme and plugin changes on the new store.</li>
+          <li>Run the final sync and confirm 0 conflicts.</li>
+          <li>Stop sync. The new store is now the store of record.</li>
+        </ol>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch sync now --final" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch sync now --final</p>
+          <p class="green-bright pre">Final sync · + 38 orders · 0 conflicts</p>
+          <p class="white dim">Sync stopped. Ready for the final check.</p>
+        </div>
+        <p class="t-body ink">If something goes wrong before the DNS switch, stop. The old store is still live and unchanged, because Relaunch only reads from it. Fix the problem on the new store, start sync again and plan a new go-live moment.</p>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="docs-trial-runs.html"><span class="t-label slate">Previous</span>
+            <span class="t-h3">Trial runs and undo</span></a>
+          <a class="pager__card pager__card--next" href="runbook.html"><span class="t-label slate">Next</span>
+            <span class="t-h3">Go-live</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#how-sync-works">How sync works</a>
+        <a class="toc__link t-body" href="#start-sync">Start sync</a>
+        <a class="toc__link t-body" href="#sync-log">Read the sync log</a>
+        <a class="toc__link t-body" href="#final-sync">The final sync</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="menu.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trial runs and undo · Relaunch docs</title>
+  <meta name="claude:search" content="Relaunch docs article on trial runs and undo: running the full WooCommerce migration into the new store's staging site, reading the problem report, and undoing a run record by record or in full. Visitors browse the docs sidebar, follow the on-page contents and copy the WP-CLI commands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="css/docs-mapping-fields.css">
+</head>
+<body data-nav="docs" data-page="docs-trial-runs">
+<div class="page">
+
+  <!-- Announcement + Nav (shared) -->
+  <div class="announcement">
+    <div class="announcement__bar">
+      <span>New: the Relaunch Verified report, a signed PDF your client can check.</span>
+      <a href="verified.html#sample">See a sample</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="logo" href="index.html" aria-label="Relaunch home">
+        <img class="logo__symbol" src="assets/logo-symbol.svg" width="27.8909" height="26" alt="">
+        <img class="logo__wordmark" src="assets/logo-wordmark.svg" width="67.943" height="13.2095" alt="">
+      </a>
+      <nav class="nav__links t-button">
+        <a href="how-it-works.html" data-nav="how">How it works</a>
+        <a href="verified.html" data-nav="verified">Verified report</a>
+        <a href="pricing.html" data-nav="pricing">Pricing</a>
+        <a href="agencies.html" data-nav="agencies">For agencies</a>
+        <a href="docs.html" data-nav="docs">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
+      </div>
+      <div class="rl-menu-popup">
+        <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
+        <dialog class="rl-menu" id="rl-menu" aria-label="Menu">
+          <div class="rl-menu__inner">
+            <div class="rl-menu__head" style="--i:0">
+              <a class="rl-menu__logo" href="index.html" aria-label="Relaunch home"><img src="assets/logo-symbol-reversed.svg" width="44.3972" height="41.3872" alt=""><img src="assets/logo-wordmark-white.svg" width="54.0763" height="10.5135" alt=""></a>
+              <button class="rl-menu__close" type="button" data-rl-menu-close aria-label="Close menu"><span></span><span></span></button>
+            </div>
+            <nav class="rl-menu__nav" aria-label="Main">
+              <ol class="rl-menu__list">
+                <li class="rl-menu__item" style="--i:1"><a href="how-it-works.html"><span class="rl-menu__nr">01</span><span class="rl-menu__label">How it works</span></a></li>
+                <li class="rl-menu__item" style="--i:2"><a href="verified.html"><span class="rl-menu__nr">02</span><span class="rl-menu__label">Verified report</span></a></li>
+                <li class="rl-menu__item" style="--i:3"><a href="pricing.html"><span class="rl-menu__nr">03</span><span class="rl-menu__label">Pricing</span></a></li>
+                <li class="rl-menu__item" style="--i:4"><a href="agencies.html"><span class="rl-menu__nr">04</span><span class="rl-menu__label">For agencies</span></a></li>
+                <li class="rl-menu__item" style="--i:5"><a href="docs.html"><span class="rl-menu__nr">05</span><span class="rl-menu__label">Docs</span></a></li>
+              </ol>
+            </nav>
+            <div class="rl-menu__foot" style="--i:6">
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Article layout (32:326) -->
+    <section class="article-layout">
+
+      <!-- Docs nav (32:327) -->
+      <aside class="docs-nav" aria-label="Docs">
+        <label class="docs-nav__search">
+          <img src="assets/docs-mapping-fields-search.svg" width="16" height="16" alt="">
+          <input id="navSearch" type="search" class="t-body" placeholder="Search" autocomplete="off" aria-label="Search the docs">
+        </label>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Before the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-getting-started.html">Getting started</a>
+          <a class="docs-nav__link t-button" href="docs-scan-and-pricing.html">The scan and pricing</a>
+          <a class="docs-nav__link t-button" href="docs-mapping-fields.html">Mapping fields</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">During the relaunch</p>
+          <a class="docs-nav__link t-button is-current" href="docs-trial-runs.html" aria-current="page">Trial runs and undo</a>
+          <a class="docs-nav__link t-button" href="docs-sync.html">Sync until go-live</a>
+          <a class="docs-nav__link t-button" href="runbook.html">Go-live</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">After the relaunch</p>
+          <a class="docs-nav__link t-button" href="docs-check-report.html">The check report</a>
+        </div>
+        <div class="docs-nav__group">
+          <p class="t-label slate">Reference</p>
+          <a class="docs-nav__link t-button" href="docs-wp-cli.html">WP-CLI reference</a>
+          <a class="docs-nav__link t-button" href="docs-troubleshooting.html">Troubleshooting</a>
+        </div>
+        <p class="docs-nav__none t-body" id="navNone" hidden>No pages match.</p>
+      </aside>
+
+      <!-- Article (cloned from Mapping fields, 32:359) -->
+      <article class="article">
+        <p class="t-data slate"><a class="crumb" href="docs.html">Docs</a> / <a class="crumb" href="docs.html#during">During the relaunch</a></p>
+        <h1 class="t-display">Trial runs and undo</h1>
+        <p class="t-body">A trial run moves the whole store, not a sample, into the new store's staging site. It lists every record that did not fit, and you can undo it record by record or in full. Rehearse until the problem report is empty.</p>
+        <p class="t-data slate">Updated 19 December 2026</p>
+        <hr class="article__rule">
+
+        <h2 class="t-h2" id="what-a-trial-run-does">What a trial run does</h2>
+        <p class="t-body ink">A trial run takes the current mapping and moves every in-scope product, variation, customer and order from the old store into the new store's staging site. The old store is only read. It keeps selling during the run, and nothing in it changes.</p>
+        <p class="t-body ink">Each run gets an ID, such as R-0887, and keeps its own problem report and undo history. The mapping version it used is saved with it, so you can compare one run with the next after you change the mapping.</p>
+        <ul class="article__list t-body ink">
+          <li>Customer emails stay off: no order or account emails go out from the staging site.</li>
+          <li>Saved payment cards are never moved.</li>
+          <li>The first trial run can be bought on its own for $19. Unlimited trial runs are part of the subscription. See <a class="article__link" href="docs-scan-and-pricing.html#trial-run">The scan and pricing</a>.</li>
+        </ul>
+
+        <h2 class="t-h2" id="start">Start a trial run</h2>
+        <p class="t-body ink">Check that the scan is recent and the mapping has no fields left without a destination. Then open Tools → Relaunch on the new store and click Start trial run. A large store can take a while; the screen shows progress per record type, and you can close the tab.</p>
+        <p class="t-body ink">For large stores, run it from the command line on the new store. It runs outside the web server's time limit:</p>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch trial run" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch trial run</p>
+          <p class="white dim">Trial run R-0887 · mapping version 7</p>
+          <p class="white dim">Target: staging.demolen.nl</p>
+          <p class="green-bright pre">21,370 records placed · 1 problem</p>
+        </div>
+        <div class="callout">
+          <img src="assets/docs-mapping-fields-info.svg" width="20" height="20" alt="">
+          <p class="t-body ink">Take a backup of the staging site before the first trial run. Undo removes what Relaunch placed, but a backup also covers anything else you change while testing.</p>
+        </div>
+
+        <h2 class="t-h2" id="problem-report">Read the problem report</h2>
+        <p class="t-body ink">When a run finishes, the problem report lists every record that did not fit, one line per record: the record, the field, what went wrong and the next step. It never hides problems behind a total. Typical lines are:</p>
+        <ul class="article__list t-body ink">
+          <li><strong>Attributes left empty:</strong> an attribute value had no match in the new store. Map the value to a term in the new store.</li>
+          <li><strong>Order without customer:</strong> the order points to a customer account that no longer exists. Decide whether to keep it as a guest order.</li>
+          <li><strong>Value does not fit the split:</strong> a value such as “40x60cm” did not match the separator you set. Adjust the split in the mapping.</li>
+        </ul>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch trial report R-0887" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch trial report R-0887</p>
+          <p class="white dim pre">record   field       problem</p>
+          <p class="green-bright pre">#41872   customer    order without customer</p>
+        </div>
+        <p class="t-body ink">Fix the mapping, undo the run and run it again. Before go-live you want a trial run with 0 problems, and a clean <code class="article__code">wp relaunch check</code> against staging, as <a class="article__link" href="docs-mapping-fields.html#trial-run">Mapping fields</a> shows.</p>
+
+        <h2 class="t-h2" id="undo">Undo a run</h2>
+        <p class="t-body ink">Every trial run can be undone, in full or record by record. Undo removes exactly what that run placed in the staging site and leaves the rest of the site alone: your theme, pages, settings and test content stay where they are.</p>
+        <ol class="article__list article__list--steps t-body ink">
+          <li>Open Tools → Relaunch → Trial runs and pick the run.</li>
+          <li>Click Undo run to remove everything it placed, or open a record in the problem report and click Undo record.</li>
+          <li>Wait for the undo to finish before you start a new run.</li>
+        </ol>
+        <div class="code-block t-data">
+          <button type="button" class="code-block__copy t-data" data-copy="wp relaunch trial undo R-0887" aria-label="Copy command">Copy</button>
+          <p class="white">$ wp relaunch trial undo R-0887</p>
+          <p class="green-bright pre">Trial run R-0887 undone · 21,370 records removed</p>
+          <p class="white">$ wp relaunch trial undo R-0887 --record=41872</p>
+          <p class="green-bright pre">Record #41872 undone</p>
+        </div>
+        <p class="t-body ink">Undo works on staging during the relaunch. Once the last trial run is clean, leave it in place: <a class="article__link" href="docs-sync.html">sync</a> keeps it up to date until go-live.</p>
+
+        <nav class="pager" aria-label="Previous and next">
+          <a class="pager__card" href="docs-mapping-fields.html"><span class="t-label slate">Previous</span>
+            <span class="t-h3">Mapping fields</span></a>
+          <a class="pager__card pager__card--next" href="docs-sync.html"><span class="t-label slate">Next</span>
+            <span class="t-h3">Sync until go-live</span></a>
+        </nav>
+      </article>
+
+      <!-- On this page (32:456) -->
+      <nav class="toc" aria-label="On this page">
+        <p class="t-label slate">On this page</p>
+        <a class="toc__link t-body is-active" href="#what-a-trial-run-does">What a trial run does</a>
+        <a class="toc__link t-body" href="#start">Start a trial run</a>
+        <a class="toc__link t-body" href="#problem-report">Read the problem report</a>
+        <a class="toc__link t-body" href="#undo">Undo a run</a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer (32:462, shared) -->
+  <footer class="footer">
+    <div class="footer__card">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo-28" href="index.html" aria-label="Relaunch home">
+            <img class="s" src="assets/logo-symbol-28.svg" width="30.0364" height="28" alt="">
+            <img class="w" src="assets/logo-wordmark-28.svg" width="73.1694" height="14.2256" alt="">
+          </a>
+          <p class="t-body">WooCommerce relaunches with proof nothing was lost.</p>
+        </div>
+        <div class="footer__col"><p class="t-label slate">Product</p><a href="how-it-works.html#scan">Scan</a><a href="how-it-works.html#map">Map</a><a href="how-it-works.html#rehearse">Rehearse &amp; sync</a><a href="how-it-works.html#verify">Verify</a><a href="pricing.html">Pricing</a></div>
+        <div class="footer__col"><p class="t-label slate">Resources</p><a href="verified.html#sample">Sample report</a><a href="runbook.html">Go-live runbook</a><a href="docs.html">Docs</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer__col"><p class="t-label slate">Company</p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="security.html">Security</a><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#dpa">DPA</a></div>
+      </div>
+      <div class="footer__bottom">
+        <p class="t-data slate">© 2026 Relaunch</p>
+        <span class="beta-pill t-data"><img src="assets/dot-green-8.svg" width="8" height="8" alt="">Beta · WooCommerce with HPOS</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="menu.js"></script>
+<script src="js/docs-mapping-fields.js"></script>
+</body>
+</html>

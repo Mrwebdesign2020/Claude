@@ -120,31 +120,10 @@
     toast('DNS switch seen. Runbook complete.');
   });
 
-  // Pricing estimator
-  const range = $('#records'), out = $('#recordsOut');
-  const tiers = $$('#tiers .tier');
-  const updateTier = () => {
-    const n = +range.value;
-    let hit = tiers.find((t) => n <= Number(t.dataset.max));
-    tiers.forEach((t) => t.classList.toggle('is-recommended', t === hit));
-    const name = $('.t-label', hit).textContent;
-    const price = $('.tier__price p', hit).textContent;
-    out.textContent = n <= 100 ? `${n.toLocaleString('en')} records → free` : `${n.toLocaleString('en')} records → ${name} · ${price}`;
-  };
-  range.addEventListener('input', updateTier);
-  updateTier();
-
   // Mobile: card rows become swipe sliders with dots (RL.slider, styled in mobile.css / css/home.css)
   slider($('.proof .cards3'));
   slider($('.promise .cards4'));
   slider($('.golive .dark-cards'), { light: true });
   slider($('#tiers'));
-  // On mobile, bring the tier the estimator recommends into view in the slider
-  const tiersRow = $('#tiers');
-  range.addEventListener('change', () => {
-    if (!mobile.matches) return;
-    const hit = $('.tier.is-recommended', tiersRow);
-    if (hit) tiersRow.scrollTo({ left: hit.offsetLeft - tiersRow.firstElementChild.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  });
 
 })();

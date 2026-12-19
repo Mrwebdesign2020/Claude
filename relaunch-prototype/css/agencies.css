@@ -30,6 +30,12 @@
 .ag-quote__fixed .t-body { flex: 1 0 0; min-width: 0; color: var(--rl-ink); }
 .ag-quote__fixed .t-data { white-space: nowrap; min-width: 37px; text-align: right; }
 .ag-fixed { padding: 4px 8px; border-radius: 6px; background: var(--rl-green); color: var(--rl-white); white-space: nowrap; }
+.ag-quote__cost {
+  display: flex; gap: 12px; align-items: center; width: 100%; margin-top: 4px; padding: 14px 0 0;
+  border-top: 1px dashed var(--rl-rule); text-align: left; cursor: pointer;
+}
+.ag-quote__cost .slate { flex: 1 0 0; min-width: 0; }
+.ag-quote__cost #quoteCostValue { white-space: nowrap; color: var(--rl-green); text-decoration: underline dotted; text-underline-offset: 3px; }
 .ag-price-flash { animation: agFlash .4s ease; }
 @keyframes agFlash { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -95,6 +101,10 @@
   .ag-quote { width: 100%; max-width: 640px; padding: 24px 20px 16px; }
   .ag-quote__head { gap: 0; }
   .ag-quote__fixed { min-height: 44px; }
+  .ag-quote__fixed { flex-wrap: wrap; row-gap: 10px; }
+  .ag-quote__fixed .t-body { flex: 1 0 100%; }
+  .ag-quote__fixed .t-data { margin-left: auto; }
+  .ag-quote__cost { min-height: 44px; flex-wrap: wrap; row-gap: 4px; }
 
   /* Statement (47:83) */
   .ag-statement { padding: 64px 20px 20px; }

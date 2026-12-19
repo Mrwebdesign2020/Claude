@@ -1,0 +1,59 @@
+/* Download page. Built from the contact page shell and the shared section patterns. */
+
+/* Hero */
+.d-hero { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 96px 96px 0; text-align: center; }
+.d-hero h1 { width: 900px; }
+.d-hero .t-body { width: 600px; }
+.d-hero__actions { display: flex; gap: 12px; justify-content: center; padding-top: 8px; }
+.d-hero__meta { opacity: .8; }
+
+/* Steps */
+.d-steps .section-head h2 { width: 900px; }
+.d-steps { display: flex; flex-direction: column; gap: 48px; align-items: center; padding: 120px 96px 0; }
+.d-steps__grid { display: flex; gap: 20px; width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.d-step {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 12px;
+  padding: 24px 24px 28px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.d-step:hover { border-color: var(--rl-green); transform: translateY(-3px); }
+.d-step__nr {
+  align-self: flex-start; padding: 2px 8px; border-radius: 6px;
+  background: var(--rl-mist); color: var(--rl-green);
+}
+
+/* Requirements + prices */
+.d-info { display: flex; gap: 24px; align-items: stretch; padding: 96px 96px 0; }
+.d-card {
+  flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 24px;
+  padding: 40px; border: 1px solid var(--rl-rule); border-radius: 20px; background: var(--rl-white);
+}
+.d-card--mist { background: var(--rl-mist); border-color: var(--rl-green); }
+.d-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.d-list li { display: flex; gap: 12px; align-items: flex-start; }
+.d-list img { width: 18px; height: 18px; flex-shrink: 0; margin-top: 5px; }
+.d-list code { color: var(--rl-ink); }
+.d-prices { display: flex; flex-direction: column; margin: 0; }
+.d-prices > div { display: flex; gap: 16px; align-items: baseline; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--rl-rule); }
+.d-prices > div:first-child { border-top: 0; padding-top: 0; }
+.d-prices dt { min-width: 0; }
+.d-prices dd { margin: 0; color: var(--rl-ink); white-space: nowrap; }
+.d-card__note { margin-top: -8px; }
+.d-card__link { display: inline-flex; gap: 8px; align-items: center; margin-top: auto; align-self: flex-start; }
+.d-card__link img { width: 16px; height: 16px; transition: transform .2s ease; }
+.d-card__link:hover img { transform: translateX(3px); }
+
+@media (max-width: 1023px) {
+  .d-hero { padding: 48px 20px 0; }
+  .d-hero h1, .d-hero .t-body { width: 100%; max-width: 600px; }
+  .d-hero__actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 420px; }
+  .d-hero__actions .btn { justify-content: center; }
+
+  .d-steps { gap: 32px; padding: 80px 20px 0; }
+  .d-steps .section-head h2, .d-steps .section-head .t-body { width: 100%; max-width: 600px; }
+  .d-steps__grid { flex-direction: column; gap: 16px; max-width: 600px; }
+
+  .d-info { flex-direction: column; gap: 16px; padding: 64px 20px 0; }
+  .d-card { padding: 28px 20px; max-width: 600px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+  .d-card .t-h2 { font-size: 24px; line-height: 30px; letter-spacing: -0.36px; }
+}

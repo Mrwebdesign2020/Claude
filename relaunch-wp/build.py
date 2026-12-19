@@ -27,6 +27,13 @@ PAGE_LIST = [
     ('pilot', 'Pilot programme', 'pilot.html', None, None, None),
     ('docs', 'Docs', 'docs.html', None, None, None),
     ('mapping-fields', 'Mapping fields', 'docs-mapping-fields.html', None, 'docs', None),
+    ('getting-started', 'Getting started', 'docs-getting-started.html', None, 'docs', None),
+    ('scan-and-pricing', 'The scan and pricing', 'docs-scan-and-pricing.html', None, 'docs', None),
+    ('trial-runs', 'Trial runs and undo', 'docs-trial-runs.html', None, 'docs', None),
+    ('sync', 'Sync until go-live', 'docs-sync.html', None, 'docs', None),
+    ('check-report', 'The check report', 'docs-check-report.html', None, 'docs', None),
+    ('wp-cli', 'WP-CLI reference', 'docs-wp-cli.html', None, 'docs', None),
+    ('troubleshooting', 'Troubleshooting', 'docs-troubleshooting.html', None, 'docs', None),
     ('runbook', 'Go-live runbook', 'runbook.html', None, None, None),
     ('changelog', 'Changelog', 'changelog.html', None, None, None),
     ('about', 'About', 'about.html', None, None, None),
@@ -35,17 +42,24 @@ PAGE_LIST = [
     ('terms', 'Terms of service', 'legal.html', None, None, 'terms'),
     ('privacy', 'Privacy policy', 'legal.html', None, None, 'privacy'),
     ('dpa', 'Data processing agreement', 'legal.html', None, None, 'dpa'),
-    ('scan', 'Start a free scan', 'scan.html', 'page-blank', None, None),
-    ('signin', 'Sign in', 'signin.html', 'page-blank', None, None),
+    ('download', 'Download the plugin', 'download.html', None, None, None),
     ('check', 'Check a report', 'check.html', 'page-blank', None, None),
 ]
 
 LINKS = {
     'index.html': '/', '404.html': '/', 'docs-mapping-fields.html': '/docs/mapping-fields/',
+    'docs-getting-started.html': '/docs/getting-started/',
+    'docs-scan-and-pricing.html': '/docs/scan-and-pricing/',
+    'docs-trial-runs.html': '/docs/trial-runs/',
+    'docs-sync.html': '/docs/sync/',
+    'docs-check-report.html': '/docs/check-report/',
+    'docs-wp-cli.html': '/docs/wp-cli/',
+    'docs-troubleshooting.html': '/docs/troubleshooting/',
+
     'legal.html': '/privacy/',
 }
 for slug in ['how-it-works', 'verified', 'works-with', 'pricing', 'guarantee', 'agencies', 'pilot', 'docs',
-             'runbook', 'changelog', 'about', 'contact', 'security', 'scan', 'signin', 'check']:
+             'runbook', 'changelog', 'about', 'contact', 'security', 'download', 'check']:
     LINKS[f'{slug}.html'] = f'/{slug}/'
 
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing · Relaunch</title>
-  <meta name="claude:search" content="Relaunch pricing page: one fixed price per WooCommerce store relaunch in four sizes, what the price includes, prepaid agency balance and the refund guarantee. Visitors can estimate their store size with a record slider, read pricing FAQs and start a free scan.">
+  <meta name="claude:search" content="Relaunch pricing page: installing, connecting, the scan and the mapping are free; a trial run costs $19 once; one subscription at $19 per month or $15 per month billed $180 per year covers everything until go-live. Shows what the plan includes, how payment works inside the plugin, the money-back guarantee and pricing FAQs. Visitors can download the plugin.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -37,8 +37,7 @@
         <a href="docs.html" data-nav="docs">Docs</a>
       </nav>
       <div class="nav__actions">
-        <a class="btn btn--secondary" href="signin.html">Sign in</a>
-        <a class="btn btn--primary" href="scan.html"><span class="d-only">Start a free scan</span><span class="m-only">Free scan</span></a>
+        <a class="btn btn--primary" href="download.html"><span class="d-only">Download the plugin</span><span class="m-only">Download</span></a>
       </div>
       <div class="rl-menu-popup">
         <button class="rl-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="rl-menu" aria-label="Open menu"><img src="assets/menu-icon.svg" width="20" height="20" alt=""></button>
@@ -58,8 +57,7 @@
               </ol>
             </nav>
             <div class="rl-menu__foot" style="--i:6">
-              <a class="btn btn--on-dark rl-menu__cta" href="scan.html">Start a free scan <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
-              <a class="rl-menu__signin" href="signin.html">Sign in</a>
+              <a class="btn btn--on-dark rl-menu__cta" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             </div>
           </div>
         </dialog>
@@ -71,92 +69,80 @@
     <!-- Hero (30:242) -->
     <section class="pr-hero">
       <span class="eyebrow eyebrow--center t-label">Pricing</span>
-      <h1 class="t-display">One price per store</h1>
-      <p class="t-body">The free scan tells you the price. One payment per relaunch, everything until go-live included. Verified, or you don't pay.</p>
+      <h1 class="t-display">Free to start. <br>One plan to go live.</h1>
+      <p class="t-body">Installing, connecting, the scan and the mapping are free. A trial run costs $19 once. The subscription covers everything until go-live. Verified, or your money back.</p>
     </section>
 
-    <!-- Prices (30:248) -->
+    <!-- Prices (30:248): trial run + the two billing options of the one plan -->
     <section class="pr-prices" id="prices">
       <div class="pr-tiers" id="tiers">
-        <article class="pr-tier" data-max="5000">
+        <article class="pr-tier pr-tier--trial" id="trial">
           <div class="pr-tier__head pr-tier__head--mist">
-            <p class="t-label green">Small</p>
-            <p class="t-h1">€149</p>
-            <p class="t-data slate">up to 5,000 records</p>
+            <p class="t-label green">Trial run</p>
+            <p class="t-h1">$19</p>
+            <p class="t-data slate">one-time payment</p>
           </div>
           <div class="pr-tier__body">
-            <p class="t-body pr-tier__example">800 products, 1,500 customers, 2,500 orders</p>
-            <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+            <p class="t-body pr-tier__example">One full trial run into the new store's staging site, so you see the real result before you subscribe.</p>
+            <a class="btn btn--secondary" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
             <ul class="pr-list t-body">
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Mapping and trial runs</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Sync until go-live</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Redirect exports</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Signed Verified report</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">One full trial run, not a sample</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Problem report per record</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Undo per record or in full</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Runs on staging only</li>
             </ul>
           </div>
         </article>
-        <article class="pr-tier" data-max="50000">
+        <article class="pr-tier is-recommended" id="monthly">
           <div class="pr-tier__head pr-tier__head--grad">
-            <p class="t-label green">Medium</p>
-            <p class="t-h1">€349</p>
-            <p class="t-data slate">up to 50,000 records</p>
+            <p class="t-label green">Monthly</p>
+            <p class="t-h1">$19</p>
+            <p class="t-data slate">per month</p>
           </div>
           <div class="pr-tier__body">
-            <p class="t-body pr-tier__example">2,300 products, 9,000 customers, 18,000 orders</p>
-            <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+            <p class="t-body pr-tier__example">Cancel any time. The plan stays active until the end of the month you paid for.</p>
+            <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
             <ul class="pr-list t-body">
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Mapping and trial runs</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Unlimited trial runs</li>
               <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Sync until go-live</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Redirect exports</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Go-live runbook</li>
               <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Signed Verified report</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Public report check</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Email support</li>
             </ul>
           </div>
         </article>
-        <article class="pr-tier" data-max="250000">
-          <div class="pr-tier__head pr-tier__head--mist">
-            <p class="t-label green">Large</p>
-            <p class="t-h1">€749</p>
-            <p class="t-data slate">up to 250,000 records</p>
-          </div>
-          <div class="pr-tier__body">
-            <p class="t-body pr-tier__example">10,000 products, 60,000 customers, 150,000 orders</p>
-            <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
-            <ul class="pr-list t-body">
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Mapping and trial runs</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Sync until go-live</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Redirect exports</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Signed Verified report</li>
-            </ul>
-          </div>
-        </article>
-        <article class="pr-tier" data-max="Infinity">
+        <article class="pr-tier" id="yearly">
           <div class="pr-tier__head pr-tier__head--ink">
-            <p class="t-label green-bright">Very large</p>
-            <p class="t-h2 white">from €1,500</p>
-            <p class="t-data white pr-dim">over 250,000 records</p>
+            <p class="pr-tier__label"><span class="t-label green-bright">Yearly</span><span class="pr-pill t-button">Save 21%</span></p>
+            <p class="t-h1 white">$15</p>
+            <p class="t-data white pr-dim">per month, billed $180 per year</p>
           </div>
           <div class="pr-tier__body">
-            <p class="t-body pr-tier__example">Quoted after the scan, with a call and our help on go-live day</p>
-            <a class="btn btn--secondary" href="scan.html">Scan for a quote <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+            <p class="t-body pr-tier__example">The same plan for less. It runs for the year you paid for.</p>
+            <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
             <ul class="pr-list t-body">
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Mapping and trial runs</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Unlimited trial runs</li>
               <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Sync until go-live</li>
-              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Redirect exports</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Go-live runbook</li>
               <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Signed Verified report</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Public report check</li>
+              <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Email support</li>
             </ul>
           </div>
         </article>
-      </div>
-      <!-- Prototype-only: record estimator that highlights the matching tier (not in the Figma frame) -->
-      <div class="pr-estimator t-data slate">
-        <label for="records">Records in your client's store</label>
-        <input type="range" id="records" min="0" max="300000" step="500" value="12000">
-        <output id="recordsOut" for="records"></output>
       </div>
       <div class="pr-free-note">
-        <p class="t-body">Always free: connecting, the scan, the mapping and a full trial run with its problem report. Stores with up to 100 products and no orders migrate free.</p>
-        <a class="btn btn--secondary" href="scan.html">Start a free scan <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
+        <p class="t-label green">Free, always</p>
+        <ul class="pr-list pr-list--row t-body">
+          <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Install the plugin</li>
+          <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">Connect both stores</li>
+          <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">The scan</li>
+          <li><img src="assets/pricing-check-16.svg" width="16" height="16" alt="">The mapping</li>
+        </ul>
+        <a class="btn btn--secondary" href="download.html">Download the plugin <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
       </div>
+      <p class="pr-fine t-data slate">Prices in US dollars, excluding VAT or sales tax where it applies.</p>
     </section>
 
     <!-- Included (30:368) -->
@@ -164,47 +150,55 @@
       <div class="pr-split">
         <div>
           <span class="eyebrow t-label">Included</span>
-          <h2 class="t-h1">Everything until go-live, in one payment</h2>
+          <h2 class="t-h1">Everything until go-live, in one plan</h2>
         </div>
-        <p class="t-body">No add-ons and no counting runs. Included for 90 days from the first real run.</p>
+        <p class="t-body">Monthly and yearly include the same things. No add-ons, no per-record pricing and no counting runs.</p>
       </div>
       <div class="pr-included">
-        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Reruns and undo</h3><p class="t-body">Run the migration again as often as the mapping needs.</p></div>
+        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Unlimited trial runs</h3><p class="t-body">Run the migration again as often as the mapping needs, and undo any run.</p></div>
         <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Mapping changes</h3><p class="t-body">Change the mapping at any point before go-live.</p></div>
         <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Sync until go-live</h3><p class="t-body">New orders, customers and stock come across every 15 minutes.</p></div>
-        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Final sync</h3><p class="t-body">One last sync on go-live night, with a conflict check.</p></div>
-        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Check report</h3><p class="t-body">Counts, totals, links, redirects and a field-level sample.</p></div>
+        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Go-live runbook</h3><p class="t-body">The checklist for go-live night, checked step by step by Relaunch.</p></div>
+        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Final check</h3><p class="t-body">Counts, totals, links, redirects and a field-level sample.</p></div>
         <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Verified PDF</h3><p class="t-body">The signed report for your client, with a report ID.</p></div>
-        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Redirect exports</h3><p class="t-body">For Redirection or Rank Math.</p></div>
-        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Price lock</h3><p class="t-body">The price holds for 30 days from the trial run, so new orders never move the store up a size.</p></div>
+        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Public report check</h3><p class="t-body">Your client checks the report ID at relaunchwp.com/check.</p></div>
+        <div class="pr-inc"><img src="assets/pricing-check-20.svg" width="20" height="20" alt=""><h3 class="t-h3">Email support</h3><p class="t-body">Questions about a relaunch go to support@relaunchwp.com.</p></div>
       </div>
     </section>
 
-    <!-- Prepaid balance (30:417) -->
-    <section class="pr-section" id="prepaid">
+    <!-- How payment works (replaces the prepaid balance, 30:417; reuses the pack cards) -->
+    <section class="pr-section" id="payment">
       <div class="pr-split">
         <div>
-          <span class="eyebrow t-label">Several relaunches a year</span>
-          <h2 class="t-h1">Prepay, and spend more than you paid</h2>
+          <span class="eyebrow t-label">Paying</span>
+          <h2 class="t-h1">Paid inside the plugin</h2>
         </div>
-        <p class="t-body">No credits and no units: money in, more money to spend on any relaunch at the normal prices. Any developer on the agency account can use it.</p>
+        <p class="t-body">There is no account on this website. You buy the trial run or the subscription from WP Admin, on the Relaunch screen.</p>
       </div>
       <div class="pr-prepaid">
         <div class="pr-pack">
           <div class="pr-pack__text">
-            <p class="t-label slate">Prepay €1,500</p>
-            <p class="t-h2">Spend €1,800</p>
-            <p class="t-data slate">valid 24 months</p>
+            <p class="t-label slate">Checkout</p>
+            <p class="t-h2">In WP Admin</p>
+            <p class="t-data slate">opens from Tools → Relaunch</p>
           </div>
-          <span class="pr-pill t-button">+20%</span>
+          <span class="pr-pill t-button">01</span>
         </div>
         <div class="pr-pack">
           <div class="pr-pack__text">
-            <p class="t-label slate">Prepay €4,000</p>
-            <p class="t-h2">Spend €5,200</p>
-            <p class="t-data slate">valid 24 months</p>
+            <p class="t-label slate">Licence key</p>
+            <p class="t-h2">By email</p>
+            <p class="t-data slate">enter it in the plugin</p>
           </div>
-          <span class="pr-pill t-button">+30%</span>
+          <span class="pr-pill t-button">02</span>
+        </div>
+        <div class="pr-pack">
+          <div class="pr-pack__text">
+            <p class="t-label slate">Invoice</p>
+            <p class="t-h2">VAT listed</p>
+            <p class="t-data slate">added at checkout where it applies</p>
+          </div>
+          <span class="pr-pill t-button">03</span>
         </div>
       </div>
     </section>
@@ -214,10 +208,10 @@
       <div class="pr-guarantee__card">
         <div class="pr-guarantee__title">
           <p class="t-label green-bright">The guarantee</p>
-          <h2 class="t-display white">Verified, or you don't pay.</h2>
+          <h2 class="t-display white">Verified, or your money back.</h2>
         </div>
         <div class="pr-guarantee__side">
-          <p class="t-body white">The relaunch is refunded in full if the final check report shows a mismatch we can't resolve with you within 5 working days.</p>
+          <p class="t-body white">If the final check can't verify a relaunch for data within the scanned scope, we refund the trial-run fee and the subscription payments made for that relaunch.</p>
           <a class="btn btn--on-dark" href="guarantee.html">Read the guarantee terms <img src="assets/arrow-ink.svg" width="16" height="16" alt=""></a>
         </div>
       </div>
@@ -233,25 +227,32 @@
         </div>
         <div class="accordion pr-accordion">
           <div class="acc-item is-open">
-            <button class="acc-q t-h3" aria-expanded="true"><span>What counts as a record?</span><img src="assets/pricing-faq-minus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Products, customers and orders, with variations counted lightly. You never have to work it out: the scan shows the size and the price before you pay.</p></div>
-          </div>
-          <!-- Answers 2–5 are prototype copy: the Figma frame only shows the first answer. -->
-          <div class="acc-item">
-            <button class="acc-q t-h3" aria-expanded="false"><span>What if go-live is later than 90 days?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Tell us before the 90 days run out and we extend the period for your project. The mapping, the trial runs and the sync stay exactly as they are.</p></div>
+            <button class="acc-q t-h3" aria-expanded="true"><span>What is the trial run?</span><img src="assets/pricing-faq-minus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">One full trial run of the migration into the new store's staging site, with its problem report and undo. It costs $19 once and shows you the real result before you subscribe.</p></div>
           </div>
           <div class="acc-item">
-            <button class="acc-q t-h3" aria-expanded="false"><span>Can the price change during the project?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">No. The price holds for 30 days from the trial run, so new orders coming in during the rebuild never move the store up a size.</p></div>
+            <button class="acc-q t-h3" aria-expanded="false"><span>What can I do for free?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Download and install the plugin, connect both stores, run the scan and build the mapping. You only pay when you want to run the migration.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>How does billing work?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">There is one plan with two ways to pay: $19 per month, or $15 per month billed as $180 per year. Both include the same things. Prices are in US dollars.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>Can I cancel?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Yes. Monthly can be cancelled any time and stays active until the end of the paid month. Yearly runs for the year you paid for.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q t-h3" aria-expanded="false"><span>Is VAT included?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Prices are shown without VAT. Where VAT applies it is added at checkout and listed separately on the invoice.</p></div>
+            <div class="acc-a"><p class="t-body">No. Prices exclude VAT and sales tax. Where it applies, it is added at checkout and listed separately on the invoice.</p></div>
           </div>
           <div class="acc-item">
-            <button class="acc-q t-h3" aria-expanded="false"><span>Can I get a refund if we never start?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
-            <div class="acc-a"><p class="t-body">Yes. A relaunch that has not started can be refunded within 30 days, no questions asked. See the <a class="pr-link" href="guarantee.html">guarantee terms</a>.</p></div>
+            <button class="acc-q t-h3" aria-expanded="false"><span>How does payment work inside the plugin?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Checkout opens from WP Admin, on the Relaunch screen. After you pay, your licence key is emailed to you and you enter it in the plugin. There is no account to create on this website.</p></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-q t-h3" aria-expanded="false"><span>What happens after go-live?</span><img src="assets/pricing-faq-plus.svg" width="20" height="20" alt=""></button>
+            <div class="acc-a"><p class="t-body">Once the final check has passed, you hand the signed report to your client. Keep the subscription for your next relaunch, or cancel it. See the <a class="pr-link" href="guarantee.html">guarantee terms</a> if the final check can't verify the relaunch.</p></div>
           </div>
         </div>
       </div>
@@ -260,10 +261,10 @@
     <!-- CTA (30:490) -->
     <section class="cta">
       <div class="cta__card">
-        <h2 class="t-display">Start with a free scan</h2>
-        <p class="t-body">See the price, the mapping and a full trial run of your client's store before you pay anything.</p>
+        <h2 class="t-display">Download Relaunch</h2>
+        <p class="t-body">Install it on both stores. The scan and the mapping are free, and a trial run shows the result before you subscribe.</p>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="scan.html">Start a free scan <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
+          <a class="btn btn--primary" href="download.html">Download the plugin <img src="assets/arrow-white.svg" width="16" height="16" alt=""></a>
           <a class="btn btn--secondary" href="verified.html#sample">See a sample report</a>
         </div>
       </div>

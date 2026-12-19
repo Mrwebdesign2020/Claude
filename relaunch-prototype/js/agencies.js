@@ -1,4 +1,5 @@
-// For agencies page: the fixed line on the sample quote cycles through the store sizes.
+// For agencies page: the sample quote. The fixed line is the agency's own price; the cost line
+// below it switches between the monthly and yearly billing of the Relaunch subscription.
 (() => {
   const { $, toast, slider } = window.RL;
 
@@ -6,21 +7,25 @@
   slider($('.ag-roles__cards'));
   slider($('.ag-deliver-cards'), { light: true });
 
-  const btn = $('#quoteFixed');
-  const price = $('#quotePrice');
-  if (!btn || !price) return;
-  const sizes = [
-    { name: 'Small', price: '€149' },
-    { name: 'Medium', price: '€349' },
-    { name: 'Large', price: '€749' },
+  const fixed = $('#quoteFixed');
+  if (fixed) fixed.addEventListener('click', () => {
+    toast('You set this price yourself. What Relaunch costs you is the subscription on the line below.');
+  });
+
+  const cost = $('#quoteCost');
+  const value = $('#quoteCostValue');
+  if (!cost || !value) return;
+  const billing = [
+    { label: '$19 / month', note: 'Monthly: $19 a month, cancel any time.' },
+    { label: '$15 / month, billed yearly', note: 'Yearly: $15 a month, billed $180 per year.' },
   ];
-  let i = 1;
-  btn.addEventListener('click', () => {
-    i = (i + 1) % sizes.length;
-    price.textContent = sizes[i].price;
-    price.classList.remove('ag-price-flash');
-    void price.offsetWidth;
-    price.classList.add('ag-price-flash');
-    toast(`${sizes[i].name} store: ${sizes[i].price}, fixed. The free scan tells you which size applies.`);
+  let i = 0;
+  cost.addEventListener('click', () => {
+    i = (i + 1) % billing.length;
+    value.textContent = billing[i].label;
+    value.classList.remove('ag-price-flash');
+    void value.offsetWidth;
+    value.classList.add('ag-price-flash');
+    toast(billing[i].note);
   });
 })();
