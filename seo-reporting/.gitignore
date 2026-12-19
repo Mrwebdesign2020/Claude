@@ -1,0 +1,4 @@
+# Client analytics data and keys never go into git
+data/
+*.key.json
+service-account*.json
