@@ -2,8 +2,8 @@
 const { chromium } = require('playwright'); const { spawn } = require('child_process');
 const FPS = 30, OUT = process.argv[2] || 'out/relaunch-explainer.mp4';
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto('file://' + __dirname + '/index.html' + (process.env.CUT ? '?cut=' + process.env.CUT : '')); await p.evaluate(() => window.ready);
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: process.env.SQ ? { width: 1080, height: 1080 } : { width: 1920, height: 1080 } });
+  await p.goto('file://' + __dirname + '/index.html' + (process.env.CUT ? '?cut=' + process.env.CUT : '') + (process.env.SQ ? '&format=square' : '')); await p.evaluate(() => window.ready);
   const dur = await p.evaluate(() => window.DURATION); const N = Math.round(dur * FPS);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT], { stdio: ['pipe', 'inherit', 'inherit'] });

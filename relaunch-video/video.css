@@ -158,3 +158,30 @@ body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-fon
 .cta { position: absolute; left: 50%; top: 560px; transform: translateX(-50%); padding: 30px 52px; border-radius: 18px; background: #fff; color: var(--ink);
   font-size: 44px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; display: flex; gap: 20px; align-items: center; }
 .url { position: absolute; left: 0; right: 0; top: 740px; text-align: center; font-size: 34px; color: var(--bright); }
+
+/* Square format (1080x1080) for the mobile homepage loop: ?cut=loop&format=square */
+html.sq, html.sq body, html.sq #stage { width: 1080px; height: 1080px; }
+.sq .glow { width: 1000px; height: 900px; left: 40px; top: 120px; }
+.sq .rail { left: 60px; right: 60px; top: 64px; }
+.sq .rail__item { font-size: 26px; gap: 8px; }
+.sq .rail__item span { display: none; }
+.sq .rail__bar { top: 50px; }
+.sq .step { left: 60px; right: 60px; top: 170px; height: 870px; flex-direction: column; align-items: stretch; justify-content: center; gap: 36px; }
+.sq .step__copy { width: auto; gap: 16px; }
+.sq .step__copy .h { font-size: 72px; line-height: 78px; }
+.sq .step__copy .lead { max-width: none; font-size: 30px; line-height: 42px; }
+.sq .step__copy .pill { display: none; }
+.sq .panel { flex: none; padding: 32px 36px; font-size: 28px; }
+.sq .row { padding: 16px 0; }
+.sq .check { padding: 16px 0; }
+.sq .bars { height: 130px; margin: 22px 0 6px; }
+.sq .panel--map { padding: 32px 30px; justify-content: space-between; }
+.sq .mapcol { width: 330px; }
+.sq .maplines { width: 300px; }
+.sq .report { left: 60px; top: 110px; width: 540px; height: 820px; padding: 48px; }
+.sq .report__title { font-size: 68px; line-height: 72px; }
+.sq .seal { right: -60px; top: 470px; width: 150px; height: 150px; font-size: 22px; }
+.sq .s6copy { left: 660px; top: 240px; width: 370px; gap: 26px; }
+.sq .s6copy .h { font-size: 60px; line-height: 66px; }
+.sq .s6copy .lead { font-size: 28px; line-height: 40px; }
+.sq .checkurl { flex-direction: column; align-items: flex-start; gap: 10px; }
