@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relaunch explainer (60s, 1920x1080)</title>
+<link rel="stylesheet" href="video.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- persistent soft background glow -->
+  <div class="glow" id="glow"></div>
+
+  <!-- S1 Hook -->
+  <section class="scene" id="s1">
+    <h1 class="big" id="s1a"><span class="w">The</span> <span class="w">new</span> <span class="w">store</span> <span class="w">looks</span> <span class="w">perfect.</span></h1>
+    <h1 class="big" id="s1b"><span class="w">But</span> <span class="w">did</span> <span class="w hl">every</span> <span class="w hl">order</span> <span class="w">make</span> <span class="w">it</span> <span class="w">across?</span></h1>
+    <div class="tally" id="s1t">
+      <div class="tally__col"><span class="mono slate">OLD STORE</span><span class="tally__n" id="s1old">8,912</span><span class="mono slate">orders</span></div>
+      <div class="tally__vs mono">vs</div>
+      <div class="tally__col"><span class="mono slate">NEW STORE</span><span class="tally__n" id="s1new">0</span><span class="mono slate">orders</span></div>
+      <div class="tally__diff mono" id="s1diff">5 missing. Which ones?</div>
+    </div>
+  </section>
+
+  <!-- S2 Problem -->
+  <section class="scene" id="s2">
+    <div class="store store--old" id="s2old"><span class="mono slate">OLD STORE</span><b>shop.demolen.nl</b><div class="store__rows"><i></i><i></i><i></i><i></i></div></div>
+    <div class="store store--new" id="s2new"><span class="mono slate">NEW STORE</span><b>staging.demolen.nl</b><div class="store__rows"><i></i><i></i><i></i><i></i></div></div>
+    <div class="flow" id="s2flow"></div>
+    <p class="caption" id="s2cap">A relaunch moves thousands of records.<br><span class="slate">Nobody can check them all by hand.</span></p>
+  </section>
+
+  <!-- S3 Reveal -->
+  <section class="scene" id="s3">
+    <div class="logo" id="s3logo">
+      <svg class="logo__sym" viewBox="0 0 27.8909 26" width="167" height="156">
+        <path id="symTop" d="M4.25455 11.8182C4.25455 8.68381 5.49967 5.6778 7.71601 3.46147C9.93235 1.24513 12.9384 0 16.0727 0C19.2071 0 22.2131 1.24513 24.4294 3.46147C26.6458 5.6778 27.8909 8.68381 27.8909 11.8182H4.25455Z" fill="#0B7A5E"/>
+        <path id="symBot" d="M0 14.1818C0 17.3162 1.24513 20.3222 3.46147 22.5385C5.6778 24.7549 8.68381 26 11.8182 26C14.9526 26 17.9586 24.7549 20.1749 22.5385C22.3912 20.3222 23.6364 17.3162 23.6364 14.1818H0Z" fill="#14171F"/>
+      </svg>
+      <div class="logo__wm" id="s3wm"><img src="assets/logo-wordmark.svg" width="408" height="79" alt=""></div>
+    </div>
+    <p class="tagline" id="s3tag">WooCommerce relaunches with proof nothing was lost.</p>
+  </section>
+
+  <!-- S4 Plugin -->
+  <section class="scene" id="s4">
+    <h2 class="h" id="s4h">One plugin. <span class="green">Both stores.</span></h2>
+    <div class="wp wp--old" id="s4old">
+      <div class="wp__bar"><span></span><span></span><span></span><em class="mono">shop.demolen.nl/wp-admin</em></div>
+      <div class="wp__body"><div class="wp__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div class="wp__main"><span class="mono slate">PLUGINS</span><div class="plug" id="s4p1"><svg viewBox="0 0 27.8909 26" width="36" height="34"><use href="#symTopRef"/><use href="#symBotRef"/></svg><b>Relaunch</b><span class="pill pill--mist mono">Active · reads only</span></div></div></div>
+    </div>
+    <div class="wp wp--new" id="s4new">
+      <div class="wp__bar"><span></span><span></span><span></span><em class="mono">staging.demolen.nl/wp-admin</em></div>
+      <div class="wp__body"><div class="wp__side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div class="wp__main"><span class="mono slate">PLUGINS</span><div class="plug" id="s4p2"><svg viewBox="0 0 27.8909 26" width="36" height="34"><use href="#symTopRef"/><use href="#symBotRef"/></svg><b>Relaunch</b><span class="pill pill--mist mono">Active</span></div></div></div>
+    </div>
+    <svg class="link" id="s4link" width="1920" height="1080"><path id="s4path" d="M 790 600 C 870 500, 1050 500, 1130 600" fill="none" stroke="#0B7A5E" stroke-width="4" stroke-dasharray="10 12"/></svg>
+    <div class="key mono" id="s4key"><span class="key__dot"></span>RLK-7Q4M-92XD</div>
+    <p class="caption caption--low" id="s4cap">Connected with one key. <span class="slate">The old store is only ever read.</span></p>
+  </section>
+
+  <!-- S5 Steps -->
+  <section class="scene" id="s5">
+    <div class="rail" id="s5rail">
+      <div class="rail__item" data-i="0"><span class="mono">01</span>Scan</div>
+      <div class="rail__item" data-i="1"><span class="mono">02</span>Map</div>
+      <div class="rail__item" data-i="2"><span class="mono">03</span>Rehearse</div>
+      <div class="rail__item" data-i="3"><span class="mono">04</span>Sync</div>
+      <div class="rail__item" data-i="4"><span class="mono">05</span>Verify</div>
+      <div class="rail__bar"><div class="rail__fill" id="s5fill"></div></div>
+    </div>
+
+    <!-- Scan -->
+    <div class="step" id="st0">
+      <div class="step__copy"><h2 class="h">Scan</h2><p class="lead">Counts every product, variation, customer and order. Flags what needs a decision.</p><span class="pill pill--mist mono">Free</span></div>
+      <div class="panel">
+        <div class="panel__head mono"><span>wp relaunch scan</span><span class="green" id="scanStatus">scanning…</span></div>
+        <div class="row"><span>Products</span><b class="mono" data-n="1248">0</b><span class="tag mono">in scope</span></div>
+        <div class="row"><span>Variations</span><b class="mono" data-n="3604">0</b><span class="tag mono">in scope</span></div>
+        <div class="row"><span>Customers</span><b class="mono" data-n="5310">0</b><span class="tag mono">in scope</span></div>
+        <div class="row"><span>Orders</span><b class="mono" data-n="8912">0</b><span class="tag mono">in scope</span></div>
+        <div class="row row--flag"><span>Subscriptions</span><b class="mono" data-n="0">0</b><span class="tag tag--none mono">none found</span></div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="step" id="st1">
+      <div class="step__copy"><h2 class="h">Map</h2><p class="lead">Point every old field at its new home. Split, merge, or leave behind.</p><span class="pill pill--mist mono">Free</span></div>
+      <div class="panel panel--map">
+        <div class="mapcol"><span class="mono slate">OLD FIELD</span><div class="field">_billing_house_no</div><div class="field">_custom_gift_note</div><div class="field">_old_sku_ref</div><div class="field">_delivery_slot</div></div>
+        <svg class="maplines" width="300" height="360"><path d="M0 92 C150 92 150 92 300 92"/><path d="M0 164 C150 164 150 236 300 236"/><path d="M0 236 C150 236 150 164 300 164"/><path d="M0 308 C150 308 150 308 300 308"/></svg>
+        <div class="mapcol"><span class="mono slate">NEW FIELD</span><div class="field field--new">billing_address_2</div><div class="field field--new">_sku</div><div class="field field--new">order_note</div><div class="field field--new">_delivery_window</div></div>
+      </div>
+    </div>
+
+    <!-- Rehearse -->
+    <div class="step" id="st2">
+      <div class="step__copy"><h2 class="h">Rehearse</h2><p class="lead">Run the whole migration into staging as often as you like. Undo any record, or all of it.</p><span class="pill pill--mist mono">Trial run $19</span></div>
+      <div class="panel">
+        <div class="panel__head mono"><span>Trial run R-0887</span><span id="trialPct">0%</span></div>
+        <div class="progress"><div class="progress__fill" id="trialFill"></div></div>
+        <div class="row"><span>Records placed</span><b class="mono" id="trialRec">0</b></div>
+        <div class="row"><span>Problems</span><b class="mono" id="trialProb">0</b></div>
+        <div class="problem" id="trialProblem"><span class="mono">#41872</span><span>Coupon code no longer exists</span><span class="undo mono" id="trialUndo"><img src="assets/how-it-works-undo.svg" width="16" height="16" alt="">Undo</span></div>
+        <div class="undone mono" id="trialUndone">Record #41872 undone</div>
+      </div>
+    </div>
+
+    <!-- Sync -->
+    <div class="step" id="st3">
+      <div class="step__copy"><h2 class="h">Sync until go‑live</h2><p class="lead">The old store keeps selling. New orders, customers and stock come across every 15 minutes.</p></div>
+      <div class="panel">
+        <div class="panel__head mono"><span>Sync</span><span class="live mono"><i></i>live · every 15 min</span></div>
+        <div class="bars" id="syncBars"></div>
+        <div class="row"><span>Last sync</span><b class="mono" id="syncLast">14:00</b></div>
+        <div class="row"><span>New orders brought across</span><b class="mono" id="syncN">0</b></div>
+        <div class="row"><span>Conflicts</span><b class="mono">0</b></div>
+      </div>
+    </div>
+
+    <!-- Verify -->
+    <div class="step" id="st4">
+      <div class="step__copy"><h2 class="h">Verify</h2><p class="lead">After the final sync, five checks compare the old store with the new one.</p></div>
+      <div class="panel">
+        <div class="panel__head mono"><span>Final check</span><span class="green" id="checkCount">0 of 5</span></div>
+        <div class="check"><span class="tick"></span>Record counts match</div>
+        <div class="check"><span class="tick"></span>Order totals match to the cent</div>
+        <div class="check"><span class="tick"></span>Links and images resolve</div>
+        <div class="check"><span class="tick"></span>Old URLs redirect</div>
+        <div class="check"><span class="tick"></span>Field-level sample matches</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 Report -->
+  <section class="scene" id="s6">
+    <div class="report" id="s6rep">
+      <div class="report__top"><svg viewBox="0 0 27.8909 26" width="44" height="41"><use href="#symTopRef"/><use href="#symBotRef"/></svg><span class="mono">RELAUNCH VERIFIED</span></div>
+      <p class="report__title">Nothing was lost.</p>
+      <p class="report__sub">Every product, customer and order from shop.demolen.nl arrived in the new store.</p>
+      <div class="report__meta mono"><div><span class="slate">Records</span>19,074</div><div><span class="slate">Checks</span>5 of 5</div><div><span class="slate">Report ID</span>RLV-2026-0417</div></div>
+      <div class="seal mono" id="s6seal">SIGNED</div>
+    </div>
+    <div class="s6copy" id="s6copy">
+      <h2 class="h">Hand over <span class="green">signed proof.</span></h2>
+      <p class="lead">A plain-language PDF for your client, with every number behind it.</p>
+      <div class="checkurl mono" id="s6url"><span class="slate">relaunchwp.com/check</span><span class="checkurl__id">RLV-2026-0417</span><span class="checkurl__ok" id="s6ok">Genuine · unchanged</span></div>
+    </div>
+  </section>
+
+  <!-- S7 Pricing -->
+  <section class="scene" id="s7">
+    <h2 class="h center" id="s7h">Simple pricing.</h2>
+    <div class="prices">
+      <div class="price" id="s7a"><span class="mono slate">INSTALL · SCAN · MAP</span><b>Free</b></div>
+      <div class="price" id="s7b"><span class="mono slate">TRIAL RUN</span><b>$19</b><span class="slate">one-time</span></div>
+      <div class="price price--dark" id="s7c"><span class="mono">SUBSCRIPTION</span><b>$15<small>/mo</small></b><span>billed yearly · unlimited stores</span></div>
+    </div>
+    <p class="guarantee" id="s7g">Verified, or your money back.</p>
+  </section>
+
+  <!-- S8 CTA -->
+  <section class="scene scene--dark" id="s8">
+    <div class="logo logo--white" id="s8logo">
+      <svg class="logo__sym" viewBox="0 0 27.8909 26" width="110" height="103"><use href="#symTopRef"/><path d="M0 14.1818C0 17.3162 1.24513 20.3222 3.46147 22.5385C5.6778 24.7549 8.68381 26 11.8182 26C14.9526 26 17.9586 24.7549 20.1749 22.5385C22.3912 20.3222 23.6364 17.3162 23.6364 14.1818H0Z" fill="#ffffff"/></svg>
+      <img src="assets/logo-wordmark-white.svg" width="269" height="52" alt="">
+    </div>
+    <div class="cta" id="s8cta">Download the plugin <span class="cta__arrow">→</span></div>
+    <p class="url mono" id="s8url">relaunchwp.com</p>
+  </section>
+
+  <!-- shared symbol halves -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <path id="symTopRef" d="M4.25455 11.8182C4.25455 8.68381 5.49967 5.6778 7.71601 3.46147C9.93235 1.24513 12.9384 0 16.0727 0C19.2071 0 22.2131 1.24513 24.4294 3.46147C26.6458 5.6778 27.8909 8.68381 27.8909 11.8182H4.25455Z" fill="#0B7A5E"/>
+      <path id="symBotRef" d="M0 14.1818C0 17.3162 1.24513 20.3222 3.46147 22.5385C5.6778 24.7549 8.68381 26 11.8182 26C14.9526 26 17.9586 24.7549 20.1749 22.5385C22.3912 20.3222 23.6364 17.3162 23.6364 14.1818H0Z" fill="#14171F"/>
+    </defs>
+  </svg>
+</div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
