@@ -1,0 +1,64 @@
+# Head-Boards: ronde 1, overdracht
+
+Klant: 2Escape / Head-Boards (www.head-boards.nl, Shopify-winkel `hoofdbord.myshopify.com`).
+Portaalproject: P-0002 "Website Head Boards". Gerelateerde tickets: T-1014, T-1020.
+
+## Belangrijke ID's
+
+| Wat | Waarde |
+|---|---|
+| Werkthema (niet live) | `gid://shopify/OnlineStoreTheme/210031935831` "Dawn \| WORKING \| 19-11-26" |
+| Live thema (niet aanraken) | `gid://shopify/OnlineStoreTheme/129685520633` "Impulse (v5.2.0)" |
+| Blog Projecten | `gid://shopify/Blog/132706271575`, handle `projecten`, template `blog.projecten.json` |
+| Pagina Ambassadeurs (wordt Influencers) | `gid://shopify/Page/101512085753`, handle `ambassadeurs` |
+| Pagina Projecten (oud, productslider) | `gid://shopify/Page/102835814649`, handle `projecten`, template `afgeronde-projecten` |
+| Pagina Partners | `gid://shopify/Page/172051792215`, template `informatie-hoofdkussens` |
+| Collectie met oude projecten (producten) | handle `projecten`, 55 producten (34 actief, 20 concept, 1 gearchiveerd) |
+| Preview | `https://hoofdbord.myshopify.com/<pad>?preview_theme_id=210031935831` (werkt anoniem met curl als je cookies bewaart) |
+
+## Hoe een project werkt (nieuw systeem)
+
+Project = blogpost in blog **Projecten**. Uitgelichte afbeelding is verplicht (zonder afbeelding komt een project niet in de sliders).
+Tags bepalen waar een project verschijnt: `Slaapkamers`, `Hotelsuites`, `Eetkamerbanken`, `Hoofdborden`, `Bedden`, `Matrassen`.
+Extra blokken op de projectpagina komen uit metafields `custom.highlights_*`, `custom.materialen_*`, `custom.conclusie_*` (15 definities, aangemaakt en vastgepind).
+
+## Ronde 1: feedback van de klant
+
+1. Blogoverzicht (`/blogs/blogs`): filtertabs "Stoelen, Nachtkastjes" passen niet en geven een 404 (`/blogs/blogs/tagged/stoelen`). Ook de breadcrumb klopt niet ("Home · Shop · Meubilair").
+2. Partnerpagina > "Get inspired" > `/pages/projecten` toont oude projecten als **producten** (template `product.projecten` = winkelpagina met prijs/koopknop). Moet naar het projecttemplate.
+3. Influencerspagina staat op `/pages/ambassadeurs`, moet `/pages/influencers` worden.
+4. (Later) "Bekijken" in de projectslider gaat naar het overzicht in plaats van naar het losse project.
+
+Gekozen aanpak (akkoord klant): 34 actieve oude projecten omzetten naar blogposts, tabs uit, influencers-handle wijzigen met redirect.
+
+## Status
+
+### Klaar en gecontroleerd
+- [x] 15 metafield-definities voor blogposts (`custom.highlights_*`, `materialen_*`, `conclusie_*`).
+- [x] **23 van 34** projecten aangemaakt als blogpost in Projecten (gecontroleerd: alle 23 handles staan op de preview van `/blogs/projecten`, geen dubbele).
+  Testpost `landelijke-villa-in-laren-jongenskamer` volledig gecontroleerd: tekst, tabel, 12 highlight-foto's, geen koopknop.
+
+### Nog te doen (in deze volgorde)
+- [ ] **11 resterende projecten aanmaken**: `migratie/resterende-11-projecten.json` bevat de kant-en-klare `ArticleCreateInput`-variabelen (`a0` t/m `a10`). Eén mutation met aliassen `r0..r10: articleCreate(article:$aN)`. Controleer eerst met een query dat ze nog niet bestaan (handles staan in het bestand).
+- [ ] `templates/blog.json` (werkthema): `show_tabs` uit en breadcrumbs naar "Home > Blog".
+- [ ] `templates/blog.projecten.json`: tab `Eetkamerbanken` toevoegen aan `tabs` (nu "Slaapkamers, Hotelsuites").
+- [ ] Links naar `/blogs/projecten` laten wijzen in plaats van `shopify://pages/projecten`:
+  - "Get inspired" in `templates/page.partners.json` en `templates/page.informatie-hoofdkussens.json`.
+  - Alle `button_link: "shopify://pages/projecten"` in templates (o.a. index, Hoofdborden, Hotelsuites, Slaapkamer, bedden, eetkamerb(anken), hotellerie, maatwerk-hoofdborden, matrassen, onze-werkwijze, original-bedden, samenwerken, designers, full-width, yachtmatrassen).
+  - Menu-items "Onze projecten" in `concept-hoofdmenu` en `concept-footer-head-boards` (winkeldata, via `menuUpdate`, niet in het thema).
+- [ ] `source_blog: "projecten"` zetten op de projectslider van: Hoofdborden, Hotelsuites, Slaapkamer, bedden, matrassen, samenwerken, eetkamerb. Daarna linkt "Bekijken" automatisch naar het losse project (punt 4).
+- [ ] Influencers: pagina `ambassadeurs` handle naar `influencers`, titel "Influencers", redirect `/pages/ambassadeurs` naar `/pages/influencers` (`urlRedirectCreate`), footer-link in `concept-footer-head-boards` bijwerken. Let op: deze pagina staat ook live.
+- [ ] Thema-wijzigingen committen (`theme_commit`) op het werkthema. **Niet publiceren** zonder akkoord.
+- [ ] Testen volgens `CLAUDE.md` en per punt rapporteren.
+- [ ] Na akkoord klant: oude projectproducten verbergen (niet verwijderen).
+
+### Aandachtspunten voor de klant
+- 8 projecten hadden geen tekst in het oude systeem (o.a. 3x Teteringen); die tonen alleen foto's.
+- Shopify sorteert tags alfabetisch, dus de chip op de homepage-slider toont "Hoofdborden" bij slaapkamerprojecten.
+- De nieuwe blogposts zijn gepubliceerd en via de blog-URL ook op de huidige live site bereikbaar (nergens gelinkt).
+- 20 concept-projecten en 1 gearchiveerd project zijn bewust niet omgezet.
+
+## Bestanden
+- `migratie/resterende-11-projecten.json`: variabelen voor de laatste 11 `articleCreate`-calls.
+- `migratie/alle-34-projecten.json`: alle 34 omgezette projecten (referentie).
+- `migratie/build.py`: script dat de producttekst opschoont (levertijd, verzendinfo, staaltjes-/offerte-CTA's weg) en de posts opbouwt.
