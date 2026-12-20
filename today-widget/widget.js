@@ -34,12 +34,16 @@ const START = dayAt(2026, 12, 21), END = dayAt(2027, 3, 21), R0 = dayAt(2027, 2,
 const DINNER = ["Dinner from the plan", "Chicken wrap", "Gnocchi with turkey", "Hot honey beef bowl", "Salmon traybake", "Plaatpizza, ½ sheet", "Dinner from the plan"];
 const GYM = { 1: ["Workout A", "After office, 45 min"], 3: ["Workout B", "Home day, 60 min"], 5: ["Workout C", "Home day, 60 min"] };
 
+// The goal weight of a day: a straight line from 96.9 kg on 21 Dec to 85 kg on 21 Mar.
+const W0 = 96.9, W1 = 85;
+const goal = day => (W0 - (W0 - W1) * Math.min(Math.max(day - START, 0), END - START) / (END - START)).toFixed(1);
+
 // The to-dos of 1 day, worked out from the weekday and the phase of the plan.
 const plan = day => {
   const wd = partsOf(day).weekday, ram = day >= R0 && day <= R1, work = wd >= 1 && wd <= 5, out = [];
   const add = (id, title, meta, short) => out.push({ id, title, meta, short });
   if (ram) add("suhoor", "Suhoor", "Oats, 2 eggs, water");
-  add("weigh", "Weigh in", ram ? "At suhoor, log it" : "Log it in the plan");
+  add("weigh", "Weigh in", ram ? "Goal " + goal(day) + " kg · suhoor" : "Goal today: " + goal(day) + " kg");
   if (work) add("deep", "Deep work, 60 min", ram ? "After suhoor" : "Before work", "Deep work");
   if (wd === 6) add("deep", "Deep work, 3 hours", "Saturday morning", "Deep work");
   if (GYM[wd]) add("gym", GYM[wd][0], ram ? "After iftar, lighter" : GYM[wd][1]);
