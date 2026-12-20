@@ -45,6 +45,15 @@ Gekozen aanpak (akkoord klant): 34 actieve oude projecten omzetten naar blogpost
   - Screenshots desktop + mobiel in `screenshots-ronde-1/` (overzicht, Van der Valk, Stadsvilla Amsterdam).
   - Kanttekening: `cdn.shopify.com` is in deze sandbox geblokkeerd voor de browser, dus niet elke foto in de screenshots is betrouwbaar. De bodytekst en kaarten onder de vouw verschijnen pas bij scrollen (animatie); met scrollen zijn alle 9 kaarten zichtbaar. Even met het oog nalopen of de bodytekst op de projectpagina goed leesbaar wordt na scrollen: **niet geverifieerd**.
 
+### Tussenstand sessie 2 (20-12-2026): alle Shopify-writes gedaan, testen loopt
+
+- Controle blog Projecten: `articlesCount` = **34**, 34 unieke handles, alle gepubliceerd.
+- `menuUpdate` concept-hoofdmenu (37 items, ongewijzigd behalve) "Onze projecten" -> BLOG `projecten` (`/blogs/projecten`). 0 userErrors.
+- `menuUpdate` concept-footer-head-boards (11 items): "Onze projecten" -> `/blogs/projecten`. Influencers-item verwijst via resourceId naar de pagina en volgt de nieuwe handle. 0 userErrors.
+- `pageUpdate` Page/101512085753: handle `influencers`, titel `Influencers`, templateSuffix bewust **ambassadeurs** gelaten (vollediger template, en het live Impulse-thema blijft de pagina zo renderen). 0 userErrors.
+- `urlRedirectCreate` `/pages/ambassadeurs` -> `/pages/influencers`: `gid://shopify/UrlRedirect/1141339881815`.
+- Werkthema commit `8faf414021185bd7c6614ebe4c2ed2996166841c` (23 bestanden): blog.json tabs uit + crumbs Home > Blog; blog.projecten.json tabs + Eetkamerbanken; 83x `shopify://pages/projecten` -> `shopify://blogs/projecten` (header-group + 20 templates, 0 over); `source_blog: projecten` op slider van Hoofdborden, Hotelsuites, Slaapkamer, bedden, matrassen, samenwerken, eetkamerb. Niets gepubliceerd.
+
 ### Nog te doen (in deze volgorde)
 
 > **Sessie 20-12-2026 gestopt** omdat de Shopify-connector na een herstart van de sessie wegviel (`theme_bash`, `theme_commit`, GraphQL niet meer beschikbaar). Er staan **geen half-af thema-edits** open: er is in deze sessie niets aan het thema gewijzigd of gecommit, alleen gelezen. Niets gepubliceerd, live Impulse-thema en oude projectproducten niet aangeraakt.
