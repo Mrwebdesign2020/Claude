@@ -1,0 +1,8 @@
+{"level": 3, "use": "personal", "core": "today's to-dos from the 13-week reset plan, each with a tick: weigh-in, workout or walk of the day, deep work, outreach, today's dinner; count left; Ramadan variant 8 Feb - 9 Mar", "asked": "", "theme": false, "build": "groceries",
+"things": ["day planner page", "gym tag", "kitchen order ticket", "wall calendar tile", "running bib", "habit tracker grid"],
+"ideas": [
+ {"name": "Calendar day tile", "body": "a coral wall-calendar tile with weekday and date leads; white list beside it", "holds": "tile shows the day and the count left; rows show each to-do with a tick", "detail": "no week chart", "own": false, "ground": "#FFFFFF #FF5A36 #FFD23F #1B1412, dark #17120F", "type": "rounded", "rows": "empty ring, to-do name, short meta", "fit": 5, "calm": false},
+ {"name": "Running bib", "body": "a yellow race bib with the week number as the bib number", "holds": "bib number is the week of 13, rows are the to-dos", "detail": "no date text", "own": false, "ground": "#FFD23F #1B1412 #FF5A36, dark #2A2410", "type": "default", "rows": "tick box and label", "fit": 3, "calm": false},
+ {"name": "Order ticket", "body": "a kitchen order ticket on a coral ground listing the day's orders", "holds": "ticket header shows the day, lines are to-dos, dinner as the main dish", "detail": "no progress bar", "own": false, "ground": "#FF5A36 #FFF4EE #1B1412, dark #3A140A", "type": "default", "rows": "line item with tick at end", "fit": 4, "calm": false},
+ {"name": "Plain day list", "body": "white card, ink text, coral rings", "holds": "count left as head, rows as list", "detail": "no object", "own": false, "ground": "#FFFFFF #1B1412 #FF5A36, dark #141012", "type": "default", "rows": "ring, name, meta in gray", "fit": 4, "calm": true}
+]}
