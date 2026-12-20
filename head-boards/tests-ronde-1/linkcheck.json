@@ -1,0 +1,1278 @@
+{
+ "pages": {
+  "/blogs/blogs": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/blogs/blogs",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/blogs/blogs"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 3,
+   "nlinks": 60,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/blogs/projecten": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/blogs/projecten",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/blogs/projecten"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 7,
+   "nlinks": 65,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/blogs/projecten/tagged/eetkamerbanken": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/blogs/projecten/tagged/eetkamerbanken",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/blogs/projecten/tagged/eetkamerbanken"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 4,
+   "nlinks": 56,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 5,
+   "nlinks": 60,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/partners": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/partners",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/partners"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 4,
+   "nlinks": 49,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/welk-hoofdkussen-past-bij-mij": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/welk-hoofdkussen-past-bij-mij",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/welk-hoofdkussen-past-bij-mij"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 4,
+   "nlinks": 50,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/influencers": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/influencers",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/influencers"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 3,
+   "nlinks": 57,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/ambassadeurs": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/influencers",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/ambassadeurs"
+    ],
+    [
+     301,
+     "/pages/influencers"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 3,
+   "nlinks": 57,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/hoofdborden": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/hoofdborden",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/hoofdborden"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 5,
+   "nlinks": 73,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/bedden": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/bedden",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/bedden"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 6,
+   "nlinks": 71,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/matrassen": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/matrassen",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/matrassen"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 6,
+   "nlinks": 65,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/eetkamerbanken": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/eetkamerbanken",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/eetkamerbanken"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 5,
+   "nlinks": 67,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/slaapkamer": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/slaapkamer",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/slaapkamer"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 5,
+   "nlinks": 57,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/samenwerken": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/samenwerken",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/samenwerken"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 5,
+   "nlinks": 57,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/hotellerie": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/hotellerie",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/hotellerie"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 4,
+   "nlinks": 51,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  },
+  "/pages/onze-werkwijze": {
+   "status": 200,
+   "final": "https://www.head-boards.nl/pages/onze-werkwijze",
+   "redirects": [
+    [
+     302,
+     "https://www.head-boards.nl/pages/onze-werkwijze"
+    ]
+   ],
+   "previewed": true,
+   "pages_projecten": 0,
+   "blogs_projecten": 4,
+   "nlinks": 57,
+   "bad": [
+    [
+     "/customer_authentication/redirect?locale=nl&region_country=NL",
+     302,
+     "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+    ],
+    [
+     "/pages/betaling",
+     404,
+     ""
+    ],
+    [
+     "/pages/cookiebeleid",
+     404,
+     ""
+    ],
+    [
+     "/pages/duurzaamheid",
+     404,
+     ""
+    ],
+    [
+     "/pages/slaapgarantie",
+     404,
+     ""
+    ]
+   ]
+  }
+ },
+ "links": {
+  "/": [
+   200,
+   ""
+  ],
+  "/.well-known/ucp": [
+   200,
+   ""
+  ],
+  "/blogs/blogs": [
+   200,
+   ""
+  ],
+  "/blogs/blogs.atom": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/cote-dazur-stijl-in-huis-halen": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/de-interieurtrend-van-dit-najaar-black-white": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/de-top-3-allerfijnste-winterdekbedden": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/elektrische-boxspring-alles-wat-je-moet-weten": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/hoe-stelt-u-uw-perfecte-bed-samen": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/hoe-vaak-moet-je-je-hoofdkussen-vervangen": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/in-de-stijl-van-manhatten": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/inspiratie-voor-de-mooiste-makeup-tafels": [
+   200,
+   ""
+  ],
+  "/blogs/blogs/zo-houd-jij-je-slaapkamer-koel-in-de-zomer": [
+   200,
+   ""
+  ],
+  "/blogs/blogs?page=2": [
+   200,
+   ""
+  ],
+  "/blogs/projecten": [
+   200,
+   ""
+  ],
+  "/cart": [
+   200,
+   ""
+  ],
+  "/collections/all": [
+   200,
+   ""
+  ],
+  "/collections/bedspreien": [
+   200,
+   ""
+  ],
+  "/collections/boxsprings": [
+   200,
+   ""
+  ],
+  "/collections/dekbedden": [
+   200,
+   ""
+  ],
+  "/collections/dekbedovertrekken": [
+   200,
+   ""
+  ],
+  "/collections/design-bedden": [
+   200,
+   ""
+  ],
+  "/collections/design-stoelen": [
+   200,
+   ""
+  ],
+  "/collections/hanglamp": [
+   200,
+   ""
+  ],
+  "/collections/hoofdkussens": [
+   200,
+   ""
+  ],
+  "/collections/hotel-bedden": [
+   200,
+   ""
+  ],
+  "/collections/kussens": [
+   200,
+   ""
+  ],
+  "/collections/lampen": [
+   200,
+   ""
+  ],
+  "/collections/leeslamp": [
+   200,
+   ""
+  ],
+  "/collections/maatwerk-bedden": [
+   200,
+   ""
+  ],
+  "/collections/meubilair": [
+   200,
+   ""
+  ],
+  "/collections/nachtkastjes": [
+   200,
+   ""
+  ],
+  "/collections/stoffen": [
+   200,
+   ""
+  ],
+  "/collections/wandlamp": [
+   200,
+   ""
+  ],
+  "/customer_authentication/redirect?locale=nl&region_country=NL": [
+   302,
+   "https://shopify.com/50554306759/account?buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob29mZGJvcmQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk4MzcxNjAxLCJuYmYiOjE3OTc3NjY4MDF9.JPNcIAoMUB7c7qd-kXGiRTGFXBAgQ3qfssenxOSQR2k&locale=nl&region_country=NL"
+  ],
+  "/pages/bedden": [
+   200,
+   ""
+  ],
+  "/pages/beddengoed": [
+   200,
+   ""
+  ],
+  "/pages/betaling": [
+   404,
+   ""
+  ],
+  "/pages/contact": [
+   200,
+   ""
+  ],
+  "/pages/cookiebeleid": [
+   404,
+   ""
+  ],
+  "/pages/duurzaamheid": [
+   404,
+   ""
+  ],
+  "/pages/eetkamerbanken": [
+   200,
+   ""
+  ],
+  "/pages/faq": [
+   200,
+   ""
+  ],
+  "/pages/hoofdborden": [
+   200,
+   ""
+  ],
+  "/pages/hotellerie": [
+   200,
+   ""
+  ],
+  "/pages/influencers": [
+   200,
+   ""
+  ],
+  "/pages/matrassen": [
+   200,
+   ""
+  ],
+  "/pages/meubilair-en-accessoires": [
+   200,
+   ""
+  ],
+  "/pages/onze-showroom": [
+   200,
+   ""
+  ],
+  "/pages/onze-werkwijze": [
+   200,
+   ""
+  ],
+  "/pages/over-ons": [
+   200,
+   ""
+  ],
+  "/pages/partners": [
+   200,
+   ""
+  ],
+  "/pages/privacybeleid": [
+   200,
+   ""
+  ],
+  "/pages/retourbeleid-1": [
+   200,
+   ""
+  ],
+  "/pages/samenwerken": [
+   200,
+   ""
+  ],
+  "/pages/slaapgarantie": [
+   404,
+   ""
+  ],
+  "/pages/slaapkamer": [
+   200,
+   ""
+  ],
+  "/pages/verzendbeleid": [
+   200,
+   ""
+  ],
+  "/policies/shipping-policy": [
+   200,
+   ""
+  ],
+  "/policies/terms-of-service": [
+   200,
+   ""
+  ],
+  "/blogs/projecten.atom": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/appartement-amsterdam": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/appartement-in-hengelo": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/penthouse-hasselt-bentley": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/tagged/eetkamerbanken": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/tagged/hotelsuites": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/tagged/slaapkamers": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/twee-onder-1-kap-in-cruquius": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/van-der-valk": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/villa-in-berlicum": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/villa-in-den-haag": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/villa-in-uden": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/vrijstaande-woning-in-den-haag": [
+   200,
+   ""
+  ],
+  "/blogs/projecten?page=2": [
+   200,
+   ""
+  ],
+  "/blogs/projecten?page=3": [
+   200,
+   ""
+  ],
+  "/blogs/projecten?page=4": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/herenhuis-in-amsterdam-eetkamer": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/herenhuis-in-amsterdam-entreebank": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/tagged/eetkamerbanken.atom": [
+   200,
+   ""
+  ],
+  "/blogs/projecten/villa-in-nuenen-bar": [
+   200,
+   ""
+  ],
+  "/products/anne-vedder-nachtkastje": [
+   200,
+   ""
+  ],
+  "/products/h1-matras": [
+   200,
+   ""
+  ],
+  "/products/sierkussenset": [
+   200,
+   ""
+  ],
+  "/pages/welk-hoofdkussen-past-bij-mij": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Exclusive+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Grand+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Luxury+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Monaco+headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Premium+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Prestige+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Saint-Tropez+Headboard": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Superior+Headboard": [
+   200,
+   ""
+  ],
+  "/products/exclusive-headboard": [
+   200,
+   ""
+  ],
+  "/products/grand-headboard": [
+   200,
+   ""
+  ],
+  "/products/luxury-headboard": [
+   200,
+   ""
+  ],
+  "/products/premium-headboard": [
+   200,
+   ""
+  ],
+  "/products/prestige-headboad": [
+   200,
+   ""
+  ],
+  "/products/saint-tropez-headboard": [
+   200,
+   ""
+  ],
+  "/products/superior-headboard": [
+   200,
+   ""
+  ],
+  "/products/winter-edition": [
+   200,
+   ""
+  ],
+  "/collections/kinderbedden": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Belliagio": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Dant%C3%A9": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Dareau": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Head-Boards+Dutch+Design+Bed+No.2": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Head-Boards+Dutch+Design+bed+No.+3": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Mello": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Salera": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Tierra": [
+   200,
+   ""
+  ],
+  "/products/belliagio": [
+   200,
+   ""
+  ],
+  "/products/dante": [
+   200,
+   ""
+  ],
+  "/products/dareau": [
+   200,
+   ""
+  ],
+  "/products/grand-bed": [
+   200,
+   ""
+  ],
+  "/products/head-boards-dutch-design-bed-collection-no-2": [
+   200,
+   ""
+  ],
+  "/products/head-boards-dutch-design-bed-no-6": [
+   200,
+   ""
+  ],
+  "/products/luxury-bed": [
+   200,
+   ""
+  ],
+  "/products/mello": [
+   200,
+   ""
+  ],
+  "/products/premium-bed": [
+   200,
+   ""
+  ],
+  "/products/prestige-bed": [
+   200,
+   ""
+  ],
+  "/products/salera": [
+   200,
+   ""
+  ],
+  "/products/superior-bed": [
+   200,
+   ""
+  ],
+  "/products/tierra": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=C3+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=C4+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H1+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H2+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H3+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H4+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H5+matras": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=H6+matras": [
+   200,
+   ""
+  ],
+  "/products/comfort-slaapsysteem": [
+   200,
+   ""
+  ],
+  "/products/h2-matras": [
+   200,
+   ""
+  ],
+  "/products/h3-matras": [
+   200,
+   ""
+  ],
+  "/products/h4-matras": [
+   200,
+   ""
+  ],
+  "/products/h5-matras": [
+   200,
+   ""
+  ],
+  "/products/h6-matras": [
+   200,
+   ""
+  ],
+  "/products/premium-slaapsysteem": [
+   200,
+   ""
+  ],
+  "/collections/banken": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Bank+met+hoge+onderbak": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Bank+met+plint": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Bank+met+poten": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Doorlopende+bank": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Eetkamerbank+LUX": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Sofa+Morton": [
+   200,
+   ""
+  ],
+  "/pages/contact?product=Zwevende+eetkamerbank": [
+   200,
+   ""
+  ],
+  "/products/bank-met-plint": [
+   200,
+   ""
+  ],
+  "/products/bank-met-poten": [
+   200,
+   ""
+  ],
+  "/products/banken": [
+   200,
+   ""
+  ],
+  "/products/doorlopende-bank": [
+   200,
+   ""
+  ],
+  "/products/eetkamerbank-lux": [
+   200,
+   ""
+  ],
+  "/products/sofa-morton": [
+   200,
+   ""
+  ],
+  "/products/zwevende-eetkamerbank": [
+   200,
+   ""
+  ],
+  "/pages/brochure-hotellerie-aanvragen": [
+   200,
+   ""
+  ]
+ }
+}

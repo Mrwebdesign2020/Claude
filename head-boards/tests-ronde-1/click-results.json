@@ -1,0 +1,669 @@
+[
+ {
+  "k": "[desktop] blogs/blogs breadcrumb Home>Blog, geen tabs",
+  "ok": true,
+  "info": {
+   "tid": 210031935831,
+   "crumbs": [
+    "Home",
+    "Blog"
+   ],
+   "tagged": []
+  }
+ },
+ {
+  "k": "[desktop] blogs/projecten tabs",
+  "ok": true,
+  "info": {
+   "tabs": [
+    [
+     "Slaapkamers",
+     "/blogs/projecten/tagged/slaapkamers"
+    ],
+    [
+     "Hotelsuites",
+     "/blogs/projecten/tagged/hotelsuites"
+    ],
+    [
+     "Eetkamerbanken",
+     "/blogs/projecten/tagged/eetkamerbanken"
+    ]
+   ]
+  }
+ },
+ {
+  "k": "[desktop] klik tab Eetkamerbanken -> gefilterde projecten",
+  "ok": true,
+  "info": {
+   "url": "/blogs/projecten/tagged/eetkamerbanken",
+   "cards": [
+    "/blogs/projecten/villa-in-nuenen-bar",
+    "/blogs/projecten/herenhuis-in-amsterdam-entreebank",
+    "/blogs/projecten/herenhuis-in-amsterdam-eetkamer"
+   ]
+  }
+ },
+ {
+  "k": "[desktop] partners > Get inspired -> /blogs/projecten (geen product)",
+  "ok": true,
+  "info": {
+   "href": "/blogs/projecten",
+   "url": "/blogs/projecten",
+   "koopknoppen": 0
+  }
+ },
+ {
+  "k": "[desktop] header 'Onze projecten'",
+  "ok": true,
+  "info": {
+   "menuProj": [
+    "/blogs/projecten",
+    "/blogs/projecten"
+   ]
+  }
+ },
+ {
+  "k": "[desktop] footer Onze projecten + Influencers",
+  "ok": true,
+  "info": {
+   "footProj": [
+    [
+     "Onze projecten",
+     "/blogs/projecten"
+    ],
+    [
+     "Influencers",
+     "/pages/influencers"
+    ]
+   ]
+  }
+ },
+ {
+  "k": "[desktop] klik header Over ons > Onze projecten",
+  "ok": false,
+  "info": "TimeoutError: locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('header').getByText(/over ons/i).first()\u001b[22m\n\u001b[2m    - l"
+ },
+ {
+  "k": "[desktop] slider /: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/hoofdborden: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/appartement-amsterdam",
+    "/blogs/projecten/penthouse-hasselt-bentley"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/appartement-amsterdam",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Appartement Amsterdam",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/bedden: slides -> los project, klik",
+  "ok": false,
+  "info": {
+   "n": 4,
+   "voorbeeld": [
+    "/pages/hotellerie",
+    "/pages/slaapkamer"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "err": "TimeoutError: page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwa"
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/matrassen: slides -> los project, klik",
+  "ok": false,
+  "info": {
+   "n": 4,
+   "voorbeeld": [
+    "/pages/hotellerie",
+    "/pages/slaapkamer"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "err": "TimeoutError: page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwa"
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/eetkamerbanken: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 3,
+   "voorbeeld": [
+    "/blogs/projecten/villa-in-nuenen-bar",
+    "/blogs/projecten/herenhuis-in-amsterdam-entreebank"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/villa-in-nuenen-bar",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Villa in Nuenen - Bar",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/slaapkamer: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/appartement-amsterdam",
+    "/blogs/projecten/penthouse-hasselt-bentley"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/appartement-amsterdam",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Appartement Amsterdam",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/samenwerken: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/hotellerie: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 1,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/influencers: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/pages/partners"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] slider /pages/onze-werkwijze: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[desktop] /pages/ambassadeurs -> /pages/influencers",
+  "ok": true,
+  "info": {
+   "url": "/pages/influencers",
+   "title": "Influencers – Head-Boards",
+   "h1": [
+    "Influencers"
+   ]
+  }
+ },
+ {
+  "k": "[mobiel] blogs/blogs breadcrumb Home>Blog, geen tabs",
+  "ok": true,
+  "info": {
+   "tid": 210031935831,
+   "crumbs": [
+    "Home",
+    "Blog"
+   ],
+   "tagged": []
+  }
+ },
+ {
+  "k": "[mobiel] blogs/projecten tabs",
+  "ok": true,
+  "info": {
+   "tabs": [
+    [
+     "Slaapkamers",
+     "/blogs/projecten/tagged/slaapkamers"
+    ],
+    [
+     "Hotelsuites",
+     "/blogs/projecten/tagged/hotelsuites"
+    ],
+    [
+     "Eetkamerbanken",
+     "/blogs/projecten/tagged/eetkamerbanken"
+    ]
+   ]
+  }
+ },
+ {
+  "k": "[mobiel] klik tab Eetkamerbanken -> gefilterde projecten",
+  "ok": true,
+  "info": {
+   "url": "/blogs/projecten/tagged/eetkamerbanken",
+   "cards": [
+    "/blogs/projecten/villa-in-nuenen-bar",
+    "/blogs/projecten/herenhuis-in-amsterdam-entreebank",
+    "/blogs/projecten/herenhuis-in-amsterdam-eetkamer"
+   ]
+  }
+ },
+ {
+  "k": "[mobiel] partners > Get inspired -> /blogs/projecten (geen product)",
+  "ok": true,
+  "info": {
+   "href": "/blogs/projecten",
+   "url": "/blogs/projecten",
+   "koopknoppen": 0
+  }
+ },
+ {
+  "k": "[mobiel] header 'Onze projecten'",
+  "ok": true,
+  "info": {
+   "menuProj": [
+    "/blogs/projecten",
+    "/blogs/projecten"
+   ]
+  }
+ },
+ {
+  "k": "[mobiel] footer Onze projecten + Influencers",
+  "ok": true,
+  "info": {
+   "footProj": [
+    [
+     "Onze projecten",
+     "/blogs/projecten"
+    ],
+    [
+     "Influencers",
+     "/pages/influencers"
+    ]
+   ]
+  }
+ },
+ {
+  "k": "[mobiel] slider /: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/hoofdborden: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/appartement-amsterdam",
+    "/blogs/projecten/penthouse-hasselt-bentley"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/appartement-amsterdam",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Appartement Amsterdam",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/bedden: slides -> los project, klik",
+  "ok": false,
+  "info": {
+   "n": 4,
+   "voorbeeld": [
+    "/pages/hotellerie",
+    "/pages/slaapkamer"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "err": "TimeoutError: page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwa"
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/matrassen: slides -> los project, klik",
+  "ok": false,
+  "info": {
+   "n": 4,
+   "voorbeeld": [
+    "/pages/hotellerie",
+    "/pages/slaapkamer"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "err": "TimeoutError: page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwa"
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/eetkamerbanken: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 3,
+   "voorbeeld": [
+    "/blogs/projecten/villa-in-nuenen-bar",
+    "/blogs/projecten/herenhuis-in-amsterdam-entreebank"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/villa-in-nuenen-bar",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Villa in Nuenen - Bar",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/slaapkamer: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/appartement-amsterdam",
+    "/blogs/projecten/penthouse-hasselt-bentley"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/appartement-amsterdam",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Appartement Amsterdam",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/samenwerken: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/hotellerie: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 1,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/influencers: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/pages/partners"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] slider /pages/onze-werkwijze: slides -> los project, klik",
+  "ok": true,
+  "info": {
+   "n": 8,
+   "voorbeeld": [
+    "/blogs/projecten/van-der-valk",
+    "/blogs/projecten/appartement-amsterdam"
+   ],
+   "alleProjectenKnop": [
+    "/blogs/projecten"
+   ],
+   "clicked": {
+    "url": "/blogs/projecten/van-der-valk",
+    "koop": 0,
+    "crumb": [
+     "Home",
+     "·",
+     "Van der Valk",
+     "Home",
+     "·",
+     "Projecten"
+    ]
+   }
+  }
+ },
+ {
+  "k": "[mobiel] /pages/ambassadeurs -> /pages/influencers",
+  "ok": true,
+  "info": {
+   "url": "/pages/influencers",
+   "title": "Influencers – Head-Boards",
+   "h1": [
+    "Influencers"
+   ]
+  }
+ }
+]
