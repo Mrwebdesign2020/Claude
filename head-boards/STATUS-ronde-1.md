@@ -37,9 +37,25 @@ Gekozen aanpak (akkoord klant): 34 actieve oude projecten omzetten naar blogpost
 - [x] 15 metafield-definities voor blogposts (`custom.highlights_*`, `materialen_*`, `conclusie_*`).
 - [x] **23 van 34** projecten aangemaakt als blogpost in Projecten (gecontroleerd: alle 23 handles staan op de preview van `/blogs/projecten`, geen dubbele).
   Testpost `landelijke-villa-in-laren-jongenskamer` volledig gecontroleerd: tekst, tabel, 12 highlight-foto's, geen koopknop.
+- [x] **Laatste 11 projecten aangemaakt** (20-12-2026). Eerst gecontroleerd: blog had 23 posts, geen van de 11 handles bestond. Eén `articleCreate`-mutation, 0 userErrors. Nieuwe ID's: `gid://shopify/Article/677803295063` t/m `677803622743`.
+  Getest op de preview van het werkthema (`www.head-boards.nl/...?preview_theme_id=210031935831`, bevestigd via `Shopify.theme.id`):
+  - Alle 11 URL's `/blogs/projecten/<handle>` geven 200, geen koopknop/productformulier in de HTML.
+  - Overzicht `/blogs/projecten` pagina 1-6: **34 unieke projectlinks**, geen dubbele.
+  - Klikpad (Playwright, desktop + mobiel): eerste kaart op het overzicht -> `/blogs/projecten/van-der-valk`, projecttemplate (breadcrumb Home · Projecten · Van der Valk), 0 koopknoppen.
+  - Screenshots desktop + mobiel in `screenshots-ronde-1/` (overzicht, Van der Valk, Stadsvilla Amsterdam).
+  - Kanttekening: `cdn.shopify.com` is in deze sandbox geblokkeerd voor de browser, dus niet elke foto in de screenshots is betrouwbaar. De bodytekst en kaarten onder de vouw verschijnen pas bij scrollen (animatie); met scrollen zijn alle 9 kaarten zichtbaar. Even met het oog nalopen of de bodytekst op de projectpagina goed leesbaar wordt na scrollen: **niet geverifieerd**.
 
 ### Nog te doen (in deze volgorde)
-- [ ] **11 resterende projecten aanmaken**: `migratie/resterende-11-projecten.json` bevat de kant-en-klare `ArticleCreateInput`-variabelen (`a0` t/m `a10`). Eén mutation met aliassen `r0..r10: articleCreate(article:$aN)`. Controleer eerst met een query dat ze nog niet bestaan (handles staan in het bestand).
+
+> **Sessie 20-12-2026 gestopt** omdat de Shopify-connector na een herstart van de sessie wegviel (`theme_bash`, `theme_commit`, GraphQL niet meer beschikbaar). Er staan **geen half-af thema-edits** open: er is in deze sessie niets aan het thema gewijzigd of gecommit, alleen gelezen. Niets gepubliceerd, live Impulse-thema en oude projectproducten niet aangeraakt.
+>
+> Nulmeting van de open punten (preview werkthema, 20-12-2026), om na de fix tegen te testen:
+> - `/blogs/blogs`: tabs linken naar `/blogs/blogs/tagged/stoelen` en `/nachtkastjes`; `tagged/stoelen` geeft **404**. Breadcrumb bevat nog "Shop" en "Meubilair". Zie `screenshots-ronde-1/blog-overzicht-voor-*.png`.
+> - `/blogs/projecten`: alleen tabs `slaapkamers` en `hotelsuites`, geen Eetkamerbanken.
+> - `/pages/partners`: 4x `href="/pages/projecten"`; `/pages/informatie-hoofdkussens`: 3x; homepage: 5x.
+> - Live: `/pages/ambassadeurs` 200, `/pages/influencers` 404.
+>
+> Gelezen in het werkthema (voor de volgende sessie): in `templates/blog.json` staan de crumbs `crumb_MbCBPU` (Shop) en `crumb_NznWyM` (Meubilair) die weg moeten, plus `show_tabs: true` / `tabs: "Stoelen, Nachtkastjes"`. In `templates/blog.projecten.json`: `tabs: "Slaapkamers, Hotelsuites"`. `shopify://pages/projecten` komt voor in `sections/header-group.json` (r. 55) en in 20 templates, waaronder `page.ambassadeurs.json` en `page.influencers.json` (4x elk) en `page.eetkamerbanken.json`. Die stonden niet in het oude lijstje, dus neem ze mee.
 - [ ] `templates/blog.json` (werkthema): `show_tabs` uit en breadcrumbs naar "Home > Blog".
 - [ ] `templates/blog.projecten.json`: tab `Eetkamerbanken` toevoegen aan `tabs` (nu "Slaapkamers, Hotelsuites").
 - [ ] Links naar `/blogs/projecten` laten wijzen in plaats van `shopify://pages/projecten`:
@@ -58,7 +74,12 @@ Gekozen aanpak (akkoord klant): 34 actieve oude projecten omzetten naar blogpost
 - De nieuwe blogposts zijn gepubliceerd en via de blog-URL ook op de huidige live site bereikbaar (nergens gelinkt).
 - 20 concept-projecten en 1 gearchiveerd project zijn bewust niet omgezet.
 
+## Ronde 2: nieuwe punten van de klant
+
+_Nog geen nieuwe punten ontvangen in de sessie van 20-12-2026._
+
 ## Bestanden
 - `migratie/resterende-11-projecten.json`: variabelen voor de laatste 11 `articleCreate`-calls.
 - `migratie/alle-34-projecten.json`: alle 34 omgezette projecten (referentie).
+- `screenshots-ronde-1/`: screenshots desktop + mobiel van de preview (20-12-2026).
 - `migratie/build.py`: script dat de producttekst opschoont (levertijd, verzendinfo, staaltjes-/offerte-CTA's weg) en de posts opbouwt.
