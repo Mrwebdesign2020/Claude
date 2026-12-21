@@ -26,7 +26,19 @@ Plugin `wp-content/plugins/mrw-parkingpro` (eigen plugin):
 
 ## Deploy
 
-Ik had alleen leestoegang tot de plugin (WPVibe). Toepassen vanuit de WordPress-root:
+### Nu: WPCode-snippet #2291 (staat al op de site, uitgeschakeld)
+
+`wpcode-snippet.php` doet hetzelfde als de patch, maar zonder de plugin aan te passen:
+- het Mollie-verzoek en de ParkingPro-opmerking worden tijdens de boeking aangepast (filter `http_request_args`);
+- de site laadt een gecorrigeerde `mrwpp.js`, die de snippet live opbouwt uit het originele pluginbestand. Past dat bestand later niet meer, dan valt hij vanzelf terug op het origineel.
+
+Aanzetten: wp-admin → Code Snippets → "T-1024 Annuleringspakket meerekenen in betaling" → Active. Daarna de cache legen (WP Rocket + SiteGround).
+
+**Let op:** zet de snippet uit zodra de patch hieronder in de plugin staat, anders wordt het pakket dubbel gerekend.
+
+### Later: patch in de plugin zelf
+
+Toepassen vanuit de WordPress-root:
 
 ```bash
 patch -p1 --dry-run < mrw-parkingpro-annuleringspakket.patch && patch -p1 < mrw-parkingpro-annuleringspakket.patch
