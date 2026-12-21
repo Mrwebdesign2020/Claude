@@ -1,0 +1,93 @@
+# Mr. Webdesign
+
+> Mr. Webdesign is een Nederlands webdesignbureau dat websites bouwt die offerteaanvragen en afspraken opleveren voor MKB-bedrijven. Website, Google-bedrijfsprofiel, reviews, Google Ads en opvolging van aanvragen werken als één systeem, met elke maand een rapport over het resultaat.
+
+Kerngegevens:
+
+- Doelgroep: MKB-bedrijven met een hoge orderwaarde die draaien op offerteaanvragen, vooral kozijnbedrijven, bouw en installatie, beveiliging en facilitair, makelaars en zakelijke dienstverleners
+- Werkgebied: heel Nederland; gevestigd in Groenekan
+- Ervaring: bouwt websites sinds 2018, eerst voor 25+ andere bureaus en sinds 2020 rechtstreeks voor ondernemers; 400+ websites en webshops gebouwd
+- Team: vijf vakspecialisten in strategie, design en development, geen accountmanagers; oprichter Ilias is het vaste aanspreekpunt
+- Techniek: maatwerkontwerp in WordPress, webshops in WooCommerce; de website is eigendom van de klant
+- Werkwijze: gratis scan binnen 1 werkdag, ontwerp van de homepage te zien vóór betaling, live binnen 30 dagen na het intakegesprek
+- Prijs: offerte op maat met een vaste prijs, na de gratis scan. Voor kozijnbedrijven geldt een vast pakket: € 5.950 eenmalig en daarna € 395 per maand (excl. btw)
+- Contact: hallo@mrwebdesign.nl, 085 004 3397 (ma–vr 9:00–17:00), KvK 08224310
+
+## Diensten
+
+- [Hoe het werkt](https://mrwebdesign.nl/hoe-het-werkt/): de drie stappen (scan, website, groei), los of samen af te nemen
+- [Gratis website-scan aanvragen](https://mrwebdesign.nl/gratis-scan/): binnen 1 werkdag inzicht in website, vindbaarheid en regionale zoekvraag, met drie verbeterpunten
+- [Website-scan en strategie](https://mrwebdesign.nl/hoe-het-werkt/website-scan/): wat er in de scan wordt onderzocht
+- [Website laten maken](https://mrwebdesign.nl/hoe-het-werkt/website-laten-maken/): aanpak van strategie tot livegang, prijsindicaties en maatwerk versus template
+- [WordPress website laten maken](https://mrwebdesign.nl/wordpress-website-laten-maken/): waarom WordPress, eigendom, zelf aanpassen en kosten
+- [Webteksten](https://mrwebdesign.nl/hoe-het-werkt/website-laten-maken/webteksten/): teksten geschreven op basis van één gesprek van 30 minuten
+- [Offerteformulier en prijsindicatie](https://mrwebdesign.nl/hoe-het-werkt/website-laten-maken/offerteformulier/): formulieren die van bezoekers aanvragen maken
+- [Hosting en onderhoud](https://mrwebdesign.nl/hoe-het-werkt/website-laten-maken/hosting-en-onderhoud/): hosting, updates, back-ups, beveiliging en overstappen met behoud van domein en e-mail
+- [Groei en optimalisatie](https://mrwebdesign.nl/hoe-het-werkt/groei-en-optimalisatie/): maandelijkse verbetering van vindbaarheid en aanvragen
+- [Google-bedrijfsprofiel](https://mrwebdesign.nl/hoe-het-werkt/groei-en-optimalisatie/google-bedrijfsprofiel/): lokale vindbaarheid met een sterk profiel en pagina's per plaats
+- [Google-reviews](https://mrwebdesign.nl/hoe-het-werkt/groei-en-optimalisatie/reviews/): meer reviews via QR-kaartjes en automatische verzoeken
+- [Google Ads](https://mrwebdesign.nl/hoe-het-werkt/groei-en-optimalisatie/google-ads/): adverteren in het eigen werkgebied, op eigen budget
+- [Aanvragen opvolgen](https://mrwebdesign.nl/hoe-het-werkt/groei-en-optimalisatie/aanvragen-opvolgen/): directe bevestiging, melding op de telefoon, WhatsApp bij een gemiste oproep en een maandrapport
+
+## Branches
+
+- [Kozijnbedrijven](https://mrwebdesign.nl/kozijnbedrijven/): vast pakket met prijzen en garantievoorwaarden; één kozijnbedrijf per regio
+- [Bouw en installatie](https://mrwebdesign.nl/bouw-en-installatie/): voor installateurs, aannemers en bouwbedrijven, gericht op spoed en projecten
+- [Beveiliging en facilitair](https://mrwebdesign.nl/beveiliging-en-facilitair/): voor beveiligings- en schoonmaakbedrijven die vaste contracten zoeken
+- [Makelaars en vastgoed](https://mrwebdesign.nl/makelaars-en-vastgoed/): meer waardebepalingen en verkoopopdrachten
+- [Zakelijke dienstverleners](https://mrwebdesign.nl/zakelijke-dienstverleners/): voor accountants, administratiekantoren, advocaten en adviseurs
+
+## Regio's
+
+- [Amsterdam](https://mrwebdesign.nl/website-laten-maken-amsterdam/): website laten maken in Amsterdam
+- [Rotterdam](https://mrwebdesign.nl/website-laten-maken-rotterdam/): website laten maken in Rotterdam
+- [Utrecht](https://mrwebdesign.nl/website-laten-maken-utrecht/): website laten maken in Utrecht
+- [Den Haag](https://mrwebdesign.nl/website-laten-maken-den-haag/): website laten maken in Den Haag
+
+## Kennisartikelen
+
+- [Wat kost een website laten maken?](https://mrwebdesign.nl/blog/wat-kost-een-website-laten-maken/): prijzen per soort website, bijkomende kosten en offertes vergelijken
+- [Website levert geen aanvragen op](https://mrwebdesign.nl/blog/website-levert-geen-aanvragen-op/): negen oorzaken met oplossing en een test van 15 minuten
+- [Leadgeneratie voor het MKB](https://mrwebdesign.nl/blog/leadgeneratie-mkb/): gevonden worden, overtuigen, aanvragen en opvolgen
+- [Leads kopen of eigen aanvragen?](https://mrwebdesign.nl/blog/leads-kopen-of-eigen-aanvragen/): de kosten per opdracht vergeleken
+- [Wat is SEO?](https://mrwebdesign.nl/blog/wat-is-seo/): uitleg zonder vakjargon, plus het verschil met Google Ads
+- [Google Bedrijfsprofiel aanmaken](https://mrwebdesign.nl/blog/google-bedrijfsprofiel-aanmaken/): in vijf stappen, inclusief verificatie
+- [Google Bedrijfsprofiel optimaliseren](https://mrwebdesign.nl/blog/google-bedrijfsprofiel-optimaliseren/): tien stappen voor betere lokale vindbaarheid
+- [Meer Google-reviews krijgen](https://mrwebdesign.nl/blog/meer-google-reviews-krijgen/): voorbeeldteksten en wat wel en niet mag
+
+## Cases
+
+- [Alle cases](https://mrwebdesign.nl/cases/): overzicht van gebouwde websites, webshops en platforms
+- [FES Kozijnen](https://mrwebdesign.nl/cases/fes-kozijnen/): kozijnbedrijf; reviews, projectfoto's, subsidie-uitleg en lokale landingspagina's
+- [Veld Duurzaam](https://mrwebdesign.nl/cases/veld-duurzaam/): verduurzaming; één designsysteem gericht op offerteaanvragen
+- [OK Finance](https://mrwebdesign.nl/cases/ok-finance/): administratiekantoor; website plus klantportaal op maat
+- [Stadsvaart Transport](https://mrwebdesign.nl/cases/stadsvaart-transport/): transport; eerste website, voor klanten en werving van chauffeurs
+- [Parq Point](https://mrwebdesign.nl/cases/parq-point/): luchthavenparkeren; online boeken en betalen in één flow
+- [Go Teambuilding](https://mrwebdesign.nl/cases/go-teambuilding/): teamuitjes; direct na livegang aanvragen uit binnen- en buitenland
+- [Vespertool](https://mrwebdesign.nl/cases/vespertool/): inkoopplatform voor food en agri; interactieve demo en route naar proefperiode
+- [Pilloking](https://mrwebdesign.nl/cases/pilloking/): e-commerce; WooCommerce-webshop voor ergonomische kussens
+
+## Bedrijf
+
+- [Over ons](https://mrwebdesign.nl/about/): achtergrond, ervaring en werkwijze
+- [Team](https://mrwebdesign.nl/about/team/): de mensen achter Mr. Webdesign
+- [Visie](https://mrwebdesign.nl/about/vision/): hoe Mr. Webdesign naar websites kijkt
+- [Support](https://mrwebdesign.nl/support/): klantportaal, reactietijden en Onderhoud Plus
+
+## Optional
+
+- [Boxing Company](https://mrwebdesign.nl/cases/boxing-company/): sportclubs; vier locaties met één route naar een gratis proefles
+- [Movintura](https://mrwebdesign.nl/cases/movintura/): Reformer Pilates-studio; route naar een abonnement
+- [Profive](https://mrwebdesign.nl/cases/profive/): voetbalopleiding; inschrijvingen, training en verhuur
+- [The Padel Network](https://mrwebdesign.nl/cases/the-padel-network/): zakelijke padel-events met merchshop
+- [The New Teacher](https://mrwebdesign.nl/cases/the-new-teacher/): wervingsplatform voor het onderwijs
+- [Dreamers United](https://mrwebdesign.nl/cases/dreamers-united/): sociaal domein; aparte routes voor gemeenten, werkgevers en jongeren
+- [ICT Tribe](https://mrwebdesign.nl/cases/ict-tribe/): non-profit; aanmeldingen voor events en donaties
+- [Shake the Dust](https://mrwebdesign.nl/cases/shake-the-dust/): maatschappelijke impact; campagnes en verhalen
+- [Your International](https://mrwebdesign.nl/cases/your-international/): consultancy voor internationale expansie
+- [Maximum Team Potential](https://mrwebdesign.nl/cases/maximum-team-potential/): teamontwikkeling; gericht op contactaanvragen
+- [Kibo Digital](https://mrwebdesign.nl/cases/kibo-digital/): marketingbureau; automatische registratie van aanvragen
+- [Haven Massage](https://mrwebdesign.nl/cases/haven-massage/): massagesalon; mobiel boeken op twee locaties
+- [Alpaca Langeslag](https://mrwebdesign.nl/cases/alpaca-langeslag/): boerderij; activiteiten online boeken
+- [Algemene voorwaarden](https://mrwebdesign.nl/algemene-voorwaarden/): voorwaarden voor websites, hosting en groeidiensten
+- [Privacyverklaring](https://mrwebdesign.nl/privacyverklaring/): omgang met persoonsgegevens
