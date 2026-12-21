@@ -1,0 +1,4 @@
+# 1 regel dekt alle 114 oude product-URL's (optie A)
+# Bron (regex):  ^/catalogus-product/(.+)$
+# Doel:          /vloeren/pvc/$1
+# Type:          301

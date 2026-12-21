@@ -1,0 +1,6 @@
+# Van Zweden Wonen: oude catalogus-product URL's -> nieuwe /vloeren/pvc/ structuur (optie A)
+# Boven het WordPress-blok in .htaccess plaatsen
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^catalogus-product/(.+)$ /vloeren/pvc/$1 [R=301,L]
+</IfModule>

@@ -1,0 +1,506 @@
+oude_url,"nieuwe_url (optie A, zelfde slug)",actie,optie B: nieuw geimporteerd product,sitemap,status_live,notities
+/catalogus-product/,/catalogus-product/,geen redirect nodig,,catalog-sitemap,200,
+/catalogus-product/50-lvpe-855-haze/,/vloeren/pvc/50-lvpe-855-haze/,301,/vloeren/pvc/coretec-naturals-2023-haze-50-lvpe-855/,catalog-sitemap,200,COREtec | 50 LVPE 855 Haze | optie B: hoog (1 match)
+/catalogus-product/50-lvpe-856-bark/,/vloeren/pvc/50-lvpe-856-bark/,301,/vloeren/pvc/coretec-naturals-2023-bark-50-lvpe-856/,catalog-sitemap,200,COREtec | 50 LVPE 856 Bark | optie B: hoog (1 match)
+/catalogus-product/50-lvpe-858-leaf/,/vloeren/pvc/50-lvpe-858-leaf/,301,/vloeren/pvc/coretec-naturals-2023-leaf-50-lvpe-858/,catalog-sitemap,200,COREtec | 50 LVPE 858 Leaf | optie B: hoog (1 match)
+/catalogus-product/50-lvpe-859-swamp/,/vloeren/pvc/50-lvpe-859-swamp/,301,/vloeren/pvc/coretec-naturals-2023-swamp-50-lvpe-859/,catalog-sitemap,200,COREtec | 50 LVPE 859 Swamp | optie B: hoog (1 match)
+/catalogus-product/50-lvpeh-804-lumber/,/vloeren/pvc/50-lvpeh-804-lumber/,301,/vloeren/pvc/coretec-naturals-2023-lumber-50-lvpeh-804/,catalog-sitemap,200,COREtec | 50 LVPEH 804 Lumber | optie B: hoog (1 match)
+/catalogus-product/50-lvpeh-806-forest/,/vloeren/pvc/50-lvpeh-806-forest/,301,/vloeren/pvc/coretec-naturals-2023-forest-50-lvpeh-806/,catalog-sitemap,200,COREtec | 50 LVPEH 806 Forest | optie B: hoog (1 match)
+/catalogus-product/50-lvpeh-807-meadow/,/vloeren/pvc/50-lvpeh-807-meadow/,301,/vloeren/pvc/coretec-naturals-2023-meadow-50-lvpeh-807/,catalog-sitemap,200,COREtec | 50 LVPEH 807 Meadow | optie B: hoog (1 match)
+/catalogus-product/50-lvpeh-854-acorn/,/vloeren/pvc/50-lvpeh-854-acorn/,301,/vloeren/pvc/coretec-naturals-2023-acorn-50-lvpeh-854/,catalog-sitemap,200,COREtec | 50 LVPEH 854 Acorn | optie B: hoog (1 match)
+/catalogus-product/50-lvre-2713-juniper/,/vloeren/pvc/50-lvre-2713-juniper/,301,/vloeren/pvc/coretec-naturals-2023-juniper-50-lvre-2713/,catalog-sitemap,200,COREtec | 50 LVRE 2713 Juniper | optie B: hoog (1 match)
+/catalogus-product/50-lvre-2754-barley/,/vloeren/pvc/50-lvre-2754-barley/,301,/vloeren/pvc/coretec-naturals-2023-barley-50-lvre-2754/,catalog-sitemap,200,COREtec | 50 LVRE 2754 Barley | optie B: hoog (1 match)
+/catalogus-product/50-lvre-2756-aurora/,/vloeren/pvc/50-lvre-2756-aurora/,301,/vloeren/pvc/coretec-naturals-2023-aurora-50-lvre-2756/,catalog-sitemap,200,COREtec | 50 LVRE 2756 Aurora | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-2554-flora/,/vloeren/pvc/50-lvrh-2554-flora/,301,/vloeren/pvc/coretec-naturals-2023-flora-50-lvrh-2554/,catalog-sitemap,200,COREtec | 50 LVRH 2554 Flora | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-2556-sorrel/,/vloeren/pvc/50-lvrh-2556-sorrel/,301,/vloeren/pvc/coretec-naturals-2023-sorrel-50-lvrh-2556/,catalog-sitemap,200,COREtec | 50 LVRH 2556 Sorrel | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-2713-juniper/,/vloeren/pvc/50-lvrh-2713-juniper/,301,/vloeren/pvc/coretec-naturals-2023-juniper-50-lvrh-2713/,catalog-sitemap,200,COREtec | 50 LVRH 2713 Juniper | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-2754-barley/,/vloeren/pvc/50-lvrh-2754-barley/,301,/vloeren/pvc/coretec-naturals-2023-barley-50-lvrh-2754/,catalog-sitemap,200,COREtec | 50 LVRH 2754 Barley | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-2756-aurora/,/vloeren/pvc/50-lvrh-2756-aurora/,301,/vloeren/pvc/coretec-naturals-2023-aurora-50-lvrh-2756/,catalog-sitemap,200,COREtec | 50 LVRH 2756 Aurora | optie B: hoog (1 match)
+/catalogus-product/50-lvrh-3088-juglans/,/vloeren/pvc/50-lvrh-3088-juglans/,301,/vloeren/pvc/coretec-naturals-2023-juglans-50-lvrh-3088/,catalog-sitemap,200,COREtec | 50 LVRH 3088 Juglans | optie B: hoog (1 match)
+/catalogus-product/acorn-50-lvpe-854/,/vloeren/pvc/acorn-50-lvpe-854/,301,/vloeren/pvc/coretec-naturals-2023-acorn-50-lvpe-854/,catalog-sitemap,200,COREtec | 50 LVPE 854 Acorn | optie B: hoog (1 match)
+/catalogus-product/anago/,/vloeren/pvc/anago/,301,/vloeren/pvc/floorify-gluedown-herringbone-anago-fg319/,catalog-sitemap,200,Floorify | Anago | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-herringbone-anago-fg319/ ; /vloeren/pvc/floorify-gluedown-whalebone-anago-large-fg619/ ; /vloeren/pvc/floorify-rigid-click-herringbone-anago-f319/
+/catalogus-product/attico-visgraat-xl-80/,/vloeren/pvc/attico-visgraat-xl-80/,301,,catalog-sitemap,200,Belakos Attico | Visgraat XL 80 | optie B: geen nieuwe variant gevonden
+/catalogus-product/attico-visgraat-xl-81/,/vloeren/pvc/attico-visgraat-xl-81/,301,/vloeren/pvc/belakos-attico-visgraat-xl-81-rigid-click-215708113552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 81 | optie B: hoog (1 match)
+/catalogus-product/attico-visgraat-xl-82/,/vloeren/pvc/attico-visgraat-xl-82/,301,,catalog-sitemap,200,Belakos Attico | Visgraat XL 82 | optie B: geen nieuwe variant gevonden
+/catalogus-product/attico-visgraat-xl-83/,/vloeren/pvc/attico-visgraat-xl-83/,301,/vloeren/pvc/belakos-attico-visgraat-xl-83-rigid-click-215708313552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 83 | optie B: hoog (1 match)
+/catalogus-product/attico-visgraat-xl-84/,/vloeren/pvc/attico-visgraat-xl-84/,301,/vloeren/pvc/belakos-attico-visgraat-xl-84-rigid-click-215708413552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 84 | optie B: hoog (1 match)
+/catalogus-product/attico-visgraat-xl-85/,/vloeren/pvc/attico-visgraat-xl-85/,301,/vloeren/pvc/belakos-attico-visgraat-xl-85-rigid-click-215708513552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 85 | optie B: hoog (1 match)
+/catalogus-product/attico-visgraat-xl-86/,/vloeren/pvc/attico-visgraat-xl-86/,301,/vloeren/pvc/belakos-attico-visgraat-xl-86-rigid-click-215708613552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 86 | optie B: hoog (1 match)
+/catalogus-product/attico-visgraat-xl-87/,/vloeren/pvc/attico-visgraat-xl-87/,301,/vloeren/pvc/belakos-attico-visgraat-xl-87-rigid-click-215708713552/,catalog-sitemap,200,Belakos Attico | Visgraat XL 87 | optie B: hoog (1 match)
+/catalogus-product/avanto-dryback-beige/,/vloeren/pvc/avanto-dryback-beige/,301,/vloeren/pvc/ambiant-avanto-beige-dryback-9097-4504-1-9/,catalog-sitemap,200,Ambiant | Avanto dryback beige | optie B: controleren (5 varianten) | alle varianten: /vloeren/pvc/ambiant-avanto-beige-dryback-9097-4504-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-beige-dryback-9096-3504-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-hongaarse-punt-beige-dryback-9073-2504-1-9/ ; /vloeren/pvc/ambiant-avanto-beige-click-6152-5504-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-beige-click-6158-3504-1-9/
+/catalogus-product/avanto-dryback-light-grey/,/vloeren/pvc/avanto-dryback-light-grey/,301,/vloeren/pvc/ambiant-avanto-light-grey-dryback-9097-4505-1-9/,catalog-sitemap,200,Ambiant | Avanto dryback light grey | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-avanto-light-grey-dryback-9097-4505-1-9/ ; /vloeren/pvc/ambiant-avanto-light-grey-click-6152-5505-1-9/
+/catalogus-product/avanto-dryback-natural/,/vloeren/pvc/avanto-dryback-natural/,301,/vloeren/pvc/ambiant-avanto-natural-dryback-9097-4503-1-9/,catalog-sitemap,200,Ambiant | Avanto dryback natural | optie B: controleren (5 varianten) | alle varianten: /vloeren/pvc/ambiant-avanto-natural-dryback-9097-4503-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-natural-dryback-9096-3503-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-hongaarse-punt-natural-dryback-9073-2503-1-9/ ; /vloeren/pvc/ambiant-avanto-natural-click-6152-5503-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-natural-click-6158-3503-1-9/
+/catalogus-product/avanto-dryback-smoky/,/vloeren/pvc/avanto-dryback-smoky/,301,/vloeren/pvc/ambiant-avanto-smoky-dryback-9097-4502-1-9/,catalog-sitemap,200,Ambiant | Avanto dryback smoky | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-avanto-smoky-dryback-9097-4502-1-9/ ; /vloeren/pvc/ambiant-avanto-smoky-click-6152-5502-1-9/
+/catalogus-product/balein-beige/,/vloeren/pvc/balein-beige/,301,/vloeren/pvc/floer-walvisgraat-pvc-balein-beige-flr-3521/,catalog-sitemap,200,Floer | Balein Beige | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-balein-beige-flr-3521/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-balein-beige-flr-3910/
+/catalogus-product/basic-dryback-natural/,/vloeren/pvc/basic-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-basic-natural-dryback-6207-6252-1-9/,catalog-sitemap,200,VTwonen | Basic dryback natural | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-basic-natural-dryback-6207-6252-1-9/ ; /vloeren/pvc/ambiant-vtwonen-basic-xl-natural-dryback-6206-5252-1-9/ ; /vloeren/pvc/ambiant-vtwonen-basic-natural-click-6212-8252-1-9/
+/catalogus-product/basic-dryback-sand/,/vloeren/pvc/basic-dryback-sand/,301,/vloeren/pvc/ambiant-vtwonen-basic-sand-dryback-6207-6253-1-9/,catalog-sitemap,200,VTwonen | Basic dryback sand | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-basic-sand-dryback-6207-6253-1-9/ ; /vloeren/pvc/ambiant-vtwonen-basic-xl-sand-dryback-6206-5253-1-9/ ; /vloeren/pvc/ambiant-vtwonen-basic-sand-click-6212-8253-1-9/
+/catalogus-product/basic-xl-dryback-dark-grey/,/vloeren/pvc/basic-xl-dryback-dark-grey/,301,/vloeren/pvc/ambiant-vtwonen-basic-xl-dark-grey-dryback-6206-5251-1-9/,catalog-sitemap,200,VTwonen | Basic XL dryback dark grey | optie B: hoog (1 match)
+/catalogus-product/basic-xl-dryback-light-grey/,/vloeren/pvc/basic-xl-dryback-light-grey/,301,/vloeren/pvc/ambiant-vtwonen-basic-xl-light-grey-dryback-6206-5250-1-9/,catalog-sitemap,200,VTwonen | Basic XL dryback light grey | optie B: hoog (1 match)
+/catalogus-product/basic-xl-dryback-natural/,/vloeren/pvc/basic-xl-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-basic-xl-natural-dryback-6206-5252-1-9/,catalog-sitemap,200,VTwonen | Basic XL dryback natural | optie B: hoog (1 match)
+/catalogus-product/basic-xl-dryback-sand/,/vloeren/pvc/basic-xl-dryback-sand/,301,/vloeren/pvc/ambiant-vtwonen-basic-xl-sand-dryback-6206-5253-1-9/,catalog-sitemap,200,VTwonen | Basic XL dryback sand | optie B: hoog (1 match)
+/catalogus-product/bemmel-beige-eiken/,/vloeren/pvc/bemmel-beige-eiken/,301,,catalog-sitemap,200,Floer | Bemmel Beige Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/bryde-bruin/,/vloeren/pvc/bryde-bruin/,301,/vloeren/pvc/floer-walvisgraat-pvc-bryde-bruin-flr-3526/,catalog-sitemap,200,Floer | Bryde Bruin | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-bryde-bruin-flr-3526/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-bryde-bruin-flr-3913/
+/catalogus-product/butter-crisps/,/vloeren/pvc/butter-crisps/,301,/vloeren/pvc/floorify-gluedown-long-planks-butter-crisps-fg002/,catalog-sitemap,200,Floorify | Butter Crisps | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-long-planks-butter-crisps-fg002/ ; /vloeren/pvc/floorify-rigid-click-long-planks-4mm-butter-crisps-f002t/ ; /vloeren/pvc/floorify-rigid-click-long-planks-uitlopend-butter-crisps-f002/
+/catalogus-product/callantsoog-cremewit-eiken/,/vloeren/pvc/callantsoog-cremewit-eiken/,301,,catalog-sitemap,200,Floer | Callantsoog Crèmewit Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/cetus-creme/,/vloeren/pvc/cetus-creme/,301,/vloeren/pvc/floer-walvisgraat-pvc-cetus-creme-flr-3524/,catalog-sitemap,200,Floer | Cetus Crème | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-cetus-creme-flr-3524/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-cetus-creme-flr-3916/
+/catalogus-product/champagne/,/vloeren/pvc/champagne/,301,/vloeren/pvc/floorify-gluedown-long-planks-champagne-fg017/,catalog-sitemap,200,Floorify | Champagne | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-long-planks-champagne-fg017/ ; /vloeren/pvc/floorify-rigid-click-long-planks-4mm-champagne-f017t/ ; /vloeren/pvc/floorify-rigid-click-long-planks-uitlopend-champagne-f017/
+/catalogus-product/cider/,/vloeren/pvc/cider/,301,/vloeren/pvc/floorify-gluedown-long-planks-cider-fg018/,catalog-sitemap,200,Floorify | Cider | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-long-planks-cider-fg018/ ; /vloeren/pvc/floorify-rigid-click-long-planks-4mm-cider-f018t/ ; /vloeren/pvc/floorify-rigid-click-long-planks-uitlopend-cider-f018/
+/catalogus-product/cognac/,/vloeren/pvc/cognac/,301,/vloeren/pvc/floorify-gluedown-long-planks-cognac-fg019/,catalog-sitemap,200,Floorify | Cognac | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-long-planks-cognac-fg019/ ; /vloeren/pvc/floorify-rigid-click-long-planks-4mm-cognac-f019t/ ; /vloeren/pvc/floorify-rigid-click-long-planks-uitlopend-cognac-f019/
+/catalogus-product/creme-eik/,/vloeren/pvc/creme-eik/,301,/vloeren/pvc/floer-landhuis-pvc-creme-eik-flr-3235/,catalog-sitemap,200,Floer | Crème Eik | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-landhuis-pvc-creme-eik-flr-3235/ ; /vloeren/pvc/floer-landhuis-click-pvc-creme-eik-flr-3755/
+/catalogus-product/desert-50-lvp-805/,/vloeren/pvc/desert-50-lvp-805/,301,/vloeren/pvc/coretec-naturals-2023-desert-50-lvp-805/,catalog-sitemap,200,COREtec | 50 LVP 805 Desert | optie B: hoog (1 match)
+/catalogus-product/essenzo-dryback-dark-oak/,/vloeren/pvc/essenzo-dryback-dark-oak/,301,,catalog-sitemap,200,Ambiant | Essenzo dryback dark oak | optie B: geen nieuwe variant gevonden
+/catalogus-product/estino-dryback-smoky/,/vloeren/pvc/estino-dryback-smoky/,301,/vloeren/pvc/ambiant-estino-smoky-dryback-6511-1612-1-9/,catalog-sitemap,200,Ambiant | Estino dryback smoky | optie B: controleren (5 varianten) | alle varianten: /vloeren/pvc/ambiant-estino-smoky-dryback-6511-1612-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-smoky-dryback-6611-1612-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-hongaarse-punt-smoky-dryback-6613-1612-1-9/ ; /vloeren/pvc/ambiant-estino-smoky-click-6512-2612-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-smoky-click-6612-2612-1-9/
+/catalogus-product/forest-50-lvp-806/,/vloeren/pvc/forest-50-lvp-806/,301,/vloeren/pvc/coretec-naturals-2023-forest-50-lvp-806/,catalog-sitemap,200,COREtec | 50 LVP 806 Forest | optie B: hoog (1 match)
+/catalogus-product/gaia-grijsbeige/,/vloeren/pvc/gaia-grijsbeige/,301,/vloeren/pvc/floer-walvisgraat-pvc-gaia-grijsbeige-flr-3527/,catalog-sitemap,200,Floer | Gaia Grijsbeige | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-gaia-grijsbeige-flr-3527/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-gaia-grijsbeige-flr-3915/
+/catalogus-product/grolloo-grijsbeige-eiken/,/vloeren/pvc/grolloo-grijsbeige-eiken/,301,,catalog-sitemap,200,Floer | Grolloo Grijsbeige Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/herringbone-dryback-natural/,/vloeren/pvc/herringbone-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-herringbone-natural-dryback-6201-1010-1-9/,catalog-sitemap,200,VTwonen | Herringbone dryback natural | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-herringbone-natural-dryback-6201-1010-1-9/ ; /vloeren/pvc/ambiant-vtwonen-herringbone-warm-natural-dryback-6201-1015-1-9/ ; /vloeren/pvc/ambiant-vtwonen-herringbone-natural-click-6209-7010-1-9/ ; /vloeren/pvc/ambiant-vtwonen-herringbone-warm-natural-click-6209-7015-1-9/
+/catalogus-product/herringbone-dryback-sand/,/vloeren/pvc/herringbone-dryback-sand/,301,/vloeren/pvc/ambiant-vtwonen-herringbone-sand-dryback-6201-1016-1-9/,catalog-sitemap,200,VTwonen | Herringbone dryback sand | optie B: hoog (1 match)
+/catalogus-product/herringbone-dryback-sun-kissed/,/vloeren/pvc/herringbone-dryback-sun-kissed/,301,/vloeren/pvc/ambiant-vtwonen-herringbone-sun-kissed-dryback-6201-1011-1-9/,catalog-sitemap,200,VTwonen | Herringbone dryback sun kissed | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-herringbone-sun-kissed-dryback-6201-1011-1-9/ ; /vloeren/pvc/ambiant-vtwonen-herringbone-sun-kissed-click-6209-7011-1-9/
+/catalogus-product/herringbone-dryback-warm-natural/,/vloeren/pvc/herringbone-dryback-warm-natural/,301,/vloeren/pvc/ambiant-vtwonen-herringbone-warm-natural-dryback-6201-1015-1-9/,catalog-sitemap,200,VTwonen | Herringbone dryback warm natural | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-herringbone-warm-natural-dryback-6201-1015-1-9/ ; /vloeren/pvc/ambiant-vtwonen-herringbone-warm-natural-click-6209-7015-1-9/
+/catalogus-product/ile-de-re/,/vloeren/pvc/ile-de-re/,301,/vloeren/pvc/floorify-rigid-click-xl-planks-ile-de-re-f096/,catalog-sitemap,200,Floorify | Ile de Ré | optie B: hoog (1 match)
+/catalogus-product/jellyfish-grote-tegel/,/vloeren/pvc/jellyfish-grote-tegel/,301,/vloeren/pvc/floorify-gluedown-big-tile-jellyfish-fg028/,catalog-sitemap,200,Floorify | Jellyfish | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-big-tile-jellyfish-fg028/ ; /vloeren/pvc/floorify-rigid-click-tiles-jellyfish-f228/ ; /vloeren/pvc/floorify-rigid-click-big-tile-jellyfish-f028/ ; /vloeren/pvc/floorify-rigid-click-tiles-jellyfish-small-f528/
+/catalogus-product/landelijke-eik/,/vloeren/pvc/landelijke-eik/,301,/vloeren/pvc/floer-landhuis-pvc-landelijke-eik-flr-3230/,catalog-sitemap,200,Floer | Landelijke eik | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-landhuis-pvc-landelijke-eik-flr-3230/ ; /vloeren/pvc/floer-landhuis-click-pvc-landelijke-eik-flr-3750/
+/catalogus-product/langelo-landelijk-eiken/,/vloeren/pvc/langelo-landelijk-eiken/,301,,catalog-sitemap,200,Floer | Langelo Landelijk Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/lisse-lichtbruin-eiken/,/vloeren/pvc/lisse-lichtbruin-eiken/,301,,catalog-sitemap,200,Floer | Lisse Lichtbruin Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/lumber-50-lvp-804/,/vloeren/pvc/lumber-50-lvp-804/,301,/vloeren/pvc/coretec-naturals-2023-lumber-50-lvp-804/,catalog-sitemap,200,COREtec | 50 LVP 804 Lumber | optie B: hoog (1 match)
+/catalogus-product/meadow-50-lvp-807/,/vloeren/pvc/meadow-50-lvp-807/,301,/vloeren/pvc/coretec-naturals-2023-meadow-50-lvp-807/,catalog-sitemap,200,COREtec | 50 LVP 807 Meadow | optie B: hoog (1 match)
+/catalogus-product/narwal-nootbruin/,/vloeren/pvc/narwal-nootbruin/,301,/vloeren/pvc/floer-walvisgraat-pvc-narwal-nootbruin-flr-3523/,catalog-sitemap,200,Floer | Narwal Nootbruin | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-narwal-nootbruin-flr-3523/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-narwal-nootbruin-flr-3912/
+/catalogus-product/natuur-eik/,/vloeren/pvc/natuur-eik/,301,/vloeren/pvc/floer-landhuis-pvc-natuur-eik-flr-3233/,catalog-sitemap,200,Floer | Natuur Eik | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-landhuis-pvc-natuur-eik-flr-3233/ ; /vloeren/pvc/floer-landhuis-click-pvc-natuur-eik-flr-3753/
+/catalogus-product/natuur-eiken/,/vloeren/pvc/natuur-eiken/,301,/vloeren/pvc/floer-visgraat-pvc-natuur-eiken-flr-3513/,catalog-sitemap,200,Floer | Natuur Eiken | optie B: controleren (6 varianten) | alle varianten: /vloeren/pvc/floer-visgraat-pvc-natuur-eiken-flr-3513/ ; /vloeren/hout/floer-hybride-hout-natuur-eiken-rustiek-flr-5001/ ; /vloeren/hout/floer-hybride-hout-natuur-eiken-subtiel-flr-5000/ ; /vloeren/hout/floer-hybride-hout-visgraat-natuur-eiken-flr-5017/ ; /vloeren/pvc/floer-hongaarse-punt-pvc-natuur-eiken-flr-3571/ ; /vloeren/pvc/floer-visgraat-click-pvc-natuur-eiken-flr-3933/
+/catalogus-product/noble-dryback-natural/,/vloeren/pvc/noble-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-noble-natural-dryback-6202-1020-1-9/,catalog-sitemap,200,VTwonen | Noble dryback natural | optie B: hoog (1 match)
+/catalogus-product/noble-dryback-sun-kissed/,/vloeren/pvc/noble-dryback-sun-kissed/,301,/vloeren/pvc/ambiant-vtwonen-noble-sun-kissed-dryback-6202-1021-1-9/,catalog-sitemap,200,VTwonen | Noble dryback sun kissed | optie B: hoog (1 match)
+/catalogus-product/noordkaper-natuur/,/vloeren/pvc/noordkaper-natuur/,301,/vloeren/pvc/floer-walvisgraat-pvc-noordkaper-natuur-flr-3525/,catalog-sitemap,200,Floer | Noordkaper Natuur | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-pvc-noordkaper-natuur-flr-3525/ ; /vloeren/pvc/floer-walvisgraat-click-pvc-noordkaper-natuur-flr-3911/
+/catalogus-product/noordwijk-natuur-eiken/,/vloeren/pvc/noordwijk-natuur-eiken/,301,,catalog-sitemap,200,Floer | Noordwijk Natuur Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/onbehandeld-eiken/,/vloeren/pvc/onbehandeld-eiken/,301,/vloeren/pvc/floer-hongaarse-punt-pvc-onbehandeld-eiken-flr-3570/,catalog-sitemap,200,Floer | Onbehandeld eiken | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-hongaarse-punt-pvc-onbehandeld-eiken-flr-3570/ ; /vloeren/laminaat/floer-hybride-laminaat-steden-oss-onbehandeld-eiken-flr-1420/
+/catalogus-product/onnen-onbehandeld-eiken/,/vloeren/pvc/onnen-onbehandeld-eiken/,301,,catalog-sitemap,200,Floer | Onnen Onbehandeld Eiken | optie B: geen nieuwe variant gevonden
+/catalogus-product/orka-onbehandeld/,/vloeren/pvc/orka-onbehandeld/,301,/vloeren/pvc/floer-walvisgraat-click-pvc-orka-onbehandeld-flr-3914/,catalog-sitemap,200,Floer | Orka onbehandeld | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-walvisgraat-click-pvc-orka-onbehandeld-flr-3914/ ; /vloeren/pvc/floer-walvisgraat-pvc-orka-onbehandeld-2-0-flr-3528/
+/catalogus-product/palazzo-visgraat-xl-70/,/vloeren/pvc/palazzo-visgraat-xl-70/,301,,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 70 | optie B: geen nieuwe variant gevonden
+/catalogus-product/palazzo-visgraat-xl-71/,/vloeren/pvc/palazzo-visgraat-xl-71/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-71-rigid-click-215607113552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 71 | optie B: hoog (1 match)
+/catalogus-product/palazzo-visgraat-xl-72/,/vloeren/pvc/palazzo-visgraat-xl-72/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-72-rigid-click-215607213552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 72 | optie B: hoog (1 match)
+/catalogus-product/palazzo-visgraat-xl-73/,/vloeren/pvc/palazzo-visgraat-xl-73/,301,,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 73 | optie B: geen nieuwe variant gevonden
+/catalogus-product/palazzo-visgraat-xl-74/,/vloeren/pvc/palazzo-visgraat-xl-74/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-74-rigid-click-215607413552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 74 | optie B: hoog (1 match)
+/catalogus-product/palazzo-visgraat-xl-75/,/vloeren/pvc/palazzo-visgraat-xl-75/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-75-rigid-click-215607513552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 75 | optie B: hoog (1 match)
+/catalogus-product/palazzo-visgraat-xl-76/,/vloeren/pvc/palazzo-visgraat-xl-76/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-76-rigid-click-215607613552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 76 | optie B: hoog (1 match)
+/catalogus-product/palazzo-visgraat-xl-77/,/vloeren/pvc/palazzo-visgraat-xl-77/,301,/vloeren/pvc/belakos-palazzo-visgraat-xl-77-rigid-click-215607713552/,catalog-sitemap,200,Belakos Palazzo | Visgraat XL 77 | optie B: hoog (1 match)
+/catalogus-product/paris-tan/,/vloeren/pvc/paris-tan/,301,,catalog-sitemap,200,Floer | Paris Tan | optie B: geen nieuwe variant gevonden
+/catalogus-product/pebble-beach/,/vloeren/pvc/pebble-beach/,301,/vloeren/pvc/floorify-gluedown-big-tile-pebble-beach-fg030/,catalog-sitemap,200,Floorify | Pebble Beach | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-big-tile-pebble-beach-fg030/ ; /vloeren/pvc/floorify-rigid-click-tiles-pebble-beach-f230/ ; /vloeren/pvc/floorify-rigid-click-big-tile-pebble-beach-f030/ ; /vloeren/pvc/floorify-rigid-click-tiles-pebble-beach-small-f530/
+/catalogus-product/petit-beurre/,/vloeren/pvc/petit-beurre/,301,,catalog-sitemap,200,Floer | Petit Beurre | optie B: geen nieuwe variant gevonden
+/catalogus-product/piccolo/,/vloeren/pvc/piccolo/,301,/vloeren/pvc/floorify-rigid-click-tiles-piccolo-f232/,catalog-sitemap,200,Floorify | Piccolo | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-rigid-click-tiles-piccolo-f232/ ; /vloeren/pvc/floorify-rigid-click-big-tile-piccolo-f032/ ; /vloeren/pvc/floorify-rigid-click-tiles-piccolo-small-f532/
+/catalogus-product/robusto-dryback-light-grey/,/vloeren/pvc/robusto-dryback-light-grey/,301,,catalog-sitemap,200,Ambiant | Robusto dryback light grey | optie B: geen nieuwe variant gevonden
+/catalogus-product/robusto-dryback-natural-oak/,/vloeren/pvc/robusto-dryback-natural-oak/,301,,catalog-sitemap,200,Ambiant | Robusto dryback natural oak | optie B: geen nieuwe variant gevonden
+/catalogus-product/robusto-dryback-naturel/,/vloeren/pvc/robusto-dryback-naturel/,301,/vloeren/pvc/ambiant-robusto-naturel-dryback-9085-1531-1-9/,catalog-sitemap,200,Ambiant | Robusto dryback naturel | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-robusto-naturel-dryback-9085-1531-1-9/ ; /vloeren/pvc/ambiant-robusto-naturel-click-6155-2531-1-9/
+/catalogus-product/robusto-dryback-smoky/,/vloeren/pvc/robusto-dryback-smoky/,301,/vloeren/pvc/ambiant-robusto-smoky-dryback-9085-1530-1-9/,catalog-sitemap,200,Ambiant | Robusto dryback smoky | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-robusto-smoky-dryback-9085-1530-1-9/ ; /vloeren/pvc/ambiant-robusto-smoky-click-6155-2530-1-9/
+/catalogus-product/royal-dryback-natural/,/vloeren/pvc/royal-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-royal-natural-dryback-6203-2128-1-9/,catalog-sitemap,200,VTwonen | Royal dryback natural | optie B: hoog (1 match)
+/catalogus-product/royal-dryback-sun-kissed/,/vloeren/pvc/royal-dryback-sun-kissed/,301,/vloeren/pvc/ambiant-vtwonen-royal-sun-kissed-dryback-6203-2127-1-9/,catalog-sitemap,200,VTwonen | Royal dryback sun kissed | optie B: hoog (1 match)
+/catalogus-product/sabayon/,/vloeren/pvc/sabayon/,301,/vloeren/pvc/floorify-rigid-click-xl-planks-sabayon-f101/,catalog-sitemap,200,Floorify | Sabayon | optie B: hoog (1 match)
+/catalogus-product/sea-salt/,/vloeren/pvc/sea-salt/,301,/vloeren/pvc/floorify-gluedown-big-tile-sea-salt-fg014/,catalog-sitemap,200,Floorify | Sea Salt | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-big-tile-sea-salt-fg014/ ; /vloeren/pvc/floorify-rigid-click-tiles-sea-salt-f214/ ; /vloeren/pvc/floorify-rigid-click-big-tile-sea-salt-f014/ ; /vloeren/pvc/floorify-rigid-click-tiles-sea-salt-small-f514/
+/catalogus-product/seychelles/,/vloeren/pvc/seychelles/,301,/vloeren/pvc/floorify-rigid-click-xl-planks-seychelles-f100/,catalog-sitemap,200,Floorify | Seychelles | optie B: hoog (1 match)
+/catalogus-product/spigato-estino-visgraat-dryback-smoky/,/vloeren/pvc/spigato-estino-visgraat-dryback-smoky/,301,/vloeren/pvc/ambiant-spigato-estino-visgraat-smoky-dryback-6611-1612-1-9/,catalog-sitemap,200,Ambiant | Spigato Estino visgraat dryback smoky | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-estino-visgraat-smoky-dryback-6611-1612-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-smoky-click-6612-2612-1-9/
+/catalogus-product/spigato-viranto-visgraat-dryback-warm-beige/,/vloeren/pvc/spigato-viranto-visgraat-dryback-warm-beige/,301,/vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-dryback-9030-1504-1-9/,catalog-sitemap,200,Ambiant | Spigato Viranto visgraat dryback warm beige | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-dryback-9030-1504-1-9/ ; /vloeren/pvc/ambiant-spigato-slimbone-viranto-visgraat-warm-beige-dryback-9033-4504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-10db-warm-beige-dryback-9031-3504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-click-9032-2504-1-9/
+/catalogus-product/spigato-visgraat-dryback-beige/,/vloeren/pvc/spigato-visgraat-dryback-beige/,301,/vloeren/pvc/ambiant-spigato-avanto-visgraat-beige-dryback-9096-3504-1-9/,catalog-sitemap,200,Ambiant | Spigato visgraat dryback beige | optie B: controleren (21 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-avanto-visgraat-beige-dryback-9096-3504-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-beige-dryback-6611-1613-1-9/ ; /vloeren/pvc/ambiant-spigato-navaro-visgraat-beige-dryback-9611-7510-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-beige-dryback-6411-1824-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-dryback-9030-1504-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-marento-visgraat-beige-dryback-7920-3011-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-soleno-visgraat-beige-dryback-7050-1001-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-beige-dryback-6080-1012-1-9/ ; /vloeren/pvc/ambiant-spigato-slimbone-viranto-visgraat-warm-beige-dryback-9033-4504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-10db-warm-beige-dryback-9031-3504-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-warm-beige-dryback-6080-1011-1-9/ ; /vloeren/pvc/ambiant-spigato-xs-avero-visgraat-warm-beige-dryback-9071-4504-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-beige-click-6158-3504-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-beige-click-6612-2613-1-9/ ; /vloeren/pvc/ambiant-spigato-navaro-visgraat-beige-click-6912-7610-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-beige-click-6412-2824-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-click-9032-2504-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-marento-visgraat-beige-click-7921-4011-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-soleno-visgraat-beige-click-7051-2001-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-beige-click-6081-2012-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-warm-beige-click-6081-2011-1-9/
+/catalogus-product/spigato-visgraat-dryback-light-brown/,/vloeren/pvc/spigato-visgraat-dryback-light-brown/,301,/vloeren/pvc/ambiant-spigato-avanto-visgraat-light-brown-dryback-9096-3502-1-9/,catalog-sitemap,200,Ambiant | Spigato visgraat dryback light brown | optie B: controleren (7 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-avanto-visgraat-light-brown-dryback-9096-3502-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-light-brown-dryback-9030-1506-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-10db-light-brown-dryback-9031-3506-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-light-brown-dryback-6080-1013-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-light-brown-click-6158-3502-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-light-brown-click-9032-2506-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-light-brown-click-6081-2013-1-9/
+/catalogus-product/spigato-visgraat-dryback-natural/,/vloeren/pvc/spigato-visgraat-dryback-natural/,301,/vloeren/pvc/ambiant-spigato-avanto-visgraat-natural-dryback-9096-3503-1-9/,catalog-sitemap,200,Ambiant | Spigato visgraat dryback natural | optie B: controleren (19 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-avanto-visgraat-natural-dryback-9096-3503-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-natural-oak-dryback-6611-1610-1-9/ ; /vloeren/pvc/ambiant-spigato-navaro-visgraat-natural-oak-dryback-9611-7512-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-natural-dryback-9030-1503-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-natural-oak-dryback-6411-1822-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-marento-visgraat-natural-dryback-7920-3012-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-soleno-visgraat-natural-dryback-7050-1002-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-natural-dryback-6080-1010-1-9/ ; /vloeren/pvc/ambiant-spigato-slimbone-viranto-visgraat-warm-natural-dryback-9033-4503-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-10db-warm-natural-dryback-9031-3503-1-9/ ; /vloeren/pvc/ambiant-spigato-xs-avero-visgraat-warm-natural-dryback-9071-4503-1-9/ ; /vloeren/pvc/ambiant-spigato-avanto-visgraat-natural-click-6158-3503-1-9/ ; /vloeren/pvc/ambiant-spigato-estino-visgraat-natural-oak-click-6612-2610-1-9/ ; /vloeren/pvc/ambiant-spigato-navaro-visgraat-natural-oak-click-6912-7612-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-natural-click-9032-2503-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-natural-oak-click-6412-2822-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-marento-visgraat-natural-click-7921-4012-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-soleno-visgraat-natural-click-7051-2002-1-9/ ; /vloeren/pvc/ambiant-spigato-xl-valento-visgraat-natural-click-6081-2010-1-9/
+/catalogus-product/spigato-vivero-visgraat-dryback-natural-oak/,/vloeren/pvc/spigato-vivero-visgraat-dryback-natural-oak/,301,/vloeren/pvc/ambiant-spigato-vivero-visgraat-natural-oak-dryback-6411-1822-1-9/,catalog-sitemap,200,Ambiant | Spigato Vivero visgraat dryback natural oak | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-spigato-vivero-visgraat-natural-oak-dryback-6411-1822-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-natural-oak-click-6412-2822-1-9/
+/catalogus-product/teddy-bear/,/vloeren/pvc/teddy-bear/,301,/vloeren/pvc/floorify-rigid-click-xl-planks-teddy-bear-f102/,catalog-sitemap,200,Floorify | Teddy Bear | optie B: hoog (1 match)
+/catalogus-product/timber-50-lvpe-853/,/vloeren/pvc/timber-50-lvpe-853/,301,/vloeren/pvc/coretec-naturals-2023-timber-50-lvpe-853/,catalog-sitemap,200,COREtec | 50 LVPE 853 Timber | optie B: hoog (1 match)
+/catalogus-product/toffee/,/vloeren/pvc/toffee/,301,,catalog-sitemap,200,Floer | Toffee | optie B: geen nieuwe variant gevonden
+/catalogus-product/toro/,/vloeren/pvc/toro/,301,/vloeren/pvc/floorify-gluedown-herringbone-toro-fg318/,catalog-sitemap,200,Floorify | Toro | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-herringbone-toro-fg318/ ; /vloeren/pvc/floorify-gluedown-whalebone-toro-large-fg618/ ; /vloeren/pvc/floorify-rigid-click-herringbone-toro-f318/
+/catalogus-product/unagi/,/vloeren/pvc/unagi/,301,/vloeren/pvc/floorify-gluedown-herringbone-unagi-fg317/,catalog-sitemap,200,Floorify | Unagi | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-herringbone-unagi-fg317/ ; /vloeren/pvc/floorify-gluedown-whalebone-unagi-large-fg617/ ; /vloeren/pvc/floorify-rigid-click-herringbone-unagi-f317/
+/catalogus-product/uni/,/vloeren/pvc/uni/,301,/vloeren/pvc/floorify-gluedown-herringbone-uni-fg301/,catalog-sitemap,200,Floorify | Uni | optie B: controleren (3 varianten) | alle varianten: /vloeren/pvc/floorify-gluedown-herringbone-uni-fg301/ ; /vloeren/pvc/floorify-gluedown-whalebone-uni-large-fg601/ ; /vloeren/pvc/floorify-rigid-click-herringbone-uni-f301/
+/catalogus-product/viranto-dryback-warm-beige/,/vloeren/pvc/viranto-dryback-warm-beige/,301,/vloeren/pvc/ambiant-viranto-warm-beige-dryback-9040-6504-1-9/,catalog-sitemap,200,Ambiant | Viranto dryback warm beige | optie B: controleren (7 varianten) | alle varianten: /vloeren/pvc/ambiant-viranto-warm-beige-dryback-9040-6504-1-9/ ; /vloeren/pvc/ambiant-viranto-10db-warm-beige-dryback-9041-8504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-dryback-9030-1504-1-9/ ; /vloeren/pvc/ambiant-spigato-slimbone-viranto-visgraat-warm-beige-dryback-9033-4504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-10db-warm-beige-dryback-9031-3504-1-9/ ; /vloeren/pvc/ambiant-viranto-warm-beige-click-9042-7504-1-9/ ; /vloeren/pvc/ambiant-spigato-viranto-visgraat-warm-beige-click-9032-2504-1-9/
+/catalogus-product/vivero-dryback-smoky/,/vloeren/pvc/vivero-dryback-smoky/,301,/vloeren/pvc/ambiant-vivero-smoky-dryback-6096-1821-1-9/,catalog-sitemap,200,Ambiant | Vivero dryback smoky | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/ambiant-vivero-smoky-dryback-6096-1821-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-smoky-dryback-6411-1821-1-9/ ; /vloeren/pvc/ambiant-vivero-smoky-click-6197-2821-1-9/ ; /vloeren/pvc/ambiant-spigato-vivero-visgraat-smoky-click-6412-2821-1-9/
+/catalogus-product/wide-board-click-src-warm-natural/,/vloeren/pvc/wide-board-click-src-warm-natural/,301,/vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-click-6208-7006-1-9/,catalog-sitemap,200,VT wonen | Wide board dryback warm natural | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-click-6208-7006-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-dryback-6200-1006-1-9/
+/catalogus-product/wide-board-dryback-natural/,/vloeren/pvc/wide-board-dryback-natural/,301,/vloeren/pvc/ambiant-vtwonen-wide-board-natural-dryback-6200-1001-1-9/,catalog-sitemap,200,VTwonen | Wide board dryback natural | optie B: controleren (4 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-wide-board-natural-dryback-6200-1001-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-dryback-6200-1006-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-natural-click-6208-7001-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-click-6208-7006-1-9/
+/catalogus-product/wide-board-dryback-sun-kissed/,/vloeren/pvc/wide-board-dryback-sun-kissed/,301,/vloeren/pvc/ambiant-vtwonen-wide-board-sun-kissed-dryback-6200-1002-1-9/,catalog-sitemap,200,VTwonen | Wide board dryback sun kissed | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-wide-board-sun-kissed-dryback-6200-1002-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-sun-kissed-click-6208-7002-1-9/
+/catalogus-product/wide-board-dryback-warm-natural/,/vloeren/pvc/wide-board-dryback-warm-natural/,301,/vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-dryback-6200-1006-1-9/,catalog-sitemap,200,VTwonen | Wide board dryback warm natural | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-dryback-6200-1006-1-9/ ; /vloeren/pvc/ambiant-vtwonen-wide-board-warm-natural-click-6208-7006-1-9/
+/catalogus-product/witte-eik/,/vloeren/pvc/witte-eik/,301,/vloeren/pvc/floer-landhuis-pvc-witte-eik-flr-3232/,catalog-sitemap,200,Floer | Witte Eik | optie B: controleren (2 varianten) | alle varianten: /vloeren/pvc/floer-landhuis-pvc-witte-eik-flr-3232/ ; /vloeren/pvc/floer-landhuis-click-pvc-witte-eik-flr-3752/
+/nieuwbouw-projecten/duinhil/,/nieuwbouw-projecten/duinhil/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/koningin-julianaplein/,/nieuwbouw-projecten/koningin-julianaplein/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/maestro/,/nieuwbouw-projecten/maestro/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/noorderduin/,/nieuwbouw-projecten/noorderduin/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/oliviers-kreek/,/nieuwbouw-projecten/oliviers-kreek/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/one-milkyway/,/nieuwbouw-projecten/one-milkyway/,geen redirect nodig,,house_project-sitemap,200,
+/nieuwbouw-projecten/vliethaven/,/nieuwbouw-projecten/vliethaven/,geen redirect nodig,,house_project-sitemap,200,
+/binnenkijker/binnenkijken-in-den-hoorn-bij-een-woning-met-luxe-zijde-behang-en-sfeervolle-raambekleding/,/binnenkijker/binnenkijken-in-den-hoorn-bij-een-woning-met-luxe-zijde-behang-en-sfeervolle-raambekleding/,geen redirect nodig,,inside_look-sitemap,200,
+/binnenkijker/larissa/,/binnenkijker/larissa/,geen redirect nodig,,inside_look-sitemap,200,
+/binnenkijker/studio-vink/,/binnenkijker/studio-vink/,geen redirect nodig,,inside_look-sitemap,200,
+/vacature/behanger-schilder/,/vacature/behanger-schilder/,geen redirect nodig,,job-sitemap,200,
+/vacature/stoffeerder/,/vacature/stoffeerder/,geen redirect nodig,,job-sitemap,200,
+/,/,geen redirect nodig,,page-sitemap,200,
+/afspraak-maken/,/afspraak-maken/,geen redirect nodig,,page-sitemap,200,
+/algemene-voorwaarden/,/algemene-voorwaarden/,geen redirect nodig,,page-sitemap,200,
+/bedankt-3d/,/bedankt-3d/,geen redirect nodig,,page-sitemap,200,
+/bedankt-behang/,/bedankt-behang/,geen redirect nodig,,page-sitemap,200,
+/bedankt-binnenzonwering/,/bedankt-binnenzonwering/,geen redirect nodig,,page-sitemap,200,
+/bedankt-interieur/,/bedankt-interieur/,geen redirect nodig,,page-sitemap,200,
+/bedankt-kast-op-maat/,/bedankt-kast-op-maat/,geen redirect nodig,,page-sitemap,200,
+/bedankt-vloer/,/bedankt-vloer/,geen redirect nodig,,page-sitemap,200,
+/bedankt-zonwering/,/bedankt-zonwering/,geen redirect nodig,,page-sitemap,200,
+/bedankt/,/bedankt/,geen redirect nodig,,page-sitemap,200,
+/binnenkijkers/,/binnenkijkers/,geen redirect nodig,,page-sitemap,200,
+/blogs/,/blogs/,geen redirect nodig,,page-sitemap,200,
+/catalogus/,/catalogus/,geen redirect nodig,,page-sitemap,200,
+/configurator-buitenzonwering/,/configurator-buitenzonwering/,geen redirect nodig,,page-sitemap,200,
+/configurator-raamdecoratie/,/configurator-raamdecoratie/,geen redirect nodig,,page-sitemap,200,
+/configurator-vloeren/,/configurator-vloeren/,geen redirect nodig,,page-sitemap,200,
+/contact/,/contact/,geen redirect nodig,,page-sitemap,200,
+/faq-test/,/faq-test/,geen redirect nodig,,page-sitemap,200,
+/inspiratie-advies/,/inspiratie-advies/,geen redirect nodig,,page-sitemap,3xx->200,"Bestaat al als redirect op live (-> /blogs/), nemen we mee"
+/inspiratie-advies/lookbook/,/inspiratie-advies/lookbook/,geen redirect nodig,,page-sitemap,200,
+/interieuradvies/,/interieuradvies/,geen redirect nodig,,page-sitemap,200,
+/merken/,/merken/,geen redirect nodig,,page-sitemap,200,
+/nieuwbouw-projecten/,/nieuwbouw-projecten/,geen redirect nodig,,page-sitemap,200,
+/over-ons/,/over-ons/,geen redirect nodig,,page-sitemap,200,
+/over-ons/geschiedenis/,/over-ons/geschiedenis/,geen redirect nodig,,page-sitemap,200,
+/over-ons/missie/,/over-ons/missie/,geen redirect nodig,,page-sitemap,200,
+/over-ons/winkel/,/over-ons/winkel/,geen redirect nodig,,page-sitemap,200,
+/privacybeleid/,/privacybeleid/,geen redirect nodig,,page-sitemap,200,
+/producten/,/producten/,geen redirect nodig,,page-sitemap,200,
+/retour-voorwaarden/,/retour-voorwaarden/,geen redirect nodig,,page-sitemap,200,
+/verzendbeleid/,/verzendbeleid/,geen redirect nodig,,page-sitemap,200,
+/werken-bij/,/werken-bij/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/,/zakelijk/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/bedrijfsvloeren/,/zakelijk/bedrijfsvloeren/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/behang-kantoor/,/zakelijk/behang-kantoor/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/externe-stylistes/,/zakelijk/externe-stylistes/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/horeca-inrichting/,/zakelijk/horeca-inrichting/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/kantoorinrichting/,/zakelijk/kantoorinrichting/,geen redirect nodig,,page-sitemap,200,
+/zakelijk/kantoorvloeren/,/zakelijk/kantoorvloeren/,geen redirect nodig,,page-sitemap,200,
+/blogs/acclimatiseren-van-laminaat/,/blogs/acclimatiseren-van-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/alles-wat-je-moet-weten-over-zonwering/,/blogs/alles-wat-je-moet-weten-over-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/balkon/,/blogs/balkon/,geen redirect nodig,,post-sitemap,200,
+/blogs/band-en-bies-bij-visgraat-pvc/,/blogs/band-en-bies-bij-visgraat-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/beste-laminaat-merken/,/blogs/beste-laminaat-merken/,geen redirect nodig,,post-sitemap,200,
+/blogs/binnenzonwering-of-buitenzonwering/,/blogs/binnenzonwering-of-buitenzonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/dikte-van-een-pvc-vloer/,/blogs/dikte-van-een-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/duurzaamheid-hoe-duurzaam-is-laminaat/,/blogs/duurzaamheid-hoe-duurzaam-is-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/duurzame-zonwering-met-solar-ervaringen/,/blogs/duurzame-zonwering-met-solar-ervaringen/,geen redirect nodig,,post-sitemap,200,
+/blogs/elektrische-zonwering-bediening-en-opties/,/blogs/elektrische-zonwering-bediening-en-opties/,geen redirect nodig,,post-sitemap,200,
+/blogs/energie-besparen-met-zonwering/,/blogs/energie-besparen-met-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/geluiddempend-wonen-met-pvc/,/blogs/geluiddempend-wonen-met-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/geluiddemping-bij-laminaat/,/blogs/geluiddemping-bij-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/gordijnen-inmeten-stappenplan/,/blogs/gordijnen-inmeten-stappenplan/,geen redirect nodig,,post-sitemap,200,
+/blogs/hoe-laminaat-leggen-stappenplan/,/blogs/hoe-laminaat-leggen-stappenplan/,geen redirect nodig,,post-sitemap,200,
+/blogs/hoe-werkt-solar-zonwering/,/blogs/hoe-werkt-solar-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/hoeveel-laminaat-heb-ik-nodig/,/blogs/hoeveel-laminaat-heb-ik-nodig/,geen redirect nodig,,post-sitemap,200,
+/blogs/hotel-chique/,/blogs/hotel-chique/,geen redirect nodig,,post-sitemap,200,
+/blogs/houten-vs-aluminium-jaloezieen/,/blogs/houten-vs-aluminium-jaloezieen/,geen redirect nodig,,post-sitemap,200,
+/blogs/inbraakwerende-rolluiken-uitleg/,/blogs/inbraakwerende-rolluiken-uitleg/,geen redirect nodig,,post-sitemap,200,
+/blogs/interieur-trends-2023/,/blogs/interieur-trends-2023/,geen redirect nodig,,post-sitemap,200,
+/blogs/isolerende-rolluiken-energiebesparing/,/blogs/isolerende-rolluiken-energiebesparing/,geen redirect nodig,,post-sitemap,200,
+/blogs/japandi/,/blogs/japandi/,geen redirect nodig,,post-sitemap,200,
+/blogs/kleuren-trends-zonwering/,/blogs/kleuren-trends-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/knikarmscherm-of-uitvalscherm/,/blogs/knikarmscherm-of-uitvalscherm/,geen redirect nodig,,post-sitemap,200,
+/blogs/kosten-laminaat-leggen/,/blogs/kosten-laminaat-leggen/,geen redirect nodig,,post-sitemap,200,
+/blogs/kosten-parketvloer-laten-leggen/,/blogs/kosten-parketvloer-laten-leggen/,geen redirect nodig,,post-sitemap,200,
+/blogs/kosten-rolluiken-inclusief-montage/,/blogs/kosten-rolluiken-inclusief-montage/,geen redirect nodig,,post-sitemap,200,
+/blogs/kosten-screens-zonwering/,/blogs/kosten-screens-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/kosten-zonnescherm-inclusief-montage/,/blogs/kosten-zonnescherm-inclusief-montage/,geen redirect nodig,,post-sitemap,200,
+/blogs/krassen-en-schade-herstellen-pvc-vloer/,/blogs/krassen-en-schade-herstellen-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/lamelparket-vs-massief-parket/,/blogs/lamelparket-vs-massief-parket/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-breedte-en-lengte-planken-design-effect/,/blogs/laminaat-breedte-en-lengte-planken-design-effect/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-doorleggen-of-niet/,/blogs/laminaat-doorleggen-of-niet/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-en-huisdieren/,/blogs/laminaat-en-huisdieren/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-en-vloerverwarming/,/blogs/laminaat-en-vloerverwarming/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-in-badkamer/,/blogs/laminaat-in-badkamer/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-in-keuken/,/blogs/laminaat-in-keuken/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-in-slaapkamer-voordelen-en-tips/,/blogs/laminaat-in-slaapkamer-voordelen-en-tips/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-kraken-oorzaken-en-oplossingen/,/blogs/laminaat-kraken-oorzaken-en-oplossingen/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-kwaliteitslabels-uitleg/,/blogs/laminaat-kwaliteitslabels-uitleg/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-onderhouden-en-schoonmaken/,/blogs/laminaat-onderhouden-en-schoonmaken/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-op-houten-vloer/,/blogs/laminaat-op-houten-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-over-tegels-leggen/,/blogs/laminaat-over-tegels-leggen/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-repareren/,/blogs/laminaat-repareren/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-te-strak-gelegd-oplossen/,/blogs/laminaat-te-strak-gelegd-oplossen/,geen redirect nodig,,post-sitemap,200,
+/blogs/laminaat-trends-2026/,/blogs/laminaat-trends-2026/,geen redirect nodig,,post-sitemap,200,
+/blogs/legrichting-laminaat-kies-je-die/,/blogs/legrichting-laminaat-kies-je-die/,geen redirect nodig,,post-sitemap,200,
+/blogs/luxe-wandbekleding-en-stijlvol-behang-van-arte/,/blogs/luxe-wandbekleding-en-stijlvol-behang-van-arte/,geen redirect nodig,,post-sitemap,200,
+/blogs/naden-in-laminaat-voorkomen-en-herstellen/,/blogs/naden-in-laminaat-voorkomen-en-herstellen/,geen redirect nodig,,post-sitemap,200,
+/blogs/onderhoud-tips-na-de-winter/,/blogs/onderhoud-tips-na-de-winter/,geen redirect nodig,,post-sitemap,200,
+/blogs/onderhoud-van-screens/,/blogs/onderhoud-van-screens/,geen redirect nodig,,post-sitemap,200,
+/blogs/ondervloer-10db-voor-appartement/,/blogs/ondervloer-10db-voor-appartement/,geen redirect nodig,,post-sitemap,200,
+/blogs/opstookprotocol-vloerverwarming-pvc/,/blogs/opstookprotocol-vloerverwarming-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/parket-op-vloerverwarming-wat-moet-je-weten/,/blogs/parket-op-vloerverwarming-wat-moet-je-weten/,geen redirect nodig,,post-sitemap,200,
+/blogs/parketvloer-onderhouden-stappenplan/,/blogs/parketvloer-onderhouden-stappenplan/,geen redirect nodig,,post-sitemap,200,
+/blogs/parketvloer-vs-pvc-vloer/,/blogs/parketvloer-vs-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/plaatsing-zonwering-in-of-op-de-dag/,/blogs/plaatsing-zonwering-in-of-op-de-dag/,geen redirect nodig,,post-sitemap,200,
+/blogs/plinten-voor-laminaat-kiezen/,/blogs/plinten-voor-laminaat-kiezen/,geen redirect nodig,,post-sitemap,200,
+/blogs/prijsverschil-screens-vs-rolluiken/,/blogs/prijsverschil-screens-vs-rolluiken/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-en-huisdieren/,/blogs/pvc-en-huisdieren/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-tegels-vs-stenen-tegels/,/blogs/pvc-tegels-vs-stenen-tegels/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-en-vloerverwarming/,/blogs/pvc-vloer-en-vloerverwarming/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-in-de-badkamer/,/blogs/pvc-vloer-in-de-badkamer/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-onderhoud/,/blogs/pvc-vloer-onderhoud/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-over-houten-vloer-leggen/,/blogs/pvc-vloer-over-houten-vloer-leggen/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-over-tegels-leggen/,/blogs/pvc-vloer-over-tegels-leggen/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-schoonmaken/,/blogs/pvc-vloer-schoonmaken/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-verwijderen/,/blogs/pvc-vloer-verwijderen/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-voordelen-en-nadelen/,/blogs/pvc-vloer-voordelen-en-nadelen/,geen redirect nodig,,post-sitemap,200,
+/blogs/pvc-vloer-zelf-leggen-stappenplan/,/blogs/pvc-vloer-zelf-leggen-stappenplan/,geen redirect nodig,,post-sitemap,200,
+/blogs/quick-step-laminaat-kenmerken-en-alternatieven/,/blogs/quick-step-laminaat-kenmerken-en-alternatieven/,geen redirect nodig,,post-sitemap,200,
+/blogs/rolluiken-schoonmaken/,/blogs/rolluiken-schoonmaken/,geen redirect nodig,,post-sitemap,200,
+/blogs/screens-inmeten-hoe-doe-je-dat/,/blogs/screens-inmeten-hoe-doe-je-dat/,geen redirect nodig,,post-sitemap,200,
+/blogs/screens-of-rolluiken/,/blogs/screens-of-rolluiken/,geen redirect nodig,,post-sitemap,200,
+/blogs/smart-home-somfy-io-vs-rts/,/blogs/smart-home-somfy-io-vs-rts/,geen redirect nodig,,post-sitemap,200,
+/blogs/solar-of-bedrade-motor-wat-kiezen/,/blogs/solar-of-bedrade-motor-wat-kiezen/,geen redirect nodig,,post-sitemap,200,
+/blogs/soorten-zonneschermdoek/,/blogs/soorten-zonneschermdoek/,geen redirect nodig,,post-sitemap,200,
+/blogs/stijlvolle-fauteuils-van-passe-partout/,/blogs/stijlvolle-fauteuils-van-passe-partout/,geen redirect nodig,,post-sitemap,200,
+/blogs/tegel-laminaat-wat-is-het/,/blogs/tegel-laminaat-wat-is-het/,geen redirect nodig,,post-sitemap,200,
+/blogs/trapbekleding-kosten-per-materiaal/,/blogs/trapbekleding-kosten-per-materiaal/,geen redirect nodig,,post-sitemap,200,
+/blogs/veelgemaakte-fouten-bij-knikarmschermen/,/blogs/veelgemaakte-fouten-bij-knikarmschermen/,geen redirect nodig,,post-sitemap,200,
+/blogs/veilig-monteren-op-kunststof-kozijnen/,/blogs/veilig-monteren-op-kunststof-kozijnen/,geen redirect nodig,,post-sitemap,200,
+/blogs/velux-zonwering-binnen-of-buiten/,/blogs/velux-zonwering-binnen-of-buiten/,geen redirect nodig,,post-sitemap,200,
+/blogs/vergelijking-visgraat-laminaat-vs-visgraat-pvc/,/blogs/vergelijking-visgraat-laminaat-vs-visgraat-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/verschil-klik-pvc-en-plak-pvc/,/blogs/verschil-klik-pvc-en-plak-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/verschil-laminaat-vs-pvc/,/blogs/verschil-laminaat-vs-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/verschil-screens-en-ritsscreens/,/blogs/verschil-screens-en-ritsscreens/,geen redirect nodig,,post-sitemap,200,
+/blogs/vinyl-vloer-voordelen-en-nadelen/,/blogs/vinyl-vloer-voordelen-en-nadelen/,geen redirect nodig,,post-sitemap,200,
+/blogs/vinyl-vs-pvc-vloer/,/blogs/vinyl-vs-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/visgraat-laminaat-leggen-tips/,/blogs/visgraat-laminaat-leggen-tips/,geen redirect nodig,,post-sitemap,200,
+/blogs/visgraat-vs-walvisgraat/,/blogs/visgraat-vs-walvisgraat/,geen redirect nodig,,post-sitemap,200,
+/blogs/voorjaar-checklist-buitenzonwering/,/blogs/voorjaar-checklist-buitenzonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-betekent-beng-voor-zonwering/,/blogs/wat-betekent-beng-voor-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-is-een-pvc-vloer/,/blogs/wat-is-een-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-is-laminaat/,/blogs/wat-is-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-kost-een-kast-op-maat/,/blogs/wat-kost-een-kast-op-maat/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-kost-een-pvc-vloer/,/blogs/wat-kost-een-pvc-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-kost-een-vinyl-vloer/,/blogs/wat-kost-een-vinyl-vloer/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-te-doen-bij-rolluik-vastgevroren/,/blogs/wat-te-doen-bij-rolluik-vastgevroren/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-te-doen-bij-waterschade-aan-laminaat/,/blogs/wat-te-doen-bij-waterschade-aan-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/wat-zijn-ritsscreens/,/blogs/wat-zijn-ritsscreens/,geen redirect nodig,,post-sitemap,200,
+/blogs/waterbestendig-laminaat-wat-kan-wat-niet/,/blogs/waterbestendig-laminaat-wat-kan-wat-niet/,geen redirect nodig,,post-sitemap,200,
+/blogs/welke-dikte-laminaat-kiezen/,/blogs/welke-dikte-laminaat-kiezen/,geen redirect nodig,,post-sitemap,200,
+/blogs/welke-kleur-rolluiken-kiezen/,/blogs/welke-kleur-rolluiken-kiezen/,geen redirect nodig,,post-sitemap,200,
+/blogs/welke-kleur-screendoek-kiezen/,/blogs/welke-kleur-screendoek-kiezen/,geen redirect nodig,,post-sitemap,200,
+/blogs/welke-ondervloer-voor-laminaat/,/blogs/welke-ondervloer-voor-laminaat/,geen redirect nodig,,post-sitemap,200,
+/blogs/welke-ondervloer-voor-pvc/,/blogs/welke-ondervloer-voor-pvc/,geen redirect nodig,,post-sitemap,200,
+/blogs/wetgeving-en-subsidies-zonwering-2026/,/blogs/wetgeving-en-subsidies-zonwering-2026/,geen redirect nodig,,post-sitemap,200,
+/blogs/windsensor-bij-zonnescherm/,/blogs/windsensor-bij-zonnescherm/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonnescherm-afmetingen-bepalen/,/blogs/zonnescherm-afmetingen-bepalen/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonnescherm-of-pergola-zonwering/,/blogs/zonnescherm-of-pergola-zonwering/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonnescherm-trends/,/blogs/zonnescherm-trends/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonneschermdoek-schoonmaken/,/blogs/zonneschermdoek-schoonmaken/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonneschermdoek-vervangen-stappenplan/,/blogs/zonneschermdoek-vervangen-stappenplan/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-automatiseren-met-somfy/,/blogs/zonwering-automatiseren-met-somfy/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-bij-storm-en-wind/,/blogs/zonwering-bij-storm-en-wind/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-of-airco/,/blogs/zonwering-of-airco/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-subsidie-en-regelingen/,/blogs/zonwering-subsidie-en-regelingen/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-tegen-warmte/,/blogs/zonwering-tegen-warmte/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-balkon/,/blogs/zonwering-voor-balkon/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-dakkapel/,/blogs/zonwering-voor-dakkapel/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-huurwoning/,/blogs/zonwering-voor-huurwoning/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-kunststof-kozijnen/,/blogs/zonwering-voor-kunststof-kozijnen/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-lichtstraat/,/blogs/zonwering-voor-lichtstraat/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-overkapping/,/blogs/zonwering-voor-overkapping/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-voor-schuifpui/,/blogs/zonwering-voor-schuifpui/,geen redirect nodig,,post-sitemap,200,
+/blogs/zonwering-zonder-boren/,/blogs/zonwering-zonder-boren/,geen redirect nodig,,post-sitemap,200,
+/2d-en-3d-ontwerp/,/2d-en-3d-ontwerp/,geen redirect nodig,,service-sitemap,200,
+/behang-service/,/behang-service/,geen redirect nodig,,service-sitemap,200,
+/behang/,/behang/,geen redirect nodig,,service-sitemap,200,
+/behang/arte/,/behang/arte/,geen redirect nodig,,service-sitemap,200,
+/behang/behangstalen-aanvragen/,/behang/behangstalen-aanvragen/,geen redirect nodig,,service-sitemap,200,
+/behang/beige-behang/,/behang/beige-behang/,geen redirect nodig,,service-sitemap,200,
+/behang/betonlook-behang/,/behang/betonlook-behang/,geen redirect nodig,,service-sitemap,200,
+/behang/bn-walls/,/behang/bn-walls/,geen redirect nodig,,service-sitemap,200,
+/behang/boekenkasten/,/behang/boekenkasten/,geen redirect nodig,,service-sitemap,200,
+/behang/casamance/,/behang/casamance/,geen redirect nodig,,service-sitemap,200,
+/behang/cole-and-son/,/behang/cole-and-son/,geen redirect nodig,,service-sitemap,200,
+/behang/daisy-james/,/behang/daisy-james/,geen redirect nodig,,service-sitemap,200,
+/behang/dedar-milano/,/behang/dedar-milano/,geen redirect nodig,,service-sitemap,200,
+/behang/dutch-walltextile-company/,/behang/dutch-walltextile-company/,geen redirect nodig,,service-sitemap,200,
+/behang/eijffinger/,/behang/eijffinger/,geen redirect nodig,,service-sitemap,200,
+/behang/fotobehang/,/behang/fotobehang/,geen redirect nodig,,service-sitemap,200,
+/behang/groen-behang/,/behang/groen-behang/,geen redirect nodig,,service-sitemap,200,
+/behang/hooked-on-walls/,/behang/hooked-on-walls/,geen redirect nodig,,service-sitemap,200,
+/behang/hotel-chique-behang/,/behang/hotel-chique-behang/,geen redirect nodig,,service-sitemap,200,
+/behang/inbouwkasten/,/behang/inbouwkasten/,geen redirect nodig,,service-sitemap,200,
+/behang/kinderkamer/,/behang/kinderkamer/,geen redirect nodig,,service-sitemap,200,
+/behang/morris-and-co/,/behang/morris-and-co/,geen redirect nodig,,service-sitemap,200,
+/behang/pierre-frey/,/behang/pierre-frey/,geen redirect nodig,,service-sitemap,200,
+/behang/slaapkamer/,/behang/slaapkamer/,geen redirect nodig,,service-sitemap,200,
+/behang/vliesbehang/,/behang/vliesbehang/,geen redirect nodig,,service-sitemap,200,
+/behang/woonkamer/,/behang/woonkamer/,geen redirect nodig,,service-sitemap,200,
+/behang/zelfklevend-behang/,/behang/zelfklevend-behang/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/,/buitenzonwering/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/automatisering/,/buitenzonwering/automatisering/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/buitenjaloezieen/,/buitenzonwering/buitenjaloezieen/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/knikarmschermen/,/buitenzonwering/knikarmschermen/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/markiezen/,/buitenzonwering/markiezen/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/markiezen/aluminium/,/buitenzonwering/markiezen/aluminium/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/markiezen/houten/,/buitenzonwering/markiezen/houten/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/onderhoud-reparatie/,/buitenzonwering/onderhoud-reparatie/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/pergola-zonwering/,/buitenzonwering/pergola-zonwering/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/pergola-zonwering/aan-huis/,/buitenzonwering/pergola-zonwering/aan-huis/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/pergola-zonwering/vrijstaand/,/buitenzonwering/pergola-zonwering/vrijstaand/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/pergola-zonwering/waterdicht/,/buitenzonwering/pergola-zonwering/waterdicht/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/raamfolie-zonwerend/,/buitenzonwering/raamfolie-zonwerend/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/,/buitenzonwering/rolluiken/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/dakkapel/,/buitenzonwering/rolluiken/dakkapel/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/inbouwrolluiken/,/buitenzonwering/rolluiken/inbouwrolluiken/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/inbraakwerend/,/buitenzonwering/rolluiken/inbraakwerend/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/isolerend/,/buitenzonwering/rolluiken/isolerend/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/rolluiken/voorzetrolluiken/,/buitenzonwering/rolluiken/voorzetrolluiken/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/,/buitenzonwering/screens/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/op-maat/,/buitenzonwering/screens/op-maat/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/ritsscreens/,/buitenzonwering/screens/ritsscreens/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/solar/,/buitenzonwering/screens/solar/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/verduisterend/,/buitenzonwering/screens/verduisterend/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/screens/voor-overkapping/,/buitenzonwering/screens/voor-overkapping/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/uitvalschermen/,/buitenzonwering/uitvalschermen/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/uitvalschermen/elektrisch/,/buitenzonwering/uitvalschermen/elektrisch/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/verandazonwering/,/buitenzonwering/verandazonwering/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/verandazonwering/bovenglas/,/buitenzonwering/verandazonwering/bovenglas/,geen redirect nodig,,service-sitemap,200,
+/buitenzonwering/verandazonwering/onderglas/,/buitenzonwering/verandazonwering/onderglas/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/,/gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/elektrische-gordijnen/,/gordijnen/elektrische-gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/geluiddempende-gordijnen/,/gordijnen/geluiddempende-gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/in-between-gordijnen/,/gordijnen/in-between-gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/isolerende-gordijnen/,/gordijnen/isolerende-gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/linnen/,/gordijnen/linnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/overgordijnen/,/gordijnen/overgordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/roedes/,/gordijnen/roedes/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/velours/,/gordijnen/velours/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/verduisterende-gordijnen/,/gordijnen/verduisterende-gordijnen/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/vitrages/,/gordijnen/vitrages/,geen redirect nodig,,service-sitemap,200,
+/gordijnen/wave/,/gordijnen/wave/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/,/kasten-op-maat/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/draaideur/,/kasten-op-maat/draaideur/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/ensuite/,/kasten-op-maat/ensuite/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/halkasten/,/kasten-op-maat/halkasten/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/inloop/,/kasten-op-maat/inloop/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/kast-op-maat-laten-maken/,/kasten-op-maat/kast-op-maat-laten-maken/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/kastenwand/,/kasten-op-maat/kastenwand/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/schuifdeurkasten/,/kasten-op-maat/schuifdeurkasten/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/slaapkamerkasten/,/kasten-op-maat/slaapkamerkasten/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/tv/,/kasten-op-maat/tv/,geen redirect nodig,,service-sitemap,200,
+/kasten-op-maat/wasmachine/,/kasten-op-maat/wasmachine/,geen redirect nodig,,service-sitemap,200,
+/kledingkasten/,/kledingkasten/,geen redirect nodig,,service-sitemap,200,
+/meet-en-montageservice/,/meet-en-montageservice/,geen redirect nodig,,service-sitemap,200,
+/meubels/,/meubels/,geen redirect nodig,,service-sitemap,200,
+/meubels/passe-partout-meubelen/,/meubels/passe-partout-meubelen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/,/raamdecoratie/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/aluminium-jaloezieen/,/raamdecoratie/aluminium-jaloezieen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/draaikiepraam/,/raamdecoratie/draaikiepraam/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/duettes/,/raamdecoratie/duettes/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/duorolgordijnen/,/raamdecoratie/duorolgordijnen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/elektrische-raamdecoratie/,/raamdecoratie/elektrische-raamdecoratie/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/horren/,/raamdecoratie/horren/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/houten-jaloezieen/,/raamdecoratie/houten-jaloezieen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/jaloezieen/,/raamdecoratie/jaloezieen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/kunststof-kozijnen/,/raamdecoratie/kunststof-kozijnen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/lamellen/,/raamdecoratie/lamellen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/plisse/,/raamdecoratie/plisse/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/rolgordijnen/,/raamdecoratie/rolgordijnen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/shutters/,/raamdecoratie/shutters/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/verduisterende-raamdecoratie/,/raamdecoratie/verduisterende-raamdecoratie/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/versus/,/raamdecoratie/versus/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/vouwgordijnen/,/raamdecoratie/vouwgordijnen/,geen redirect nodig,,service-sitemap,200,
+/raamdecoratie/zonder-boren/,/raamdecoratie/zonder-boren/,geen redirect nodig,,service-sitemap,200,
+/renovlies/,/renovlies/,geen redirect nodig,,service-sitemap,200,
+/schuine-wand-kasten/,/schuine-wand-kasten/,geen redirect nodig,,service-sitemap,200,
+/smart-home/,/smart-home/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/,/trapbekleding/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/dichte-trap/,/trapbekleding/dichte-trap/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/laminaat/,/trapbekleding/laminaat/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/open-trap/,/trapbekleding/open-trap/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/pvc/,/trapbekleding/pvc/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/tapijt/,/trapbekleding/tapijt/,geen redirect nodig,,service-sitemap,200,
+/trapbekleding/trap-laten-bekleden/,/trapbekleding/trap-laten-bekleden/,geen redirect nodig,,service-sitemap,200,
+/trapkasten/,/trapkasten/,geen redirect nodig,,service-sitemap,200,
+/vloeren-leggen/,/vloeren-leggen/,geen redirect nodig,,service-sitemap,200,
+/vloeren-leggen/parketvloer-laten-leggen/,/vloeren-leggen/parketvloer-laten-leggen/,geen redirect nodig,,service-sitemap,200,
+/vloeren-leggen/tapijt-laten-leggen/,/vloeren-leggen/tapijt-laten-leggen/,geen redirect nodig,,service-sitemap,200,
+/vloeren-leggen/vinyl-vloer-laten-leggen/,/vloeren-leggen/vinyl-vloer-laten-leggen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/,/vloeren/,geen redirect nodig,,service-sitemap,200,
+/vloeren/ambiant/,/vloeren/ambiant/,geen redirect nodig,,service-sitemap,200,
+/vloeren/carpetten/,/vloeren/carpetten/,geen redirect nodig,,service-sitemap,200,
+/vloeren/coretec/,/vloeren/coretec/,geen redirect nodig,,service-sitemap,200,
+/vloeren/hout/,/vloeren/hout/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/duoplank/,/vloeren/houten-vloer/duoplank/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/eiken-parketvloer/,/vloeren/houten-vloer/eiken-parketvloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/hongaarse-punt-parketvloer/,/vloeren/houten-vloer/hongaarse-punt-parketvloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/lamelparket/,/vloeren/houten-vloer/lamelparket/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/massief-parket/,/vloeren/houten-vloer/massief-parket/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/parket-op-vloerverwarming/,/vloeren/houten-vloer/parket-op-vloerverwarming/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/parketvloer/,/vloeren/houten-vloer/parketvloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/houten-vloer/visgraat-parketvloer/,/vloeren/houten-vloer/visgraat-parketvloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/,/vloeren/laminaat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/betonlook/,/vloeren/laminaat/betonlook/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/eiken/,/vloeren/laminaat/eiken/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/extra-breed/,/vloeren/laminaat/extra-breed/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/grijs/,/vloeren/laminaat/grijs/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/kliklaminaat/,/vloeren/laminaat/kliklaminaat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/legservice/,/vloeren/laminaat/legservice/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/op-vloerverwarming/,/vloeren/laminaat/op-vloerverwarming/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/plinten-plaatsen/,/vloeren/laminaat/plinten-plaatsen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/tegel/,/vloeren/laminaat/tegel/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/traprenovatie/,/vloeren/laminaat/traprenovatie/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/visgraat/,/vloeren/laminaat/visgraat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/waterbestendig/,/vloeren/laminaat/waterbestendig/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/wit/,/vloeren/laminaat/wit/,geen redirect nodig,,service-sitemap,200,
+/vloeren/laminaat/zwart/,/vloeren/laminaat/zwart/,geen redirect nodig,,service-sitemap,200,
+/vloeren/montinique/,/vloeren/montinique/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/,/vloeren/pvc/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/badkamer/,/vloeren/pvc/badkamer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/bruin-pvc-vloer/,/vloeren/pvc/bruin-pvc-vloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/delft/,/vloeren/pvc/delft/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/den-haag/,/vloeren/pvc/den-haag/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/egaliseren/,/vloeren/pvc/egaliseren/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/eiken-pvc/,/vloeren/pvc/eiken-pvc/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/grijze-pvc-vloer/,/vloeren/pvc/grijze-pvc-vloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/hongaarse-punt/,/vloeren/pvc/hongaarse-punt/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/horeca/,/vloeren/pvc/horeca/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/houtlook/,/vloeren/pvc/houtlook/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/kantoor/,/vloeren/pvc/kantoor/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/keuken/,/vloeren/pvc/keuken/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/klik-pvc/,/vloeren/pvc/klik-pvc/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/leggen/,/vloeren/pvc/leggen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/leidschendam/,/vloeren/pvc/leidschendam/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/licht-eiken-pvc/,/vloeren/pvc/licht-eiken-pvc/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/loose-lay/,/vloeren/pvc/loose-lay/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/marmerlook/,/vloeren/pvc/marmerlook/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/,/vloeren/pvc/merken/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/belakos/,/vloeren/pvc/merken/belakos/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/floorlife/,/vloeren/pvc/merken/floorlife/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/mflor/,/vloeren/pvc/merken/mflor/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/moduleo/,/vloeren/pvc/merken/moduleo/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/merken/vtwonen/,/vloeren/pvc/merken/vtwonen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/ondervloer-plaatsen/,/vloeren/pvc/ondervloer-plaatsen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/plak-pvc/,/vloeren/pvc/plak-pvc/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/pvc-laminaat/,/vloeren/pvc/pvc-laminaat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/pvc-tegels/,/vloeren/pvc/pvc-tegels/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/pvc-visgraat/,/vloeren/pvc/pvc-visgraat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/rigid-click/,/vloeren/pvc/rigid-click/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/rijswijk/,/vloeren/pvc/rijswijk/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/slaapkamer/,/vloeren/pvc/slaapkamer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/stroken/,/vloeren/pvc/stroken/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/verwijderen/,/vloeren/pvc/verwijderen/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/vloerverwarming/,/vloeren/pvc/vloerverwarming/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/voorburg/,/vloeren/pvc/voorburg/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/walvisgraat/,/vloeren/pvc/walvisgraat/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/winkel/,/vloeren/pvc/winkel/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/witte-pvc-vloer/,/vloeren/pvc/witte-pvc-vloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/woonkamer/,/vloeren/pvc/woonkamer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/pvc/zwarte-pvc-vloer/,/vloeren/pvc/zwarte-pvc-vloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/,/vloeren/tapijt/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/hoogpolig/,/vloeren/tapijt/hoogpolig/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/laagpolig/,/vloeren/tapijt/laagpolig/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/projecttapijt/,/vloeren/tapijt/projecttapijt/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/sisal-tapijt/,/vloeren/tapijt/sisal-tapijt/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/slaapkamer/,/vloeren/tapijt/slaapkamer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/tapijt-vloerbedekking/,/vloeren/tapijt/tapijt-vloerbedekking/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/tapijttegels/,/vloeren/tapijt/tapijttegels/,geen redirect nodig,,service-sitemap,200,
+/vloeren/tapijt/wollen-tapijt/,/vloeren/tapijt/wollen-tapijt/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/,/vloeren/vinyl/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/badkamer/,/vloeren/vinyl/badkamer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/betonlook/,/vloeren/vinyl/betonlook/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/houtlook/,/vloeren/vinyl/houtlook/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/keuken/,/vloeren/vinyl/keuken/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/op-rol/,/vloeren/vinyl/op-rol/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/op-vloerverwarming/,/vloeren/vinyl/op-vloerverwarming/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/tegelmotief/,/vloeren/vinyl/tegelmotief/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/vinyl-vloer/,/vloeren/vinyl/vinyl-vloer/,geen redirect nodig,,service-sitemap,200,
+/vloeren/vinyl/visgraat/,/vloeren/vinyl/visgraat/,geen redirect nodig,,service-sitemap,200,
+/wandkasten/,/wandkasten/,geen redirect nodig,,service-sitemap,200,
+/zolderkasten/,/zolderkasten/,geen redirect nodig,,service-sitemap,200,
+/auteur/kay-van-zweden/,/auteur/kay-van-zweden/,geen redirect nodig,,writer-sitemap,200,
