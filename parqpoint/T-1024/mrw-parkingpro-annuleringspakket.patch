@@ -1,0 +1,180 @@
+--- a/wp-content/plugins/mrw-parkingpro/includes/cancellation-terms.php
++++ b/wp-content/plugins/mrw-parkingpro/includes/cancellation-terms.php
+@@ -28,5 +28,23 @@
+             );
+             return $cancellationPolicyOptions;
+         }
++        /**
++         * Zoek het gekozen annuleringspakket op basis van de waarde uit het formulier.
++         * De prijs komt altijd uit getPolicyOptions(), nooit uit de browser.
++         * @param string $submittedValue waarde van het radio-veld cancellation_policy ("Titel Prijsweergave")
++         * @return array|null het pakket met 'price' als float, of null als er niets matcht
++         */
++        public function getSelectedPolicy( $submittedValue ){
++            $submittedValue = trim( wp_unslash( (string) $submittedValue ) );
++            if( $submittedValue === '' ) return null;
++            foreach( $this->getPolicyOptions() as $option ){
++                $formValue = trim( $option['title'].' '.$option['priceDisplay'] );
++                if( $submittedValue === $formValue || $submittedValue === $option['title'] ){
++                    $option['price'] = (float) $option['price'];
++                    return $option;
++                }
++            }
++            return null;
++        }
+     }
+ }
+--- a/wp-content/plugins/mrw-parkingpro/includes/request-handler.php
++++ b/wp-content/plugins/mrw-parkingpro/includes/request-handler.php
+@@ -187,9 +187,28 @@
+             if( !empty( $finalCheckingAvailability['hasXtraOptions'] ) ){
+                 $params['args']['appliedOptions'] = $finalCheckingAvailability['hasXtraOptions'];
+             }
++            /**
++             * T-1024: annuleringspakket werd alleen als opmerking meegestuurd en nooit afgerekend.
++             * Prijs server-side bepalen en optellen bij het te betalen bedrag.
++             */
++            $cancellationPackagePrice = 0.0;
++            $cancellationPackageTitle = null;
+             if( isset( $_POST['cancellation_policy'] ) ) {
+-                $finalCheckingAvailability['extraOptionsRemark'][]= "Annuleringsvoorwaarden ( {$_POST['cancellation_policy']} )";
++                $cancellationTerms = new PP_CancellationPolicy();
++                $selectedPolicy = $cancellationTerms->getSelectedPolicy( $_POST['cancellation_policy'] );
++                if( $selectedPolicy === null ){
++                    wp_send_json_error( array( "response" => "Kies een geldig annuleringspakket. Vernieuw de pagina en probeer het opnieuw." ) );
++                }
++                $cancellationPackageTitle = $selectedPolicy['title'];
++                $cancellationPackagePrice = max( 0, $selectedPolicy['price'] );
++                $packageRemark = "Annuleringspakket: {$cancellationPackageTitle}";
++                if( $cancellationPackagePrice > 0 ){
++                    $packageRemark .= ' (€ '.number_format( $cancellationPackagePrice, 2, ',', '.' );
++                    $packageRemark .= ( $_POST['paymentMethod'] === "payOnArrival" ) ? ', NOG TE BETALEN bij aankomst)' : ', online betaald)';
++                }
++                $finalCheckingAvailability['extraOptionsRemark'][] = $packageRemark;
+             }
++            $totalToPay = round( (float) $finalCheckingAvailability['totalWithTax'] + $cancellationPackagePrice, 2 );
+             if( isset( $finalCheckingAvailability['extraOptionsRemark'] ) ){
+                 $extraOptionText = implode( " | ",$finalCheckingAvailability['extraOptionsRemark'] );
+                 $params['args']['customerRemarks'] = "Extra diensten: {$extraOptionText}";//'Ik wil graag Extra Service toevoegen Check Up';
+@@ -220,7 +239,7 @@
+                     "last_name" => $responseBookingData->lastName,
+                     "email" => $responseBookingData->email,
+                     "phone" => $responseBookingData->phone,
+-                    "amount" => (float) $finalCheckingAvailability['totalWithTax'],
++                    "amount" => $totalToPay,
+                 ));
+             }
+             else{
+@@ -229,14 +248,17 @@
+                  */
+                 $paymentHandler = new PP_PaymentHandler( array(
+                     'reservationId' => $responseBookingData->id,
+-                    'amount' => number_format( $responseBookingData->totalAmountWithTax, 2 ),
++                    // Mollie verwacht "1234.56": geen duizendtalscheiding. Annuleringspakket erbij opgeteld (T-1024).
++                    'amount' => number_format( (float) $responseBookingData->totalAmountWithTax + $cancellationPackagePrice, 2, '.', '' ),
+                     'description' => "Reserveringscode: {$responseBookingData->reservationCode} | Reservering#{$responseBookingData->id}",
+                     'metaData' => array(
+                         'reservationBookedArgs' => $params['args'], // save for later to update the reservation after payment
+                         'reservationId' => $responseBookingData->id,
+                         'reservationCode' => $responseBookingData->reservationCode,
+                         'iataCode' => $_POST['iataCode'],
+-                        'serviceName' => $_POST['serviceName']
++                        'serviceName' => $_POST['serviceName'],
++                        'cancellationPackage' => $cancellationPackageTitle,
++                        'cancellationPackagePrice' => $cancellationPackagePrice
+                     )
+                 ));
+                 
+@@ -257,6 +279,6 @@
+                         "last_name" => $responseBookingData->lastName,
+                         "email" => $responseBookingData->email,
+                         "phone" => $responseBookingData->phone,
+-                        "amount" => (float) $finalCheckingAvailability['totalWithTax'],
++                        "amount" => $totalToPay,
+                     ));
+                 }
+--- a/wp-content/plugins/mrw-parkingpro/public/js/mrwpp.js
++++ b/wp-content/plugins/mrw-parkingpro/public/js/mrwpp.js
+@@ -8,6 +8,18 @@
+ } from "./google-event-tracker.js";
+ 
+ jQuery(function($) {
++    /**
++     * T-1024: prijs van het gekozen annuleringspakket (0 bij Standaard/geen keuze).
++     * Alleen voor de weergave; de server bepaalt zelf het te betalen bedrag.
++     */
++    function getCancellationPackage() {
++        const selected = $('input[name="cancellation_policy"]:checked');
++        const price = parseFloat(selected.data('price'));
++        return {
++            title: selected.length ? $('label[for="' + selected.attr('id') + '"] h3').clone().children().remove().end().text().trim() : '',
++            price: Number.isFinite(price) && price > 0 ? price : 0,
++        };
++    }
+     function calculateFees( triggerCouponCheck = true ) {
+         let fees = {
+             service: 0,
+@@ -23,7 +35,7 @@
+         }
+ 
+         const selectedService = $('input[name="locationId"]:checked');
+-        const hasCancellationFee = $('input#cancellation_fee:checked');
++        const cancellationPackage = getCancellationPackage();
+         sessionStorage.setItem('selectedLocationId', selectedService.val());
+         if (selectedService.length > 0) {
+             let services = JSON.parse($('form#mrrw-pp-booking-form').attr('data-services'));
+@@ -54,14 +66,14 @@
+             });
+ 
+         }
+-        // if( hasCancellationFee.length > 0 ){
+-        //     fees.cancellation_fee = 6.95;
+-        //      feesHtml.cancellation.push({
+-        //         label: "Annuleringskosten",
+-        //         value: formatNumber( fees.cancellation_fee )
+-        //     })
+-        // }
+-        fees.total = fees.service + fees.xoption;// + fees.cancellation_fee;
++        if( cancellationPackage.price > 0 ){
++            fees.cancellation_fee = cancellationPackage.price;
++            feesHtml.cancellation.push({
++                label: `Annuleringspakket (${cancellationPackage.title})`,
++                value: formatNumber( fees.cancellation_fee )
++            })
++        }
++        fees.total = fees.service + fees.xoption + fees.cancellation_fee;
+         feesHtml.total = { label: "Totaal", value: formatNumber(fees.total) }
+         if( $("input#discountCodes").val() !== '' && triggerCouponCheck === true ){
+             setTimeout( () => {
+@@ -374,7 +386,7 @@
+ 
+     });
+     $(document).on('change', 'input[name="locationId"]', async() => await getXOptions());
+-    $(document).on('change', 'input[name="locationId"], input[name*="extra-options"], input[name="cancellation_fee"]', function(){
++    $(document).on('change', 'input[name="locationId"], input[name*="extra-options"], input[name="cancellation_policy"]', function(){
+         calculateFees( true );
+     } );
+     $(document).on('change', 'input[name="parkingDate"], input[name="returnDate"], select[name="parkingTime"], select[name="returnTime"], input[name="numberOfPersons"]', async function() {
+@@ -463,10 +475,9 @@
+                 const discountValueHTML = `<span class="line-item-discount-val">
+                     - ${discountValue}
+                 </span>`;
+-                const hasCancellationFee = $('input#cancellation_fee:checked');
+-                checkCouponCode.data.response.totalWithTax = hasCancellationFee.length > 0 
+-                ? checkCouponCode.data.response.totalWithTax + 6.95 
+-                : checkCouponCode.data.response.totalWithTax;
++                // Eerst de regels opnieuw opbouwen zodat het annuleringspakket in het overzicht staat
++                calculateFees( false );
++                checkCouponCode.data.response.totalWithTax += getCancellationPackage().price;
+                 const totalWithDiscount = formatNumber( checkCouponCode.data.response.totalWithTax );
+                 const totalWithDiscountHTML = `<span class="line-total-discount-val">
+                     ${totalWithDiscount}
+--- a/wp-content/plugins/mrw-parkingpro/public/pp-booking-form.php
++++ b/wp-content/plugins/mrw-parkingpro/public/pp-booking-form.php
+@@ -345,5 +345,6 @@
+                                                     name="cancellation_policy" 
+                                                     id="<?php echo $cpLabel;?>" 
+                                                     value="<?php echo $cancellationOption['title'].' '.$cancellationOption['priceDisplay'];?>"
++                                                    data-price="<?php echo esc_attr( (float) $cancellationOption['price'] ); ?>"
+                                                     <?php echo $index === 0 ? " checked" : '';?>
+                                                     >
