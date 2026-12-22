@@ -7,7 +7,9 @@
       "ga4_property_id": "357445923",
       "gsc_site": "sc-domain:mrwebdesign.nl",
       "language": "nl",
-      "notes": "Own website, pilot for automated reporting."
+      "notes": "Own website, pilot for automated reporting.",
+      "monthly_report": true,
+      "report_template_artifact": "0125df66-5180-45c5-af55-a25d5e97f093"
     }
   ]
 }

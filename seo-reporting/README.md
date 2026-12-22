@@ -104,6 +104,24 @@ Output goes to `data/<slug>/<date>.json`, which is git-ignored because it holds 
   - `opportunities_page2`: queries ranking 4.5–20 with ≥20 impressions (quick wins)
   - `low_ctr_page1`: queries in the top 5 with CTR under 3% (title/meta rewrite candidates)
 
+
+## Monthly report (automated)
+
+`build_report.py` builds the datasets for the monthly report dashboard: the previous calendar month
+compared with the month before.
+
+```bash
+python3 build_report.py --client mrwebdesign
+```
+
+A scheduled task starts a fresh Claude session on the 4th of every month. That session follows
+[`MONTHLY_REPORT.md`](MONTHLY_REPORT.md) for every client with `"monthly_report": true` in
+`clients.json`: it pulls the data, builds a new private dashboard for the month from the client's
+template dashboard (`report_template_artifact`), writes the analysis and recommendations, and
+reports back. Nothing is shared or sent automatically.
+
+The scheduled session needs `GOOGLE_SA_KEY_JSON` set in the cloud environment (step 2 above).
+
 ## Troubleshooting
 | Error | Cause |
 |---|---|
