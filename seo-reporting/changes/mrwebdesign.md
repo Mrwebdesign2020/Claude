@@ -25,3 +25,16 @@ Watch in the next reports:
 - Position of /blog/wat-kost-een-website-laten-maken/ and /hoe-het-werkt/website-laten-maken/webteksten/.
 - Note: many page-1 impressions with 0 clicks look like rank-tracker bots (steady daily impressions,
   desktop only, foreign countries for Dutch queries), so a low CTR there isn't only a snippet problem.
+
+## 2026-12-22: kostenblog uitgebreid (post 3767)
+
+URL: /blog/wat-kost-een-website-laten-maken/ (approved by the user, live, verified after cache purge)
+
+- New H2 "Wat kost webdesign? Zzp'er, freelancer of webdesign bureau" (#wat-kost-webdesign), with hourly-rate table. Targets: webdesign prijzen/kosten, kosten website zzp.
+- New H2 "Wat kost een webshop laten maken?" (#wat-kost-een-webshop-laten-maken), with price table. Targets: webshop laten maken prijs/kosten (already p5-10).
+- New H2 "Wat kost een website per jaar?" (#wat-kost-een-website-per-jaar), with yearly cost table. Targets: kosten website per jaar, maken en onderhouden.
+- 2 new FAQ items (zzp'er, webshop). Intro sentence updated.
+- New internal links: "webdesign bureau" -> homepage; "hosting en onderhoud" -> service page.
+- Draft text: seo-reporting/content/kostenblog-uitbreiding.md
+
+Watch next report: position of the webshop, zzp, "per jaar" and "webdesign kosten/prijzen" queries on this URL (baseline 1 Nov-20 Dec: webshop cluster p7.5, zzp cluster p42, onderhoud/per jaar p53, webdesign/design p43.7).
