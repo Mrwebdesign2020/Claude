@@ -113,7 +113,7 @@ def fetch_ga4(api, pid, p):
 
 
 # ---------- GSC ----------
-def gsc_query(api, site, start, end, dims, limit=250):
+def gsc_query(api, site, start, end, dims, limit=5000):
     url = GSC.format(site=requests.utils.quote(site, safe=""))
     body = {"startDate": str(start), "endDate": str(end), "dimensions": dims, "rowLimit": limit}
     res = api.post(url, body)
@@ -142,6 +142,10 @@ def fetch_gsc(api, site, p):
                             gsc_query(api, site, ps, pe, ["query"]), ["query"])
     pages = merge_periods(gsc_query(api, site, cs, ce, ["page"]),
                           gsc_query(api, site, ps, pe, ["page"]), ["page"])
+    # Rank by clicks, then impressions: GSC orders zero-click rows arbitrarily
+    rank = lambda r: (r["clicks"], r["impressions"])
+    queries.sort(key=rank, reverse=True)
+    pages.sort(key=rank, reverse=True)
     # Quick wins: page-2 / lower page-1 rankings with real impressions
     opportunities = sorted(
         [q for q in queries if 4.5 <= q["position"] <= 20 and q["impressions"] >= 20],
@@ -152,7 +156,7 @@ def fetch_gsc(api, site, p):
         key=lambda q: q["impressions"], reverse=True)[:20]
     return {
         "totals": {"current": totals_cur[0] if totals_cur else {}, "previous": totals_prev[0] if totals_prev else {}},
-        "queries": queries[:100],
+        "queries": queries[:150],
         "pages": pages[:50],
         "by_device": gsc_query(api, site, cs, ce, ["device"]),
         "by_country": gsc_query(api, site, cs, ce, ["country"], 10),
