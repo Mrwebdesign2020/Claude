@@ -57,3 +57,14 @@ Baseline positions (GSC 1 Nov-21 Dec, 0 clicks on all sector pages):
 - website laten maken makelaar p80.2 (22), makelaars website laten maken p79.2 (17)
 - website laten maken boekhouders p91.3 (12), administratiekantoren p82.0 (5)
 - /kozijnbedrijven/: no impressions yet
+
+## 2026-12-22: new article published
+
+"Webdesigner of webdesign bureau: hoe kies je de juiste?" (post 3953), https://mrwebdesign.nl/blog/webdesigner-of-webdesign-bureau/
+Approved by the user, published, verified (200, Yoast title/description/canonical correct, on /blog/ and in post-sitemap.xml).
+
+- Focus keyword: webdesigner inhuren. Category: Kosten en keuzes. No featured image yet.
+- Links out: homepage ("webdesign bureau"), cost blog + #wat-kost-webdesign, /hoe-het-werkt/website-laten-maken/, /hoe-het-werkt/website-scan/.
+- No internal links TO the article yet.
+
+Baseline (GSC 1 Nov-21 Dec, all ranking with the homepage): webdesigner inhuren p12.3 (122 imp), goede webdesigner p16.4 (35), professionele webdesigner p9.2 (63), meedenkende webdesigner p20.5 (11), betrouwbare webdesigner p4.1 (14). Watch whether these move to the new URL and whether the homepage keeps "webdesign bureau" (p39.3, 278 imp).
