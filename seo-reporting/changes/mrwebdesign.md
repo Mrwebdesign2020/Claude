@@ -71,3 +71,13 @@ Baseline (GSC 1 Nov-21 Dec, all ranking with the homepage): webdesigner inhuren 
 - 2026-12-22 (later): internal links added TO the article, verified live:
   - Homepage, section "Een partner, geen bureau met lagen": "Twijfel je tussen een freelancer en een bureau? Lees hoe je de juiste webdesigner kiest."
   - Cost blog, end of #wat-kost-webdesign: "Twijfel je nog tussen een zzp'er en een bureau? Lees hoe je de juiste webdesigner kiest, ..."
+
+## 2026-12-22: new article published, "Webteksten schrijven die verkopen: 9 regels met voorbeelden"
+
+Post 3957, https://mrwebdesign.nl/blog/webteksten-schrijven/ (approved by the user, published, verified).
+- Focus keyword: webteksten schrijven. Category: Website en conversie. No featured image yet.
+- Split of intent: "laten schrijven" queries stay with the service page /hoe-het-werkt/website-laten-maken/webteksten/ (focus "webteksten laten schrijven"); the article targets "zelf schrijven" queries.
+- Links out: service page (2x, incl. button "Webteksten laten schrijven"), /blog/wat-is-seo/, cost blog, website scan.
+- Links in: service page FAQ "Moet ik zelf teksten aanleveren?" and cost blog H3 "Teksten". (Homepage step 02 left alone: it already has two links.)
+
+Baseline (GSC 1 Nov-21 Dec, all on the service page): webteksten schrijven p65.5 (86 imp), website teksten schrijven p84.5 (77), teksten schrijven website p84.3 (62), schrijven webteksten p61.6 (56), tekst schrijven website p89.7 (46). Service-page terms: website teksten laten schrijven p74.5 (129), webteksten laten schrijven p54.7 (103), webteksten p67.2 (96).
