@@ -38,3 +38,22 @@ URL: /blog/wat-kost-een-website-laten-maken/ (approved by the user, live, verifi
 - Draft text: seo-reporting/content/kostenblog-uitbreiding.md
 
 Watch next report: position of the webshop, zzp, "per jaar" and "webdesign kosten/prijzen" queries on this URL (baseline 1 Nov-20 Dec: webshop cluster p7.5, zzp cluster p42, onderhoud/per jaar p53, webdesign/design p43.7).
+
+## 2026-12-22: sector pages retitled to "Website laten maken voor ..."
+
+Approved by the user, live, verified. Changed per page: Yoast SEO title, meta description, focus keyword, and the hero label (pill) above the H1. H1s unchanged.
+
+| Page | New SEO title | New label | Focus keyword |
+|---|---|---|---|
+| /kozijnbedrijven/ (3400) | Website laten maken voor kozijnbedrijven \| Mr. Webdesign | Website laten maken voor kozijnbedrijven | website laten maken kozijnbedrijf |
+| /bouw-en-installatie/ (3552) | Website laten maken voor bouwbedrijven en installateurs | Website laten maken voor bouw en installatie | website laten maken bouwbedrijf |
+| /beveiliging-en-facilitair/ (3553) | Website laten maken voor schoonmaak- en beveiligingsbedrijven | Website laten maken voor schoonmaak en beveiliging | website laten maken schoonmaakbedrijf |
+| /makelaars-en-vastgoed/ (3554) | Website laten maken voor makelaars \| Mr. Webdesign | Website laten maken voor makelaars | website laten maken makelaar |
+| /zakelijke-dienstverleners/ (3555) | Website laten maken voor boekhouders en adviseurs | Website laten maken voor zakelijke dienstverleners | website laten maken boekhouder |
+
+Baseline positions (GSC 1 Nov-21 Dec, 0 clicks on all sector pages):
+- website laten maken bouwbedrijf p87.7 (83 imp), installatiebedrijf p68.3 (61), installateur p70.1 (47), website bouwbedrijf p76.4 (46)
+- website laten maken schoonmaakbedrijf p45.3 (23), beveiligingsbedrijven p25.6 (10)
+- website laten maken makelaar p80.2 (22), makelaars website laten maken p79.2 (17)
+- website laten maken boekhouders p91.3 (12), administratiekantoren p82.0 (5)
+- /kozijnbedrijven/: no impressions yet
