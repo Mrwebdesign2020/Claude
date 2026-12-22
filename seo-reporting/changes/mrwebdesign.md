@@ -81,3 +81,9 @@ Post 3957, https://mrwebdesign.nl/blog/webteksten-schrijven/ (approved by the us
 - Links in: service page FAQ "Moet ik zelf teksten aanleveren?" and cost blog H3 "Teksten". (Homepage step 02 left alone: it already has two links.)
 
 Baseline (GSC 1 Nov-21 Dec, all on the service page): webteksten schrijven p65.5 (86 imp), website teksten schrijven p84.5 (77), teksten schrijven website p84.3 (62), schrijven webteksten p61.6 (56), tekst schrijven website p89.7 (46). Service-page terms: website teksten laten schrijven p74.5 (129), webteksten laten schrijven p54.7 (103), webteksten p67.2 (96).
+
+## 2026-12-22 — Uitgelichte afbeeldingen nieuwe artikelen
+- Post 3953 (/blog/webdesigner-of-webdesign-bureau/): featured_media 3961, `Webdesigner-of-webdesign-bureau.jpg`.
+- Post 3957 (/blog/webteksten-schrijven/): featured_media 3962, `Webteksten-schrijven-die-verkopen.jpg`.
+- In de bestaande blogstijl, 1600×900, met alt-tekst. Code-getekend; de bron staat in `seo-reporting/content/featured/`.
+- og:image staat op beide pagina's nu op de eigen afbeelding (was de standaard Frame-3.jpg). Effect: betere deelpreviews en een kaart in de bloglijst.
