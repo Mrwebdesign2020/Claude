@@ -68,3 +68,6 @@ Approved by the user, published, verified (200, Yoast title/description/canonica
 - No internal links TO the article yet.
 
 Baseline (GSC 1 Nov-21 Dec, all ranking with the homepage): webdesigner inhuren p12.3 (122 imp), goede webdesigner p16.4 (35), professionele webdesigner p9.2 (63), meedenkende webdesigner p20.5 (11), betrouwbare webdesigner p4.1 (14). Watch whether these move to the new URL and whether the homepage keeps "webdesign bureau" (p39.3, 278 imp).
+- 2026-12-22 (later): internal links added TO the article, verified live:
+  - Homepage, section "Een partner, geen bureau met lagen": "Twijfel je tussen een freelancer en een bureau? Lees hoe je de juiste webdesigner kiest."
+  - Cost blog, end of #wat-kost-webdesign: "Twijfel je nog tussen een zzp'er en een bureau? Lees hoe je de juiste webdesigner kiest, ..."
