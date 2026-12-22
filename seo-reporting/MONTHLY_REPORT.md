@@ -37,7 +37,8 @@ Each month gets its **own new dashboard**, so earlier months stay available.
    - Rewrite every sentence that depends on the numbers: the subtitle (dates), the lede, the
      section intros, the chart captions, the caveats and the **recommendations**. Base them on
      this month's data only; don't copy last month's conclusions. Note what changed since last
-     month and whether earlier recommendations show results.
+     month and whether earlier recommendations show results: read `seo-reporting/changes/<slug>.md`
+     for what was changed on the site and when.
    - Keep the page in English unless the client's `language` says otherwise (then write in that
      language).
 4. After writing, read `data/users/<your id>/check` and `runs` (see the type's instructions) and

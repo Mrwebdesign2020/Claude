@@ -1,0 +1,27 @@
+# Change log: mrwebdesign.nl
+
+Changes made on the site based on the SEO report. The monthly report session reads this file to
+judge whether earlier changes show results.
+
+## 2026-12-22: homepage snippet, webdesign terms, internal links
+Based on the December 2026 report (period 22 Nov – 19 Dec).
+
+- **Homepage SEO title** (Yoast, page 14): "Webdesign bureau dat aanvragen oplevert" →
+  "Webdesign & website laten maken voor het MKB | Mr. Webdesign".
+- **Homepage meta description**: → "Professioneel webdesign op maat voor het MKB: een website die
+  aanvragen oplevert, live binnen 30 dagen. 5.0★ bij 400+ bedrijven. Vraag een gratis scan aan."
+- **Homepage H1 and intro** (theme file `home/hero.html`): "Een website die aanvragen oplevert" →
+  "Webdesign dat aanvragen oplevert"; intro now starts "Webdesign en websites op maat voor
+  MKB-bedrijven…".
+- **Internal links from the homepage**: webteksten page, cost blog post ("wat een website laten
+  maken kost"), hosting-en-onderhoud page (anchor "website onderhoud").
+- **Internal links from the 5 sector pages** (kozijnbedrijven, bouw-en-installatie,
+  beveiliging-en-facilitair, makelaars-en-vastgoed, zakelijke-dienstverleners) to the cost blog post.
+
+Watch in the next reports:
+- Generic terms: webdesigner (49.3), professioneel webdesign (48.4), webdesign bureau (42.9),
+  webdesign bedrijf (30.8), webdesign op maat (6.0), website laten maken (4.1).
+- CTR on the homepage (0.17% on 6,907 impressions).
+- Position of /blog/wat-kost-een-website-laten-maken/ and /hoe-het-werkt/website-laten-maken/webteksten/.
+- Note: many page-1 impressions with 0 clicks look like rank-tracker bots (steady daily impressions,
+  desktop only, foreign countries for Dutch queries), so a low CTR there isn't only a snippet problem.
