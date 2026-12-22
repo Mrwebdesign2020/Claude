@@ -42,6 +42,8 @@ If you choose B, redirect the old URL straight to the final product (no chain vi
 4. `/catalogus-product/` (archive) still appears in the dev sitemap. Decide whether it stays or redirects to `/vloeren/pvc/`.
 5. Run a search-replace from `abc17381.sg-host.com` to `vanzwedenwonen.nl` and resubmit `sitemap_index.xml` in Search Console.
 6. Turn off the Password Protected plugin, then re-run this check on the live domain. Every old URL should return 200 or one 301 hop, with no chains.
+7. Dev is set to "discourage search engines" (no index). Turn this off under Settings → Reading and in Rank Math after go-live, then check that the live pages are not sending noindex.
+8. Deactivate the WPCode snippet "MRW – Uitleg-login (screenshots)" and delete the user `mrw-uitleg`. They were only needed to make the screenshots for the manual.
 7. Check the categories: all 114 legacy items are in `/vloeren/pvc/`, including the Floer "eiken" products. Confirm that's correct, because the new import also has `/vloeren/hout/` and `/vloeren/laminaat/`.
 
 ## Limits of this check
