@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aftellen naar 2027</title>
+<meta name="claude:search" content="Een vragenspel voor twee op oudejaarsavond, in het Nederlands. Je telt af van 10 naar 0: terugblikken, dromen, eigen doelen kiezen en samen één doel afspreken. Antwoorden vul je in op één telefoon en bewaar je als PDF. Bordeauxrode avondlucht boven de skyline van Antwerpen, met vuurwerk dat per vraag groeit. Ook wel: doelenspel, koppelspel, goede voornemens, jaarplanning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#3d0a1e;--deep:#2a0614;--river:#5c1530;--pink:#ffb9c4;--paper:#fff3f0;--ink:#2b0a15;--soft:#7a4453;--line:#dba9b2;--red:#d7263d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--river);color:var(--paper);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,.q{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+.sky{position:relative;height:clamp(230px,36vh,360px);background:linear-gradient(var(--deep),#6b1732 78%,#a92f48);overflow:hidden}
+body.start .sky,body.end .sky{height:clamp(330px,54vh,520px)}
+.sky svg,.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.num{position:absolute;top:clamp(8px,3vh,30px);left:0;right:0;text-align:center;font-size:clamp(104px,20vh,170px);line-height:1;color:var(--paper)}
+body.start .num{display:none}
+body.end .num{top:6%}
+.burst{transform-box:fill-box;transform-origin:center}
+.burst.new{animation:pop .9s cubic-bezier(.1,.8,.3,1)}
+@keyframes pop{from{transform:scale(.05);opacity:0}}
+main{max-width:660px;margin:-34px auto 0;padding:0 16px 48px;position:relative}
+.card{background:var(--paper);color:var(--ink);border-radius:20px;padding:24px clamp(18px,5vw,36px) 26px}
+.round{margin:0 0 10px;color:var(--soft);font-weight:600;font-size:15px}
+.q,h1{font-size:clamp(27px,6.6vw,36px)}
+h1{font-size:clamp(34px,8vw,48px)}
+.hint{color:var(--soft);margin:10px 0 0}
+.lead{margin:14px 0 0;font-size:17px}
+label,.lab{display:block;font-weight:700;margin:18px 0 6px}
+textarea,input{display:block;width:100%;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px}
+textarea{resize:none;overflow:hidden}
+textarea::placeholder{color:#8d6672}
+button{font:700 16px/1.2 Figtree,system-ui,sans-serif;min-height:48px;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main>:not(.card) :focus-visible,nav :focus-visible{outline-color:var(--pink)}
+.go{background:var(--red);color:#fff}
+.quiet{background:#f6d9da;color:var(--ink)}
+.wide{width:100%;margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#f6d9da;border-radius:14px;padding:4px;margin-top:18px}
+.tabs button{min-height:44px;background:none}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.recall{background:#fbe3e2;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.recall p{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:44px;font-weight:600;font-size:15px;background:#f6d9da;text-align:left;overflow-wrap:anywhere}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px;margin-top:14px}
+.nav .prev{background:#7b2443;color:var(--paper)}
+.strip{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px;margin-top:16px}
+.strip button{background:none;padding:0;min-height:44px;font-weight:600;color:var(--pink)}
+.strip .done{color:#fff}
+.strip [aria-current]{background:var(--paper);color:var(--ink)}
+.sum h2{font-size:27px;margin:34px 0 4px}.sum h3{font-size:19px;margin:20px 0 2px}
+.sum p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
+.sum .big{font:400 25px/1.25 "Young Serif",Georgia,serif;margin:12px 0;color:var(--red)}
+.sum dl{margin:0}.sum dt{color:var(--soft);font-size:15px;margin-top:12px}.sum dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.acts{display:grid;gap:10px;margin-top:20px}
+.msg{margin:10px 0 0;font-weight:600;min-height:1.5em}
+.foot{margin-top:22px;font-size:15px;color:var(--pink)}
+.foot summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:#fff;cursor:pointer}
+.foot ul{margin:0 0 12px;padding-left:20px}.foot li{margin-bottom:6px}
+.foot button{background:#7b2443;color:#fff}
+@media(prefers-reduced-motion:reduce){.burst.new{animation:none}}
+</style>
+</head>
+<body class="start">
+<header class="sky">
+  <svg id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g id="bursts"></g>
+    <g fill="#7f1f3b"><path d="M0 420V318h60v-22h48v30h70v-44h40v30h84v-20h60v36h96v-26h52v18h90v-32h44v24h84v-38h56v40h92v-24h60v30h76v-40h50v26h68v-18h70v132z"/></g>
+    <!-- Boerentoren -->
+    <g fill="#4d0f26"><path d="M286 420V262h16v-46h14v-26h12v-16h30v16h12v26h14v46h16v158z"/></g>
+    <!-- Kathedraal: hoge noordertoren en de onvoltooide zuidertoren -->
+    <g fill="#23040f"><path d="M560 420V236l5-10 5 10v-52l5-12 4 12v-42l5-10 4 10v-36l5-12 3-40 1.500-22 1.500 22 3 40 5 12v36l4-10 5 10v42l4-12 5 12v52l5-10 5 10v28h44v-30l5-9 5 9v-6h34v6l5-9 5 9v44l70 34v124z"/><path d="M716 262l10-30 10 30z"/></g>
+    <g fill="#ffb9c4"><circle cx="596" cy="206" r="8"/><path d="M590 300v-30q6-12 12 0v30zM684 306v-24q5-10 10 0v24z" opacity=".75"/></g>
+    <!-- MAS -->
+    <g><path fill="#4d0f26" d="M862 420V188h104v232z"/><g fill="#a92f48"><path d="M862 214h62v17h-62zM904 252h62v17h-62zM862 290h62v17h-62zM904 328h62v17h-62z"/></g></g>
+    <!-- Huizen aan de kaai -->
+    <g fill="#23040f"><path d="M0 420v-58h36l0-22 8 0 0-12 8-12 8 12 0 12 8 0 0 22h30v-30l22-22 22 22v30h26v-40h8v-12h8v-10h16v10h8v12h8v40h34v-26l20-20 20 20v26h40v-34h8v-12l12-14 12 14v12h8v34h60v-24l22-20 22 20v24h580v-30l20-20 20 20v30h22v-38h8v-12h8v-10h14v10h8v12h8v38h30v-26l22-22 22 22v26h70v52z"/></g>
+    <g fill="#ffb9c4" id="lights"></g>
+    <path fill="#5c1530" d="M0 392h1200v28H0z"/>
+  </svg>
+  <canvas id="show" hidden></canvas>
+  <div class="num" id="num">2027</div>
+</header>
+<main>
+  <article class="card" id="card"></article>
+  <nav aria-label="Aftellen">
+    <div class="nav" id="nav"><button class="prev" id="prev">Vorige</button><button class="go" id="next">Volgende</button></div>
+    <div class="strip" id="strip"></div>
+  </nav>
+  <details class="foot">
+    <summary>Spelregels en opnieuw beginnen</summary>
+    <ul>
+      <li>Eerst praten, dan pas typen. Eén zin per antwoord is genoeg.</li>
+      <li>Jullie antwoorden allebei. Wie begint, wisselt per vraag.</li>
+      <li>Geen advies op elkaars antwoorden. Wel doorvragen.</li>
+      <li>Iets leeg laten mag altijd. In de PDF komt daar een schrijflijn.</li>
+    </ul>
+    <button id="reset">Alles wissen</button>
+    <p id="saved" role="status"></p>
+  </details>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+// n = nummer in de aftelling. kind: each = één veld per persoon, tabs = meer velden per persoon, secret = om de beurt, samen onthullen, both = samen invullen
+const Q=[
+ {n:10,r:"Terugblik op 2026",kind:"each",q:"Welk moment uit 2026 zou je morgen zo opnieuw willen beleven?",h:"Vertel het alsof je er weer staat.",s:"Moment om opnieuw te beleven",f:[["a",""]]},
+ {n:9,r:"Terugblik op 2026",kind:"each",q:"Wat durf of kun je nu, wat in januari nog niet lukte?",h:"Klein telt ook. Weet de ander er nog een voor jou?",s:"Durf of kan ik nu wel",f:[["a",""]]},
+ {n:8,r:"Terugblik op 2026",kind:"each",q:"Wat laat je vanavond achter in 2026?",h:"Een gewoonte, een zorg, of iets waar je te vaak ja op zei.",s:"Laat ik achter in 2026",f:[["a",""]]},
+ {n:7,r:"Dromen over 2027",kind:"each",q:"Het is 31 december 2027 en je had een geweldig jaar. Wat is er gebeurd?",h:"Praat in de verleden tijd, alsof het al zo is. Het hoeft nog niet realistisch te zijn.",s:"Mijn geweldige 2027",f:[["a",""]]},
+ {n:6,r:"Dromen over 2027",kind:"tabs",q:"Waar wil je in 2027 meer van? En waarvan minder?",h:"Denk aan tijd, rust, mensen, werk, geld, gezondheid en plezier.",s:"",f:[["meer","Meer"],["minder","Minder"]]},
+ {n:5,r:"Jouw eigen doelen",kind:"tabs",q:"Welke drie doelen kies je voor jezelf?",h:"Maak ze zo concreet dat je in december ja of nee kunt zeggen op de vraag of het gelukt is.",recall:1,s:"",f:[["d1","Doel 1"],["d2","Doel 2"],["d3","Doel 3"]]},
+ {n:4,r:"Jouw eigen doelen",kind:"tabs",q:"Welk van die drie maakt het meeste verschil?",h:"Tik je doel aan. Doorvraag voor de ander: waarom is dit zo belangrijk voor je?",pick:1,s:"",f:[["top","Mijn belangrijkste doel"],["why","Waarom dit ertoe doet"],["step","Mijn eerste stap in januari"],["help","Zo kan de ander mij helpen"]]},
+ {n:3,r:"Jullie samen",kind:"secret",q:"Wat wil je in 2027 met z’n tweeën beleven?",h:"Schrijf om de beurt, zonder te spieken. Daarna onthullen jullie alles tegelijk.",s:"",f:[["w1","Iets kleins, dat volgende maand al kan"],["w2","Iets om naar uit te kijken"],["w3","Iets wat we allebei nog nooit deden"]]},
+ {n:2,r:"Jullie samen",kind:"both",q:"Kies samen één doel voor 2027",h:"Waar werden jullie allebei enthousiast van? Tik een idee aan of bedenk een nieuw doel.",f:[["goal","Ons gezamenlijke doel"],["first","Onze eerste stap"],["when","Wanneer we dat doen"]]},
+ {n:1,r:"Jullie samen",kind:"each",q:"Maak de zin af: “In 2027 beloof ik jou…”",h:"Houd het klein genoeg om waar te maken. Lees het daarna hardop voor.",s:"Mijn belofte aan de ander",f:[["a",""]],extra:["word","Samen: ons woord voor 2027"]}
+];
+const $=i=>document.getElementById(i),KEY="aftellen2027";
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+let S={names:["Ilias","Karima"],a:{},i:-1,t:0},tab=0,sec={},dirty=new Set(),last=-1;
+const ok=s=>s&&typeof s==="object"&&s.a&&Array.isArray(s.names);
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(ok(s))S=s}catch(e){}
+const nm=p=>S.names[p].trim()||"Speler "+(p+1);
+const k=(n,p,f)=>n+"-"+p+"-"+f, val=(n,p,f)=>(S.a[k(n,p,f)]||"").trim();
+
+/* bewaren: meteen in de browser, daarna in de database van de pagina */
+let ref=null,ready=false,timer,busy=false,again=false;
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,700)}
+async function push(){
+  if(!ref||!ready)return; if(busy){again=true;return}
+  busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));$("saved").textContent="Bewaard."}
+  catch(e){$("saved").textContent="Alleen bewaard op dit toestel."}
+  busy=false;if(again){again=false;push()}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(timer);if(dirty.size)push()}});
+(async()=>{
+  try{
+    const db=await window.claude?.use?.("db");if(!db)return;
+    const t0=S.t;ref=db.doc("game/main");
+    const snap=await ref.get();if(snap.metadata?.fromCache&&!snap.exists)return;
+    const d=snap.exists?snap.data():null;
+    if(ok(d)&&d.t>t0&&!dirty.has("*")){
+      const a={...d.a};dirty.forEach(x=>{if(x in S.a)a[x]=S.a[x]});
+      const typed=dirty.size>0;
+      S={names:dirty.has("names")?S.names:[...d.names],a,i:typed?S.i:d.i,t:Math.max(S.t,d.t)};
+      if(!typed)render();
+    }
+    ready=true;if(dirty.size||S.t>(d?.t||0))push();
+  }catch(e){}
+})();
+
+/* vuurwerk: één pijl per beantwoorde vraag */
+const P=[[484,96,50],[728,84,54],[180,110,70],[1010,96,78],[372,60,48],[826,130,50],[80,220,48],[1120,210,54],[300,170,46],[900,40,46]],C=["#ffb9c4","#fff3f0","#ff5b6e"];
+function burst([x,y,r],i,isNew){
+  let o="";const m=14+i%3*2;
+  for(let j=0;j<m;j++){const a=j/m*6.283+i,c=Math.cos(a),s=Math.sin(a);
+    o+=`<path d="M${x+c*r*.28} ${y+s*r*.28}Q${x+c*r*.7} ${y+s*r*.7} ${x+c*r} ${y+s*r+r*.13}"/><circle cx="${x+c*r*1.1}" cy="${y+s*r*1.1+r*.16}" r="2.600" fill="${C[(i+1)%3]}" stroke="none"/>`}
+  return `<g class="burst${isNew?" new":""}" stroke="${C[i%3]}" stroke-width="2.500" stroke-linecap="round" fill="none">${o}</g>`;
+}
+function sky(){
+  const n=S.i<0?4:Math.min(S.i,10);
+  $("bursts").innerHTML=P.slice(0,n).map((p,i)=>burst(p,i,i===n-1&&S.i>last)).join("");last=S.i;
+}
+$("lights").innerHTML=[14,44,56,112,128,206,222,296,310,398,414,506,524,770,800,836,990,1010,1078,1092,1160,1176].map((x,i)=>`<rect x="${x}" y="${368+i%2*8}" width="5" height="9" opacity="${i%3?.9:.45}"/>`).join("");
+let raf=0;
+function show(on){
+  const c=$("show");cancelAnimationFrame(raf);c.hidden=!on;
+  if(!on||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const g=c.getContext("2d"),D=Math.min(devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;c.width=W*D;c.height=H*D;g.scale(D,D);
+  let ps=[],t=0,end=60*25;
+  const tick=()=>{
+    g.clearRect(0,0,W,H);
+    if(t<end&&t++%26===0){const x=W*(.08+Math.random()*.84),y=H*(.1+Math.random()*.42),col=C[t%3],v=1.6+Math.random()*1.6;
+      for(let j=0;j<46;j++){const a=j/46*6.283,q=v*(.55+Math.random()*.5);ps.push([x,y,Math.cos(a)*q,Math.sin(a)*q,1,col])}}
+    ps=ps.filter(p=>p[4]>0);
+    for(const p of ps){p[0]+=p[2];p[1]+=p[3];p[2]*=.985;p[3]=p[3]*.985+.018;p[4]-=.012;g.globalAlpha=Math.max(p[4],0);g.strokeStyle=p[5];g.lineWidth=2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]-p[2]*4,p[1]-p[3]*4);g.stroke()}
+    if(t<end||ps.length)raf=requestAnimationFrame(tick);
+  };tick();
+}
+
+const field=(key,label,ph="")=>`<label for="f-${key}">${esc(label)}</label><textarea id="f-${key}" data-k="${key}" rows="1" placeholder="${esc(ph)}">${esc(S.a[key])}</textarea>`;
+const tabs=()=>`<div class="tabs" role="group" aria-label="Wie vult in">${[0,1].map(p=>`<button data-tab="${p}" aria-pressed="${p===tab}">${esc(nm(p))}</button>`).join("")}</div>`;
+const chips=(items,to)=>items.length?`<div class="chips">${items.map(x=>`<button data-to="${to}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:"";
+const wishes=p=>["w1","w2","w3"].map(f=>val(3,p,f)).filter(Boolean);
+
+function body(c){
+  const n=c.n;
+  if(c.kind==="each")return [0,1].map(j=>(j+n)%2).map(p=>field(k(n,p,"a"),nm(p))).join("")+(c.extra?field(k(n,"s",c.extra[0]),c.extra[1],"Eén woord dat jullie jaar samenvat"):"");
+  if(c.kind==="tabs"){
+    let o=tabs();
+    if(c.recall){const r=[[val(7,tab,"a"),"Jouw geweldige 2027"],[val(6,tab,"meer"),"Meer"],[val(6,tab,"minder"),"Minder"]].filter(x=>x[0]);
+      if(r.length)o+=`<div class="recall"><b>Dit zei je net</b>${r.map(x=>`<p>${x[1]}: ${esc(x[0])}</p>`).join("")}</div>`}
+    if(c.pick)o+=chips(["d1","d2","d3"].map(f=>val(5,tab,f)).filter(Boolean),k(4,tab,"top"));
+    return o+c.f.map(([f,l])=>field(k(n,tab,f),l==="Zo kan de ander mij helpen"?`Zo kan ${nm(1-tab)} mij helpen`:l)).join("");
+  }
+  if(c.kind==="secret"){
+    const st=sec.st??(wishes(0).length&&wishes(1).length?"open":"0");
+    if(st==="open")return [0,1].map(p=>`<h3 style="margin-top:22px;font-size:21px">${esc(nm(p))}</h3><dl class="sum" style="margin:0">${c.f.map(([f,l])=>`<dt style="color:var(--soft);font-size:15px;margin-top:8px">${l}</dt><dd style="margin:0;overflow-wrap:anywhere">${esc(val(3,p,f))||"Nog leeg"}</dd>`).join("")}</dl><button class="quiet" style="margin-top:12px" data-sec="${p}e">Aanpassen</button>`).join("");
+    if(st==="pass")return `<p class="lead"><b>Geef de telefoon aan ${esc(nm(1))}.</b> De antwoorden van ${esc(nm(0))} blijven verborgen.</p><button class="go wide" data-sec="1">Ik ben ${esc(nm(1))}</button>`;
+    const p=+st[0];
+    return `<p class="lead"><b>${esc(nm(p))} schrijft</b>, ${esc(nm(1-p))} kijkt even weg.</p>`+c.f.map(([f,l])=>field(k(3,p,f),l)).join("")+`<button class="go wide" data-sec="${st[1]||p===1?"open":"pass"}">${st[1]?"Klaar":p?"Onthul onze antwoorden":"Klaar, verberg mijn antwoorden"}</button>`;
+  }
+  return chips([...wishes(0),...wishes(1)],k(2,"s","goal"))+c.f.map(([f,l])=>field(k(n,"s",f),l)).join("");
+}
+const both=(n,f)=>(S.a[k(n,"s",f)]||"").trim();
+function summary(){
+  const dl=r=>{const x=r.filter(y=>y[1]);return x.length?`<dl>${x.map(y=>`<dt>${esc(y[0])}</dt><dd>${esc(y[1])}</dd>`).join("")}</dl>`:""};
+  let o=`<p class="round">Nul</p><h2 class="q">Proost, op jullie 2027</h2><p class="lead">Lees om de beurt jullie gezamenlijke doel en jullie beloftes hardop voor. Daarna is het tijd voor het vuurwerk.</p>
+  <div class="acts"><button class="go" id="pdf">Bewaar als PDF</button><button class="quiet" id="copy">Kopieer als tekst</button></div><p class="msg" id="msg" role="status"></p>
+  <div class="sum"><h2 style="margin-top:14px">Samen</h2>${both(2,"goal")?`<p class="big">${esc(both(2,"goal"))}</p>`:"<p>Nog geen gezamenlijk doel. Ga terug naar 2 om er een te kiezen.</p>"}${dl([["Eerste stap",both(2,"first")],["Wanneer",both(2,"when")],["Ons woord voor 2027",both(1,"word")]])}`;
+  for(const p of [0,1]){const g=["d1","d2","d3"].map(f=>val(5,p,f)).filter(Boolean);
+    o+=`<h2>${esc(nm(p))}</h2>${val(4,p,"top")?`<p class="big">${esc(val(4,p,"top"))}</p>`:""}${dl([["Waarom dit ertoe doet",val(4,p,"why")],["Eerste stap in januari",val(4,p,"step")],[`Zo kan ${nm(1-p)} helpen`,val(4,p,"help")],["Alle doelen",g.join("\n")],[`Belofte aan ${nm(1-p)}`,val(1,p,"a")]])||(g.length||val(4,p,"top")?"":"<p>Nog niets ingevuld.</p>")}`}
+  return o+"</div>";
+}
+function render(){
+  const i=S.i,start=i<0,end=i>=Q.length;
+  document.body.className=start?"start":end?"end":"";
+  $("num").textContent=start?"2027":end?"0":Q[i].n;
+  $("nav").hidden=start;$("strip").hidden=start;
+  if(start)$("card").innerHTML=`<h1>Aftellen naar 2027</h1><p class="lead">Tien vragen, van 10 naar 0. Jullie kijken eerst terug, dan dromen jullie vooruit. Daarna kiest ieder eigen doelen en eindigen jullie met één doel samen.</p>
+   <div class="two"><div><label for="n0">Wie begint</label><input id="n0" data-n="0" autocomplete="off" value="${esc(S.names[0])}"></div><div><label for="n1">En daarna</label><input id="n1" data-n="1" autocomplete="off" value="${esc(S.names[1])}"></div></div>
+   <button class="go wide" id="begin">Start met aftellen</button>`;
+  else if(end)$("card").innerHTML=summary();
+  else{const c=Q[i],w=nm(i%2);
+    $("card").innerHTML=`<p class="round">${c.r}${c.kind==="both"||c.kind==="secret"?"":` · ${esc(w)} begint`}</p><h2 class="q">${c.q}</h2><p class="hint">${c.h}</p>${body(c)}`}
+  $("next").hidden=end;$("next").textContent=i===Q.length-1?"Naar nul":"Volgende";
+  $("strip").innerHTML=[...Q.map(c=>c.n),0].map((n,j)=>`<button data-go="${j}" class="${j<i?"done":""}" ${j===i?'aria-current="step"':""} aria-label="Ga naar ${n}">${n}</button>`).join("");
+  document.querySelectorAll("textarea").forEach(grow);sky();show(end);
+}
+const grow=e=>{e.style.height="auto";e.style.height=e.scrollHeight+3+"px"};
+function go(i){S.i=Math.max(-1,Math.min(Q.length,i));tab=S.i>=0?S.i%2:0;sec={};dirty.add("nav");save();render();scrollTo(0,0)}
+$("prev").onclick=()=>go(S.i-1);$("next").onclick=()=>go(S.i+1);
+$("strip").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)};
+$("card").addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.k){S.a[t.dataset.k]=t.value;dirty.add(t.dataset.k);grow(t);save()}
+  if(t.dataset.n){S.names[+t.dataset.n]=t.value;dirty.add("names");save()}});
+$("card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="begin")go(0);
+  else if(d.tab){tab=+d.tab;render()}
+  else if(d.sec){sec.st=d.sec;render();scrollTo(0,0)}
+  else if(d.to){S.a[d.to]=d.v;dirty.add(d.to);save();const f=$("f-"+d.to);f.value=d.v;grow(f)}
+  else if(b.id==="pdf")pdf();
+  else if(b.id==="copy")navigator.clipboard.writeText(text()).then(()=>say("Gekopieerd. Plak het in je notities."),()=>say("Kopiëren lukte niet op dit toestel."))});
+let armed=0;
+$("reset").onclick=()=>{const b=$("reset");
+  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent="Alles wissen"},4000);b.textContent="Zeker weten? Tik nog eens";return}
+  clearTimeout(armed);armed=0;b.textContent="Alles wissen";S={names:S.names,a:{},i:-1,t:0};sec={};last=-1;dirty.add("*");save();render();scrollTo(0,0)};
+const say=t=>{const m=$("msg");if(m)m.textContent=t};
+
+/* alles op volgorde, voor tekst en PDF */
+function doc(){
+  const per=p=>({t:nm(p),big:["Mijn belangrijkste doel",val(4,p,"top")],rows:[
+    ["Waarom dit ertoe doet",val(4,p,"why")],["Mijn eerste stap in januari",val(4,p,"step")],[`Zo kan ${nm(1-p)} mij helpen`,val(4,p,"help")],
+    ["Doel 1",val(5,p,"d1")],["Doel 2",val(5,p,"d2")],["Doel 3",val(5,p,"d3")],
+    ["Meer in 2027",val(6,p,"meer")],["Minder in 2027",val(6,p,"minder")],
+    ...Q.filter(c=>c.s&&c.n!==1).reverse().map(c=>[c.s,val(c.n,p,"a")])]});
+  return [{t:"Samen",big:["Ons gezamenlijke doel",both(2,"goal")],rows:[["Onze eerste stap",both(2,"first")],["Wanneer we dat doen",both(2,"when")],["Ons woord voor 2027",both(1,"word")],
+    [`${nm(0)} belooft ${nm(1)}`,val(1,0,"a")],[`${nm(1)} belooft ${nm(0)}`,val(1,1,"a")],
+    [`Dit wil ${nm(0)} samen beleven`,wishes(0).join("\n")],[`Dit wil ${nm(1)} samen beleven`,wishes(1).join("\n")]]},per(0),per(1)];
+}
+const text=()=>"Onze doelen voor 2027\n\n"+doc().map(s=>[s.t,...[s.big,...s.rows].filter(r=>r[1]).map(r=>r[0]+": "+r[1].replace(/\n/g,", "))].join("\n")).join("\n\n");
+
+const fonts=Promise.all([["YoungSerif-400","Serif","normal"],["Figtree-400","Fig","normal"],["Figtree-700","Fig","bold"]].map(async([f,n,s])=>{
+  const r=await fetch("fonts/"+f+".ttf");if(!r.ok)throw 0;const u=new Uint8Array(await r.arrayBuffer());let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return [f+".ttf",btoa(b),n,s]})).catch(()=>null);
+async function build(){
+  const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),F=await fonts;let serif="times",sans="helvetica";
+  if(F){F.forEach(([f,b,n,s])=>{d.addFileToVFS(f,b);d.addFont(f,n,s)});serif="Serif";sans="Fig"}
+  const clean=s=>s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]/gu,"").replace(/ {2,}/g," ").trim();
+  const X=22,W=166;let y=0;
+  const wine=()=>d.setTextColor(61,10,30),lines=(t,w)=>d.splitTextToSize(t,w);
+  const spark=(x,yy,r,c)=>{d.setDrawColor(...c);d.setLineWidth(.5);for(let j=0;j<14;j++){const a=j/14*6.283;d.line(x+Math.cos(a)*r*.35,yy+Math.sin(a)*r*.35,x+Math.cos(a)*r,yy+Math.sin(a)*r)}};
+  const need=h=>{if(y+h>280){d.addPage();y=24}};
+  const rule=()=>{d.setDrawColor(219,169,178);d.setLineWidth(.3);d.line(X,y+3,X+W,y+3);y+=5};
+  doc().forEach((s,i)=>{
+    if(i)d.addPage();
+    d.setFillColor(61,10,30);d.rect(0,0,210,i?40:62,"F");
+    spark(182,i?18:24,i?9:14,[255,185,196]);spark(i?160:166,i?28:51,i?5:8,[255,91,110]);
+    d.setTextColor(255,243,240);d.setFont(serif,"normal");
+    d.setFontSize(i?28:34);d.text(i?lines(clean(s.t),120)[0]||"":"Onze doelen voor 2027",X,i?25:34);
+    d.setFont(sans,"normal");d.setFontSize(12);
+    if(!i)d.text(lines(clean(`${nm(0)} en ${nm(1)}`),120)[0]||"",X,45);
+    y=i?54:78;
+    d.setFont(sans,"bold");d.setFontSize(11);d.setTextColor(122,68,83);d.text(s.big[0],X,y);y+=9;
+    const b=clean(s.big[1]);
+    if(b){d.setFont(serif,"normal");d.setFontSize(20);d.setTextColor(190,30,50);for(const l of lines(b,W)){need(9);d.text(l,X,y);y+=9}y+=3}else{rule();y+=6}
+    for(const [l,v] of s.rows){
+      d.setFont(sans,"normal");d.setFontSize(12);const t=clean(v),L=t?lines(t,W):[];
+      need(14);d.setFont(sans,"bold");d.setFontSize(10);d.setTextColor(122,68,83);d.text(clean(l),X,y);y+=5.8;
+      d.setFont(sans,"normal");d.setFontSize(12);wine();
+      if(L.length){for(const q of L){need(6);d.text(q,X,y);y+=5.8}}else rule();
+      y+=4.2;
+    }
+  });
+  return d;
+}
+let dl=null;const dlp=Promise.resolve(window.claude?.use?.("downloads")).then(x=>dl=x||null,()=>null);
+async function pdf(){
+  say("PDF wordt gemaakt…");
+  try{
+    const b=(await build()).output("blob");if(!dl)await Promise.race([dlp,new Promise(r=>setTimeout(r,8000))]);
+    if(!dl){say("Opslaan kan hier niet. Open de pagina in de Claude-app of op claude.ai, of kopieer de tekst.");return}
+    await dl.save({filename:"onze-doelen-2027.pdf",data:b});say("PDF bewaard.");
+  }catch(e){say("De PDF is niet bewaard. Tik nog eens op de knop, of kopieer de tekst.")}
+}
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||S.i<0)return;if(e.key==="ArrowRight")go(S.i+1);if(e.key==="ArrowLeft")go(S.i-1)});
+window.claude?.hot?.snapshot?.(()=>({S}));
+{const h=window.claude?.hot?.data?.S;if(ok(h)&&h.t>=S.t)S=h}
+render();
+}
+</script>
+</body>
+</html>
