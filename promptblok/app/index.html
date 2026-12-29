@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Promptblok</title>
+<meta name="claude:search" content="Bibliotheek met website-secties en UI-elementen voor vibe coding. Je kiest een blok, ziet het in je eigen kleuren en lettertype en kopieert een prompt voor je AI-tool. Je kunt blokken ook stapelen tot een paginaprompt. Gele kopband, wit raster met live voorbeelden. Vergelijkbaar met een wireframe- of componentenbibliotheek.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head><body>
+<header>
+  <h1>Promptblok</h1>
+  <p>Kies een blok, kopieer de prompt en plak hem in je AI-tool.</p>
+  <input id="zoek" type="search" placeholder="Zoek op hero, prijzen, formulier" aria-label="Zoek een blok">
+</header>
+<div id="vlak">
+  <details id="project" open>
+    <summary>Jouw project</summary>
+    <div class="velden">
+      <label>Naam<input id="naam" data-s="naam" maxlength="60" placeholder="Jouw merk" autocomplete="off"></label>
+      <label>Waar gaat het over?<textarea id="over" data-s="over" rows="2" placeholder="Bijvoorbeeld: meubelmaker in Utrecht"></textarea></label>
+      <label>Techniek<select id="stack" data-s="stack"></select></label>
+      <fieldset><legend>Stijl</legend>
+        <div class="keuze">
+          <label><input type="radio" id="m-eigen" name="modus" value="eigen"><span>Eigen stijl</span></label>
+          <label><input type="radio" id="m-skelet" name="modus" value="skelet"><span>Skelet</span></label>
+        </div>
+        <p id="uitleg"></p>
+      </fieldset>
+      <div id="stijl">
+        <div id="presets" role="group" aria-label="Kant-en-klare stijlen"></div>
+        <div class="kleuren">
+          <label>Accent<input type="color" id="accent" data-s="accent"></label>
+          <label>Tekst<input type="color" id="ink" data-s="ink"></label>
+          <label>Vlak<input type="color" id="paper" data-s="paper"></label>
+        </div>
+        <p id="contrast" role="status"></p>
+        <label>Lettertype koppen<select id="kop" data-s="kop"></select></label>
+        <label>Lettertype tekst<select id="tekst" data-s="tekst"></select></label>
+        <label>Afronding<input type="range" id="radius" data-s="radius" min="0" max="32"></label>
+      </div>
+      <label class="vink"><input type="checkbox" id="code" data-s="code"> Stuur referentiecode mee</label>
+    </div>
+  </details>
+  <main>
+    <nav id="filters" aria-label="Categorieën"></nav>
+    <div id="raster"></div>
+    <p id="niets" hidden>Geen blok gevonden. <button id="wisfilter">Toon alles</button></p>
+  </main>
+</div>
+<aside id="stapel" hidden aria-label="Jouw pagina">
+  <strong id="aantal"></strong><span id="namen"></span>
+  <button id="bekijk">Bekijk en sorteer</button><button id="kopieerstapel" class="hoofd">Kopieer paginaprompt</button>
+</aside>
+<dialog id="detail" aria-labelledby="dnaam">
+  <div class="dkop"><h2 id="dnaam"></h2>
+    <div class="keuze" id="maten" role="group" aria-label="Schermbreedte"><button data-w="1280">Desktop</button><button data-w="768">Tablet</button><button data-w="390">Mobiel</button></div>
+    <button id="dicht" aria-label="Sluiten">Sluit</button></div>
+  <div class="dlijf">
+    <div id="groot"></div>
+    <div class="dzij">
+      <ol id="volgorde"></ol>
+      <label>Wat wil je anders?<textarea id="wens" rows="3" placeholder="Bijvoorbeeld: gebruik een video in plaats van een foto"></textarea></label>
+      <div class="keuze" id="tabs" role="group" aria-label="Weergave"><button data-t="prompt">Prompt</button><button data-t="html">HTML</button><button data-t="css">CSS</button></div>
+      <pre id="uitvoer" tabindex="0"></pre>
+      <div class="dknop"><button id="dkopie" class="hoofd"></button><button id="dstapel">Voeg toe aan pagina</button></div>
+    </div>
+  </div>
+</dialog>
+<div id="toast" role="status" popover="manual"><span></span><button hidden>Zet terug</button></div>
+<script>{
+/*DATA*/
+/*PROMPT*/
+/*APP*/
+}</script></body></html>

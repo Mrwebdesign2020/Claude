@@ -1,0 +1,21 @@
+.blok { container-type: inline-size; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--font-body); padding: clamp(48px, 8cqi, 104px) 0; }
+.blok *, .blok *::before, .blok *::after { box-sizing: border-box; margin: 0; min-width: 0; }
+.blok :is(h1, h2, h3) { font-family: var(--font-head); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.blok h1 { font-size: clamp(36px, 5.6cqi, 68px); line-height: 1.04; }
+.blok h2 { font-size: clamp(28px, 3.7cqi, 44px); }
+.blok h3 { font-size: 20px; letter-spacing: -0.01em; }
+.blok a { color: inherit; }
+.blok :is(ul, ol) { list-style: none; padding: 0; }
+.blok :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto !important; padding-inline: 24px; }
+.kop { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(32px, 4cqi, 56px) !important; }
+.zacht { color: var(--muted); }
+.lead { font-size: clamp(17px, 1.6cqi, 20px); color: var(--muted); max-width: 56ch; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
+.knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border: 1.5px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--on-accent) !important; font: 600 16px/1.2 var(--font-body); text-decoration: none; cursor: pointer; }
+.knop:hover { filter: brightness(0.92); }
+.knop.stil { background: transparent; border-color: var(--line); color: var(--ink) !important; }
+.knop.stil:hover { border-color: var(--ink); filter: none; }
+.beeld { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), var(--soft); }
+.veld { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.veld :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: min(var(--radius), 14px); background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font-body); }
