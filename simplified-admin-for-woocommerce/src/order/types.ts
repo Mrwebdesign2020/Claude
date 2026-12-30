@@ -52,7 +52,8 @@ export type BootData = {
 	note: string;
 	notes: Note[];
 	attribution: Row[];
-	printUrl: string;
+	/** Documents of the Print menu: one shows as a single button, none hides it. */
+	printLinks: { type: string; label: string; url: string }[];
 	listUrl: string;
 	classicUrl: string;
 	canRefund: boolean;

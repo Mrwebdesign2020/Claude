@@ -257,16 +257,43 @@ final class OrderList {
 				if ( $order->has_status( 'processing' ) && current_user_can( 'edit_shop_orders' ) ) {
 					$url   = wp_nonce_url( admin_url( 'admin-ajax.php?action=woocommerce_mark_order_status&status=completed&order_id=' . $order->get_id() ), 'woocommerce-mark-order-status' );
 					$html .= sprintf(
-						'<a class="sawc-complete" href="%1$s"><span aria-hidden="true">✓</span> %2$s<span class="screen-reader-text"> %3$s</span></a>',
+						'<a class="sawc-complete" href="%1$s" title="%2$s"><span aria-hidden="true">✓</span> %2$s<span class="screen-reader-text"> %3$s</span></a>',
 						esc_url( $url ),
 						esc_html__( 'Complete', 'simplified-admin-for-woocommerce' ),
 						/* translators: %s: order number. */
 						esc_html( sprintf( __( 'order #%s', 'simplified-admin-for-woocommerce' ), $order->get_order_number() ) )
 					);
 				}
-				return '<div class="sawc-row-buttons">' . $html . '</div>';
+				return '<div class="sawc-row-buttons">' . $html . self::plugin_actions( $order ) . '</div>';
 		}
 		return '';
+	}
+
+	/**
+	 * Buttons other plugins add to the row, such as "Export to MyParcel" or a
+	 * PDF invoice.
+	 *
+	 * Plugins add them with WooCommerce's order actions hooks, which WooCommerce
+	 * only runs while it prints its own Actions column. This list replaces that
+	 * column, so it runs the same hooks here. WooCommerce's own Processing and
+	 * Complete buttons stay out: this list has its own Complete button.
+	 *
+	 * @param \WC_Order $order Order.
+	 */
+	private static function plugin_actions( \WC_Order $order ): string {
+		ob_start();
+		/** This action is documented in WooCommerce's order list table. */
+		do_action( 'woocommerce_admin_order_actions_start', $order ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's hook.
+		/** This filter is documented in WooCommerce's order list table. */
+		$actions = (array) apply_filters( 'woocommerce_admin_order_actions', array(), $order ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's hook.
+		unset( $actions['processing'], $actions['complete'] );
+		if ( $actions && function_exists( 'wc_render_action_buttons' ) ) {
+			echo wc_render_action_buttons( $actions ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by WooCommerce.
+		}
+		/** This action is documented in WooCommerce's order list table. */
+		do_action( 'woocommerce_admin_order_actions_end', $order ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's hook.
+		$html = trim( (string) ob_get_clean() );
+		return '' === $html ? '' : '<span class="sawc-plugin-actions">' . $html . '</span>';
 	}
 
 	/**
@@ -394,12 +421,55 @@ final class OrderList {
 	}
 
 	/**
+	 * Column widths of the list table.
+	 *
+	 * WordPress gives list tables table-layout: fixed and word-wrap: break-word.
+	 * With the fixed widths of our columns plus the columns other plugins add
+	 * (an invoice number, a barcode), the short columns got so narrow on
+	 * screens around 1100px that "Order", "Status" and "Items" broke letter by
+	 * letter. With an automatic layout the short columns keep their content on
+	 * one line, the other columns share the rest, and the table scrolls
+	 * sideways only when it really does not fit.
+	 */
+	private static function column_css(): string {
+		$list  = '.sawc-order-list .wp-list-table';
+		$extra = ':not(.check-column):not([class*="column-sawc_"])';
+		return '.sawc-order-list :is(#posts-filter,#wc-orders-filter){overflow-x:auto}'
+			. $list . '{table-layout:auto;width:100%}'
+			// The short columns: as wide as their content, never broken up.
+			. $list . ' :is(.column-sawc_date,.column-sawc_status,.column-sawc_items,.column-sawc_total,.column-sawc_actions){overflow-wrap:normal;white-space:nowrap;width:1%;word-wrap:normal}'
+			// Order: the number stays whole, the customer name wraps between words.
+			. $list . ' .column-sawc_order{min-width:8em;overflow-wrap:normal;width:auto;word-wrap:normal}'
+			. $list . ' .sawc-order-link{white-space:nowrap}'
+			// Ship to and Origin take the free space and wrap between words.
+			. $list . ' :is(.column-sawc_ship_to,.column-sawc_origin){min-width:5em;overflow-wrap:normal;white-space:normal;width:auto;word-wrap:normal}'
+			// Columns of other plugins stay compact, whatever width they set.
+			. $list . ' :is(th,td)' . $extra . '{font-size:12px;max-width:9em;min-width:4.5em;overflow-wrap:break-word;white-space:normal;width:auto!important}'
+			. $list . ' td' . $extra . ' :is(img,svg,canvas){height:auto;max-width:100%}'
+			// Buttons of other plugins (MyParcel, PDF invoices): same size as the row buttons.
+			. '.sawc-order-list .sawc-plugin-actions{align-items:center;display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}'
+			. '.sawc-order-list .sawc-plugin-actions :is(a.button,.button){align-items:center;box-sizing:border-box;display:inline-flex;justify-content:center;margin:0;min-height:32px;min-width:32px;padding:0 6px}'
+			. '.sawc-order-list .sawc-plugin-actions .button img{display:block;height:16px;margin:0;width:16px}'
+			. '.sawc-order-list .sawc-plugin-actions p{margin:0}'
+			. '.sawc-order-list .column-sawc_ship_to .wcmp__shipment-settings-wrapper{font-size:12px;margin-top:4px;white-space:normal}'
+			// Narrower screens: the date may take two lines and the cells less padding.
+			. '@media (max-width:1280px){'
+			. $list . ' .column-sawc_date{min-width:6em;white-space:normal}'
+			. $list . ' tbody :is(td,th):not(.check-column),' . $list . ' thead th{padding-left:8px;padding-right:8px}'
+			// The Complete button shows only its check mark; the words stay for screen readers.
+			. '.sawc-order-list .sawc-complete{font-size:0;gap:0;justify-content:center;min-width:32px;padding:0}'
+			. '.sawc-order-list .sawc-complete>[aria-hidden]{font-size:14px}'
+			. '}';
+	}
+
+	/**
 	 * Script and stylesheet.
 	 */
 	public function enqueue(): void {
 		$asset = Plugin::asset( 'order-list' );
 		wp_enqueue_style( 'sawc-order-list', SAWC_URL . 'build/order-list.css', array(), $asset['version'] );
 		wp_style_add_data( 'sawc-order-list', 'rtl', 'replace' );
+		wp_add_inline_style( 'sawc-order-list', self::column_css() );
 		wp_enqueue_script( 'sawc-order-list', SAWC_URL . 'build/order-list.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'sawc-order-list', 'simplified-admin-for-woocommerce' );
 
@@ -416,5 +486,12 @@ final class OrderList {
 			'summary'    => $this->summary(),
 		);
 		wp_add_inline_script( 'sawc-order-list', 'window.sawcOrderList = ' . wp_json_encode( $data ) . ';', 'before' );
+		// Plugins look for the shipping address cell by WooCommerce's class: MyParcel moves its
+		// shipment options there. The Ship to column takes its place, so it gets that class too.
+		wp_add_inline_script(
+			'sawc-order-list',
+			'document.querySelectorAll(".wp-list-table td.column-sawc_ship_to").forEach(function(td){td.classList.add("shipping_address");});',
+			'after'
+		);
 	}
 }

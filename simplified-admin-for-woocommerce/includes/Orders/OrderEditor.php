@@ -135,9 +135,101 @@ final class OrderEditor {
 		$asset = Plugin::asset( 'order' );
 		wp_enqueue_style( 'sawc-order', SAWC_URL . 'build/order.css', array(), $asset['version'] );
 		wp_style_add_data( 'sawc-order', 'rtl', 'replace' );
+		wp_add_inline_style( 'sawc-order', self::print_menu_css() );
 		wp_enqueue_script( 'sawc-order', SAWC_URL . 'build/order.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'sawc-order', 'simplified-admin-for-woocommerce' );
 		wp_add_inline_script( 'sawc-order', 'window.sawcOrder = ' . wp_json_encode( $this->boot( $order ) ) . ';', 'before' );
+		wp_add_inline_style( 'sawc-order', self::plugin_boxes_css() );
+		wp_add_inline_script( 'sawc-order', self::plugin_boxes_script(), 'after' );
+	}
+
+	/**
+	 * Boxes of WooCommerce and WordPress on the order screen. The summary shows
+	 * what they hold, so they stay hidden with the rest of WooCommerce's form.
+	 *
+	 * @return string[]
+	 */
+	private static function own_boxes(): array {
+		$boxes = array(
+			'woocommerce-order-data',
+			'woocommerce-order-items',
+			'woocommerce-order-actions',
+			'woocommerce-order-notes',
+			'woocommerce-order-downloads',
+			'woocommerce-order-source-data',
+			'woocommerce-customer-history',
+			'postcustom',
+			'order_custom',
+			'submitdiv',
+			'slugdiv',
+			'authordiv',
+			'commentsdiv',
+			'commentstatusdiv',
+		);
+
+		/**
+		 * Filters the boxes on the order screen that stay hidden.
+		 *
+		 * Boxes from other plugins show under the summary, for example
+		 * MyParcel's. Add a box ID here to keep it hidden.
+		 *
+		 * @param string[] $boxes Box IDs.
+		 */
+		return array_values( array_map( 'strval', (array) apply_filters( 'sawc_order_hidden_boxes', $boxes ) ) );
+	}
+
+	/**
+	 * Shows the boxes other plugins add to the order screen (such as MyParcel's
+	 * shipment box) under the summary.
+	 *
+	 * WooCommerce's form stays hidden, so its boxes are moved into a section
+	 * after the form. Their fields get the form's ID in their form attribute,
+	 * so they are still saved with the order.
+	 */
+	private static function plugin_boxes_script(): string {
+		$data = array(
+			'hidden' => self::own_boxes(),
+			'title'  => __( 'From other plugins', 'simplified-admin-for-woocommerce' ),
+		);
+		return '(function(d){var c=' . wp_json_encode( $data ) . ';'
+			. 'var stuff=d.getElementById("poststuff"),form=stuff&&stuff.closest("form");if(!form){return;}'
+			. 'var boxes=[].filter.call(stuff.querySelectorAll(".postbox"),function(b){'
+			. 'return b.id&&c.hidden.indexOf(b.id)<0&&!b.classList.contains("hide-if-js")&&!b.classList.contains("hidden")&&b.style.display!=="none";});'
+			. 'if(!boxes.length){return;}'
+			. 'if(!form.id){form.id="sawc-order-form";}'
+			. 'var section=d.createElement("section"),title=d.createElement("h2"),grid=d.createElement("div");'
+			. 'section.className="sawc-plugin-boxes";section.setAttribute("aria-labelledby","sawc-plugin-boxes-title");'
+			. 'title.id="sawc-plugin-boxes-title";title.className="sawc-plugin-boxes__title";title.textContent=c.title;grid.className="sawc-plugin-boxes__grid";'
+			. 'boxes.forEach(function(b){b.querySelectorAll("input,select,textarea,button").forEach(function(f){if(!f.hasAttribute("form")){f.setAttribute("form",form.id);}});'
+			. 'b.classList.remove("closed");b.classList.add("sawc-plugin-box");grid.appendChild(b);});'
+			. 'section.appendChild(title);section.appendChild(grid);form.after(section);d.body.classList.add("sawc-has-plugin-boxes");'
+			. '})(document);';
+	}
+
+	/**
+	 * Styles for the boxes of other plugins: cards like the summary's.
+	 */
+	private static function plugin_boxes_css(): string {
+		$box = '.sawc-order-editor .sawc-plugin-box';
+		return '.sawc-plugin-boxes{margin:0 0 24px}'
+			. '.sawc-plugin-boxes__title{color:var(--sawc-text-secondary);font-size:13px;font-weight:600;margin:0 0 12px;padding:0}'
+			. '.sawc-plugin-boxes__grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}'
+			. $box . '{background:var(--sawc-surface-card,#fff);border:1px solid var(--sawc-border,#dcdcde);border-radius:var(--sawc-radius-lg,12px);box-shadow:none;margin:0;min-width:0;overflow:hidden}'
+			. $box . ' .postbox-header{border-bottom:1px solid var(--sawc-border,#dcdcde)}'
+			. $box . ' .postbox-header .hndle{cursor:default;font-size:15px;font-weight:600;padding:14px 20px}'
+			. $box . ' .handle-actions{display:none}'
+			. $box . ' .inside{margin:0;padding:16px 20px}';
+	}
+
+	/**
+	 * Styles for the Print menu: its items are links, the Order actions menu has buttons.
+	 */
+	private static function print_menu_css(): string {
+		return '.sawc-omenu--print .sawc-omenu__list{min-width:180px}'
+			. '.sawc-omenu__list a{border-radius:var(--sawc-radius-sm,4px);color:var(--sawc-text-primary);display:block;padding:8px 10px;text-align:start;text-decoration:none}'
+			. '.sawc-order .sawc-omenu__list a{color:var(--sawc-text-primary)}'
+			. '.sawc-omenu__list a:focus-visible,.sawc-omenu__list a:hover{background:var(--sawc-surface-subtle);outline:none}'
+			. '.sawc-omenu__caret{border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentcolor;display:inline-block;height:0;margin-inline-start:6px;width:0}';
 	}
 
 	/**
@@ -185,7 +277,7 @@ final class OrderEditor {
 			'note'        => $order->get_customer_note(),
 			'notes'       => self::notes( $order ),
 			'attribution' => self::attribution( $order ),
-			'printUrl'    => self::print_url( $order ),
+			'printLinks'  => self::print_links( $order ),
 			'listUrl'     => self::list_url(),
 			'classicUrl'  => self::toggle_url(),
 			'canRefund'   => ( $order->is_paid() || $order->get_date_paid() ) && $order->get_remaining_refund_amount() > 0 && current_user_can( 'edit_shop_orders' ),
@@ -473,28 +565,90 @@ final class OrderEditor {
 	}
 
 	/**
-	 * Link to print the order, from a PDF plugin.
+	 * The documents the Print menu offers: the invoice and the packing slip,
+	 * from a PDF plugin. One document shows as a single button, none hides it.
 	 *
 	 * @param \WC_Order $order Order.
+	 * @return array<int, array{type: string, label: string, url: string}>
 	 */
-	private static function print_url( \WC_Order $order ): string {
-		$url = '';
+	private static function print_links( \WC_Order $order ): array {
+		$labels = array(
+			'invoice'      => __( 'Invoice', 'simplified-admin-for-woocommerce' ),
+			'packing-slip' => __( 'Packing slip', 'simplified-admin-for-woocommerce' ),
+		);
+		$urls   = array();
+
 		// PDF Invoices & Packing Slips for WooCommerce.
 		if ( function_exists( 'WPO_WCPDF' ) ) {
 			$wcpdf = WPO_WCPDF();
 			if ( isset( $wcpdf->endpoint ) && is_object( $wcpdf->endpoint ) && method_exists( $wcpdf->endpoint, 'get_document_link' ) ) {
-				// The link comes escaped for HTML.
-				$url = html_entity_decode( (string) $wcpdf->endpoint->get_document_link( $order, 'packing-slip' ), ENT_QUOTES );
+				foreach ( array_keys( $labels ) as $type ) {
+					if ( ! self::wcpdf_document_enabled( $type, $order ) ) {
+						continue;
+					}
+					// The link comes escaped for HTML.
+					$urls[ $type ] = html_entity_decode( (string) $wcpdf->endpoint->get_document_link( $order, $type ), ENT_QUOTES );
+				}
 			}
 		}
 
 		/**
-		 * Filters the Print link of the order screen. Empty hides the button.
+		 * Filters the packing slip link of the Print menu. Empty removes it.
+		 *
+		 * Kept from the single Print button, which printed the packing slip.
 		 *
 		 * @param string    $url   URL of a printable document.
 		 * @param \WC_Order $order Order.
 		 */
-		return (string) apply_filters( 'sawc_order_print_url', $url, $order );
+		$urls['packing-slip'] = (string) apply_filters( 'sawc_order_print_url', $urls['packing-slip'] ?? '', $order );
+
+		$links = array();
+		foreach ( $labels as $type => $label ) {
+			if ( ! empty( $urls[ $type ] ) ) {
+				$links[] = array(
+					'type'  => $type,
+					'label' => $label,
+					'url'   => $urls[ $type ],
+				);
+			}
+		}
+
+		/**
+		 * Filters the documents of the Print menu on the order screen.
+		 *
+		 * @param array     $links Documents, each with a type, a label and a url.
+		 * @param \WC_Order $order Order.
+		 */
+		$links = apply_filters( 'sawc_order_print_links', $links, $order );
+
+		$out = array();
+		foreach ( (array) $links as $link ) {
+			if ( is_array( $link ) && ! empty( $link['url'] ) && ! empty( $link['label'] ) ) {
+				$out[] = array(
+					'type'  => (string) ( $link['type'] ?? sanitize_title( (string) $link['label'] ) ),
+					'label' => (string) $link['label'],
+					'url'   => esc_url_raw( (string) $link['url'] ),
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Whether PDF Invoices & Packing Slips has a document type turned on.
+	 *
+	 * @param string    $type  Document type, "invoice" or "packing-slip".
+	 * @param \WC_Order $order Order.
+	 */
+	private static function wcpdf_document_enabled( string $type, \WC_Order $order ): bool {
+		if ( ! function_exists( 'wcpdf_get_document' ) ) {
+			return true;
+		}
+		$document = wcpdf_get_document( $type, $order );
+		if ( ! $document ) {
+			return false;
+		}
+		return ! method_exists( $document, 'is_enabled' ) || $document->is_enabled();
 	}
 
 	/**

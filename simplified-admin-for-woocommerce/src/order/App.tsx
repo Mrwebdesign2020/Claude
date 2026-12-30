@@ -86,6 +86,80 @@ function ActionsMenu() {
 	);
 }
 
+/** "Print" menu: the invoice and packing slip from a PDF plugin. */
+function PrintMenu( { links }: { links: BootData[ 'printLinks' ] } ) {
+	const [ open, setOpen ] = useState( false );
+	const ref = useRef< HTMLDivElement >( null );
+
+	useEffect( () => {
+		if ( ! open ) {
+			return;
+		}
+		const close = ( e: MouseEvent | KeyboardEvent ) => {
+			if (
+				( e instanceof KeyboardEvent && e.key === 'Escape' ) ||
+				( e instanceof MouseEvent &&
+					! ref.current?.contains( e.target as Node ) )
+			) {
+				setOpen( false );
+			}
+		};
+		document.addEventListener( 'mousedown', close );
+		document.addEventListener( 'keydown', close );
+		return () => {
+			document.removeEventListener( 'mousedown', close );
+			document.removeEventListener( 'keydown', close );
+		};
+	}, [ open ] );
+
+	if ( ! Array.isArray( links ) || ! links.length ) {
+		return null;
+	}
+	if ( links.length === 1 ) {
+		return (
+			<a
+				className="sawc-button sawc-button--tertiary"
+				href={ links[ 0 ].url }
+				target="_blank"
+				rel="noreferrer"
+			>
+				{ links[ 0 ].label }
+			</a>
+		);
+	}
+	return (
+		<div className="sawc-omenu sawc-omenu--print" ref={ ref }>
+			<button
+				type="button"
+				className="sawc-button sawc-button--tertiary"
+				aria-expanded={ open }
+				aria-haspopup="menu"
+				onClick={ () => setOpen( ! open ) }
+			>
+				{ __( 'Print', 'simplified-admin-for-woocommerce' ) }
+				<span className="sawc-omenu__caret" aria-hidden="true" />
+			</button>
+			{ open && (
+				<ul className="sawc-omenu__list" role="menu">
+					{ links.map( ( link ) => (
+						<li key={ link.type } role="none">
+							<a
+								role="menuitem"
+								href={ link.url }
+								target="_blank"
+								rel="noreferrer"
+								onClick={ () => setOpen( false ) }
+							>
+								{ link.label }
+							</a>
+						</li>
+					) ) }
+				</ul>
+			) }
+		</div>
+	);
+}
+
 export function App( { boot }: { boot: BootData } ) {
 	const [ dirty, setDirty ] = useState( false );
 	const [ saving, setSaving ] = useState( false );
@@ -241,19 +315,7 @@ export function App( { boot }: { boot: BootData } ) {
 									) }
 								</button>
 							) }
-							{ boot.printUrl && (
-								<a
-									className="sawc-button sawc-button--tertiary"
-									href={ boot.printUrl }
-									target="_blank"
-									rel="noreferrer"
-								>
-									{ __(
-										'Print',
-										'simplified-admin-for-woocommerce'
-									) }
-								</a>
-							) }
+							<PrintMenu links={ boot.printLinks } />
 							<ActionsMenu />
 							{ ! DONE.includes( boot.status ) && (
 								<button

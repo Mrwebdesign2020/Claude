@@ -4,7 +4,7 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.11.2
+Stable tag: 0.11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,14 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 9. The Home dashboard.
 
 == Changelog ==
+
+= 0.11.4 =
+* Orders list: buttons that other plugins add to an order row show again, such as Export to MyParcel and PDF invoice buttons. MyParcel's shipment options show under the Ship to address.
+* Order screen: boxes that other plugins add to an order, such as MyParcel's shipment box, show under the summary in "From other plugins". Their fields are saved with the order. Developers can keep a box hidden with the `sawc_order_hidden_boxes` filter.
+
+= 0.11.3 =
+* Order screen: Print is now a menu with Invoice and Packing slip (PDF Invoices & Packing Slips). With only one document type enabled it is a single button.
+* Orders list: columns no longer squeeze to one letter per line on narrow screens or when other plugins add columns (such as Invoice Number or Barcode).
 
 = 0.11.2 =
 * The Usage data settings and the opt-in question also show when the store is hosted on the same server as simplified-admin.com.
