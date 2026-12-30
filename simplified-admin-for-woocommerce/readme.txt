@@ -4,7 +4,7 @@ Tags: woocommerce, variations, admin menu, swatches, white label
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.11.4
+Stable tag: 0.11.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,9 @@ Yes. Use the `sawc_menu_items` filter to change the items, and `sawc_menu_user_e
 9. The Home dashboard.
 
 == Changelog ==
+
+= 0.11.5 =
+* Orders list: buttons of other plugins look as they do in WooCommerce's own list. The PDF invoice and packing slip icons no longer repeat across the button.
 
 = 0.11.4 =
 * Orders list: buttons that other plugins add to an order row show again, such as Export to MyParcel and PDF invoice buttons. MyParcel's shipment options show under the Ship to address.

@@ -293,7 +293,7 @@ final class OrderList {
 		/** This action is documented in WooCommerce's order list table. */
 		do_action( 'woocommerce_admin_order_actions_end', $order ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's hook.
 		$html = trim( (string) ob_get_clean() );
-		return '' === $html ? '' : '<span class="sawc-plugin-actions">' . $html . '</span>';
+		return '' === $html ? '' : '<span class="sawc-plugin-actions column-wc_actions">' . $html . '</span>';
 	}
 
 	/**
@@ -447,9 +447,9 @@ final class OrderList {
 			. $list . ' :is(th,td)' . $extra . '{font-size:12px;max-width:9em;min-width:4.5em;overflow-wrap:break-word;white-space:normal;width:auto!important}'
 			. $list . ' td' . $extra . ' :is(img,svg,canvas){height:auto;max-width:100%}'
 			// Buttons of other plugins (MyParcel, PDF invoices): same size as the row buttons.
-			. '.sawc-order-list .sawc-plugin-actions{align-items:center;display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}'
-			. '.sawc-order-list .sawc-plugin-actions :is(a.button,.button){align-items:center;box-sizing:border-box;display:inline-flex;justify-content:center;margin:0;min-height:32px;min-width:32px;padding:0 6px}'
-			. '.sawc-order-list .sawc-plugin-actions .button img{display:block;height:16px;margin:0;width:16px}'
+			// The buttons keep the look WooCommerce and their plugin give them in WooCommerce's own Actions column.
+			. '.sawc-order-list .sawc-plugin-actions{align-items:center;display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;vertical-align:middle;width:auto}'
+			. '.sawc-order-list .sawc-plugin-actions a.button{margin:0}'
 			. '.sawc-order-list .sawc-plugin-actions p{margin:0}'
 			. '.sawc-order-list .column-sawc_ship_to .wcmp__shipment-settings-wrapper{font-size:12px;margin-top:4px;white-space:normal}'
 			// Narrower screens: the date may take two lines and the cells less padding.
