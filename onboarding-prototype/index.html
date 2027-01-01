@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Worden onboarding prototype</title>
+<meta name="claude:search" content="Klikbaar prototype van de onboarding van een app die gewoontes koppelt aan de persoon die je wilt worden. Je kiest voorbeelden en eigenschappen, je doel, je tijd en je valkuil, en krijgt een profiel met een plan en een eerste dag. Een kleurrijk silhouet van papierlagen groeit mee. Ook: habit tracker, identity-based habits, app mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1912);--ink:light-dark(#1b1912,#fff8e1);--soft:light-dark(#5f5a4b,#c2baa2);--line:light-dark(#d9d4c5,#4a4535);--sun:light-dark(#ffcf33,#3a3008);--sunink:light-dark(#1b1912,#fff8e1);--paper:light-dark(#fff6d6,#5a4d1c);--pick:light-dark(#fff0b8,#453a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#pic{background:var(--sun);color:var(--sunink);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:24px 24px 0;overflow:hidden}
+#pic b{font-size:20px;font-weight:800}
+#pic svg{flex:1;width:100%;min-height:0;display:block}
+#pic text{font:700 19px 'Schibsted Grotesk',system-ui,sans-serif;text-anchor:middle}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:24px clamp(16px,4vw,56px) 0;max-width:720px;width:100%}
+#top{display:flex;align-items:center;gap:14px;min-height:44px}
+#bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+#step{flex:1;padding:clamp(16px,4vh,44px) 0 28px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;outline:0}
+h2{font-size:20px;line-height:1.2;margin:32px 0 10px}
+p{margin:0 0 14px;max-width:58ch}.soft{color:var(--soft)}.small{font-size:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;padding:9px 16px;font-weight:500;text-align:left}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f55e8;outline-offset:2px}
+button[aria-pressed=true]{background:var(--pick);border-color:var(--ink);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;width:100%;min-height:54px;text-align:center;font-size:17px}
+.plain{border-color:transparent;padding-inline:6px;text-decoration:underline;text-underline-offset:3px}
+footer{position:sticky;bottom:0;background:var(--bg);padding:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.list{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.two button{display:flex;align-items:center;gap:12px}.two i{flex:none;width:22px;height:22px;border-radius:50%}
+input[type=text],textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:16px}
+textarea{min-height:92px;resize:vertical;display:block;margin-bottom:12px}
+form{display:flex;gap:8px;margin:20px 0 14px}form button{flex:none}
+label{font-weight:700;display:block;margin:26px 0 8px}
+input[type=range]{width:100%;height:44px;accent-color:#e8432a;margin:0}
+output{font-size:36px;font-weight:800;line-height:1;display:block}
+.me{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--line);font-weight:700;padding:4px 0}
+.row{border-top:1.5px solid var(--line);padding:14px 0;display:grid;gap:2px}
+.row b{font-size:17px}.row button{justify-self:start;margin-left:-6px}
+.split{display:flex;gap:3px;margin:10px 0 8px}
+.split div{padding:12px 10px;color:#fff;font-size:14px;line-height:1.2;font-weight:500;overflow-wrap:anywhere}
+.split div:first-child{border-radius:12px 0 0 12px}.split div:last-child{border-radius:0 12px 12px 0}
+.split b{display:block;font-size:20px}
+.act{border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.act.done{background:var(--pick);border-color:var(--ink)}
+.act h3{font-size:18px;line-height:1.3;margin:2px 0 12px}.act .chips button{text-align:center}
+.note{background:var(--pick);border-radius:14px;padding:14px 16px;margin:16px 0}
+@media(max-width:640px){#app{display:block}#pic{position:relative;height:32vh;min-height:210px;padding:14px 16px 0}#pic b{position:absolute}
+#app.start #pic{height:54vh}main{min-height:68vh;padding-top:8px}#app.start main{min-height:46vh}#app.start #top{display:none}#step{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"><div id="pic"><b>Worden</b><svg id="svg" viewBox="40 40 330 440" preserveAspectRatio="xMidYMax meet" role="img"></svg></div>
+<main><div id="top"><button id="back" class="plain">Terug</button><div id="bar"><i></i></div></div><div id="step"></div><footer id="foot"></footer></main></div>
+<script>
+{
+// Inhoud: pas hier teksten, eigenschappen en acties aan. {m} = aantal minuten.
+const T={
+zien:{k:'Zichtbaar',l:'Durft zichtbaar te zijn',w:'zichtbaar durft te zijn',c:'#e8432a',laat:'Wachten met delen tot het perfect is',a:[['Deel één ding waar je nu aan werkt','Stuur het naar één persoon'],['Vraag één mens om eerlijke feedback','Schrijf op wie je morgen iets vraagt']]},
+af:{k:'Afmaken',l:'Maakt dingen af',w:'dingen afmaakt',c:'#2f55e8',laat:'Iets nieuws starten voordat dit af is',a:[['Begin met een blok van {m} minuten aan je ene project','Zet één kleine stap, hoe klein ook'],['Rond vandaag één openstaande taak helemaal af','Kies de taak die je morgen afrondt']]},
+disc:{k:'Discipline',l:'Doet het ook zonder zin',w:'komt opdagen, ook zonder zin',c:'#11755f',laat:'Onderhandelen met jezelf over of je begint',a:[['Start op je vaste tijd, {m} minuten lang','Start op tijd en doe 5 minuten'],['Doe je lastigste taak als eerste','Doe de eerste 5 minuten ervan']]},
+en:{k:'Energie',l:'Heeft veel energie',w:'goed met energie omgaat',c:'#b8326f',laat:'Maaltijden overslaan als het druk is',a:[['Eet vandaag drie echte maaltijden','Eet één echte maaltijd zonder scherm'],['Neem elke twee uur tien minuten pauze','Neem één pauze buiten']]},
+rust:{k:'Rust',l:'Blijft rustig onder druk',w:'rustig blijft als het spannend wordt',c:'#5b3fa8',laat:'Direct reageren als je geïrriteerd bent',a:[['Zit 10 minuten stil voordat je begint','Haal tien keer rustig adem'],['Schrijf op wat je dwarszit en wat je eraan kunt doen','Schrijf er één zin over']]},
+leer:{k:'Leren',l:'Leert en past zich aan',w:'leert door te doen',c:'#8a4b12',laat:'Nog een video kijken in plaats van proberen',a:[['Pas één ding toe dat je deze week leerde','Schrijf op wat je morgen probeert'],['Lees 20 minuten en noteer één actie','Lees twee bladzijden']]},
+focus:{k:'Focus',l:'Kiest en houdt focus',w:'kiest en daarbij blijft',c:'#1f6f9c',laat:'Werken met je telefoon naast je',a:[['Werk {m} minuten met je telefoon in een andere kamer','Werk 10 minuten zonder telefoon'],['Kies de ene taak die vandaag telt en doe die eerst','Schrijf die ene taak op']]},
+zorg:{k:'Aandacht',l:'Is er echt voor anderen',w:'er echt is voor anderen',c:'#a33a1c',laat:'Half luisteren met je telefoon in je hand',a:[['Geef iemand een half uur je volle aandacht','Stuur iemand een oprecht bericht'],['Help één persoon zonder iets terug te vragen','Bedank één persoon']]}};
+const SUG=['De ondernemer','De atleet','De maker','De rustige leider','Mijn vader','Mijn moeder'];
+const GOALS=[['biz','Side business','Ik verdien €10.000 per maand met mijn eigen product, naast mijn baan'],['body','Fit en sterk','Ik train drie keer per week en voel me sterker dan ooit'],['make','Iets maken','Mijn eigen project staat live en wordt gebruikt'],['bal','Meer balans','Ik werk met plezier en ben er \'s avonds echt voor de mensen thuis']];
+const LIFE=['Fulltime baan','Parttime baan','Eigen bedrijf','Studie','Kinderen'];
+const BLOK={
+launch:['Ik maak van alles, maar laat het niet zien','zien','Jouw valkuil is de laatste stap. Daarom gaat evenveel tijd naar laten zien als naar maken.'],
+many:['Ik begin aan te veel tegelijk','af','Jouw valkuil is het volgende idee. Tot je beslismoment werk je aan één ding.'],
+tired:['Ik heb er na een lange dag geen energie voor','en','Jouw valkuil is een lege accu. Daarom krijgt elke actie een kleine versie voor zware dagen.'],
+miss:['Eén gemiste dag en ik stop','disc','Jouw valkuil is alles of niets. De kleine versie telt daarom altijd volledig mee.'],
+doubt:['Ik twijfel of het wel goed genoeg is','zien','Jouw valkuil is oordelen voordat je weet hoe het uitpakt. Je telt pogingen, niet de uitkomst.']};
+const MIX={biz:['Bouwen','Laten zien','Review'],make:['Maken','Laten zien','Review'],body:['Trainen','Voorbereiden','Review'],bal:['Aandacht','Opladen','Review']};
+const fresh=()=>({s:0,who:[],tr:{},kind:'',goal:'',hrs:8,life:[],sleep:7,blok:'',alt:{},day:1,done:{},bad:false,ev:{}});
+let S=fresh();
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plur=(n,a,b)=>n+' '+(n===1?a:b);
+const steps=()=>['hi','who',...S.who.map((_,i)=>'t'+i),'goal','life','blok','profile','today'];
+const cur=()=>steps()[S.s]||'hi';
+const traits=()=>{const n={};S.who.forEach(w=>(S.tr[w]||[]).forEach(t=>n[t]=(n[t]||0)+1));return Object.keys(n).sort((a,b)=>n[b]-n[a])};
+const key=()=>{const t=traits(),b=S.blok&&BLOK[S.blok][1];return [...new Set([b,...t].filter(Boolean))].slice(0,2)};
+const fmt=m=>Math.min(90,Math.max(15,Math.round(S.hrs*60/6/15)*15))/(m?3:1);
+function acts(bad){
+ const r=key().map(t=>{const a=T[t].a[(S.alt[t]||0)%2];return{id:t,c:T[t].c,k:T[t].k,w:T[t].w,big:a[0].replace('{m}',Math.round(fmt(bad))),min:a[1]}});
+ const e=S.sleep<7||bad?['Lig vanavond een uur eerder in bed','Leg je telefoon buiten de slaapkamer']:['Beweeg 30 minuten','Loop 10 minuten buiten'];
+ r.push({id:'body',c:'#c77700',k:'Lichaam',w:'zorgt voor het lichaam dat dit moet dragen',big:e[0],min:e[1]});return r}
+function split(){const even=S.blok==='launch'||S.blok==='doubt',h=S.hrs,c=Math.max(h>=4?1:.5,Math.round(h*.1)),a=Math.round((h-c)*(even?.5:.6)*2)/2;return[a,h-c-a,c]}
+const H='M60 480C62 420 92 394 128 374C140 350 138 325 124 302C90 262 78 214 92 160C110 92 170 54 236 62C296 70 326 112 326 158C326 172 321 182 324 192C328 206 346 226 352 242C355 252 348 257 335 259C331 265 335 273 339 279C341 285 336 289 331 291C337 296 337 303 331 307C326 313 331 322 327 334C320 350 296 352 272 348C263 360 263 376 273 390C312 404 340 430 348 480Z';
+function draw(){
+ const p=cur();let L=[];
+ if(p==='hi')L=['zien','af','disc','rust'].map(t=>[T[t].c,T[t].k,1]);
+ else if(p==='today')L=acts(S.bad).map(a=>[a.c,a.k,S.done[a.id]]);
+ else S.who.forEach(w=>{const t=S.tr[w]||[];t.length?t.forEach(x=>L.push([T[x].c,T[x].k,1])):L.push(['',w.length>15?w.slice(0,14)+'…':w,0])});
+ const n=L.length,y0=62,h=(480-y0)/Math.max(n,1);
+ $('svg').setAttribute('aria-label',n?'Silhouet opgebouwd uit: '+L.map(l=>l[1]).join(', '):'Leeg silhouet');
+ $('svg').innerHTML=`<defs><clipPath id="c"><path d="${H}"/></clipPath></defs><path d="${H}" fill="#000" opacity=".13" transform="translate(-9 7)"/><g clip-path="url(#c)"><path d="${H}" fill="var(--paper)"/>`+
+ L.map(([c,k,on],i)=>{const y=y0+i*h,d=i?`M0 ${y+12}C90 ${y-22} 150 ${y+34} 230 ${y+6}S350 ${y-14} 400 ${y+10}V490H0Z`:'M0 0H400V490H0Z';
+ return (i?`<path d="${d}" fill="#000" opacity=".2" transform="translate(0 -5)"/>`:'')+`<path d="${d}" style="fill:${on?c:'var(--paper)'}"/>`}).join('')+
+ L.map(([c,k,on],i)=>`<text x="208" y="${y0+(i+.5)*h+(i?12:14)}" style="fill:${on?'#fff':'var(--sunink)'}">${esc(k)}</text>`).join('')+
+ `</g>${n?'':`<path d="${H}" fill="none" stroke="var(--sunink)" stroke-width="3" stroke-dasharray="9 8"/><text x="208" y="220">Wie word jij?</text>`}`}
+const btn=(id,act,v,on,t,x='')=>`<button id="${id}" data-a="${act}" data-v="${esc(v)}" aria-pressed="${!!on}" ${x}>${t}</button>`;
+const V={
+hi:()=>['<h1 tabindex="-1">Word wie je wilt zijn</h1><p>Je kiest mensen die je bewondert en wat je precies in ze bewondert. Daar maken we een plan van dat past bij jouw leven.</p><p class="soft small">Duurt ongeveer twee minuten.</p>','Begin',1],
+who:()=>[`<h1 tabindex="-1">Wie bewonder je?</h1><p class="soft">Kies er één tot drie. Iemand die je volgt, iemand die je kent of een type mens.</p>
+<form id="f"><input type="text" id="name" maxlength="40" autocomplete="off" aria-label="Naam" placeholder="Typ een naam" ${S.who.length>2?'disabled':''}><button id="add" ${S.who.length>2?'disabled':''}>Voeg toe</button></form>
+<div>${S.who.map((w,i)=>`<div class="me"><span>${esc(w)}</span><button class="plain" id="rm${i}" data-a="rm" data-v="${esc(w)}" aria-label="Verwijder ${esc(w)}">Verwijder</button></div>`).join('')}</div>
+<h2>Of kies een type</h2><div class="chips">${SUG.map((g,i)=>btn('g'+i,'who',g,S.who.includes(g),g,S.who.length>2&&!S.who.includes(g)?'disabled':'')).join('')}</div>`,'Verder',S.who.length],
+trait:i=>{const w=S.who[i],t=S.tr[w]||[];return[`<h1 tabindex="-1">Wat bewonder je in ${esc(w)}?</h1><p class="soft">Kies één of twee eigenschappen. Je wordt geen kopie, je neemt over wat bij jou past.</p>
+<div class="two">${Object.keys(T).map(k=>btn('t'+k,'trait',k,t.includes(k),`<i style="background:${T[k].c}"></i>${T[k].l}`,t.length>1&&!t.includes(k)?'disabled':'')).join('')}</div>`,'Verder',t.length]},
+goal:()=>[`<h1 tabindex="-1">Waaraan zie je over een jaar dat het lukt?</h1><p class="soft">Kies een richting en maak de zin van jezelf.</p><div class="chips" style="margin:18px 0 16px">${GOALS.map(g=>btn('o'+g[0],'goal',g[0],S.kind===g[0],g[1])).join('')}</div>
+${S.kind?`<label for="goal">Jouw bewijs</label><textarea id="goal" maxlength="180">${esc(S.goal)}</textarea>`:''}`,'Verder',S.kind&&S.goal.trim()],
+life:()=>[`<h1 tabindex="-1">Hoe ziet je leven er nu uit?</h1><p class="soft">Je plan moet passen in een gewone week, niet in een ideale.</p>
+<label id="ll">Wat speelt er?</label><div class="chips" role="group" aria-labelledby="ll">${LIFE.map((l,i)=>btn('l'+i,'life',l,S.life.includes(l),l)).join('')}</div>
+<label for="hrs">Tijd die je per week echt hebt</label><output id="oh">${S.hrs} uur</output><input type="range" id="hrs" min="2" max="30" value="${S.hrs}">
+<label for="sleep">Slaap per nacht, gemiddeld</label><output id="os">${String(S.sleep).replace('.',',')} uur</output><input type="range" id="sleep" min="4" max="9" step=".5" value="${S.sleep}">`,'Verder',1],
+blok:()=>[`<h1 tabindex="-1">Waar haak je meestal af?</h1><p class="soft">Je plan houdt hier vanaf dag één rekening mee.</p><div class="list">${Object.keys(BLOK).map(b=>btn('b'+b,'blok',b,S.blok===b,BLOK[b][0])).join('')}</div>`,'Maak mijn profiel',S.blok],
+profile:()=>{const k=key(),[a,b,c]=split(),m=MIX[S.kind],d=new Date();d.setDate(d.getDate()+28);const n=x=>String(x).replace('.',',');const busy=S.hrs>=15&&S.life.some(l=>/Fulltime|Eigen|Kind/.test(l));
+return[`<h1 tabindex="-1">Jij wordt iemand die ${esc(k.map(t=>T[t].w).join(' en '))}</h1><p>${BLOK[S.blok][2]}</p>
+<h2>Zo weet je dat het lukt</h2><p>${esc(S.goal)}</p>
+<h2>Jouw ${S.hrs} uur per week</h2><div class="split">${[[a,m[0],'#2f55e8'],[b,m[1],'#e8432a'],[c,m[2],'#11755f']].map(x=>`<div style="flex:${Math.max(x[0],S.hrs*.2)} 1 0;background:${x[2]}"><b>${n(x[0])} uur</b>${x[1]}</div>`).join('')}</div>
+${busy?`<p class="soft small">${S.hrs} uur naast alles wat er al speelt is veel. Wordt het te zwaar, schrap dan uren bij ${m[0].toLowerCase()} en niet bij je slaap.</p>`:''}
+<h2>Wat je doet</h2>${acts().map(x=>`<div class="row"><b>${x.big}</b><span class="soft">Zware dag? ${x.min}</span>${x.id!=='body'?`<button class="plain small" id="sw${x.id}" data-a="alt" data-v="${x.id}">Kies iets anders</button>`:''}</div>`).join('')}
+<h2>Wat je laat</h2>${k.map(t=>`<div class="row"><b>${T[t].laat}</b></div>`).join('')}
+<div class="note"><b>Beslismoment: ${d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</b><br>Tot die dag verander je niet van plan. Daarna kijk je wat werkte en kies je opnieuw.</div>`,'Start dag 1',1]},
+today:()=>{const A=acts(S.bad),n=A.filter(x=>S.done[x.id]).length,all=n===A.length,ev=Object.entries(S.ev).filter(e=>e[1]);
+return[`<h1 tabindex="-1">${all?'Vandaag was je die persoon':'Dag '+S.day}</h1><p class="soft">${all?'Drie keer bewijs. Meer hoeft vandaag niet.':'Drie dingen, meer niet. De kleine versie telt even zwaar.'}</p>
+<div style="margin:0 0 16px">${btn('bad','bad','',S.bad,S.bad?'Slecht geslapen: dag is lichter gemaakt':'Ik heb slecht geslapen')}</div>
+<div class="list">${A.map(x=>{const q=S.done[x.id];return`<div class="act ${q?'done':''}"><span class="small soft">${x.k}</span><h3>${q==='min'?x.min:x.big}</h3><div class="chips">${q?btn('u'+x.id,'undo',x.id,0,'Gedaan. Maak ongedaan').replace('aria-pressed="false"',''):`<button id="d${x.id}" data-a="did" data-v="${x.id}">Gedaan</button><button id="m${x.id}" data-a="mini" data-v="${x.id}">Klein: ${x.min.toLowerCase()}</button>`}</div></div>`}).join('')}</div>
+${ev.length?`<h2>Bewijs tot nu toe</h2>${ev.map(([t,c])=>`<div class="row"><span><b>${c} keer</b> was je iemand die ${t==='body'?A[A.length-1].w:T[t].w}</span></div>`).join('')}`:''}
+<p style="margin-top:24px"><button class="plain" id="reset" data-a="reset">Begin opnieuw</button></p><p class="soft small">Dit is een prototype. Je antwoorden blijven alleen in deze browser.</p>`,all?'Bekijk dag '+(S.day+1):`${n} van ${A.length} gedaan`,all]}};
+function save(){try{localStorage.setItem('worden-v1',JSON.stringify(S))}catch{}window.claude?.hot?.snapshot(()=>S)}
+function foot(t,ok){$('foot').innerHTML=`<button class="go" id="go" ${ok?'':'disabled'}>${t}</button>`}
+function render(move){
+ const p=cur(),f=document.activeElement?.id,[h,t,ok]=/^t\d/.test(p)?V.trait(+p.slice(1)):V[p]();
+ $('app').className=p==='hi'?'start':'';$('step').innerHTML=h;foot(t,ok);
+ $('back').style.visibility=S.s?'visible':'hidden';$('bar').firstChild.style.width=S.s/(steps().length-1)*100+'%';
+ draw();save();
+ if(move){scrollTo(0,0);$('step').querySelector('h1').focus({preventScroll:true})}else if(f)$(f)?.focus({preventScroll:true})}
+const tog=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+function mark(v,how){S.done[v]=how;S.ev[v]=(S.ev[v]||0)+1}
+const A={
+who:v=>{if(S.who.includes(v)||S.who.length<3)S.who=tog(S.who,v)},rm:v=>{S.who=S.who.filter(x=>x!==v);delete S.tr[v]},
+trait:v=>{const w=S.who[+cur().slice(1)];S.tr[w]=tog(S.tr[w]||[],v)},
+goal:v=>{if(S.kind!==v){S.kind=v;S.goal=GOALS.find(g=>g[0]===v)[2]}},life:v=>S.life=tog(S.life,v),blok:v=>S.blok=v,
+alt:v=>S.alt[v]=(S.alt[v]||0)+1,bad:()=>S.bad=!S.bad,did:v=>mark(v,'big'),mini:v=>mark(v,'min'),
+undo:v=>{delete S.done[v];S.ev[v]--},reset:()=>S=fresh()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='go'){if(cur()==='today'){S.day++;S.done={};S.bad=false}else{if(cur()==='profile'){S.day=1;S.done={};S.ev={};S.bad=false}S.s++}render(1)}
+ else if(b.id==='back'){S.s=Math.max(0,S.s-1);render(1)}
+ else if(b.dataset.a){A[b.dataset.a](b.dataset.v);render(b.dataset.a==='reset')}});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('name').value.trim();if(v&&S.who.length<3&&!S.who.some(w=>w.toLowerCase()===v.toLowerCase())){S.who.push(v);render();$('name').focus()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='goal'){S.goal=t.value;foot('Verder',t.value.trim())}
+ if(t.id==='hrs'){S.hrs=+t.value;$('oh').textContent=S.hrs+' uur'}
+ if(t.id==='sleep'){S.sleep=+t.value;$('os').textContent=t.value.replace('.',',')+' uur'}save()});
+const start=d=>{try{S={...fresh(),...(d&&d.who?d:JSON.parse(localStorage.getItem('worden-v1')||'{}'))}}catch{}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
